@@ -36,6 +36,22 @@ function BlockedBadge() {
 
 // Нишони ILMSPACE: бом, чорчӯба ва «iLM» бо нуқтаи норинҷӣ
 // Интихоби забон: ТҶ / RU / EN
+// «Насб кун»: сайтро мисли барнома дар телефон ё компютер насб кардан
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; dispatchEvent(new Event('codelab-installable')); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function InstallButton() {
+  const [, force] = useState(0);
+  const [help, setHelp] = useState(false);
+  useEffect(() => { const f = () => force(x => x + 1); addEventListener('codelab-installable', f); addEventListener('appinstalled', f); return () => { removeEventListener('codelab-installable', f); removeEventListener('appinstalled', f); }; }, []);
+  if (standalone() || (!installEvt && !isIOS)) return null;
+  const go = async () => { if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; force(x => x + 1); } else setHelp(true); };
+  return html`<button class="btn installbtn" onClick=${go} title="Сайтро мисли барнома насб кунед">📲 Насб кун</button>
+    ${help && html`<div class="modal-bg" onClick=${() => setHelp(false)}><div class="modal" role="dialog" aria-label="Насб кун"><h2>📲 Насб дар iPhone</h2>
+      <ol class="installsteps"><li>Дар поён тугмаи <b>«Мубодила» ⬆</b>-ро пахш кунед.</li><li><b>«Ба экрани асосӣ илова кунед»</b>-ро интихоб кунед.</li><li><b>«Илова»</b>-ро пахш кунед — нишони ILMSPACE дар экран пайдо мешавад.</li></ol>
+      <button class="btn p" onClick=${() => setHelp(false)}>Фаҳмидам</button></div></div>`}`;
+}
 const LangSwitch = () => html`<div class="langsw" role="group" aria-label="Забон / Язык / Language" data-noi18n>${LANGS.map(([k, short, full]) => html`<button class=${'lang' + (getLang() === k ? ' on' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} title=${full} onClick=${() => getLang() !== k && setLang(k)}>${short}</button>`)}</div>`;
 const LogoMark = () => html`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 20 L32 8 L50 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="13" y="25" width="38" height="30" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/>
@@ -57,6 +73,7 @@ function Header({ user, hash, onLogout, judge, storage }) {
     ${user.role === 'teacher' && storage?.mode === 'postgres' && storage.lastError && html`<span class="net" title=${storage.lastError}>Нусха ба база нарафт</span>`}
     ${user.role === 'teacher' && judge?.ok && judge.warning && html`<span class="net" title=${judge.warning}>Санҷандаи маҳаллӣ бе ҷудокунӣ</span>`}
     ${user.role === 'teacher' && html`<${BlockedBadge} />`}
+    <${InstallButton} />
     <${LangSwitch} />
     <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан">◐</button>
     <a class="userpill" href="#/profile" title="Ҳисоби ман: ном, логин ва парол"><span class="avatar" aria-hidden="true">${(user.name || '?').trim().charAt(0).toUpperCase()}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : 'шогирд'} · ${user.login}</small></span></a>

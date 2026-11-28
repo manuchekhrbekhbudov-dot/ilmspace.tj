@@ -21,6 +21,24 @@ function BlockedPanel() {
   </section>`;
 }
 
+// «Кӣ қафо мондааст»: шогирдоне, ки ба диққати устод ниёз доранд
+const RISK_ICO = { never: '😶', inactive: '💤', homework: '📚', score: '📉', absent: '🚫' };
+function RiskPanel() {
+  const [{ data }] = useLoad(() => api('/api/teacher/risk'));
+  const [all, setAll] = useState(false);
+  if (!data?.students?.length) return null;
+  const list = all ? data.students : data.students.slice(0, 6);
+  return html`<section class="card riskpanel" aria-label="Кӣ қафо мондааст">
+    <div class="row"><h2 style="margin:0">⚠ Кӣ қафо мондааст</h2><span class="chip warn">${data.students.length} шогирд</span><div class="spacer"></div>
+      <span class="muted small">2+ рӯз кор накард, вазифа, миёна аз 50% кам, ғоибӣ</span></div>
+    <div class="risklist">${list.map(st => html`<a class=${'riskrow' + (st.score >= 3 ? ' hot' : '')} href=${`#/g/${st.group_id}/s/${st.user_id}`}>
+      <span class="rname"><b>${st.name}</b><small class="muted">${st.group_name}</small></span>
+      <span class="rchips">${st.reasons.map(r => html`<span class=${'chip' + (r.level >= 2 ? ' bad' : ' warn')}>${RISK_ICO[r.kind] || '•'} ${r.text}</span>`)}</span>
+      <span aria-hidden="true">→</span></a>`)}</div>
+    ${data.students.length > 6 && html`<button class="btn sm" style="margin-top:10px" onClick=${() => setAll(!all)}>${all ? 'Камтар нишон деҳ' : `Ҳамаро нишон деҳ (${data.students.length})`}</button>`}
+  </section>`;
+}
+
 export function TeacherHome() {
   const [{ data, loading, error }, reload] = useLoad(() => Promise.all([api('/api/groups'), api('/api/templates')]));
   const [creating, setCreating] = useState(false);
@@ -32,6 +50,7 @@ export function TeacherHome() {
   const sorted = [...groups].sort((a, b) => (b.live ? 2 : b.hasLessonToday ? 1 : 0) - (a.live ? 2 : a.hasLessonToday ? 1 : 0));
   return html`<div class="page">
     <${BlockedPanel} />
+    <${RiskPanel} />
     <div class="row" style="margin-bottom:16px"><h1>Гурӯҳҳои ман</h1><div class="spacer"></div><button class="btn" onClick=${() => setCreating(true)}>+ Гурӯҳи нав</button></div>
     ${!groups.length && html`<div class="card"><${Empty} title="Ҳанӯз гурӯҳ нест">Гурӯҳи аввалро созед — 24 дарс (ҳафтае 6 бор) худкор ба нақша гирифта мешаванд.<div style="margin-top:12px"><button class="btn p" onClick=${() => setCreating(true)}>Гурӯҳ соз</button></div><//></div>`}
     <div class="col" style="gap:14px">${sorted.map((g, gi) => {

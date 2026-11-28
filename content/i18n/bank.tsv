@@ -1,0 +1,221 @@
+Вуруд/баромад ва ҳисоб	Ввод/вывод и вычисления	Input/output and arithmetic
+Шартҳо	Условия	Conditions
+Даврҳо	Циклы	Loops
+Массивҳо	Массивы	Arrays
+Сатрҳо	Строки	Strings
+Функсияҳо	Функции	Functions
+Осон	Лёгкая	Easy
+Дар корти автобусии Сино s сомонӣ ҳаст. Як сафар p сомонӣ меистад. Сино дар як ҳафта k бор бо автобус ба мактаб рафт. Чанд сомонӣ дар корт боқӣ монд?	На автобусной карте Сино s сомони. Одна поездка стоит p сомони. За неделю Сино k раз ездил в школу на автобусе. Сколько сомони осталось на карте?	Sino’s bus card has s somoni. One ride costs p somoni. This week Sino took the bus to school k times. How many somoni are left on the card?
+Як сатр: се адади бутуни s, p ва k.	Одна строка: три целых числа s, p и k.	One line: three integers s, p and k.
+Як адад — бақияи пул дар корт.	Одно число — остаток денег на карте.	One number — the money left on the card.
+4 сафар × 3 сомонӣ = 12. 50 − 12 = 38.	4 поездки × 3 сомони = 12. 50 − 12 = 38.	4 rides × 3 somoni = 12. 50 − 12 = 38.
+4 × 5 = 20 — ҳамаи пул сарф шуд, бақия 0.	4 × 5 = 20 — все деньги потрачены, остаток 0.	4 × 5 = 20 — all the money is spent, 0 left.
+Аввал фаҳм, ки дар як ҳафта чанд сомонӣ сарф шуд.	Сначала пойми, сколько сомони потрачено за неделю.	First find how many somoni were spent in the week.
+Сарф = p · k.	Расход = p · k.	Spent = p · k.
+Ҷавоб = s − p · k. Бо cout чоп кун.	Ответ = s − p · k. Выведи через cout.	Answer = s − p · k. Print it with cout.
+Мадина n дафтар харид. Нархи як дафтар c дирам аст. Дар як сомонӣ 100 дирам ҳаст. Ҳамаи харидро ба сомонӣ ва дирам табдил диҳед.	Мадина купила n тетрадей. Одна тетрадь стоит c дирамов. В одном сомони 100 дирамов. Переведите всю покупку в сомони и дирамы.	Madina bought n notebooks. One notebook costs c dirams. One somoni has 100 dirams. Convert the whole purchase into somoni and dirams.
+Як сатр: ду адади бутуни n ва c.	Одна строка: два целых числа n и c.	One line: two integers n and c.
+Ду адад бо фосила: чанд сомонӣ ва чанд дирам.	Два числа через пробел: сколько сомони и сколько дирамов.	Two numbers separated by a space: how many somoni and how many dirams.
+3 × 250 = 750 дирам = 7 сомонӣ ва 50 дирам.	3 × 250 = 750 дирамов = 7 сомони и 50 дирамов.	3 × 250 = 750 dirams = 7 somoni and 50 dirams.
+4 × 125 = 500 дирам = 5 сомонӣ бе дирам.	4 × 125 = 500 дирамов = 5 сомони без дирамов.	4 × 125 = 500 dirams = 5 somoni and no dirams.
+Аввал ҳамаи нархро ба дирам ҳисоб кун.	Сначала посчитай всю цену в дирамах.	First compute the whole price in dirams.
+Тақсими бутун (/) сомонӣ медиҳад.	Целочисленное деление (/) даёт сомони.	Integer division (/) gives the somoni.
+Бақияи тақсим (%) дирамро медиҳад.	Остаток от деления (%) даёт дирамы.	The remainder (%) gives the dirams.
+Вақти дарс	Время урока	Lesson time
+Миёна	Средняя	Medium
+Дарс соати h ва дақиқаи m оғоз мешавад ва d дақиқа давом мекунад. Дарс кай тамом мешавад? Вақт дар формати 24-соата аст; пас аз 23:59 вақти 00:00 меояд.	Урок начинается в h часов m минут и длится d минут. Когда закончится урок? Время в 24-часовом формате; после 23:59 идёт 00:00.	A lesson starts at h hours m minutes and lasts d minutes. When does it end? Time is in 24-hour format; after 23:59 comes 00:00.
+Як сатр: се адади бутуни h, m ва d.	Одна строка: три целых числа h, m и d.	One line: three integers h, m and d.
+Вақти анҷом дар формати HH:MM (ду рақам барои соат ва ду рақам барои дақиқа).	Время окончания в формате HH:MM (две цифры для часов и две для минут).	The end time in HH:MM format (two digits for hours and two for minutes).
+14:00 + 45 дақиқа = 14:45.	14:00 + 45 минут = 14:45.	14:00 + 45 minutes = 14:45.
+23:30 + 30 дақ. = 00:00, боз 15 дақ. — 00:15.	23:30 + 30 мин = 00:00, ещё 15 мин — 00:15.	23:30 + 30 min = 00:00, 15 more min — 00:15.
+Ҳама чизро ба дақиқа аз 00:00 табдил деҳ: h·60 + m.	Переведи всё в минуты от 00:00: h·60 + m.	Convert everything to minutes from 00:00: h·60 + m.
+Дар як шабонарӯз 1440 дақиқа ҳаст — % 1440 гузариш аз нисфишабро ҳал мекунад.	В сутках 1440 минут — % 1440 решает переход через полночь.	A day has 1440 minutes — % 1440 handles crossing midnight.
+Барои сифри пешин: if (x < 10) cout << 0;	Для ведущего нуля: if (x < 10) cout << 0;	For a leading zero: if (x < 10) cout << 0;
+Автобусҳо барои саёҳат	Автобусы для экскурсии	Buses for a trip
+Душвор	Сложная	Hard
+Ба саёҳат n нафар меравад. Ҳар автобус k ҷой дорад. Ҳадди ақал чанд автобус лозим аст ва дар ҳамаи автобусҳо якҷоя чанд ҷой холӣ мемонад? Ададҳо хеле калон буда метавонанд — навъи long long-ро истифода баред.	На экскурсию едут n человек. В каждом автобусе k мест. Какое наименьшее число автобусов нужно и сколько мест останется свободными во всех автобусах вместе? Числа могут быть очень большими — используйте тип long long.	n people go on a trip. Each bus has k seats. What is the minimum number of buses needed, and how many seats stay empty in all buses together? The numbers can be very large — use long long.
+Як сатр: ду адади бутуни n ва k.	Одна строка: два целых числа n и k.	One line: two integers n and k.
+Ду адад бо фосила: шумораи автобусҳо ва шумораи ҷойҳои холӣ.	Два числа через пробел: количество автобусов и количество свободных мест.	Two numbers separated by a space: the number of buses and the number of empty seats.
+Ду автобус 24 ҷой дорад — кам аст. Се автобус 36 ҷой: 36 − 30 = 6 ҷой холӣ.	В двух автобусах 24 места — мало. В трёх 36 мест: 36 − 30 = 6 свободных.	Two buses have 24 seats — not enough. Three buses have 36 seats: 36 − 30 = 6 empty.
+24 ба 12 бебақия тақсим мешавад — 2 автобус, ҷои холӣ нест.	24 делится на 12 без остатка — 2 автобуса, свободных мест нет.	24 divides by 12 evenly — 2 buses, no empty seats.
+n / k ҳамеша ба поён яклухт мекунад. Кай боз як автобус лозим аст?	n / k всегда округляет вниз. Когда нужен ещё один автобус?	n / k always rounds down. When is one more bus needed?
+Формулаи тақсим бо яклухт ба боло: (n + k − 1) / k.	Формула деления с округлением вверх: (n + k − 1) / k.	The ceiling-division formula: (n + k − 1) / k.
+Ҷойҳои холӣ = автобусҳо · k − n. int барои 10¹⁸ хурд аст.	Свободные места = автобусы · k − n. int мал для 10¹⁸.	Empty seats = buses · k − n. int is too small for 10¹⁸.
+Ду адади бутуни a ва b дода мешаванд. Агар якум калон бошад, A, агар дуюм калон бошад, B, ва агар баробар бошанд, EQUAL чоп кунед.	Даны два целых числа a и b. Если больше первое, выведите A, если больше второе — B, а если равны — EQUAL.	Two integers a and b are given. If the first is larger print A, if the second is larger print B, and if they are equal print EQUAL.
+Як сатр: ду адади бутуни a ва b.	Одна строка: два целых числа a и b.	One line: two integers a and b.
+Як калима: A, B ё EQUAL.	Одно слово: A, B или EQUAL.	One word: A, B or EQUAL.
+8 > 3, пас адади якум калон аст.	8 > 3, значит первое число больше.	8 > 3, so the first number is larger.
+7 > 2, пас адади дуюм калон аст.	7 > 2, значит второе число больше.	7 > 2, so the second number is larger.
+Ададҳо баробаранд.	Числа равны.	The numbers are equal.
+Чанд натиҷаи гуногун имкон дорад?	Сколько разных результатов возможно?	How many different outcomes are possible?
+Се ҳолат лозим аст: if, else if ва else.	Нужны три случая: if, else if и else.	Three cases are needed: if, else if and else.
+Ҳолати баробариро фаромӯш накун: агар a > b нест ва a < b нест, пас a == b.	Не забудь случай равенства: если не a > b и не a < b, значит a == b.	Don’t forget equality: if not a > b and not a < b, then a == b.
+Дар санҷиш шогирд аз 0 то 100 хол мегирад. Баҳо чунин гузошта мешавад: аз 86 то 100 — 5; аз 71 то 85 — 4; аз 56 то 70 — 3; камтар аз 56 — 2. Аз рӯи хол баҳоро чоп кунед.	На контрольной ученик получает от 0 до 100 баллов. Оценка ставится так: от 86 до 100 — 5; от 71 до 85 — 4; от 56 до 70 — 3; меньше 56 — 2. По баллам выведите оценку.	On a test a student gets 0 to 100 points. The grade is: 86 to 100 — 5; 71 to 85 — 4; 56 to 70 — 3; below 56 — 2. Print the grade for the points.
+Як адади бутун — хол.	Одно целое число — баллы.	One integer — the points.
+Як адад — баҳо.	Одно число — оценка.	One number — the grade.
+0 ≤ хол ≤ 100	0 ≤ баллы ≤ 100	0 ≤ points ≤ 100
+90 аз 86 кам нест — баҳо 5.	90 не меньше 86 — оценка 5.	90 is not less than 86 — grade 5.
+60 дар фосилаи 56…70 аст — баҳо 3.	60 в промежутке 56…70 — оценка 3.	60 is in the range 56…70 — grade 3.
+Сарҳадҳоро аз калон ба хурд тафтиш кун.	Проверяй границы от больших к меньшим.	Check the boundaries from high to low.
+Ба аломатҳо диққат деҳ: 86 худаш баҳои 5 мегирад, пас >= лозим аст.	Внимание на знаки: 86 само получает оценку 5, значит нужно >=.	Watch the signs: 86 itself gets grade 5, so >= is needed.
+Соли кабиса 366 рӯз дорад. Сол кабиса аст, агар ба 4 тақсим шавад, вале ба 100 тақсим нашавад; ё агар ба 400 тақсим шавад. Агар соли y кабиса бошад, YES, вагарна NO чоп кунед.	В високосном году 366 дней. Год високосный, если делится на 4, но не делится на 100; или если делится на 400. Если год y високосный, выведите YES, иначе NO.	A leap year has 366 days. A year is a leap year if it divides by 4 but not by 100, or if it divides by 400. Print YES if year y is a leap year, otherwise NO.
+Як адади бутун y.	Одно целое число y.	One integer y.
+2024 ба 4 тақсим мешавад ва ба 100 не.	2024 делится на 4 и не делится на 100.	2024 divides by 4 and not by 100.
+2023 ба 4 тақсим намешавад.	2023 не делится на 4.	2023 does not divide by 4.
+Тақсимшавӣ бо % тафтиш мешавад: y % 4 == 0.	Делимость проверяется через %: y % 4 == 0.	Divisibility is checked with %: y % 4 == 0.
+Солҳои 1900 ва 2000-ро дастӣ тафтиш кун.	Проверь вручную годы 1900 и 2000.	Check the years 1900 and 2000 by hand.
+Се порчаи чӯб бо дарозии a, b ва c дода шудаанд. Агар аз онҳо секунҷа сохтан ғайриимкон бошад, NO чоп кунед. Вагарна, агар ҳар се тараф баробар бошад — EQUILATERAL, агар маҳз ду тараф баробар бошад — ISOSCELES, агар ҳама гуногун бошанд — SCALENE. Секунҷа танҳо вақте мешавад, ки ҳар ду тараф якҷоя аз тарафи сеюм қатъиян калонтар бошанд.	Даны три палки длиной a, b и c. Если из них нельзя сложить треугольник, выведите NO. Иначе, если все три стороны равны — EQUILATERAL, если ровно две стороны равны — ISOSCELES, если все разные — SCALENE. Треугольник получается, только если любые две стороны вместе строго больше третьей.	Three sticks of length a, b and c are given. If no triangle can be made from them, print NO. Otherwise print EQUILATERAL if all three sides are equal, ISOSCELES if exactly two are equal, SCALENE if all differ. A triangle exists only if any two sides together are strictly longer than the third.
+Як сатр: се адади бутуни a, b ва c.	Одна строка: три целых числа a, b и c.	One line: three integers a, b and c.
+Яке аз калимаҳо: NO, EQUILATERAL, ISOSCELES, SCALENE.	Одно из слов: NO, EQUILATERAL, ISOSCELES, SCALENE.	One of the words: NO, EQUILATERAL, ISOSCELES, SCALENE.
+3+4>5, 3+5>4, 4+5>3 — секунҷа ҳаст, ҳама тарафҳо гуногун.	3+4>5, 3+5>4, 4+5>3 — треугольник есть, все стороны разные.	3+4>5, 3+5>4, 4+5>3 — a triangle exists, all sides differ.
+Секунҷа ҳаст ва ду тараф баробаранд.	Треугольник есть, и две стороны равны.	A triangle exists and two sides are equal.
+Аввал тафтиш кун, ки секунҷа умуман ҳаст ё не.	Сначала проверь, существует ли треугольник вообще.	First check whether a triangle exists at all.
+Агар a + b == c бошад, секунҷа «ҳамвор» мешавад — ин NO аст.	Если a + b == c, треугольник «плоский» — это NO.	If a + b == c the triangle is “flat” — that is NO.
+a + b то 2·10⁹ мерасад — ин аз int калон аст, long long гир.	a + b доходит до 2·10⁹ — это больше int, возьми long long.	a + b reaches 2·10⁹ — more than int, use long long.
+Зинапояи мактаб	Школьная лестница	The school staircase
+Дар зинапояи мактаб дар қадами якум 1 гул, дар дуюм 2 гул, …, дар қадами n-ум n гул гузоштанд. Ҳамагӣ чанд гул лозим шуд?	На школьной лестнице на первой ступеньке поставили 1 цветок, на второй 2, …, на n-й ступеньке n цветков. Сколько всего цветов понадобилось?	On the school staircase they put 1 flower on the first step, 2 on the second, …, n on the n-th step. How many flowers were needed in total?
+Як адади бутун n.	Одно целое число n.	One integer n.
+Як адад — шумораи умумии гулҳо.	Одно число — общее количество цветов.	One number — the total number of flowers.
+Танҳо як қадам — як гул.	Только одна ступенька — один цветок.	Only one step — one flower.
+Бо for аз 1 то n ҳамаро ҷамъ кун.	Сложи всё циклом for от 1 до n.	Add everything with a for loop from 1 to n.
+Ҷамъ кайҳо аз 2·10⁹ мегузарад? Барои n = 10⁶ — бале.	Когда сумма превысит 2·10⁹? При n = 10⁶ — да.	When does the sum exceed 2·10⁹? For n = 10⁶ — yes.
+Тағйирёбандаи ҷамъро long long эълон кун.	Объяви переменную суммы как long long.	Declare the sum variable as long long.
+Ҳарорати ҳафта	Температура недели	The week’s temperature
+Ҳарорати ҳафт рӯзи ҳафта (аз душанбе то якшанбе) дода шудааст. Чанд рӯз аз рӯзи пешинааш қатъиян гармтар буд? Агар ҳарорат баробар бошад, рӯз гармтар ҳисоб намешавад.	Дана температура семи дней недели (с понедельника по воскресенье). Сколько дней были строго теплее предыдущего? Если температура равна, день теплее не считается.	The temperature of the seven days of a week (Monday to Sunday) is given. How many days were strictly warmer than the previous day? An equal temperature does not count as warmer.
+Як сатр: 7 адади бутун — ҳарорати рӯзҳо.	Одна строка: 7 целых чисел — температура дней.	One line: 7 integers — the daily temperatures.
+Як адад — шумораи рӯзҳои гармтар.	Одно число — количество более тёплых дней.	One number — the number of warmer days.
+−50 ≤ ҳарорат ≤ 50	−50 ≤ температура ≤ 50	−50 ≤ temperature ≤ 50
+Гармтар: 3>1, 5>2, 6>5. Рӯзи 5→5 баробар аст ва ҳисоб намешавад.	Теплее: 3>1, 5>2, 6>5. День 5→5 равен и не считается.	Warmer: 3>1, 5>2, 6>5. The day 5→5 is equal and does not count.
+Ҳар рӯз аз пешина гармтар аст: 6 бор.	Каждый день теплее предыдущего: 6 раз.	Every day is warmer than the previous: 6 times.
+Ҳарорати рӯзи пешинаро дар тағйирёбандаи prev нигоҳ дор.	Храни температуру предыдущего дня в переменной prev.	Keep the previous day’s temperature in a variable prev.
+Рӯзи якум рӯзи пешина надорад — аз рӯзи дуюм муқоиса кун.	У первого дня нет предыдущего — сравнивай со второго дня.	The first day has no previous day — compare from the second day.
+Баробарӣ гармтар нест: > лозим аст, на >=.	Равенство не теплее: нужно >, а не >=.	Equal is not warmer: use >, not >=.
+Рақамҳои рақами телефон	Цифры номера телефона	Digits of a phone number
+Адади ғайриманфии n дода шудааст. Ҷамъи рақамҳо ва шумораи рақамҳои онро ёбед. Масалан, 2025 чор рақам дорад ва ҷамъи онҳо 9 аст.	Дано неотрицательное число n. Найдите сумму его цифр и количество цифр. Например, в 2025 четыре цифры и их сумма 9.	A non-negative number n is given. Find the sum of its digits and the number of digits. For example, 2025 has four digits and their sum is 9.
+Ду адад бо фосила: ҷамъи рақамҳо ва шумораи рақамҳо.	Два числа через пробел: сумма цифр и количество цифр.	Two numbers separated by a space: the digit sum and the digit count.
+2 + 0 + 2 + 5 = 9; рақамҳо 4-то.	2 + 0 + 2 + 5 = 9; цифр 4.	2 + 0 + 2 + 5 = 9; 4 digits.
+Як рақам, ҷамъ 7.	Одна цифра, сумма 7.	One digit, sum 7.
+n % 10 рақами охиринро медиҳад, n / 10 онро мебурад.	n % 10 даёт последнюю цифру, n / 10 отрезает её.	n % 10 gives the last digit, n / 10 removes it.
+Давр то n > 0 давом кунад.	Цикл продолжается, пока n > 0.	The loop runs while n > 0.
+Адади 0 ҳам як рақам дорад — do…while ё санҷиши алоҳида истифода бар.	У числа 0 тоже одна цифра — используй do…while или отдельную проверку.	The number 0 also has one digit — use do…while or a separate check.
+Пасандози бонкӣ	Банковский вклад	Bank deposit
+Шарифа s сомонӣ дар бонк гузошт. Ҳар моҳ бонк p фоизи маблағи ҳозираро илова мекунад; илова ба сомонии бутун ба поён яклухт мешавад (маблағ · p / 100, тақсими бутун). Пас аз чанд моҳ маблағ ба t сомонӣ ё зиёдтар мерасад?	Шарифа положила в банк s сомони. Каждый месяц банк добавляет p процентов текущей суммы; добавка округляется вниз до целых сомони (сумма · p / 100, целочисленное деление). Через сколько месяцев сумма достигнет t сомони или больше?	Sharifa put s somoni in a bank. Every month the bank adds p percent of the current amount, rounded down to whole somoni (amount · p / 100, integer division). After how many months does the amount reach t somoni or more?
+Як сатр: се адади бутуни s, p ва t.	Одна строка: три целых числа s, p и t.	One line: three integers s, p and t.
+Як адад — шумораи моҳҳо.	Одно число — количество месяцев.	One number — the number of months.
+1000 → 1100 → 1210 → 1331. Пас аз 3 моҳ маблағ 1331 мешавад.	1000 → 1100 → 1210 → 1331. Через 3 месяца сумма станет 1331.	1000 → 1100 → 1210 → 1331. After 3 months the amount is 1331.
+Маблағ аллакай ба 500 расидааст — 0 моҳ.	Сумма уже достигла 500 — 0 месяцев.	The amount already reached 500 — 0 months.
+Давр бо while: то маблағ аз t кам аст.	Цикл while: пока сумма меньше t.	A while loop: while the amount is less than t.
+Ҳар моҳ: s = s + s * p / 100; моҳҳо++.	Каждый месяц: s = s + s * p / 100; месяцы++.	Every month: s = s + s * p / 100; months++.
+Ҳолати s ≥ t аз аввал — ҷавоб 0. s·p то 10¹⁴ мерасад — long long.	Случай s ≥ t с самого начала — ответ 0. s·p доходит до 10¹⁴ — long long.	If s ≥ t from the start the answer is 0. s·p reaches 10¹⁴ — long long.
+Дастаи синф дар викторина n саволро ҷавоб дод ва барои ҳар савол хол гирифт. Ҷамъи холҳо ва холи калонтаринро ёбед.	Команда класса в викторине ответила на n вопросов и за каждый получила баллы. Найдите сумму баллов и наибольший балл.	A class team answered n quiz questions and got points for each. Find the total points and the highest score.
+Сатри якум: n. Сатри дуюм: n адади бутун — холҳо.	Первая строка: n. Вторая строка: n целых чисел — баллы.	First line: n. Second line: n integers — the points.
+Ду адад бо фосила: ҷамъ ва калонтарин.	Два числа через пробел: сумма и наибольшее.	Two numbers separated by a space: the total and the maximum.
+1 ≤ n ≤ 1000; 0 ≤ хол ≤ 100	1 ≤ n ≤ 1000; 0 ≤ балл ≤ 100	1 ≤ n ≤ 1000; 0 ≤ points ≤ 100
+10+25+7+25 = 67; калонтарин 25.	10+25+7+25 = 67; наибольшее 25.	10+25+7+25 = 67; maximum 25.
+Як савол бо 0 хол.	Один вопрос с 0 баллов.	One question with 0 points.
+Холҳоро ба vector<int> хон.	Считай баллы в vector<int>.	Read the points into a vector<int>.
+Калонтаринро аз элементи якум оғоз кун, на аз 0-и тасодуфӣ.	Начни максимум с первого элемента, а не со случайного 0.	Start the maximum from the first element, not from an arbitrary 0.
+Як давр барои ҳам ҷамъ ва ҳам калонтарин кифоя аст.	Одного цикла хватит и для суммы, и для максимума.	One loop is enough for both the sum and the maximum.
+Аз миёна баландтар	Выше среднего	Above average
+Қади n шогирд (бо миллиметр) дода шудааст. Чанд шогирд аз қади миёнаи синф қатъиян баландтар аст?	Дан рост n учеников (в миллиметрах). Сколько учеников строго выше среднего роста класса?	The heights of n students (in millimetres) are given. How many students are strictly taller than the class average?
+Сатри якум: n. Сатри дуюм: n адади бутун — қадҳо.	Первая строка: n. Вторая строка: n целых чисел — рост.	First line: n. Second line: n integers — the heights.
+Як адад — шумораи шогирдони баландтар аз миёна.	Одно число — количество учеников выше среднего.	One number — how many students are above average.
+1 ≤ n ≤ 10⁵; 1 ≤ қад ≤ 10⁹	1 ≤ n ≤ 10⁵; 1 ≤ рост ≤ 10⁹	1 ≤ n ≤ 10⁵; 1 ≤ height ≤ 10⁹
+Миёна 170 аст. 180 ва 190 баландтаранд.	Среднее 170. 180 и 190 выше.	The average is 170. 180 and 190 are taller.
+Ҳама ба миёна баробаранд — ҳеҷ кас баландтар нест.	Все равны среднему — никто не выше.	Everyone equals the average — nobody is taller.
+Аввал ҷамъро ҳисоб кун, баъд бори дуюм аз массив гузар.	Сначала посчитай сумму, потом пройди массив второй раз.	First compute the sum, then go through the array a second time.
+Миёна метавонад касрӣ бошад: a[i] > sum / n-ро бо a[i] · n > sum иваз кун.	Среднее может быть дробным: замени a[i] > sum / n на a[i] · n > sum.	The average can be fractional: replace a[i] > sum / n with a[i] · n > sum.
+Ҷамъ то 10¹⁴ мерасад — long long.	Сумма доходит до 10¹⁴ — long long.	The sum reaches 10¹⁴ — long long.
+Давомоти беқатъ	Посещаемость без пропусков	Attendance streak
+Дар журнал барои n рӯз навишта шудааст: 1 — шогирд ба дарс омад, 0 — наомад. Дарозтарин силсилаи рӯзҳои пай дар пай, ки шогирд омадааст, чанд рӯз аст?	В журнале за n дней записано: 1 — ученик пришёл на урок, 0 — не пришёл. Сколько дней длится самая длинная серия подряд идущих дней, когда ученик приходил?	The register has n days: 1 — the student came to class, 0 — did not. How many days long is the longest run of consecutive days the student came?
+Сатри якум: n. Сатри дуюм: n адад (0 ё 1).	Первая строка: n. Вторая строка: n чисел (0 или 1).	First line: n. Second line: n numbers (0 or 1).
+Як адад — дарозии калонтарин силсила.	Одно число — длина самой длинной серии.	One number — the length of the longest run.
+Силсилаҳо: 2 рӯз ва 3 рӯз. Калонтарин — 3.	Серии: 2 дня и 3 дня. Самая длинная — 3.	Runs: 2 days and 3 days. The longest is 3.
+Шогирд ягон рӯз наомад.	Ученик не пришёл ни разу.	The student never came.
+Дарозии силсилаи ҳозираро (cur) ва беҳтаринро (best) нигоҳ дор.	Храни длину текущей серии (cur) и лучшей (best).	Keep the current run length (cur) and the best one (best).
+Агар 1 бошад, cur++, агар 0 — cur = 0.	Если 1 — cur++, если 0 — cur = 0.	If 1, cur++; if 0, cur = 0.
+best-ро баъд аз ҳар қадам нав кун, то силсилаи охири массив ҳам ҳисоб шавад.	Обновляй best после каждого шага, чтобы учесть и серию в конце массива.	Update best after every step so the run at the end of the array is counted too.
+Ҷуфтҳои ҳамном	Пары тёзок	Namesake pairs
+Дар рӯйхат n рамзи шогирдон ҳаст (ададҳои бутун). Чанд ҷуфти (i, j), ки i < j ва рамзҳо баробаранд, вуҷуд дорад? n то 200 000 аст — ду давры дарунӣ (n²) хеле суст мешавад.	В списке n кодов учеников (целые числа). Сколько существует пар (i, j), где i < j и коды равны? n до 200 000 — два вложенных цикла (n²) будут слишком медленными.	A list has n student codes (integers). How many pairs (i, j) with i < j have equal codes? n is up to 200 000 — two nested loops (n²) are too slow.
+Сатри якум: n. Сатри дуюм: n адади бутун.	Первая строка: n. Вторая строка: n целых чисел.	First line: n. Second line: n integers.
+Як адад — шумораи ҷуфтҳо.	Одно число — количество пар.	One number — the number of pairs.
+Адади 1 се бор омадааст: аз се адад 3 ҷуфт сохтан мумкин.	Число 1 встречается три раза: из трёх чисел можно составить 3 пары.	The number 1 appears three times: three numbers make 3 pairs.
+Ҳама гуногунанд.	Все разные.	All are different.
+Агар адад c бор ояд, он c·(c−1)/2 ҷуфт медиҳад.	Если число встречается c раз, оно даёт c·(c−1)/2 пар.	If a number appears c times it gives c·(c−1)/2 pairs.
+Массивро sort кун — ададҳои баробар паҳлуи ҳам меоянд.	Отсортируй массив — равные числа окажутся рядом.	Sort the array — equal numbers end up next to each other.
+Ҷавоб то 2·10¹⁰ мерасад — long long.	Ответ доходит до 2·10¹⁰ — long long.	The answer reaches 2·10¹⁰ — long long.
+Салом ба меҳмон	Привет гостю	Greeting the guest
+Барномаи қабули меҳмонони маркази ILMSPACE номро мегирад ва салом медиҳад. Номи як калимагӣ дода мешавад. Сатри «Салом, НОМ!» чоп кунед.	Программа встречи гостей центра ILMSPACE получает имя и здоровается. Дано имя из одного слова. Выведите строку «Салом, ИМЯ!».	The ILMSPACE centre’s guest program takes a name and greets the guest. A one-word name is given. Print the line “Салом, NAME!”.
+Як калима — ном (ҳарфҳои кириллӣ ё лотинӣ, бе фосила).	Одно слово — имя (кириллица или латиница, без пробелов).	One word — the name (Cyrillic or Latin letters, no spaces).
+Сатр: Салом, НОМ!	Строка: Салом, ИМЯ!	The line: Салом, NAME!
+Дарозии ном аз 1 то 100 ҳарф	Длина имени от 1 до 100 букв	The name is 1 to 100 letters long
+Пас аз вергул фосила ва дар охир аломати хитоб.	После запятой пробел, в конце восклицательный знак.	A space after the comma and an exclamation mark at the end.
+Ҳарфҳои тоҷикӣ ҳамон тавр чоп мешаванд.	Таджикские буквы выводятся как есть.	Tajik letters are printed as they are.
+Номро ба string хон: string name; cin >> name;	Считай имя в string: string name; cin >> name;	Read the name into a string: string name; cin >> name;
+Матни собитро дар қавсҳои дутоӣ нависед.	Постоянный текст пишите в двойных кавычках.	Write the fixed text in double quotes.
+Фосила пас аз вергул ва «!» дар охирро тафтиш кун.	Проверь пробел после запятой и «!» в конце.	Check the space after the comma and the “!” at the end.
+Ҳарфҳои садонок	Гласные буквы	Vowels
+Як сатри матни англисӣ дода шудааст (метавонад фосила ва аломатҳо дошта бошад). Чанд ҳарфи садонок (a, e, i, o, u — хурд ё калон) дар он ҳаст?	Дана строка английского текста (может содержать пробелы и знаки). Сколько в ней гласных букв (a, e, i, o, u — строчных или заглавных)?	A line of English text is given (it may contain spaces and punctuation). How many vowels (a, e, i, o, u — lower or upper case) does it contain?
+Як сатр матн.	Одна строка текста.	One line of text.
+Як адад — шумораи ҳарфҳои садонок.	Одно число — количество гласных.	One number — the number of vowels.
+Дарозии сатр аз 1 то 1000	Длина строки от 1 до 1000	The line is 1 to 1000 characters long
+e, o, o — 3 ҳарф.	e, o, o — 3 буквы.	e, o, o — 3 letters.
+o, e, a — 3 ҳарф.	o, e, a — 3 буквы.	o, e, a — 3 letters.
+Сатрро бо getline(cin, s) хон — cin >> s танҳо то фосила мехонад.	Читай строку через getline(cin, s) — cin >> s читает только до пробела.	Read the line with getline(cin, s) — cin >> s reads only up to a space.
+Ҳар ҳарфро бо tolower ба хурд табдил деҳ.	Переводи каждую букву в строчную через tolower.	Convert each letter to lower case with tolower.
+Тафтиш: c == 'a' || c == 'e' || …	Проверка: c == 'a' || c == 'e' || …	Check: c == 'a' || c == 'e' || …
+Калимаи оинавӣ	Зеркальное слово	Mirror word
+Калимае, ки аз чап ба рост ва аз рост ба чап якхела хонда мешавад, палиндром ном дорад (масалан, kazak). Агар калимаи додашуда палиндром бошад, YES, вагарна NO чоп кунед.	Слово, которое одинаково читается слева направо и справа налево, называется палиндромом (например, kazak). Если данное слово палиндром, выведите YES, иначе NO.	A word that reads the same left to right and right to left is a palindrome (for example, kazak). Print YES if the given word is a palindrome, otherwise NO.
+Як калима аз ҳарфҳои хурди лотинӣ.	Одно слово из строчных латинских букв.	One word of lower-case Latin letters.
+Дарозӣ аз 1 то 10⁵	Длина от 1 до 10⁵	Length 1 to 10⁵
+Аз ду тараф якхела: k-a-z-a-k.	С обеих сторон одинаково: k-a-z-a-k.	The same from both sides: k-a-z-a-k.
+Ҳарфи якум c ва охирин b гуногунанд.	Первая буква c и последняя b различаются.	The first letter c and the last b differ.
+Ду индекс гир: i аз аввал, j аз охир.	Возьми два индекса: i с начала, j с конца.	Take two indices: i from the start, j from the end.
+То i < j: s[i] ва s[j]-ро муқоиса кун.	Пока i < j: сравнивай s[i] и s[j].	While i < j: compare s[i] and s[j].
+Ё: string r(s.rbegin(), s.rend()); ва s == r.	Или: string r(s.rbegin(), s.rend()); и s == r.	Or: string r(s.rbegin(), s.rend()); and s == r.
+Фишурдани паём	Сжатие сообщения	Message compression
+Барои кам кардани ҳаҷми паём ҳар гурӯҳи ҳарфҳои якхелаи пай дар пай бо ҳарф ва шумораи он иваз мешавад. Масалан, aaabcc → a3b1c2. Паёми фишурдаро чоп кунед.	Чтобы уменьшить размер сообщения, каждая группа одинаковых подряд идущих букв заменяется буквой и их количеством. Например, aaabcc → a3b1c2. Выведите сжатое сообщение.	To shrink a message, every group of identical consecutive letters is replaced by the letter and its count. For example, aaabcc → a3b1c2. Print the compressed message.
+Сатри фишурда.	Сжатая строка.	The compressed string.
+Се a, як b, ду c.	Три a, одна b, две c.	Three a, one b, two c.
+Ҳатто як ҳарф бо шумора навишта мешавад.	Даже одна буква пишется с числом.	Even a single letter is written with a number.
+Ҳарфи ҳозира ва ҳисобкунакро нигоҳ дор.	Храни текущую букву и счётчик.	Keep the current letter and a counter.
+Вақте ҳарф иваз шуд, гурӯҳи пешинаро чоп кун.	Когда буква сменилась, выведи предыдущую группу.	When the letter changes, print the previous group.
+Гурӯҳи охиринро баъд аз давр чоп карданро фаромӯш накун. Шумора метавонад якчанд рақам дошта бошад.	Не забудь вывести последнюю группу после цикла. Число может состоять из нескольких цифр.	Don’t forget to print the last group after the loop. The count can have several digits.
+Масоҳати синфхонаҳо	Площадь классов	Classroom area
+Маркази таълимӣ n синфхона дорад. Барои ҳар синфхона дарозӣ w ва бари h (бо сантиметр) маълум аст. Функсияи area(w, h) нависед ва масоҳати умумиро ёбед.	В учебном центре n классов. Для каждого известны длина w и ширина h (в сантиметрах). Напишите функцию area(w, h) и найдите общую площадь.	A learning centre has n classrooms. For each, the length w and width h (in centimetres) are known. Write a function area(w, h) and find the total area.
+Сатри якум: n. Баъд n сатр: w ва h.	Первая строка: n. Затем n строк: w и h.	First line: n. Then n lines: w and h.
+Як адад — масоҳати умумӣ (см²).	Одно число — общая площадь (см²).	One number — the total area (cm²).
+Як синфхонаи 1×1.	Один класс 1×1.	One 1×1 classroom.
+Дар main n бор area-ро даъват кун ва ҷамъ кун.	В main вызови area n раз и сложи.	In main call area n times and add up.
+w·h то 10¹⁰ мерасад — навъи бозгашт long long бошад.	w·h доходит до 10¹⁰ — тип возврата должен быть long long.	w·h reaches 10¹⁰ — the return type should be long long.
+Гурӯҳҳои баробар	Равные группы	Equal groups
+Дар мактаб a писар ва b духтар ҳаст. Онҳоро ба гурӯҳҳои якхела тақсим кардан мехоҳанд, ки дар ҳар гурӯҳ шумораи писарон ва духтарон якхела бошад. Ҳадди аксар чанд гурӯҳ сохтан мумкин? (Ин тақсимкунандаи умумии калонтарин — ТУК аст.) Функсияи gcd(a, b)-ро худатон нависед.	В школе a мальчиков и b девочек. Их хотят разделить на одинаковые группы, чтобы в каждой группе было одинаковое число мальчиков и девочек. Какое наибольшее число групп можно составить? (Это наибольший общий делитель — НОД.) Напишите функцию gcd(a, b) сами.	A school has a boys and b girls. They are to be split into identical groups, each with the same number of boys and girls. What is the largest number of groups? (This is the greatest common divisor — GCD.) Write the function gcd(a, b) yourself.
+Як адад — ТУК(a, b).	Одно число — НОД(a, b).	One number — GCD(a, b).
+6 гурӯҳ: дар ҳар кадом 2 писар ва 3 духтар.	6 групп: в каждой 2 мальчика и 3 девочки.	6 groups: 2 boys and 3 girls in each.
+Ададҳо тақсимкунандаи умумӣ надоранд — танҳо 1 гурӯҳ.	У чисел нет общего делителя — только 1 группа.	The numbers have no common divisor — only 1 group.
+Алгоритми Евклид: gcd(a, b) = gcd(b, a % b).	Алгоритм Евклида: gcd(a, b) = gcd(b, a % b).	Euclid’s algorithm: gcd(a, b) = gcd(b, a % b).
+Вақте b == 0 шуд, ҷавоб a аст.	Когда b == 0, ответ — a.	When b == 0, the answer is a.
+Ададҳо то 10¹⁸ — тарҳ кардани такрорӣ суст аст, % истифода бар.	Числа до 10¹⁸ — повторное вычитание медленное, используй %.	Numbers up to 10¹⁸ — repeated subtraction is slow, use %.
+Рамзи сода	Простой код	Prime code
+Барои ҳифзи паёмҳо танҳо ададҳои сода ҳамчун рамз қабул мешаванд. Адад сода аст, агар аз 1 калон бошад ва ба ғайр аз 1 ва худаш тақсимкунанда надошта бошад. Функсияи isPrime(n) нависед ва ба q савол ҷавоб диҳед.	Для защиты сообщений кодом принимаются только простые числа. Число простое, если оно больше 1 и не имеет делителей, кроме 1 и самого себя. Напишите функцию isPrime(n) и ответьте на q вопросов.	To protect messages only prime numbers are accepted as codes. A number is prime if it is greater than 1 and has no divisors other than 1 and itself. Write a function isPrime(n) and answer q queries.
+Сатри якум: q. Баъд q сатр, дар ҳар кадом адади n.	Первая строка: q. Затем q строк, в каждой число n.	First line: q. Then q lines, each with a number n.
+Барои ҳар савол дар сатри алоҳида YES ё NO.	Для каждого вопроса в отдельной строке YES или NO.	For each query, YES or NO on its own line.
+2 ва 13 содаанд, 9 = 3·3.	2 и 13 простые, 9 = 3·3.	2 and 13 are prime, 9 = 3·3.
+1 адади сода нест.	1 не простое число.	1 is not a prime.
+Тақсимкунандаҳоро то √n тафтиш кардан кифоя аст: i * i <= n.	Достаточно проверять делители до √n: i * i <= n.	It is enough to check divisors up to √n: i * i <= n.
+n = 1-ро алоҳида ҳал кун.	Случай n = 1 реши отдельно.	Handle n = 1 separately.
+i ва n-ро long long эълон кун, вагарна i * i пур мешавад.	Объяви i и n как long long, иначе i * i переполнится.	Declare i and n as long long, otherwise i * i overflows.
+Рӯзи навбатии дарс	Следующий день урока	The next lesson day
+Санаи имрӯза бо рӯз d, моҳ m ва сол y дода шудааст. Санаи фардоро ёбед. Функсияҳои isLeap(y) ва daysInMonth(m, y) нависед. Феврал дар соли кабиса 29 рӯз дорад (қоидаи соли кабиса: ба 4 тақсим шавад ва ба 100 не, ё ба 400 тақсим шавад).	Сегодняшняя дата задана днём d, месяцем m и годом y. Найдите завтрашнюю дату. Напишите функции isLeap(y) и daysInMonth(m, y). В високосном году в феврале 29 дней (правило: делится на 4 и не делится на 100, или делится на 400).	Today’s date is given as day d, month m and year y. Find tomorrow’s date. Write the functions isLeap(y) and daysInMonth(m, y). February has 29 days in a leap year (rule: divisible by 4 and not by 100, or divisible by 400).
+Як сатр: се адади бутун d, m, y — санаи дуруст.	Одна строка: три целых числа d, m, y — правильная дата.	One line: three integers d, m, y — a valid date.
+Се адад бо фосила: рӯз, моҳ ва сол барои фардо.	Три числа через пробел: день, месяц и год для завтра.	Three numbers separated by spaces: day, month and year for tomorrow.
+Рӯзи оддӣ — танҳо рӯз як зиёд мешавад.	Обычный день — увеличивается только день.	An ordinary day — only the day increases.
+Охири сол: моҳ ва сол иваз мешаванд.	Конец года: меняются месяц и год.	End of the year: the month and year change.
+daysInMonth: моҳҳои 4, 6, 9, 11 — 30 рӯз; феврал — 28 ё 29; боқӣ — 31.	daysInMonth: месяцы 4, 6, 9, 11 — 30 дней; февраль — 28 или 29; остальные — 31.	daysInMonth: months 4, 6, 9, 11 have 30 days; February 28 or 29; the rest 31.
+d++; агар d аз daysInMonth калон шуд — d = 1, m++.	d++; если d больше daysInMonth — d = 1, m++.	d++; if d exceeds daysInMonth — d = 1, m++.
+Агар m > 12 шуд — m = 1, y++.	Если m > 12 — m = 1, y++.	If m > 12 — m = 1, y++.
+Хаторо ёб: баробарӣ	Найди ошибку: равенство	Find the bug: equality
+Ин барнома масъалаи «Муқоисаи ду адад»-ро ҳал мекунад, вале хато дорад: вақте ададҳо баробаранд, ҳамеша B чоп мекунад. Хаторо ёбед ва ислоҳ кунед. Баъд ҳамон тестҳоро дубора гузаронед ва ду кӯшиши худро муқоиса кунед.	Эта программа решает задачу «Сравнение двух чисел», но с ошибкой: когда числа равны, она всегда выводит B. Найдите ошибку и исправьте. Затем снова прогоните те же тесты и сравните две свои попытки.	This program solves “Compare two numbers” but has a bug: when the numbers are equal it always prints B. Find the bug and fix it. Then run the same tests again and compare your two attempts.
+Барномаро бо вуруди 5 5 иҷро кун. Кадом шоха кор мекунад?	Запусти программу с вводом 5 5. Какая ветка срабатывает?	Run the program with input 5 5. Which branch runs?
+else ҳамаи ҳолатҳои боқимондаро мегирад — ҳам a < b, ҳам a == b.	else ловит все остальные случаи — и a < b, и a == b.	else catches all remaining cases — both a < b and a == b.
+Пеш аз else як шохаи else if (a < b) илова кун.	Перед else добавь ветку else if (a < b).	Add an else if (a < b) branch before else.

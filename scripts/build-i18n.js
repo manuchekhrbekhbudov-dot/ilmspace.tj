@@ -10,7 +10,7 @@ for (const p of course.problems) { add(p.title); add(p.statement); add(p.input);
 const src = [...seen.keys()];
 const tr = new Map();
 const dir = path.join(root, 'content/i18n');
-for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.tsv')).sort()) {
+for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.tsv') && f !== 'bank.tsv').sort()) {
   for (const line of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
     if (!line.trim()) continue;
     const [id, ru, en] = line.split('\t');
@@ -20,6 +20,14 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.tsv')).sort()) {
 }
 const missing = src.map((s, i) => i).filter(i => !tr.has(i));
 const out = Object.fromEntries(src.map((s, i) => [s, tr.get(i)]).filter(([, v]) => v));
+// Масъалаҳои аслии бонк (server/seed/problems.js): bank.tsv — «тоҷикӣ\tрусӣ\tанглисӣ»
+for (const line of fs.readFileSync(path.join(dir, 'bank.tsv'), 'utf8').split('\n')) {
+  if (!line.trim()) continue;
+  const [tg, ru, en] = line.split('\t');
+  if (en === undefined) throw new Error(`bank.tsv: сатри нопурра: ${line.slice(0, 80)}`);
+  const un = x => x.replace(/\\n/g, '\n');
+  if (!out[un(tg)]) out[un(tg)] = [un(ru), un(en)];
+}
 fs.writeFileSync(path.join(root, 'server/seed/i18n.json'), JSON.stringify(out));
 console.log(`Тарҷума: ${Object.keys(out).length} аз ${src.length} ибора${missing.length ? `; намерасад: ${missing.slice(0, 20).join(', ')}` : ''}.`);
 if (missing.length) process.exit(1);

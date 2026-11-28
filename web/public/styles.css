@@ -974,3 +974,15 @@ body::before { background: radial-gradient(900px 480px at 50% -14%, color-mix(in
 .top .langsw { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
 .top .langsw .lang { color: rgba(255,255,255,.8); }
 .top .langsw .lang.on { background: #fff; color: var(--brand); }
+/* Кӣ қафо мондааст */
+.riskpanel { margin-bottom: 18px; border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.risklist { display: flex; flex-direction: column; margin-top: 10px; }
+.riskrow { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--line); color: var(--text); }
+.riskrow:hover { background: var(--panel2); text-decoration: none; }
+.riskrow.hot .rname b { color: var(--bad); }
+.rname { display: flex; flex-direction: column; min-width: 180px; }
+.rchips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+/* «Насб кун» */
+.top .installbtn { background: #fff; color: var(--brand, var(--acc)); border-color: #fff; font-weight: 800; }
+.installsteps { font-size: 17px; line-height: 1.8; padding-left: 22px; }
+@media (max-width: 760px) { .top .installbtn { padding: 6px 10px; } }

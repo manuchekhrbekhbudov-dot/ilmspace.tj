@@ -17,8 +17,9 @@ import { HttpError, bad, forbidden, notFound, J, token, hashPassword, checkPassw
 const I18N = (() => { try { return JSON.parse(fs.readFileSync(new URL('./seed/i18n.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 const langStore = new AsyncLocalStorage();
 const tx = s => { const l = langStore.getStore(); if (!s || !l || l === 'tg') return s; const v = I18N[s]; return v ? v[l === 'ru' ? 0 : 1] || s : s; };
+const L = (tg, ru, en) => { const l = langStore.getStore(); return l === 'ru' ? ru : l === 'en' ? en : tg; };
 const txProblem = d => d && { ...d, title: tx(d.title), statement: tx(d.statement), input: tx(d.input), output: tx(d.output), constraints: tx(d.constraints),
-  examples: (d.examples || []).map(e => e.explain ? { ...e, explain: tx(e.explain) } : e) };
+  examples: (d.examples || []).map(e => e.explain ? { ...e, explain: tx(e.explain) } : e), ...(d.hints ? { hints: d.hints.map(tx) } : {}) };
 
 const STARTED_AT = new Date().toISOString();
 // Пароли намоишӣ дар README-и оммавӣ навишта шудааст — дар сайти воқеӣ бояд иваз шавад
@@ -274,12 +275,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const need = new Map();
     for (const h of Q.all("SELECT * FROM help_requests WHERE group_id=? AND status!='done'", l.group_id)) {
       if (!need.has(h.user_id)) need.set(h.user_id, { user: { id: h.user_id, name: name[h.user_id] }, reasons: [], subIds: [] });
-      need.get(h.user_id).reasons.push(`дархости ёрӣ: «${h.question}»`); if (h.submission_id) need.get(h.user_id).subIds.push(h.submission_id);
+      need.get(h.user_id).reasons.push(L(`дархости ёрӣ: «${h.question}»`, `запрос помощи: «${h.question}»`, `help request: “${h.question}”`)); if (h.submission_id) need.get(h.user_id).subIds.push(h.submission_id);
     }
     for (const p of problems) for (const id of p.subIds.stuck) {
       const s = Q.get('SELECT user_id FROM submissions WHERE id=?', id);
       if (!need.has(s.user_id)) need.set(s.user_id, { user: { id: s.user_id, name: name[s.user_id] }, reasons: [], subIds: [] });
-      const e = need.get(s.user_id); const r = `«${p.problem.title}» ҳал нашуд`; if (!e.reasons.includes(r)) e.reasons.push(r); e.subIds.push(id);
+      const e = need.get(s.user_id); const r = L(`«${p.problem.title}» ҳал нашуд`, `«${p.problem.title}» не решено`, `“${p.problem.title}” not solved`); if (!e.reasons.includes(r)) e.reasons.push(r); e.subIds.push(id);
     }
     const summ = tagSummary(l, uids, lessonSteps(l.id));
     const topTag = summ.tags[0] || null;
@@ -915,6 +916,37 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return { group: g, role: 'student', me: user.id, ...journalData(g.id, false) };
   });
   const journalEvent = gid => { const t = Q.get('SELECT teacher_id FROM groups WHERE id=?', gid); publish([t.teacher_id, ...members(gid).map(m => m.id)], { type: 'journal', group_id: gid }); };
+  // «Кӣ қафо мондааст»: шогирдоне, ки 2+ рӯз кор накардаанд, вазифаи хонагиашон боқӣ мондааст,
+  // миёнаашон паст аст ё ғоибӣ доранд. Танҳо барои устод.
+  R('GET', '/api/teacher/risk', ({ user }) => {
+    need(user, 'teacher');
+    const today = dushanbeDate(), now = Date.now(), out = [];
+    for (const g of Q.all('SELECT id, name FROM groups WHERE teacher_id=? ORDER BY id', user.id)) {
+      const ls = Q.all('SELECT * FROM lessons WHERE group_id=? ORDER BY scheduled_at, number', g.id);
+      const opened = ls.filter(l => l.opened_at || l.opened);
+      if (!opened.length) continue;
+      const pastHome = opened.filter(l => l.kind !== 'exam' && dushanbeDate(l.scheduled_at) < today).flatMap(l => lessonSets(l).home);
+      const j = journalData(g.id, true);
+      for (const m of members(g.id)) {
+        const reasons = [];
+        const last = Q.get(`SELECT MAX(t) t FROM (SELECT MAX(created_at) t FROM submissions WHERE user_id=? UNION ALL SELECT MAX(updated_at) FROM drafts WHERE user_id=?)`, m.id, m.id)?.t;
+        const days = last ? Math.floor((now - Date.parse(last)) / 86400000) : null;
+        if (days === null) reasons.push({ kind: 'never', level: 2, text: 'Ҳанӯз ягон масъала накушодааст' });
+        else if (days >= 2) reasons.push({ kind: 'inactive', level: days >= 4 ? 2 : 1, text: `${days} рӯз кор накардааст`, n: days });
+        const solved = solvedSet(m.id);
+        const left = pastHome.filter(id => !solved.has(id)).length;
+        if (left >= 3) reasons.push({ kind: 'homework', level: left >= 10 ? 2 : 1, text: `Вазифаи хонагӣ: ${left} масъала ҳал нашуд`, n: left });
+        const js = j.students.find(x => x.id === m.id);
+        if (js?.overall != null && js.overall < 50) reasons.push({ kind: 'score', level: js.overall < 30 ? 2 : 1, text: `Миёна ${js.overall}%`, n: js.overall });
+        const abs = Q.get(`SELECT COUNT(*) c FROM attendance a JOIN lessons l ON l.id=a.lesson_id WHERE a.user_id=? AND l.group_id=? AND a.status='absent'`, m.id, g.id).c;
+        if (abs >= 2) reasons.push({ kind: 'absent', level: abs >= 4 ? 2 : 1, text: `${abs} ғоибӣ`, n: abs });
+        if (reasons.length) out.push({ group_id: g.id, group_name: g.name, user_id: m.id, name: m.name, login: m.login, last_active: last || null, reasons,
+          score: reasons.reduce((a, r) => a + r.level, 0) });
+      }
+    }
+    out.sort((a, b) => b.score - a.score || byName(a, b));
+    return { students: out };
+  });
   // Ҳозирӣ: як шогирд (present | late | absent | excused | null)
   R('PUT', '/api/lessons/:id/attendance', ({ user, params, body }) => {
     need(user, 'teacher'); const l = lessonFor(user, Number(params.id));
