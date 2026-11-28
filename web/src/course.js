@@ -98,9 +98,10 @@ function SetChip({ k, s, role, kind }) {
   return html`<span class=${`setchip set-${kind === 'exam' ? 'exam' : k}${full ? ' full' : ''}`}>${kind === 'exam' ? html`<${Icon} name="lock" /> ` : ''}${setName(kind, k)} (${txt})</span>`;
 }
 
-export function CourseMap({ gid, embedded }) {
+export function CourseMap({ gid, embedded, openDay }) {
   const [{ data, loading, error }, reload] = useLoad(() => api(gid ? `/api/groups/${gid}/course` : '/api/course'), [gid]);
   const [open, setOpen] = useState(null);
+  useEffect(() => { if (openDay && data) { const d = data.weeks.flatMap(w => w.days).find(x => x.id === openDay); if (d) setOpen(d); } }, [openDay, !!data]);
   useEvents(ev => { if (['lesson', 'submission', 'activity', 'exam'].includes(ev.type)) reload(true); }, [gid]);
   if (loading) return html`<${Loading} />`;
   if (error && !data) return html`<div class=${embedded ? '' : 'page'}><${ErrorBox} error=${error} retry=${reload} /></div>`;

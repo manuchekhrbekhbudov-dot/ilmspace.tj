@@ -517,12 +517,17 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user, 'teacher');
     const today = dushanbeDate();
     return Q.all('SELECT * FROM groups WHERE teacher_id=? ORDER BY id', user.id).map(g => {
-      const ls = Q.all('SELECT id, number, title, scheduled_at, status FROM lessons WHERE group_id=? ORDER BY scheduled_at', g.id);
+      const ls = Q.all('SELECT id, number, title, scheduled_at, status, kind, opened, exam_start, exam_end FROM lessons WHERE group_id=? ORDER BY scheduled_at', g.id);
+      const tl = ls.find(l => l.status === 'live') || ls.find(l => dushanbeDate(l.scheduled_at) === today);
+      const today_lesson = tl ? { ...tl, opened: isOpen(tl),
+        attendance: Q.get('SELECT COUNT(*) c FROM attendance WHERE lesson_id=?', tl.id).c,
+        scored: Q.get('SELECT COUNT(*) c FROM day_scores WHERE lesson_id=? AND score IS NOT NULL', tl.id).c,
+        submissions: Q.get('SELECT COUNT(*) c FROM submissions WHERE lesson_id=?', tl.id).c } : null;
       const live = ls.find(l => l.status === 'live');
       const next = ls.find(l => l.status !== 'finished' && dushanbeDate(l.scheduled_at) >= today);
       return { ...g, students: Q.get("SELECT COUNT(*) c FROM group_members WHERE group_id=? AND status='active'", g.id).c,
         pendingCount: Q.get("SELECT COUNT(*) c FROM group_members WHERE group_id=? AND status='pending'", g.id).c,
-        lessonsTotal: ls.length, lessonsDone: ls.filter(l => l.status === 'finished').length, live, next,
+        lessonsTotal: ls.length, lessonsDone: ls.filter(l => l.status === 'finished').length, live, next, today_lesson,
         hasLessonToday: !!ls.find(l => dushanbeDate(l.scheduled_at) === today), helpOpen: Q.get("SELECT COUNT(*) c FROM help_requests WHERE group_id=? AND status!='done'", g.id).c,
         blocked: Q.get('SELECT COUNT(*) c FROM exam_violations v JOIN lessons l ON l.id=v.lesson_id WHERE l.group_id=? AND v.blocked=1', g.id).c };
     });

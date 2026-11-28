@@ -60,7 +60,7 @@ const LogoMark = () => html`<svg viewBox="0 0 64 64" aria-hidden="true"><path d=
 function Header({ user, hash, onLogout, judge, storage }) {
   const online = useOnline();
   const nav = user.role === 'teacher'
-    ? [['#/', 'Гурӯҳҳо'], ['#/journal', 'Журнал'], ['#/problems', 'Масъалаҳо']]
+    ? [['#/', '🏠 Асосӣ'], ['#/journal', '📒 Журнал'], ['#/problems', '📚 Масъалаҳо']]
     : [['#/', 'Асосӣ'], ['#/course', 'Нақшаи курс'], ['#/journal', 'Журнал'], ['#/problems', 'Масъалаҳо']];
   const route = hash.split('?')[0];
   return html`<header class="top">
@@ -207,7 +207,7 @@ function App() {
   else if (seg[0] === 'p' && !T) page = html`<${Workspace} key=${seg[1] + (q.lesson || '')} user=${me} pid=${Number(seg[1])} lessonId=${q.lesson ? Number(q.lesson) : null} />`;
   else if (seg[0] === 'lesson' && !T) page = html`<${StudentLesson} id=${seg[1]} />`;
   else if (seg[0] === 'g' && T && seg[2] === 's') page = html`<${StudentProgress} key=${seg[3]} gid=${seg[1]} uid=${seg[3]} />`;
-  else if (seg[0] === 'g' && T) page = html`<${GroupPage} key=${seg[1]} id=${seg[1]} tab=${q.tab} />`;
+  else if (seg[0] === 'g' && T) page = html`<${GroupPage} key=${seg[1]} id=${seg[1]} tab=${q.tab} day=${q.day} />`;
   else if (seg[0] === 'live' && T) page = html`<${LiveLesson} key=${seg[1]} id=${seg[1]} />`;
   else if (seg[0] === 'report' && T) page = html`<${Report} key=${seg[1]} id=${seg[1]} />`;
   else if (seg[0] === 'problem' && T) page = html`<${ProblemEditor} key=${seg[1]} id=${seg[1]} />`;
