@@ -1,0 +1,209 @@
+603	От 1 до n	From 1 to n
+604	Число n. Выведите числа 1, 2, …, n через пробел.	A number n. Print the numbers 1, 2, …, n separated by spaces.
+605	Одно число n (1 ≤ n ≤ 1000).	One number n (1 ≤ n ≤ 1000).
+606	Число n. Найдите сумму 1 + 2 + … + n с помощью цикла.	A number n. Find the sum 1 + 2 + … + n using a loop.
+607	От n до 1	From n down to 1
+608	Число n. Выведите числа n, n−1, …, 1 через пробел.	A number n. Print the numbers n, n−1, …, 1 separated by spaces.
+609	i-- уменьшает.	i-- decreases.
+610	Сумма чётных	Sum of evens
+611	Число n. Найдите сумму чётных чисел от 1 до n.	A number n. Find the sum of even numbers from 1 to n.
+612	Факториал	Factorial
+613	Число n. Найдите n! = 1·2·…·n.	A number n. Find n! = 1·2·…·n.
+614	Одно число n (0 ≤ n ≤ 20).	One number n (0 ≤ n ≤ 20).
+615	От a до b	From a to b
+616	Числа a и b (a ≤ b). Выведите числа от a до b через пробел.	Numbers a and b (a ≤ b). Print the numbers from a to b separated by spaces.
+617	Одна строка: a, b (|a|, |b| ≤ 10⁹, b − a ≤ 1000).	One line: a, b (|a|, |b| ≤ 10⁹, b − a ≤ 1000).
+618	Начиная с a.	Starting from a.
+619	Сумма от a до b	Sum from a to b
+620	Числа a и b (a ≤ b). Найдите сумму всех целых чисел от a до b.	Numbers a and b (a ≤ b). Find the sum of all integers from a to b.
+621	Одна строка: a, b (|a|, |b| ≤ 10⁶).	One line: a, b (|a|, |b| ≤ 10⁶).
+622	Все числа от a до b.	All numbers from a to b.
+623	Кратные k	Multiples of k
+624	Числа n и k. Сколько чисел от 1 до n делится на k? Посчитайте с помощью цикла.	Numbers n and k. How many numbers from 1 to n are divisible by k? Count them with a loop.
+625	Одна строка: n, k (1 ≤ n ≤ 10⁶, 1 ≤ k ≤ 10⁶).	One line: n, k (1 ≤ n ≤ 10⁶, 1 ≤ k ≤ 10⁶).
+626	Сумма квадратов	Sum of squares
+627	Число n. Найдите 1² + 2² + … + n².	A number n. Find 1² + 2² + … + n².
+628	Шаг k	Step k
+629	Числа n и k. Выведите через пробел числа 0, k, 2k, …, не превышающие n.	Numbers n and k. Print the numbers 0, k, 2k, … not exceeding n, separated by spaces.
+630	Одна строка: n, k (0 ≤ n ≤ 10⁶, 1 ≤ k ≤ 10⁶, не более 1000 чисел).	One line: n, k (0 ≤ n ≤ 10⁶, 1 ≤ k ≤ 10⁶, at most 1000 numbers).
+631	Таблица умножения	Multiplication table
+632	Число n. Выведите таблицу умножения для i = 1…10 в виде «n x i = результат».	A number n. Print the multiplication table for i = 1…10 in the form “n x i = result”.
+633	Одно число n (|n| ≤ 10⁶).	One number n (|n| ≤ 10⁶).
+634	10 строк.	10 lines.
+635	Каждая строка — одно умножение.	Each line is one multiplication.
+636	Нечётные числа	Odd numbers
+637	Число n. Выведите все нечётные числа от 1 до n через пробел.	A number n. Print all odd numbers from 1 to n separated by spaces.
+638	Одно число n (1 ≤ n ≤ 2000).	One number n (1 ≤ n ≤ 2000).
+639	Степени двойки до n	Powers of two up to n
+640	Число n. Выведите 2⁰, 2¹, …, 2ⁿ через пробел.	A number n. Print 2⁰, 2¹, …, 2ⁿ separated by spaces.
+641	Одно число n (0 ≤ n ≤ 62).	One number n (0 ≤ n ≤ 62).
+642	Каждый раз вдвое.	Double each time.
+643	Таблица квадратов	Table of squares
+644	Число n. Для i = 1…n выведите строку «i i²».	A number n. For i = 1…n print the line “i i²”.
+645	n строк.	n lines.
+646	i и i·i.	i and i·i.
+647	На 3 или на 5	By 3 or by 5
+648	Число n. Выведите через пробел числа от 1 до n, которые делятся на 3 или на 5. Если таких нет, выведите 0.	A number n. Print the numbers from 1 to n divisible by 3 or by 5, separated by spaces. If there are none, print 0.
+649	Одно число n (1 ≤ n ≤ 3000).	One number n (1 ≤ n ≤ 3000).
+650	Условие ||.	The || condition.
+651	Знакочередующаяся сумма	Alternating sum
+652	Число n. Найдите 1 − 2 + 3 − 4 + … ± n.	A number n. Find 1 − 2 + 3 − 4 + … ± n.
+653	Нечётные +, чётные −.	Odd +, even −.
+654	Сумма цифр чисел от 1 до n	Digit sum of 1 to n
+655	Число n. Найдите сумму цифр всех чисел от 1 до n.	A number n. Find the sum of the digits of all numbers from 1 to n.
+656	Нечётные в промежутке	Odds in a range
+657	Числа a и b (a ≤ b). Сколько нечётных чисел в [a, b]?	Numbers a and b (a ≤ b). How many odd numbers are in [a, b]?
+658	i % 2 != 0 (и для отрицательных).	i % 2 != 0 (negatives too).
+659	Среднее от 1 до n	Average of 1 to n
+660	Число n. С помощью цикла найдите целую часть среднего арифметического чисел 1, 2, …, n.	A number n. Using a loop, find the integer part of the arithmetic mean of 1, 2, …, n.
+661	Сумма / n.	Sum / n.
+662	Строка звёздочек	A row of stars
+663	Число n. Выведите n звёздочек (*) без пробелов в одну строку.	A number n. Print n stars (*) on one line without spaces.
+664	n раз «*».	“*” n times.
+665	Степень с for	Power with for
+666	Числа a и b. Вычислите aᵇ циклом for (результат ≤ 10¹⁸).	Numbers a and b. Compute aᵇ with a for loop (the result is ≤ 10¹⁸).
+667	Одна строка: a, b (0 ≤ b ≤ 62).	One line: a, b (0 ≤ b ≤ 62).
+668	Умножить b раз.	Multiply b times.
+669	n-е число Фибоначчи	The n-th Fibonacci number
+670	Число n. Найдите n-е число Фибоначчи (F₁ = F₂ = 1).	A number n. Find the n-th Fibonacci number (F₁ = F₂ = 1).
+671	Одно число n (1 ≤ n ≤ 90).	One number n (1 ≤ n ≤ 90).
+672	Сумма первых нечётных	Sum of the first odds
+673	Число n. Найдите сумму первых n нечётных чисел (1 + 3 + 5 + …).	A number n. Find the sum of the first n odd numbers (1 + 3 + 5 + …).
+674	Сумма кратных 7	Sum of multiples of 7
+675	Число n. Сумма чисел от 1 до n, которые делятся на 7.	A number n. The sum of numbers from 1 to n that are divisible by 7.
+676	Чётная сумма цифр	Even digit sum
+677	Число n. Сколько чисел от 1 до n имеют чётную сумму цифр?	A number n. How many numbers from 1 to n have an even digit sum?
+678	Для каждого числа — сумма цифр.	For each number, the digit sum.
+679	Совершенные числа до n	Perfect numbers up to n
+680	Число n. Выведите через пробел все совершенные числа от 1 до n. Если их нет — 0.	A number n. Print all perfect numbers from 1 to n separated by spaces. If there are none, print 0.
+681	Одно число n (1 ≤ n ≤ 10000).	One number n (1 ≤ n ≤ 10000).
+682	Простые числа до n	Primes up to n
+683	Число n. Выведите через пробел все простые числа от 2 до n. Если их нет — 0.	A number n. Print all prime numbers from 2 to n separated by spaces. If there are none, print 0.
+684	Проверка для каждого x.	Check each x.
+685	Треугольные числа	Triangular numbers
+686	Число n. Сумма T₁ + T₂ + … + Tₙ, где Tᵢ = 1 + 2 + … + i.	A number n. The sum T₁ + T₂ + … + Tₙ where Tᵢ = 1 + 2 + … + i.
+687	Одно число n (1 ≤ n ≤ 10⁵).	One number n (1 ≤ n ≤ 10⁵).
+688	Выведи делители	Print the divisors
+689	Число n. Выведите все его делители от меньшего к большему через пробел.	A number n. Print all its divisors from smallest to largest separated by spaces.
+690	Сумма чисел с условием	Sum with a condition
+691	Числа n и k. Сумма чисел от 1 до n, которые не делятся на k.	Numbers n and k. The sum of numbers from 1 to n that are not divisible by k.
+692	Условие i % k != 0.	The condition i % k != 0.
+693	Сумма n чисел	Sum of n numbers
+694	Число n, затем n чисел. Найдите их сумму.	A number n, then n numbers. Find their sum.
+695	Строка 1: n (1 ≤ n ≤ 10⁵). Строка 2: n чисел (|x| ≤ 10⁹).	Line 1: n (1 ≤ n ≤ 10⁵). Line 2: n numbers (|x| ≤ 10⁹).
+696	Сложите все.	Add them all.
+697	Наибольшее из n чисел	The largest of n numbers
+698	n чисел. Найдите наибольшее.	n numbers. Find the largest.
+699	Строка 1: n (1 ≤ n ≤ 10⁵). Строка 2: n чисел.	Line 1: n (1 ≤ n ≤ 10⁵). Line 2: n numbers.
+700	С первого числа.	From the first number.
+701	Наименьшее и его место	The smallest and its position
+702	n чисел. Выведите наименьшее и номер его первого появления (с 1).	n numbers. Print the smallest and the position of its first occurrence (from 1).
+703	Обновляйте место только если строго меньше.	Update the position only if strictly smaller.
+704	Количество положительных	Count of positives
+705	n чисел. Сколько из них положительных?	n numbers. How many of them are positive?
+706	Строка 1: n. Строка 2: n чисел.	Line 1: n. Line 2: n numbers.
+707	Среднее арифметическое	Arithmetic mean
+708	n положительных чисел. Найдите целую часть их среднего.	n positive numbers. Find the integer part of their mean.
+709	Строка 1: n. Строка 2: n чисел (1 ≤ x ≤ 10⁹).	Line 1: n. Line 2: n numbers (1 ≤ x ≤ 10⁹).
+710	Количество чётных	Count of evens
+711	n чисел. Сколько из них чётных?	n numbers. How many of them are even?
+712	Сумма на чётных местах	Sum at even positions
+713	n чисел. Найдите сумму чисел, стоящих на чётных местах (2, 4, 6, …).	n numbers. Find the sum of the numbers at even positions (2, 4, 6, …).
+714	Места считаются с 1.	Positions are counted from 1.
+715	Второе наибольшее	Second largest
+716	n чисел (хотя бы два разных значения). Найдите наибольшее значение после максимума (повторы считаются одним значением).	n numbers (at least two different values). Find the largest value below the maximum (repeated numbers count as one value).
+717	Две переменные: a и b.	Two variables: a and b.
+718	Больше предыдущего	Greater than the previous
+719	n чисел. Сколько чисел строго больше числа перед ними?	n numbers. How many numbers are strictly greater than the one before them?
+720	Храните prev.	Keep prev.
+721	Возрастающий участок	Increasing run
+722	n чисел. Найдите длину самого длинного подряд идущего строго возрастающего участка.	n numbers. Find the length of the longest consecutive strictly increasing run.
+723	Текущая и лучшая длина.	The current and the best length.
+724	Квадрат из звёздочек	A square of stars
+725	Число n. Выведите квадрат n×n из звёздочек.	A number n. Print an n×n square of stars.
+726	Одно число n (1 ≤ n ≤ 100).	One number n (1 ≤ n ≤ 100).
+727	n строк, в каждой n звёздочек.	n lines with n stars each.
+728	Треугольник из звёздочек	A triangle of stars
+729	Число n. В строке i (1…n) выведите i звёздочек.	A number n. On line i (1…n) print i stars.
+730	Строка i — i звёздочек.	Line i — i stars.
+731	Таблица умножения n×n	n×n multiplication table
+732	Число n. Выведите таблицу умножения n×n: в строке i числа i·1, i·2, …, i·n через пробел.	A number n. Print an n×n multiplication table: on line i the numbers i·1, i·2, …, i·n separated by spaces.
+733	Одно число n (1 ≤ n ≤ 50).	One number n (1 ≤ n ≤ 50).
+734	Числовой треугольник	Number triangle
+735	Число n. В строке i выведите числа от 1 до i через пробел.	A number n. On line i print the numbers from 1 to i separated by spaces.
+736	Пары с суммой k	Pairs summing to k
+737	n чисел и k. Сколько пар (i, j), i < j, таких что a[i] + a[j] = k?	n numbers and k. How many pairs (i, j), i < j, have a[i] + a[j] = k?
+738	Строка 1: n, k (1 ≤ n ≤ 1000). Строка 2: n чисел.	Line 1: n, k (1 ≤ n ≤ 1000). Line 2: n numbers.
+739	Два цикла: i и j > i.	Two loops: i and j > i.
+740	Пустой прямоугольник	Hollow rectangle
+741	Числа a (строки) и b (столбцы). Выведите прямоугольник a×b, у которого рамка из «#», а внутри «.».	Numbers a (rows) and b (columns). Print an a×b rectangle whose border is “#” and inside is “.”.
+742	Одна строка: a, b (1 ≤ a, b ≤ 50).	One line: a, b (1 ≤ a, b ≤ 50).
+743	a строк.	a lines.
+744	Рамка — первая/последняя строка или столбец.	The border is the first/last row or column.
+745	Пирамида	Pyramid
+746	Число n. Выведите пирамиду из n строк: в строке i сначала (n − i) пробелов, затем (2i − 1) звёздочек.	A number n. Print an n-line pyramid: on line i first (n − i) spaces, then (2i − 1) stars.
+747	Начальные пробелы важны.	The leading spaces matter.
+748	Все пары	All pairs
+749	Число n. Выведите все пары (i, j), где 1 ≤ i < j ≤ n, каждую на отдельной строке «i j». Если пар нет — ничего не выводите.	A number n. Print all pairs (i, j) with 1 ≤ i < j ≤ n, each on its own line as “i j”. If there are none, print nothing.
+750	Строки.	Lines.
+751	j начинается с i + 1.	j starts from i + 1.
+752	Пифагоровы тройки	Pythagorean triples
+753	Число n. Сколько троек a ≤ b ≤ c ≤ n таких, что a² + b² = c²?	A number n. How many triples a ≤ b ≤ c ≤ n satisfy a² + b² = c²?
+754	Одно число n (1 ≤ n ≤ 300).	One number n (1 ≤ n ≤ 300).
+755	3, 4, 5 — известный пример.	3, 4, 5 is the famous example.
+756	Шахматная доска	Chessboard
+757	Число n. Выведите доску n×n из «#» и «.», где левая верхняя клетка «#», а цвета чередуются.	A number n. Print an n×n board of “#” and “.” where the top-left cell is “#” and the colours alternate.
+758	Чётные в промежутке	Evens in a range
+759	Числа a и b (a ≤ b). Найдите сумму чётных чисел в [a, b].	Numbers a and b (a ≤ b). Find the sum of even numbers in [a, b].
+760	Только чётные.	Only evens.
+761	Количество простых	Count of primes
+762	Число n. Сколько простых чисел от 2 до n?	A number n. How many primes are there from 2 to n?
+763	Одно число n (1 ≤ n ≤ 20000).	One number n (1 ≤ n ≤ 20000).
+764	Перевёрнутый треугольник	Inverted triangle
+765	Число n. В строке i (1…n) выведите n − i + 1 звёздочек.	A number n. On line i (1…n) print n − i + 1 stars.
+766	От n до 1.	From n down to 1.
+767	Размах чисел	Range of numbers
+768	n чисел. Найдите разность наибольшего и наименьшего.	n numbers. Find the difference between the largest and the smallest.
+769	Таблица умножения до n	Multiplication table up to n
+770	Число n. Для i = 1…n и j = 1…n, где i ≤ j, выведите строку «i x j = i·j».	A number n. For i = 1…n and j = 1…n with i ≤ j, print the line “i x j = i·j”.
+771	Одно число n (1 ≤ n ≤ 30).	One number n (1 ≤ n ≤ 30).
+772	j начинается с i.	j starts from i.
+773	Сумма пяти чисел	Sum of five numbers
+774	Даны пять целых чисел. Выведите их сумму.	Five integers are given. Print their sum.
+775	Одна строка: пять чисел (|x| ≤ 10⁹).	One line: five numbers (|x| ≤ 10⁹).
+776	Выведи число трижды	Print a number three times
+777	Дано число n. Выведите его три раза в одной строке через пробел.	A number n is given. Print it three times on one line separated by spaces.
+778	Три числа через пробел.	Three numbers separated by spaces.
+779	Между числами один пробел.	One space between numbers.
+780	Три последовательных числа	Three consecutive numbers
+781	Дано число n. Выведите числа n, n+1 и n+2 через пробел.	A number n is given. Print n, n+1 and n+2 separated by spaces.
+782	Три последовательных от 5: 5 6 7	Three consecutive from 5: 5 6 7
+783	Три последовательных от -1: -1 0 1	Three consecutive from -1: -1 0 1
+784	Поменяй местами	Swap them
+785	Даны два числа a и b. Выведите их в обратном порядке: сначала b, затем a.	Two numbers a and b are given. Print them in reverse order: first b, then a.
+786	Два числа: b и a.	Two numbers: b and a.
+787	Наоборот: 8 3	Reversed: 8 3
+788	Наоборот: 5 -1	Reversed: 5 -1
+789	Три числа наоборот	Three numbers reversed
+790	Даны три числа a, b, c. Выведите их в обратном порядке: c, b, a.	Three numbers a, b, c are given. Print them in reverse order: c, b, a.
+791	Наоборот: 3 2 1	Reversed: 3 2 1
+792	Наоборот: 0 -4 9	Reversed: 0 -4 9
+793	Фрукты в корзине	Fruit in a basket
+794	В корзине a яблок, b груш и c слив. Сколько всего фруктов?	A basket has a apples, b pears and c plums. How many fruits in total?
+795	Одна строка: a, b, c (0 ≤ x ≤ 10⁹).	One line: a, b, c (0 ≤ x ≤ 10⁹).
+796	Будущий возраст	Future age
+797	Сино сейчас a лет. Сколько ему будет через n лет?	Sino is a years old now. How old will he be in n years?
+798	Одна строка: a, n (0 ≤ a ≤ 150, 0 ≤ n ≤ 100).	One line: a, n (0 ≤ a ≤ 150, 0 ≤ n ≤ 100).
+799	Очки трёх раундов	Points of three rounds
+800	Команда в трёх раундах набрала a, b и c очков. После каждого раунда выведите общий счёт: a, a+b, a+b+c.	A team scored a, b and c points in three rounds. Print the running total after each round: a, a+b, a+b+c.
+801	Текущий счёт: 5 8 10	Running total: 5 8 10
+802	Текущий счёт: 0 0 0	Running total: 0 0 0
+803	Выражение из трёх чисел	Expression of three numbers
+804	Даны три числа a, b, c. Выведите строку вида «a + b + c = s».	Three numbers a, b, c are given. Print a line of the form “a + b + c = s”.
+805	Например: 1 + 2 + 3 = 6	For example: 1 + 2 + 3 = 6
+806	Пробелы вокруг + и =.	Spaces around + and =.
+807	Сумма соседних чисел	Sum of neighbouring numbers
+808	Дано число n. Найдите сумму n и следующего за ним числа (n + 1).	A number n is given. Find the sum of n and the next number (n + 1).
+809	Попарные суммы	Pairwise sums
+810	Даны три числа a, b, c. Выведите a+b, b+c и a+c через пробел.	Three numbers a, b, c are given. Print a+b, b+c and a+c separated by spaces.
+811	Суммы: 3 5 4	Sums: 3 5 4

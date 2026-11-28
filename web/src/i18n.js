@@ -67,7 +67,7 @@ const orig = new WeakMap();          // гиреҳ → матни аслии т�
 const mine = new WeakMap();          // гиреҳ → матне, ки мо гузоштем
 const ATTRS = ['placeholder', 'title', 'aria-label'];
 function doText(n) {
-  const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+  const p = n.parentElement; if (!p || (p.closest(SKIP) && !p.closest('.i18n'))) return;
   const cur = n.data;
   if (mine.get(n) === cur) return;               // худамон гузоштем
   orig.set(n, cur);

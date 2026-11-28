@@ -1,4 +1,5 @@
 import { h, render } from 'preact';
+import { getLang } from './i18n.js';
 import { useState, useEffect, useRef, useCallback } from 'preact/hooks';
 import htm from 'htm';
 export const html = htm.bind(h);
@@ -28,7 +29,7 @@ export async function api(path, opts = {}) {
     const timer = limit ? setTimeout(() => ctl.abort(), limit) : null;
     let res;
     try {
-      res = await fetch(path, { method, credentials: 'same-origin', signal: ctl.signal, headers: body !== undefined ? { 'Content-Type': 'application/json' } : {}, body: body !== undefined ? JSON.stringify(body) : undefined });
+      res = await fetch(path, { method, credentials: 'same-origin', signal: ctl.signal, headers: { 'X-Lang': getLang(), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined });
     } catch (e) {
       clearTimeout(timer);
       if (get && attempt < 2 && navigator.onLine !== false) { await sleep(1500 * (attempt + 1)); continue; }

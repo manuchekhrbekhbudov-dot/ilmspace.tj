@@ -1,0 +1,179 @@
+812	Суммы: 0 5 -5	Sums: 0 5 -5
+813	Сумма трёх пар	Sum of three pairs
+814	Даны три числа a, b, c. Найдите (a+b) + (b+c) + (a+c).	Three numbers a, b, c are given. Find (a+b) + (b+c) + (a+c).
+815	Выражение из четырёх чисел	Expression of four numbers
+816	Даны четыре числа a, b, c, d. Выведите строку вида «a + b + c + d = s».	Four numbers a, b, c, d are given. Print a line of the form “a + b + c + d = s”.
+817	Одна строка: a, b, c, d (0 ≤ x ≤ 10⁹).	One line: a, b, c, d (0 ≤ x ≤ 10⁹).
+818	Например: 1 + 2 + 3 + 4 = 10	For example: 1 + 2 + 3 + 4 = 10
+819	Все числа и сумма.	All the numbers and the sum.
+820	Большие числа	Big numbers
+821	Даны четыре очень больших числа. Найдите их сумму. (Нужен тип long long!)	Four very big numbers are given. Find their sum. (The long long type is needed!)
+822	Одна строка: четыре числа (0 ≤ x ≤ 2·10¹⁸).	One line: four numbers (0 ≤ x ≤ 2·10¹⁸).
+823	Шаги за неделю	Steps of the week
+824	Мадина с понедельника по пятницу каждый день проходила сколько-то шагов (5 чисел). Выведите строку «Ҳамагӣ: S», где S — сумма шагов.	From Monday to Friday Madina walked some steps each day (5 numbers). Print the line “Ҳамагӣ: S”, where S is the total number of steps.
+825	Одна строка: пять чисел (0 ≤ x ≤ 10⁹).	One line: five numbers (0 ≤ x ≤ 10⁹).
+826	Например: Ҳамагӣ: 15	For example: Ҳамагӣ: 15
+827	Перед числом текст «Ҳамагӣ: ».	The text “Ҳамагӣ: ” goes before the number.
+828	Имя и фамилия	First and last name
+829	Даны имя и фамилия ученика (два слова). Выведите сначала фамилию, затем имя через пробел.	A student’s first and last name are given (two words). Print the last name first, then the first name, separated by a space.
+830	Одна строка: имя и фамилия.	One line: first name and last name.
+831	Фамилия и имя.	Last name and first name.
+832	Второе слово идёт первым.	The second word comes first.
+833	Сумма в двух порядках	Sum in two orders
+834	Даны два числа a и b. В первой строке выведите «a + b = s», во второй — «b + a = s».	Two numbers a and b are given. Print “a + b = s” on the first line and “b + a = s” on the second.
+835	Одна строка: a, b (0 ≤ x ≤ 10⁹).	One line: a, b (0 ≤ x ≤ 10⁹).
+836	Сумма не зависит от порядка.	The sum does not depend on the order.
+837	Туда и обратно	There and back
+838	От дома до школы три участка пути: a, b и c метров. Выведите расстояние до школы и расстояние туда и обратно.	The way from home to school has three parts: a, b and c metres. Print the distance to school and the round-trip distance.
+839	Туда и туда-обратно: 600 1200	One way and round trip: 600 1200
+840	Туда и туда-обратно: 5 10	One way and round trip: 5 10
+841	Дожди недели	Rain of the week
+842	За 7 дней недели выпало сколько-то миллиметров дождя (7 чисел). Сколько миллиметров всего?	Over the 7 days of the week some millimetres of rain fell (7 numbers). How many millimetres in total?
+843	Одна строка: семь чисел (0 ≤ x ≤ 10⁹).	One line: seven numbers (0 ≤ x ≤ 10⁹).
+844	Всего: 28	Total: 28
+845	Всего: 0	Total: 0
+846	Текущая сумма с текстом	Running sum with text
+847	Даны три числа a, b, c. Выведите три строки: «a», «a + b = s1», «a + b + c = s2».	Three numbers a, b, c are given. Print three lines: “a”, “a + b = s1”, “a + b + c = s2”.
+848	Три строки.	Three lines.
+849	Каждая строка — на шаг дальше.	Each line is one step further.
+850	Разность трёх чисел	Difference of three numbers
+851	Даны три числа a, b, c. Найдите a − b − c.	Three numbers a, b, c are given. Find a − b − c.
+852	Произведение трёх чисел	Product of three numbers
+853	Даны три числа a, b, c. Найдите a · b · c.	Three numbers a, b, c are given. Find a · b · c.
+854	Одна строка: a, b, c (|x| ≤ 10⁶).	One line: a, b, c (|x| ≤ 10⁶).
+855	Площадь квадрата	Area of a square
+856	Сторона квадрата равна a. Найдите его площадь.	The side of a square is a. Find its area.
+857	Одно число a (1 ≤ a ≤ 10⁹).	One number a (1 ≤ a ≤ 10⁹).
+858	Периметр квадрата	Perimeter of a square
+859	Сторона квадрата равна a. Найдите его периметр.	The side of a square is a. Find its perimeter.
+860	Объём куба	Volume of a cube
+861	Ребро куба равно a. Найдите его объём (a³).	The edge of a cube is a. Find its volume (a³).
+862	Одно число a (1 ≤ a ≤ 10⁶).	One number a (1 ≤ a ≤ 10⁶).
+863	Объём коробки	Volume of a box
+864	Коробка имеет длину a, ширину b и высоту c. Найдите её объём.	A box has length a, width b and height c. Find its volume.
+865	Одна строка: a, b, c (1 ≤ x ≤ 10⁶).	One line: a, b, c (1 ≤ x ≤ 10⁶).
+866	Два вида товара	Two kinds of goods
+867	Мадина купила a тетрадей по b сомони и c ручек по d сомони. Сколько сомони она заплатила всего?	Madina bought a notebooks at b somoni and c pens at d somoni. How many somoni did she pay in total?
+868	Одна строка: a, b, c, d (0 ≤ x ≤ 10⁶).	One line: a, b, c, d (0 ≤ x ≤ 10⁶).
+869	Недельная зарплата	Weekly pay
+870	Рабочий работал d дней по h часов в день. За каждый час он получает r сомони. Какова его зарплата?	A worker worked d days, h hours a day. He earns r somoni per hour. What is his pay?
+871	Одна строка: d, h, r (0 ≤ x ≤ 10⁶).	One line: d, h, r (0 ≤ x ≤ 10⁶).
+872	Пройденное расстояние	Distance travelled
+873	Машина ехала t часов со скоростью v км/ч. Сколько километров она проехала?	A car drove for t hours at v km/h. How many kilometres did it travel?
+874	Одна строка: v, t (0 ≤ x ≤ 10⁹).	One line: v, t (0 ≤ x ≤ 10⁹).
+875	Разность площадей	Difference of areas
+876	Квадрат со стороной a и прямоугольник со сторонами b и c. На сколько площадь квадрата больше площади прямоугольника? (a² − b·c, может быть отрицательной)	A square with side a and a rectangle with sides b and c. By how much is the square’s area larger than the rectangle’s? (a² − b·c, may be negative)
+877	Квадрат суммы	Square of a sum
+878	Даны два числа a и b. Найдите (a + b)².	Two numbers a and b are given. Find (a + b)².
+879	Разность квадратов	Difference of squares
+880	Даны два числа a и b. Найдите a² − b².	Two numbers a and b are given. Find a² − b².
+881	Площадь рамки	Area of a frame
+882	Картина в рамке: внешний размер a × b, размер картины c × d. Какова площадь самой рамки (a·b − c·d)?	A picture in a frame: the outer size is a × b, the picture is c × d. What is the area of the frame itself (a·b − c·d)?
+883	Одна строка: a, b, c, d (1 ≤ c ≤ a ≤ 10⁹, 1 ≤ d ≤ b ≤ 10⁹).	One line: a, b, c, d (1 ≤ c ≤ a ≤ 10⁹, 1 ≤ d ≤ b ≤ 10⁹).
+884	Произведение трёх последовательных	Product of three consecutive numbers
+885	Дано число n. Найдите n · (n+1) · (n+2).	A number n is given. Find n · (n+1) · (n+2).
+886	Выражение 3x² + 2x + 1	The expression 3x² + 2x + 1
+887	Дано число x. Найдите значение 3x² + 2x + 1.	A number x is given. Find the value of 3x² + 2x + 1.
+888	Одно число x (|x| ≤ 10⁹).	One number x (|x| ≤ 10⁹).
+889	Футбольные поля	Football pitches
+890	Футбольное поле длиной a метров и шириной b метров. В городе c таких полей. Какова площадь всех полей?	A football pitch is a metres long and b metres wide. The city has c such pitches. What is the total area?
+891	Расход воды	Water usage
+892	Каждый человек выпивает a литров воды в день. В семье n человек. Сколько литров воды нужно на d дней?	Each person drinks a litres of water a day. The family has n people. How many litres are needed for d days?
+893	Одна строка: a, n, d (0 ≤ x ≤ 10⁶).	One line: a, n, d (0 ≤ x ≤ 10⁶).
+894	Остаток после двух покупок	Money left after two purchases
+895	В кармане было m сомони. Покупатель купил n товаров по p и k товаров по q. Сколько сомони осталось? (Если денег не хватило, получится отрицательное число.)	There were m somoni in the pocket. The buyer bought n items at p and k items at q. How many somoni are left? (If the money wasn’t enough, the result is negative.)
+896	Одна строка: m, n, p, k, q (0 ≤ x ≤ 10⁶).	One line: m, n, p, k, q (0 ≤ x ≤ 10⁶).
+897	Квадрат разности	Square of a difference
+898	Даны два числа a и b. Найдите (a − b)².	Two numbers a and b are given. Find (a − b)².
+899	Три действия	Three operations
+900	Даны два числа a и b. Выведите a + b, a − b и a · b через пробел.	Two numbers a and b are given. Print a + b, a − b and a · b separated by spaces.
+901	Сумма, разность, произведение: 8 2 15	Sum, difference, product: 8 2 15
+902	Сумма, разность, произведение: 7 -7 0	Sum, difference, product: 7 -7 0
+903	Цифра сотен	Hundreds digit
+904	Дано число n (n ≥ 100). Выведите его цифру сотен (для 2025 — 0).	A number n (n ≥ 100) is given. Print its hundreds digit (0 for 2025).
+905	Две последние цифры	The last two digits
+906	Дано число n (n ≥ 10). Выведите число из двух его последних цифр (для 2025 — 25, для 105 — 5).	A number n (n ≥ 10) is given. Print the number formed by its last two digits (25 for 2025, 5 for 105).
+907	Без последней цифры	Without the last digit
+908	Дано число n. Выведите число без последней цифры (для 2025 — 202, для 7 — 0).	A number n is given. Print the number without its last digit (202 for 2025, 0 for 7).
+909	Сумма двух последних цифр	Sum of the last two digits
+910	Дано число n (n ≥ 10). Найдите сумму двух его последних цифр.	A number n (n ≥ 10) is given. Find the sum of its last two digits.
+911	Последние цифры 2025: сумма 7	Last digits of 2025: sum 7
+912	Последние цифры 10: сумма 1	Last digits of 10: sum 1
+913	Цифры двузначного числа	Digits of a two-digit number
+914	Дано двузначное число n. Выведите цифру десятков и цифру единиц через пробел.	A two-digit number n is given. Print the tens digit and the ones digit separated by a space.
+915	Одно число n (10 ≤ n ≤ 99).	One number n (10 ≤ n ≤ 99).
+916	Две цифры.	Two digits.
+917	Время через k часов	The hour after k hours
+918	Сейчас h часов (0 ≤ h ≤ 23). Сколько будет времени через k часов? (После 23 — 0.)	It is h o’clock now (0 ≤ h ≤ 23). What hour will it be after k hours? (After 23 comes 0.)
+919	Одна строка: h, k (0 ≤ h ≤ 23, 0 ≤ k ≤ 10⁹).	One line: h, k (0 ≤ h ≤ 23, 0 ≤ k ≤ 10⁹).
+920	День недели через k дней	Weekday after k days
+921	Дни недели: 1 — понедельник, …, 7 — воскресенье. Сегодня день d. Какой день будет через k дней?	Weekdays: 1 — Monday, …, 7 — Sunday. Today is day d. Which day will it be after k days?
+922	Одна строка: d, k (1 ≤ d ≤ 7, 0 ≤ k ≤ 10⁹).	One line: d, k (1 ≤ d ≤ 7, 0 ≤ k ≤ 10⁹).
+923	Одно число от 1 до 7.	One number from 1 to 7.
+924	По парам	In pairs
+925	n учеников встают парами. Сколько получится пар и сколько учеников останется без пары?	n students stand in pairs. How many pairs are there and how many students are left without a pair?
+926	25 / 2 и 25 % 2: 12 1	25 / 2 and 25 % 2: 12 1
+927	24 / 2 и 24 % 2: 12 0	24 / 2 and 24 % 2: 12 0
+928	Миллиметры в сантиметры	Millimetres to centimetres
+929	Длина — m миллиметров. Переведите её в сантиметры и миллиметры (1 см = 10 мм).	A length is m millimetres. Convert it to centimetres and millimetres (1 cm = 10 mm).
+930	125 мм = 12 5	125 mm = 12 5
+931	40 мм = 4 0	40 mm = 4 0
+932	Граммы в килограммы	Grams to kilograms
+933	Вес — g граммов. Переведите его в килограммы и граммы (1 кг = 1000 г).	A weight is g grams. Convert it to kilograms and grams (1 kg = 1000 g).
+934	Одно число g (0 ≤ g ≤ 10⁹).	One number g (0 ≤ g ≤ 10⁹).
+935	2500 г = 2 500	2500 g = 2 500
+936	1000 г = 1 0	1000 g = 1 0
+937	Переворот трёхзначного числа	Reversing a three-digit number
+938	Дано трёхзначное число n. Запишите его цифры в обратном порядке и выведите как число (123 → 321, 120 → 21).	A three-digit number n is given. Reverse its digits and print the result as a number (123 → 321, 120 → 21).
+939	Сумма цифр четырёхзначного числа	Digit sum of a four-digit number
+940	Дано четырёхзначное число n. Найдите сумму его цифр.	A four-digit number n is given. Find the sum of its digits.
+941	Одно число n (1000 ≤ n ≤ 9999).	One number n (1000 ≤ n ≤ 9999).
+942	Сумма цифр 2025 = 9	Digit sum of 2025 = 9
+943	Сумма цифр 1000 = 1	Digit sum of 1000 = 1
+944	12-часовое время	12-hour clock
+945	Время в 24-часовом формате — h (0 ≤ h ≤ 23). Переведите в 12-часовой формат: 0 → 12, 13 → 1, 12 → 12. Формула: (h + 11) % 12 + 1.	The time in 24-hour format is h (0 ≤ h ≤ 23). Convert it to 12-hour format: 0 → 12, 13 → 1, 12 → 12. Formula: (h + 11) % 12 + 1.
+946	Одно число h (0 ≤ h ≤ 23).	One number h (0 ≤ h ≤ 23).
+947	Одно число от 1 до 12.	One number from 1 to 12.
+948	Недели, дни и часы	Weeks, days and hours
+949	Время — h часов. Переведите его в недели, дни (0–6) и часы (0–23).	The time is h hours. Convert it to weeks, days (0–6) and hours (0–23).
+950	200 часов = 1 1 8	200 hours = 1 1 8
+951	168 часов = 1 0 0	168 hours = 1 0 0
+952	Байты в килобайты	Bytes to kilobytes
+953	Размер файла — b байт. Сколько полных килобайт (1 КБ = 1024 байта) и сколько байт останется?	A file is b bytes. How many full kilobytes (1 KB = 1024 bytes) and how many bytes remain?
+954	Одно число b (0 ≤ b ≤ 10¹⁸).	One number b (0 ≤ b ≤ 10¹⁸).
+955	3000 байт = 2 952	3000 bytes = 2 952
+956	1024 байта = 1 0	1024 bytes = 1 0
+957	Место по билету	Seat by ticket
+958	В зале в каждом ряду k мест. Места нумеруются с 1: ряд 1 — места 1…k, ряд 2 — k+1…2k и т. д. В каком ряду и на каком месте билет n?	Each row of a hall has k seats. Seats are numbered from 1: row 1 — seats 1…k, row 2 — k+1…2k and so on. Which row and seat is ticket n?
+959	Два числа: ряд и место.	Two numbers: row and seat.
+960	Билет 25: 3 5	Ticket 25: 3 5
+961	Билет 10: 1 10	Ticket 10: 1 10
+962	Монеты	Coins
+963	Нужно выдать c дирамов монетами по 50, 20, 5 и 1 дирам. Сначала как можно больше 50-дирамовых, потом 20, потом 5, потом 1. Выведите количество монет каждого вида.	c dirams must be paid with coins of 50, 20, 5 and 1 diram: as many 50s as possible first, then 20s, then 5s, then 1s. Print the number of coins of each kind.
+964	Одно число c (0 ≤ c ≤ 10⁹).	One number c (0 ≤ c ≤ 10⁹).
+965	Четыре числа.	Four numbers.
+966	98 дирамов: 1 2 1 3	98 dirams: 1 2 1 3
+967	50 дирамов: 1 0 0 0	50 dirams: 1 0 0 0
+968	Остаток произведения	Remainder of a product
+969	Даны три числа a, b, k. Найдите остаток от деления a · b на k.	Three numbers a, b, k are given. Find the remainder of a · b divided by k.
+970	Одна строка: a, b, k (0 ≤ a, b ≤ 10⁹, 1 ≤ k ≤ 10⁹).	One line: a, b, k (0 ≤ a, b ≤ 10⁹, 1 ≤ k ≤ 10⁹).
+971	Число из цифр	A number from digits
+972	Даны три цифры a, b, c (a ≠ 0). Выведите трёхзначное число «abc».	Three digits a, b, c are given (a ≠ 0). Print the three-digit number “abc”.
+973	Одна строка: a, b, c (1 ≤ a ≤ 9, 0 ≤ b, c ≤ 9).	One line: a, b, c (1 ≤ a ≤ 9, 0 ≤ b, c ≤ 9).
+974	Игра в кругу	Circle game
+975	n детей стоят в кругу с номерами от 1 до n. Начиная с ребёнка 1, отсчитываем k шагов вперёд. На какого ребёнка попадём? Формула: k % n + 1.	n children stand in a circle numbered 1 to n. Starting from child 1, we count k steps forward. Which child do we reach? Formula: k % n + 1.
+976	Одна строка: n, k (1 ≤ n ≤ 10⁹, 0 ≤ k ≤ 10¹⁸).	One line: n, k (1 ≤ n ≤ 10⁹, 0 ≤ k ≤ 10¹⁸).
+977	Квадрат: периметр и площадь	Square: perimeter and area
+978	Сторона квадрата равна a. Выведите его периметр и площадь через пробел.	The side of a square is a. Print its perimeter and area separated by a space.
+979	P и S: 20 25	P and S: 20 25
+980	P и S: 4 1	P and S: 4 1
+981	Площадь трапеции	Area of a trapezoid
+982	Основания трапеции a и b, высота h. Найдите целую часть площади: (a + b) · h / 2.	The bases of a trapezoid are a and b, the height is h. Find the integer part of the area: (a + b) · h / 2.
+983	Одна строка: a, b, h (0 ≤ x ≤ 10⁶).	One line: a, b, h (0 ≤ x ≤ 10⁶).
+984	Площадь поверхности куба	Surface area of a cube
+985	Ребро куба равно a. Найдите площадь всех 6 его граней: 6 · a².	The edge of a cube is a. Find the area of all 6 faces: 6 · a².
+986	Площадь поверхности коробки	Surface area of a box
+987	Коробка размером a, b, c. Найдите площадь её поверхности: 2 · (a·b + b·c + a·c).	A box has sizes a, b, c. Find its surface area: 2 · (a·b + b·c + a·c).
+988	Одна строка: a, b, c (1 ≤ x ≤ 10⁸).	One line: a, b, c (1 ≤ x ≤ 10⁸).
+989	Фаренгейт в Цельсий	Fahrenheit to Celsius
+990	Температура — F градусов Фаренгейта ((F − 32) делится на 9). Переведите её в Цельсий: C = (F − 32) · 5 / 9.	The temperature is F degrees Fahrenheit ((F − 32) is divisible by 9). Convert it to Celsius: C = (F − 32) · 5 / 9.

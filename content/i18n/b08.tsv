@@ -1,0 +1,169 @@
+1497	Одна строка: a, b, c, k (|x| ≤ 10⁹).	One line: a, b, c, k (|x| ≤ 10⁹).
+1498	Разность каждого числа с k.	The difference of each number from k.
+1499	Периметр треугольника или NO	Triangle perimeter or NO
+1500	Три стороны a, b, c. Если можно составить треугольник, выведите периметр, иначе NO.	Three sides a, b, c. If a triangle can be formed print the perimeter, otherwise NO.
+1501	Каждая сторона меньше суммы двух других.	Each side is less than the sum of the other two.
+1502	Отрезки пересекаются?	Do the segments intersect?
+1503	Два отрезка на прямой: [a; b] и [c; d] (a ≤ b, c ≤ d). Если у них есть общая точка — YES, иначе NO.	Two segments on a line: [a; b] and [c; d] (a ≤ b, c ≤ d). If they share a point print YES, otherwise NO.
+1504	Длина общей части	Length of the overlap
+1505	Два отрезка [a; b] и [c; d] (a ≤ b, c ≤ d). Найдите длину их общей части (если её нет — 0).	Two segments [a; b] and [c; d] (a ≤ b, c ≤ d). Find the length of their common part (0 if there is none).
+1506	min(концы) − max(начала).	min(ends) − max(starts).
+1507	Три числа по убыванию	Three numbers descending
+1508	Три числа a, b, c. Выведите их от большего к меньшему.	Three numbers a, b, c. Print them from largest to smallest.
+1509	Большая площадь	The larger area
+1510	Два прямоугольника: a × b и c × d. Выведите большую площадь и номер прямоугольника (1 или 2; если равны — 0).	Two rectangles: a × b and c × d. Print the larger area and the rectangle number (1 or 2; 0 if equal).
+1511	Одна строка: a, b, c, d (1 ≤ x ≤ 10⁹).	One line: a, b, c, d (1 ≤ x ≤ 10⁹).
+1512	12 и 10	12 and 10
+1513	4 и 5	4 and 5
+1514	Наименьшее и его номер	The smallest and its number
+1515	Прочитайте три числа по порядку. Выведите наименьшее и его порядковый номер (1, 2 или 3; если таких несколько — первый).	Read three numbers in order. Print the smallest and its position (1, 2 or 3; if several, the first).
+1516	При равенстве место не меняем.	On a tie, the position does not change.
+1517	Самый дешёвый магазин	The cheapest shop
+1518	Цена товара в трёх магазинах a, b, c. Выведите самую низкую цену и номер магазина (1, 2 или 3; если равны — первый).	The price of an item in three shops is a, b, c. Print the lowest price and the shop number (1, 2 or 3; if equal, the first).
+1519	Найдите самую дешёвую.	Find the cheapest.
+1520	Следующий день	The next day
+1521	Дата: день d, месяц m, год y. Выведите дату следующего дня (с учётом високосных лет).	A date: day d, month m, year y. Print the date of the next day (taking leap years into account).
+1522	Одна строка: d, m, y (правильная дата, 1 ≤ y ≤ 9999).	One line: d, m, y (a valid date, 1 ≤ y ≤ 9999).
+1523	Три числа: день, месяц, год.	Three numbers: day, month, year.
+1524	Проверьте дни месяца и високосный год.	Check the days of the month and the leap year.
+1525	Пересекаются ли два прямоугольника?	Do two rectangles touch?
+1526	Два прямоугольника со сторонами, параллельными осям: [x1; x2] × [y1; y2] и [x3; x4] × [y3; y4]. Если у них есть общая точка — YES, иначе NO.	Two axis-aligned rectangles: [x1; x2] × [y1; y2] and [x3; x4] × [y3; y4]. If they share a point print YES, otherwise NO.
+1527	Одна строка: x1 x2 y1 y2 x3 x4 y3 y4 (x1 ≤ x2, y1 ≤ y2, x3 ≤ x4, y3 ≤ y4).	One line: x1 x2 y1 y2 x3 x4 y3 y4 (x1 ≤ x2, y1 ≤ y2, x3 ≤ x4, y3 ≤ y4).
+1528	Отрезки должны пересекаться по обеим осям.	The segments must overlap on both axes.
+1529	Это прогрессия?	Is it a progression?
+1530	Три числа a, b, c (в любом порядке). Если их можно расставить так, чтобы получилась арифметическая прогрессия — YES, иначе NO.	Three numbers a, b, c (in any order). If they can be arranged into an arithmetic progression print YES, otherwise NO.
+1531	После сортировки: 2·среднее = меньшее + большее.	After sorting: 2·middle = smallest + largest.
+1532	Корни уравнения	Roots of an equation
+1533	Уравнение a·x² + b·x + c = 0 (a ≠ 0). Сколько у него действительных корней? (Дискриминант D = b² − 4ac.)	The equation a·x² + b·x + c = 0 (a ≠ 0). How many real roots does it have? (Discriminant D = b² − 4ac.)
+1534	Одна строка: a, b, c (|x| ≤ 10⁴, a ≠ 0).	One line: a, b, c (|x| ≤ 10⁴, a ≠ 0).
+1535	0, 1 или 2.	0, 1 or 2.
+1536	Расстояние до отрезка	Distance to a segment
+1537	Точка x и отрезок [a; b] (a ≤ b). Найдите кратчайшее расстояние от x до отрезка (если внутри — 0).	A point x and a segment [a; b] (a ≤ b). Find the shortest distance from x to the segment (0 if inside).
+1538	Слева, внутри или справа.	Left, inside or right.
+1539	Наибольшее и его место	The largest and its position
+1540	Три числа. Выведите наибольшее и его порядковый номер (1, 2 или 3; если равны — первый).	Three numbers. Print the largest and its position (1, 2 or 3; if equal, the first).
+1541	Место меняет только строго большее.	Only a strictly larger number changes the position.
+1542	Камень, ножницы, бумага	Rock, paper, scissors
+1543	Два игрока: 1 — камень, 2 — ножницы, 3 — бумага. Камень бьёт ножницы, ножницы — бумагу, бумага — камень. FIRST, SECOND или DRAW.	Two players: 1 — rock, 2 — scissors, 3 — paper. Rock beats scissors, scissors beat paper, paper beats rock. FIRST, SECOND or DRAW.
+1544	Одна строка: a, b (1 ≤ x ≤ 3).	One line: a, b (1 ≤ x ≤ 3).
+1545	FIRST, SECOND или DRAW.	FIRST, SECOND or DRAW.
+1546	Три случая победы первого.	Three winning cases for the first player.
+1547	Разница двух времён	Difference of two times
+1548	Два времени h1:m1 и h2:m2 одного дня. Найдите разницу между ними в минутах (всегда положительная или 0).	Two times h1:m1 and h2:m2 on one day. Find the difference between them in minutes (always positive or 0).
+1549	Переведите в минуты.	Convert to minutes.
+1550	Оплата монетами	Paying with coins
+1551	Цена p. У вас a монет по 5 дирамов и b монет по 1 дираму. Если цену можно оплатить ровно (без сдачи) — YES, иначе NO.	The price is p. You have a 5-diram coins and b 1-diram coins. If the price can be paid exactly (no change) print YES, otherwise NO.
+1552	Одна строка: p, a, b (0 ≤ x ≤ 10⁹).	One line: p, a, b (0 ≤ x ≤ 10⁹).
+1553	Сначала как можно больше 5-дирамовых.	As many 5-diram coins as possible first.
+1554	Точка и окружность	Point and circle
+1555	Окружность с центром (cx, cy) и радиусом r. Точка (x, y) внутри (INSIDE), на линии (ON) или снаружи (OUTSIDE)?	A circle with centre (cx, cy) and radius r. Is the point (x, y) inside (INSIDE), on the line (ON) or outside (OUTSIDE)?
+1556	Одна строка: cx, cy, r, x, y (|x| ≤ 10⁴, 0 ≤ r ≤ 10⁴).	One line: cx, cy, r, x, y (|x| ≤ 10⁴, 0 ≤ r ≤ 10⁴).
+1557	INSIDE, ON или OUTSIDE.	INSIDE, ON or OUTSIDE.
+1558	Сравните квадрат расстояния с r².	Compare the squared distance with r².
+1559	Чётное и больше 10	Even and greater than 10
+1560	Число n. Если оно чётное и больше 10 — YES, иначе NO.	A number n. If it is even and greater than 10 print YES, otherwise NO.
+1561	Лучший результат	The better score
+1562	Два игрока набрали a и b очков. Выведите лучший результат.	Two players scored a and b points. Print the better score.
+1563	Наибольшее.	The largest.
+1564	Расстояние между числами	Distance between numbers
+1565	Два числа a и b. С помощью if найдите расстояние между ними на числовой прямой (|a − b|).	Two numbers a and b. Using if, find the distance between them on the number line (|a − b|).
+1566	Большее − меньшее.	Larger − smaller.
+1567	Замёрзла?	Frozen?
+1568	Температура воды t. Если t ≤ 0 — ICE, иначе NO ICE.	Water temperature t. If t ≤ 0 print ICE, otherwise NO ICE.
+1569	Одно число t (|t| ≤ 100).	One number t (|t| ≤ 100).
+1570	ICE или NO ICE.	ICE or NO ICE.
+1571	Условие истинно, поэтому ICE.	The condition is true, so ICE.
+1572	Делится на 4?	Divisible by 4?
+1573	Число n. Если делится на 4 — YES, иначе NO.	A number n. If it is divisible by 4 print YES, otherwise NO.
+1574	Наибольшее из трёх	The largest of three
+1575	Три числа. Выведите наибольшее.	Three numbers. Print the largest.
+1576	Запоминайте наибольшее.	Keep track of the largest.
+1577	Деньги на два товара	Money for two items
+1578	В кармане m сомони, цены двух товаров a и b. Если хватает на оба — YES, иначе NO.	There are m somoni in the pocket and two items cost a and b. If it is enough for both print YES, otherwise NO.
+1579	Одна строка: m, a, b (0 ≤ x ≤ 10⁹).	One line: m, a, b (0 ≤ x ≤ 10⁹).
+1580	EVEN или ODD	EVEN or ODD
+1581	Остаток от деления на 2.	The remainder of division by 2.
+1582	Квартал года	Quarter of the year
+1583	Номер месяца m. Выведите квартал года: 1–3 → 1, 4–6 → 2, 7–9 → 3, 10–12 → 4.	Month number m. Print the quarter: 1–3 → 1, 4–6 → 2, 7–9 → 3, 10–12 → 4.
+1584	В каждом квартале 3 месяца.	Each quarter has 3 months.
+1585	Наименьшее из четырёх	The smallest of four
+1586	Четыре числа. Выведите наименьшее.	Four numbers. Print the smallest.
+1587	Запоминайте наименьшее.	Keep track of the smallest.
+1588	В двух промежутках	In two ranges
+1589	Число x. Если оно в [1; 10] или в [20; 30] — YES, иначе NO.	A number x. If it is in [1; 10] or [20; 30] print YES, otherwise NO.
+1590	Равносторонний треугольник	Equilateral triangle
+1591	Три стороны a, b, c. Если все три равны — YES, иначе NO.	Three sides a, b, c. If all three are equal print YES, otherwise NO.
+1592	Цена урока	Lesson price
+1593	Полная цена p. До 10 лет — половина (p/2), старше 60 — бесплатно (0), остальные — полная. (p чётное.)	The full price is p. Under 10 — half (p/2), over 60 — free (0), others — full. (p is even.)
+1594	Одна строка: a, p (0 ≤ a ≤ 150, 0 ≤ p ≤ 10⁶, p чётное).	One line: a, p (0 ≤ a ≤ 150, 0 ≤ p ≤ 10⁶, p even).
+1595	Три группы.	Three groups.
+1596	Большая цифра двузначного числа	The larger digit of a two-digit number
+1597	Двузначное число n. Если его цифры равны — EQUAL, иначе выведите большую цифру.	A two-digit number n. If its digits are equal print EQUAL, otherwise print the larger digit.
+1598	EQUAL или цифра.	EQUAL or a digit.
+1599	Сравните две цифры.	Compare the two digits.
+1600	Правильное время с секундами	Valid time with seconds
+1601	Час h, минута m и секунда s. Если время правильное — YES, иначе NO.	Hour h, minute m and second s. If the time is valid print YES, otherwise NO.
+1602	Одна строка: h, m, s (|x| ≤ 100).	One line: h, m, s (|x| ≤ 100).
+1603	Король в углу	King in a corner
+1604	Клетка (x, y) на доске 8 × 8. Если это угол — YES, иначе NO.	A square (x, y) on an 8 × 8 board. If it is a corner print YES, otherwise NO.
+1605	Одна строка: x, y (1 ≤ x, y ≤ 8).	One line: x, y (1 ≤ x, y ≤ 8).
+1606	Предыдущий день	The previous day
+1607	Дата: день d, месяц m, год y. Выведите дату предыдущего дня (с учётом високосных лет).	A date: day d, month m, year y. Print the date of the previous day (taking leap years into account).
+1608	Одна строка: d, m, y (правильная дата, 2 ≤ y ≤ 9999).	One line: d, m, y (a valid date, 2 ≤ y ≤ 9999).
+1609	Если это 1-е число, переходим к предыдущему месяцу.	If it is the 1st, go to the previous month.
+1610	Линейное уравнение	Linear equation
+1611	Уравнение a·x + b = 0. Если у него единственное целое решение — выведите его. Если подходит любой x — INF, если целого решения нет — NO.	The equation a·x + b = 0. If it has a single integer solution print it. If every x is a solution print INF, if there is no integer solution print NO.
+1612	Число, INF или NO.	A number, INF or NO.
+1613	x = −b / a, если делится без остатка.	x = −b / a, if it divides evenly.
+1614	Сумма трёх наибольших	Sum of the three largest
+1615	Четыре числа. Найдите сумму трёх наибольших.	Four numbers. Find the sum of the three largest.
+1616	Общая площадь прямоугольников	Overlap area of rectangles
+1617	Два прямоугольника [x1; x2] × [y1; y2] и [x3; x4] × [y3; y4]. Найдите площадь их общей части (если её нет — 0).	Two rectangles [x1; x2] × [y1; y2] and [x3; x4] × [y3; y4]. Find the area of their common part (0 if there is none).
+1618	Одна строка: x1 x2 y1 y2 x3 x4 y3 y4 (0 ≤ x ≤ 10⁹).	One line: x1 x2 y1 y2 x3 x4 y3 y4 (0 ≤ x ≤ 10⁹).
+1619	Общая ширина × общая длина.	Common width × common length.
+1620	Скидка по купону	Coupon discount
+1621	Сумма t и купон c (1 — есть, 0 — нет). Если t ≥ 1000 и есть купон — скидка 20%, если t ≥ 1000 — 10%, если только купон — 5%, иначе 0%. Сумма к оплате: t − t·процент/100.	Amount t and coupon c (1 — has one, 0 — doesn’t). If t ≥ 1000 and there is a coupon — 20% off, if t ≥ 1000 — 10%, if only a coupon — 5%, otherwise 0%. Amount to pay: t − t·percent/100.
+1622	Одна строка: t, c (0 ≤ t ≤ 10⁹).	One line: t, c (0 ≤ t ≤ 10⁹).
+1623	Условия по порядку.	Conditions in order.
+1624	Ход ферзя	Queen’s move
+1625	Ферзь идёт с (x1, y1) на (x2, y2) (по строке, столбцу или диагонали; клетку нужно сменить). YES или NO.	A queen moves from (x1, y1) to (x2, y2) (along a row, column or diagonal; it must change square). YES or NO.
+1626	Три точки на одной прямой	Three points on a line
+1627	Три точки (x1, y1), (x2, y2), (x3, y3). Если они на одной прямой — YES, иначе NO. (Совет: (x2−x1)(y3−y1) = (y2−y1)(x3−x1).)	Three points (x1, y1), (x2, y2), (x3, y3). If they lie on one straight line print YES, otherwise NO. (Tip: (x2−x1)(y3−y1) = (y2−y1)(x3−x1).)
+1628	Одна строка: шесть чисел (|x| ≤ 10⁴).	One line: six numbers (|x| ≤ 10⁴).
+1629	Ближайший магазин	The nearest shop
+1630	Вы в точке x. Три магазина в точках a, b, c. Выведите номер ближайшего магазина (1, 2 или 3; если равно — меньший номер).	You are at point x. Three shops are at points a, b, c. Print the number of the nearest shop (1, 2 or 3; on a tie the smaller number).
+1631	Одна строка: x, a, b, c (|x| ≤ 10⁹).	One line: x, a, b, c (|x| ≤ 10⁹).
+1632	Сравните расстояния.	Compare the distances.
+1633	Место в соревновании	Place in a competition
+1634	Очки трёх спортсменов a, b, c. Какое место занял первый спортсмен? (Место = 1 + количество тех, у кого очков строго больше.)	The scores of three athletes are a, b, c. What place did the first athlete take? (Place = 1 + the number of those with strictly more points.)
+1635	Посчитайте количество бо́льших результатов.	Count the higher scores.
+1636	Наименьшая цифра	Smallest digit
+1637	Число n. Выведите его наименьшую цифру.	A number n. Print its smallest digit.
+1638	Наименьшая — 0.	The smallest is 0.
+1639	Сумма чётных цифр	Sum of even digits
+1640	Число n. Найдите сумму его чётных цифр.	A number n. Find the sum of its even digits.
+1641	Складывайте только чётные цифры.	Add only the even digits.
+1642	Сумма нечётных цифр	Sum of odd digits
+1643	Число n. Найдите сумму его нечётных цифр.	A number n. Find the sum of its odd digits.
+1644	Только нечётные цифры.	Only the odd digits.
+1645	Цифры больше 5	Digits greater than 5
+1646	Число n. Сколько его цифр больше 5?	A number n. How many of its digits are greater than 5?
+1647	Цифры 6, 7, 8, 9.	Digits 6, 7, 8, 9.
+1648	Разность наибольшей и наименьшей цифры	Difference of largest and smallest digit
+1649	Число n. Найдите разность его наибольшей и наименьшей цифр.	A number n. Find the difference between its largest and smallest digits.
+1650	Все цифры чётные?	All digits even?
+1651	Число n. Если все его цифры чётные — YES, иначе NO.	A number n. If all its digits are even print YES, otherwise NO.
+1652	Если хоть одна нечётная — NO.	If even one is odd — NO.
+1653	Есть цифра 7?	Is there a 7?
+1654	Число n. Если в нём есть цифра 7 — YES, иначе NO.	A number n. If it contains the digit 7 print YES, otherwise NO.
+1655	Сравнивайте каждую цифру с 7.	Compare each digit with 7.
+1656	Сумма цифр на 9	Digit sum by 9
+1657	Число n. Если сумма его цифр делится на 9 — YES, иначе NO.	A number n. If its digit sum is divisible by 9 print YES, otherwise NO.
+1658	Сумма = 18.	Sum = 18.
+1659	Сумма = 10.	Sum = 10.
+1660	Среднее цифр	Average of digits
+1661	Число n. Найдите целую часть среднего арифметического его цифр (сумма / количество).	A number n. Find the integer part of the arithmetic mean of its digits (sum / count).
+1662	Цифры как последняя	Digits like the last one
+1663	Число n. Сколько его цифр равны последней цифре (включая её саму)?	A number n. How many of its digits equal the last digit (including itself)?
+1664	Последняя цифра — 1.	The last digit is 1.
+1665	Последняя цифра — 7.	The last digit is 7.

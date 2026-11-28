@@ -1,0 +1,177 @@
+2019	Строка.	A string.
+2020	Остатки от деления на 16.	Remainders of division by 16.
+2021	Сумма нечётных до n	Sum of odds up to n
+2022	Число n. Найдите сумму нечётных чисел от 1 до n.	A number n. Find the sum of the odd numbers from 1 to n.
+2023	Произведение от a до b	Product from a to b
+2024	Числа a и b (1 ≤ a ≤ b). Найдите произведение всех чисел от a до b.	Numbers a and b (1 ≤ a ≤ b). Find the product of all numbers from a to b.
+2025	Одна строка: a, b (1 ≤ a ≤ b ≤ 20).	One line: a, b (1 ≤ a ≤ b ≤ 20).
+2026	Число n. Найдите 1³ + 2³ + … + n³ с помощью цикла.	A number n. Find 1³ + 2³ + … + n³ using a loop.
+2027	Чётные от a до b	Evens from a to b
+2028	Числа a и b (a ≤ b). Выведите через пробел все чётные числа от a до b. Если их нет — NONE.	Numbers a and b (a ≤ b). Print all even numbers from a to b separated by spaces. If there are none, print NONE.
+2029	Одна строка: a, b (|x| ≤ 10⁶, b − a ≤ 2000).	One line: a, b (|x| ≤ 10⁶, b − a ≤ 2000).
+2030	Числа или NONE.	Numbers or NONE.
+2031	От b до a с шагом 2	From b to a in steps of 2
+2032	Числа a и b (a ≤ b). Выведите через пробел числа b, b − 2, b − 4, …, не меньшие a.	Numbers a and b (a ≤ b). Print the numbers b, b − 2, b − 4, … that are not less than a, separated by spaces.
+2033	Число n. Найдите 1 − 2 + 3 − 4 + … ± n с помощью цикла.	A number n. Find 1 − 2 + 3 − 4 + … ± n using a loop.
+2034	Нечётное — прибавить, чётное — вычесть.	Odd — add, even — subtract.
+2035	Произведение чётных	Product of evens
+2036	Число n. Найдите произведение всех чётных чисел от 2 до n (если их нет — 1).	A number n. Find the product of all even numbers from 2 to n (1 if there are none).
+2037	Числа a и b (a ≤ b). Сколько нечётных чисел в [a; b]? Посчитайте циклом.	Numbers a and b (a ≤ b). How many odd numbers are in [a; b]? Count them with a loop.
+2038	Одна строка: a, b (|x| ≤ 10⁶).	One line: a, b (|x| ≤ 10⁶).
+2039	Степени n	Powers of n
+2040	Числа n и k. Выведите n¹, n², …, nᵏ через пробел.	Numbers n and k. Print n¹, n², …, nᵏ separated by spaces.
+2041	Одна строка: n, k (|n| ≤ 50, 1 ≤ k ≤ 10).	One line: n, k (|n| ≤ 50, 1 ≤ k ≤ 10).
+2042	k чисел.	k numbers.
+2043	Каждый раз умножайте на n.	Multiply by n each time.
+2044	Числа через запятую	Numbers with commas
+2045	Число n. Выведите числа 1, 2, …, n через ", ".	A number n. Print the numbers 1, 2, …, n separated by “, ”.
+2046	Например: 1, 2, 3	For example: 1, 2, 3
+2047	После последнего запятой нет.	No comma after the last one.
+2048	Сумма факториалов	Sum of factorials
+2049	Число n. Найдите 1! + 2! + … + n!.	A number n. Find 1! + 2! + … + n!.
+2050	Обновляйте факториал в цикле.	Update the factorial in the loop.
+2051	Число n. Выведите через пробел все полные квадраты (1, 4, 9, …), не превышающие n.	A number n. Print all perfect squares (1, 4, 9, …) not exceeding n, separated by spaces.
+2052	Условие цикла: i · i ≤ n.	Loop condition: i · i ≤ n.
+2053	Сумма i·(i+1)	Sum of i·(i+1)
+2054	Число n. Найдите 1·2 + 2·3 + … + n·(n+1).	A number n. Find 1·2 + 2·3 + … + n·(n+1).
+2055	Сумма неделящихся	Sum of non-multiples
+2056	Числа n и k. Найдите сумму чисел от 1 до n, которые не делятся на k.	Numbers n and k. Find the sum of the numbers from 1 to n not divisible by k.
+2057	Зёрна пшеницы	Grains of wheat
+2058	На 1-й клетке доски 1 зерно, на 2-й — 2, на 3-й — 4, и каждый раз вдвое больше. Сколько всего зёрен на первых n клетках?	The 1st square of a board has 1 grain, the 2nd — 2, the 3rd — 4, doubling each time. How many grains are on the first n squares in total?
+2059	Одно число n (1 ≤ n ≤ 62).	One number n (1 ≤ n ≤ 62).
+2060	Фибоначчи до n	Fibonacci up to n
+2061	Число n. Выведите через пробел все числа Фибоначчи (1, 1, 2, 3, 5, …), не превышающие n.	A number n. Print all Fibonacci numbers (1, 1, 2, 3, 5, …) not exceeding n, separated by spaces.
+2062	Число и квадрат	Number and square
+2063	Число n. Для i = 1…n выведите пары «i:i²» через пробел.	A number n. For i = 1…n print the pairs “i:i²” separated by spaces.
+2064	Например: 1:1 2:4 3:9	For example: 1:1 2:4 3:9
+2065	Между i и i² — знак «:».	A “:” between i and i².
+2066	Годовые проценты	Yearly interest
+2067	Вклад s сомони. Каждый год добавляется p процентов (от текущей суммы, целая часть). Сколько будет через n лет?	A deposit of s somoni. Each year p percent (of the current amount, integer part) is added. How much after n years?
+2068	Одна строка: s, p, n (0 ≤ s ≤ 10⁶, 0 ≤ p ≤ 20, 0 ≤ n ≤ 50).	One line: s, p, n (0 ≤ s ≤ 10⁶, 0 ≤ p ≤ 20, 0 ≤ n ≤ 50).
+2069	Каждый год: s = s + s·p/100.	Each year: s = s + s·p/100.
+2070	Сумма цифр в промежутке	Digit sum over a range
+2071	Числа a и b (1 ≤ a ≤ b). Найдите сумму цифр всех чисел от a до b.	Numbers a and b (1 ≤ a ≤ b). Find the sum of the digits of all numbers from a to b.
+2072	Одна строка: a, b (b ≤ 10⁹, b − a ≤ 10⁵).	One line: a, b (b ≤ 10⁹, b − a ≤ 10⁵).
+2073	Общие кратные	Common multiples
+2074	Числа n, a, b. Сколько чисел от 1 до n делятся и на a, и на b?	Numbers n, a, b. How many numbers from 1 to n are divisible by both a and b?
+2075	Одна строка: n, a, b (1 ≤ n ≤ 10⁶, 1 ≤ a, b ≤ 10³).	One line: n, a, b (1 ≤ n ≤ 10⁶, 1 ≤ a, b ≤ 10³).
+2076	Оба условия через &&.	Both conditions with &&.
+2077	Таблица сложения	Addition table
+2078	Число n. Для i = 1…10 выведите строки «n + i = s».	A number n. For i = 1…10 print the lines “n + i = s”.
+2079	Каждая строка — одно i.	Each line is one i.
+2080	Таблица кубов	Table of cubes
+2081	Число n. Для i = 1…n выведите строки «i*i*i = куб».	A number n. For i = 1…n print the lines “i*i*i = cube”.
+2082	Например: 2*2*2 = 8	For example: 2*2*2 = 8
+2083	Таблица степеней двойки	Powers of two table
+2084	Число n. Для i = 0…n выведите строки «2^i = значение».	A number n. For i = 0…n print the lines “2^i = value”.
+2085	n + 1 строк.	n + 1 lines.
+2086	Часы и секунды	Hours and seconds
+2087	Число n. Для h = 1…n выведите строки «h соат = x сония».	A number n. For h = 1…n print the lines “h соат = x сония”.
+2088	1 соат = 3600 сония	1 соат = 3600 сония
+2089	Таблица цен	Price table
+2090	Цена одного товара p и число n. Для i = 1…n выведите строки «i x p = итого».	The price of one item p and a number n. For i = 1…n print the lines “i x p = total”.
+2091	Одна строка: p, n (0 ≤ p ≤ 10⁶, 1 ≤ n ≤ 100).	One line: p, n (0 ≤ p ≤ 10⁶, 1 ≤ n ≤ 100).
+2092	Для каждого количества.	For each quantity.
+2093	Цельсий и Фаренгейт	Celsius and Fahrenheit
+2094	Числа a и b (кратны 10, a ≤ b). Для C = a, a + 10, …, b выведите строки «C F», где F = C · 9 / 5 + 32.	Numbers a and b (multiples of 10, a ≤ b). For C = a, a + 10, …, b print the lines “C F”, where F = C · 9 / 5 + 32.
+2095	Одна строка: a, b (−500 ≤ a ≤ b ≤ 500).	One line: a, b (−500 ≤ a ≤ b ≤ 500).
+2096	Шаг 10.	Step 10.
+2097	Звёздочка и тире	Star and dash
+2098	Число n. Выведите строку длиной n, где символы чередуются: *-*-*…	A number n. Print a line of length n where the characters alternate: *-*-*…
+2099	Нечётные места — *, чётные — -.	Odd positions — *, even — -.
+2100	Таблица умножения на k в промежутке	Times table of k in a range
+2101	Числа k, a, b (a ≤ b). Для i = a…b выведите строки «k x i = произведение».	Numbers k, a, b (a ≤ b). For i = a…b print the lines “k x i = product”.
+2102	Одна строка: k, a, b (|k| ≤ 10⁶, 1 ≤ a ≤ b ≤ 1000).	One line: k, a, b (|k| ≤ 10⁶, 1 ≤ a ≤ b ≤ 1000).
+2103	От a до b.	From a to b.
+2104	Таблица процентов	Percentage table
+2105	Число s. Для i = 10, 20, …, 100 выведите строки «i% = s·i/100» (целая часть).	A number s. For i = 10, 20, …, 100 print the lines “i% = s·i/100” (integer part).
+2106	Чётные и нечётные	Even and odd
+2107	Число n. Для i = 1…n выведите строки «i ҷуфт» или «i тоқ».	A number n. For i = 1…n print the lines “i ҷуфт” or “i тоқ”.
+2108	if внутри цикла.	An if inside the loop.
+2109	Текущие суммы	Running sums
+2110	Число n. Для i = 1…n выведите строки «i сумма», где сумма = 1 + 2 + … + i.	A number n. For i = 1…n print the lines “i sum”, where sum = 1 + 2 + … + i.
+2111	Обновляйте сумму в цикле.	Update the sum in the loop.
+2112	Таблица факториалов	Factorial table
+2113	Число n. Для i = 0…n выведите строки «i! = значение».	A number n. For i = 0…n print the lines “i! = value”.
+2114	Таблица Фибоначчи	Fibonacci table
+2115	Число n. Для i = 1…n выведите строки «F(i) = значение» (F(1) = F(2) = 1).	A number n. For i = 1…n print the lines “F(i) = value” (F(1) = F(2) = 1).
+2116	Таблица делимости	Divisibility table
+2117	Числа n и k. Для i = 1…n выведите строки «i YES» (если i делится на k) или «i NO».	Numbers n and k. For i = 1…n print the lines “i YES” (if i is divisible by k) or “i NO”.
+2118	Одна строка: n, k (1 ≤ n ≤ 1000, 1 ≤ k ≤ 1000).	One line: n, k (1 ≤ n ≤ 1000, 1 ≤ k ≤ 1000).
+2119	Две таблицы умножения	Two times tables
+2120	Числа a и b. Для i = 1…10 выведите строки «a x i = x | b x i = y».	Numbers a and b. For i = 1…10 print the lines “a x i = x | b x i = y”.
+2121	Две таблицы рядом.	Two tables side by side.
+2122	Число, квадрат, куб	Number, square, cube
+2123	Число n. Для i = 1…n выведите строки «i i² i³» через пробел.	A number n. For i = 1…n print the lines “i i² i³” separated by spaces.
+2124	Три столбца.	Three columns.
+2125	Таблица остатков	Remainder table
+2126	Числа n и k. Для i = 1…k выведите строки «n % i = остаток».	Numbers n and k. For i = 1…k print the lines “n % i = remainder”.
+2127	Одна строка: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 100).	One line: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 100).
+2128	k строк.	k lines.
+2129	Остаток для каждого i.	The remainder for each i.
+2130	Расписание времени	Timetable
+2131	Время начала h:m, шаг d минут и k строк. Выведите времена в виде HH:MM (с ведущим 0); после 23:59 — 00:00.	A start time h:m, a step of d minutes and k lines. Print the times as HH:MM (with a leading 0); after 23:59 comes 00:00.
+2132	Одна строка: h, m, d, k (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 1 ≤ d ≤ 1000, 1 ≤ k ≤ 100).	One line: h, m, d, k (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 1 ≤ d ≤ 1000, 1 ≤ k ≤ 100).
+2133	Например: 08:00, 08:45, …	For example: 08:00, 08:45, …
+2134	Високосные годы	Leap years
+2135	Числа a и b (a ≤ b). Выведите все високосные годы от a до b, каждый на отдельной строке. Если таких нет — NONE.	Numbers a and b (a ≤ b). Print all leap years from a to b, each on its own line. If there are none, print NONE.
+2136	Одна строка: a, b (1 ≤ a ≤ b ≤ 10⁵).	One line: a, b (1 ≤ a ≤ b ≤ 10⁵).
+2137	Годы или NONE.	Years or NONE.
+2138	Таблица скидок	Discount table
+2139	Цена товара p. Для скидок 5%, 10%, …, 50% выведите строки «d% p − p·d/100» (целая часть скидки).	An item costs p. For discounts of 5%, 10%, …, 50% print the lines “d% p − p·d/100” (integer part of the discount).
+2140	Новая цена для каждой скидки.	The new price for each discount.
+2141	Сумма квадратов нечётных	Sum of squares of odds
+2142	Число n. Найдите сумму квадратов нечётных чисел от 1 до n (1² + 3² + …).	A number n. Find the sum of the squares of the odd numbers from 1 to n (1² + 3² + …).
+2143	Сумма от 2⁰ до 2ⁿ	Sum of 2⁰ to 2ⁿ
+2144	Число n. Найдите 2⁰ + 2¹ + … + 2ⁿ с помощью цикла.	A number n. Find 2⁰ + 2¹ + … + 2ⁿ using a loop.
+2145	Одно число n (0 ≤ n ≤ 61).	One number n (0 ≤ n ≤ 61).
+2146	Пятиугольные числа	Pentagonal numbers
+2147	Пятиугольные числа: k·(3k − 1)/2 (1, 5, 12, 22, …). Выведите через пробел все, не превышающие n.	Pentagonal numbers: k·(3k − 1)/2 (1, 5, 12, 22, …). Print all those not exceeding n, separated by spaces.
+2148	Геометрическая прогрессия	Geometric progression
+2149	Числа a, q и n. Найдите a + a·q + a·q² + … (n слагаемых).	Numbers a, q and n. Find a + a·q + a·q² + … (n terms).
+2150	Одна строка: a, q, n (|a| ≤ 100, |q| ≤ 10, 1 ≤ n ≤ 15).	One line: a, q, n (|a| ≤ 100, |q| ≤ 10, 1 ≤ n ≤ 15).
+2151	Каждый член = предыдущий · q.	Each term = previous · q.
+2152	Знакочередующиеся квадраты	Alternating squares
+2153	Число n. Найдите 1² − 2² + 3² − … ± n².	A number n. Find 1² − 2² + 3² − … ± n².
+2154	Сумма цифр n!	Digit sum of n!
+2155	Число n. Найдите сумму цифр n!.	A number n. Find the digit sum of n!.
+2156	Числа с суммой цифр k	Numbers with digit sum k
+2157	Числа n и k. Сколько чисел от 1 до n имеют сумму цифр, равную k?	Numbers n and k. How many numbers from 1 to n have a digit sum equal to k?
+2158	Одна строка: n, k (1 ≤ n ≤ 10⁵, 1 ≤ k ≤ 50).	One line: n, k (1 ≤ n ≤ 10⁵, 1 ≤ k ≤ 50).
+2159	Сумма 1 + 11 + 111	Sum 1 + 11 + 111
+2160	Число n. Найдите сумму 1 + 11 + 111 + … (n слагаемых).	A number n. Find the sum 1 + 11 + 111 + … (n terms).
+2161	Одно число n (1 ≤ n ≤ 17).	One number n (1 ≤ n ≤ 17).
+2162	Сумма кратных 3 или 5	Sum of multiples of 3 or 5
+2163	Число n. Найдите сумму всех чисел меньше n, которые делятся на 3 или на 5.	A number n. Find the sum of all numbers below n divisible by 3 or 5.
+2164	Для 10: 3 + 5 + 6 + 9 = 23.	For 10: 3 + 5 + 6 + 9 = 23.
+2165	Сумма треугольных чисел	Sum of triangular numbers
+2166	Треугольное число i: T(i) = 1 + 2 + … + i. Найдите T(1) + T(2) + … + T(n).	The triangular number i: T(i) = 1 + 2 + … + i. Find T(1) + T(2) + … + T(n).
+2167	Взаимно простые пары	Coprime pairs
+2168	Число n. Сколько пар (i, j), где 1 ≤ i < j ≤ n и НОД(i, j) = 1?	A number n. How many pairs (i, j) with 1 ≤ i < j ≤ n have GCD(i, j) = 1?
+2169	Одно число n (1 ≤ n ≤ 500).	One number n (1 ≤ n ≤ 500).
+2170	Проверьте все пары.	Check all pairs.
+2171	Фибоначчи по модулю	Fibonacci modulo
+2172	Числа n и m. Найдите F(n) mod m (F(0) = 0, F(1) = 1).	Numbers n and m. Find F(n) mod m (F(0) = 0, F(1) = 1).
+2173	Одна строка: n, m (0 ≤ n ≤ 10⁶, 1 ≤ m ≤ 10⁹).	One line: n, m (0 ≤ n ≤ 10⁶, 1 ≤ m ≤ 10⁹).
+2174	Берите остаток на каждом шаге.	Take the remainder at every step.
+2175	Сумма всех делителей	Sum of all divisors
+2176	Число n. Найдите сумму делителей всех чисел от 1 до n. (Совет: d является делителем n/d чисел.)	A number n. Find the sum of the divisors of all numbers from 1 to n. (Tip: d divides n/d of the numbers.)
+2177	Для 4: 1 + 3 + 4 + 7 = 15.	For 4: 1 + 3 + 4 + 7 = 15.
+2178	Числа Каталана	Catalan numbers
+2179	Число n. Найдите число Каталана C(n): C(0) = 1, C(k+1) = C(k) · 2(2k + 1) / (k + 2).	A number n. Find the Catalan number C(n): C(0) = 1, C(k+1) = C(k) · 2(2k + 1) / (k + 2).
+2180	Одно число n (0 ≤ n ≤ 30).	One number n (0 ≤ n ≤ 30).
+2181	Сочетания	Combinations
+2182	Числа n и k. Найдите число способов выбрать k предметов из n, C(n, k). (res = res · (n − i) / (i + 1).)	Numbers n and k. Find the number of ways to choose k items out of n, C(n, k). (res = res · (n − i) / (i + 1).)
+2183	Одна строка: n, k (0 ≤ k ≤ n ≤ 50).	One line: n, k (0 ≤ k ≤ n ≤ 50).
+2184	После каждого шага делится без остатка.	After each step it divides evenly.
+2185	Простые-близнецы до n	Twin primes up to n
+2186	Число n. Сколько пар (p, p + 2), где оба простые и p + 2 ≤ n?	A number n. How many pairs (p, p + 2) are there where both are prime and p + 2 ≤ n?
+2187	Степень p в n!	The power of p in n!
+2188	Числа n и p (p — простое). Сколько раз p входит множителем в n!? (n/p + n/p² + …)	Numbers n and p (p is prime). How many times does p appear as a factor in n!? (n/p + n/p² + …)
+2189	Одна строка: n, p (0 ≤ n ≤ 10¹⁸, p — простое, 2 ≤ p ≤ 10⁶).	One line: n, p (0 ≤ n ≤ 10¹⁸, p is prime, 2 ≤ p ≤ 10⁶).
+2190	Лестница	Staircase
+2191	По лестнице из n ступенек можно подниматься шагами по 1 или 2 ступеньки. Сколько существует разных способов?	A staircase has n steps and you may climb 1 or 2 steps at a time. How many different ways are there?
+2192	Одно число n (1 ≤ n ≤ 80).	One number n (1 ≤ n ≤ 80).
+2193	Способы(n) = Способы(n−1) + Способы(n−2).	Ways(n) = Ways(n−1) + Ways(n−2).
+2194	Чётные числа Фибоначчи	Even Fibonacci numbers
+2195	Число n. Найдите сумму чётных чисел Фибоначчи, не превышающих n.	A number n. Find the sum of the even Fibonacci numbers not exceeding n.

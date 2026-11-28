@@ -1,6 +1,7 @@
 // ILMSPACE CodeLab — сервер (node:http, бе фреймворк)
 import http from 'node:http';
 import crypto from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { openDb, q } from './db.js';
@@ -10,6 +11,14 @@ import { explainCompile, explainRuntime } from './explain.js';
 import { seedDemo, createGroup, applyTemplate, problemData, ensureTeacher, migrateCourse, coursePlan, fillLesson, COURSE } from './seed.js';
 import { TOPICS, DEFAULT_STARTER } from './seed/problems.js';
 import { HttpError, bad, forbidden, notFound, J, token, hashPassword, checkPassword, inviteCode, dushanbeDate, localToUtcIso } from './util.js';
+
+// Тарҷумаи масъалаҳои курс (русӣ, англисӣ). Забонро браузер дар сарлавҳаи X-Lang мефиристад.
+// Калид — матни тоҷикии аслӣ; агар устод масъаларо таҳрир кунад, матни нав тоҷикӣ мемонад.
+const I18N = (() => { try { return JSON.parse(fs.readFileSync(new URL('./seed/i18n.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+const langStore = new AsyncLocalStorage();
+const tx = s => { const l = langStore.getStore(); if (!s || !l || l === 'tg') return s; const v = I18N[s]; return v ? v[l === 'ru' ? 0 : 1] || s : s; };
+const txProblem = d => d && { ...d, title: tx(d.title), statement: tx(d.statement), input: tx(d.input), output: tx(d.output), constraints: tx(d.constraints),
+  examples: (d.examples || []).map(e => e.explain ? { ...e, explain: tx(e.explain) } : e) };
 
 const STARTED_AT = new Date().toISOString();
 // Пароли намоишӣ дар README-и оммавӣ навишта шудааст — дар сайти воқеӣ бояд иваз шавад
@@ -121,7 +130,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const { p, row, data } = versionData(pid, v);
     if (!row) throw notFound('Масъала ҳанӯз нашр нашудааст.');
     const { solution, tests, ...rest } = data;
-    return { id: p.id, slug: p.slug, topic: p.topic, version: row.version, currentVersion: p.current_version, published_at: row.published_at, ...rest,
+    return { id: p.id, slug: p.slug, topic: p.topic, version: row.version, currentVersion: p.current_version, published_at: row.published_at, ...txProblem(rest),
       testCount: tests.length, hiddenCount: tests.filter(t => t.hidden).length };
   }
   const solvedSet = uid => new Set(Q.all("SELECT DISTINCT s.problem_id pid FROM submissions s JOIN gradings g ON g.submission_id=s.id WHERE s.user_id=? AND g.verdict='AC'", uid).map(r => r.pid));
@@ -144,7 +153,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const cur = Q.get('SELECT current_version FROM problems WHERE id=?', s.problem_id);
     const comments = Q.all('SELECT c.id, c.line, c.text, c.created_at, u.name author FROM comments c JOIN users u ON u.id=c.author_id WHERE submission_id=? ORDER BY c.id', s.id);
     const user = Q.get('SELECT id, name, login FROM users WHERE id=?', s.user_id);
-    return { id: s.id, number: s.number, problem_id: s.problem_id, problem_title: pd.title, problem_version: s.problem_version,
+    return { id: s.id, number: s.number, problem_id: s.problem_id, problem_title: tx(pd.title), problem_version: s.problem_version,
       version_is_old: cur && cur.current_version !== s.problem_version, lesson_id: s.lesson_id, assignment_id: s.assignment_id,
       code: s.code, status: s.status, created_at: s.created_at, grading: gradingView(g, forTeacher, pd), comments, user: forTeacher || viewer.id === s.user_id ? user : undefined };
   }
@@ -213,7 +222,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return Q.all('SELECT * FROM lesson_steps WHERE lesson_id=? ORDER BY position', lid).map(s => {
       const payload = J(s.payload) || {};
       let problem = null;
-      if (s.problem_id) { const pr = Q.get('SELECT current_version v FROM problems WHERE id=? AND current_version>0', s.problem_id); const d = pr && pvData(s.problem_id, pr.v); if (d) problem = { id: s.problem_id, title: d.title, version: pr.v }; }
+      if (s.problem_id) { const pr = Q.get('SELECT current_version v FROM problems WHERE id=? AND current_version>0', s.problem_id); const d = pr && pvData(s.problem_id, pr.v); if (d) problem = { id: s.problem_id, title: tx(d.title), version: pr.v }; }
       return { id: s.id, position: s.position, kind: s.kind, title: s.title, payload, problem, skipped: !!s.skipped };
     });
   }
@@ -277,7 +286,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     let repeat = null;
     if (topTag) {
       const practice = Q.all('SELECT id, practice_tags, current_version FROM problems WHERE current_version>0').filter(p => (J(p.practice_tags) || []).includes(topTag.tag))
-        .map(p => ({ id: p.id, title: pvData(p.id, p.current_version).title }));
+        .map(p => ({ id: p.id, title: tx(pvData(p.id, p.current_version).title) }));
       const topic = TOPICS.find(t => t.key === l.topic)?.title || l.topic;
       repeat = { topic, tag: topTag.tag, count: topTag.count, subIds: topTag.subIds, practice };
     } else if (hardest && hardest.stuck > 0) {
@@ -1108,7 +1117,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       if (acc && (!acc.open.has(p.id) || acc.exam.has(p.id))) return null;
       const v = p.current_version ? pvData(p.id, p.current_version) : (J(p.draft) || {});
       if (user.role === 'student' && !p.current_version) return null;
-      return { id: p.id, slug: p.slug, topic: p.topic, title: v.title || 'Масъалаи нав', level: v.level, version: p.current_version, hasDraft: !!p.draft, lessonOnly: !!v.lessonOnly, solved: solved.has(p.id), practice_tags: J(p.practice_tags) };
+      return { id: p.id, slug: p.slug, topic: p.topic, title: tx(v.title) || 'Масъалаи нав', level: v.level, version: p.current_version, hasDraft: !!p.draft, lessonOnly: !!v.lessonOnly, solved: solved.has(p.id), practice_tags: J(p.practice_tags) };
     }).filter(Boolean);
   });
   R('GET', '/api/problems/:id', ({ user, params, query }) => {
@@ -1352,7 +1361,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       const user = userBy(sid);
       const m = url.pathname.match(route.rx);
       const params = Object.fromEntries(route.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
-      const out = await route.handler({ req, res, body, user, sid, params, query: Object.fromEntries(url.searchParams) });
+      const lang = ['ru', 'en'].includes(req.headers['x-lang']) ? req.headers['x-lang'] : 'tg';
+      const out = await langStore.run(lang, () => route.handler({ req, res, body, user, sid, params, query: Object.fromEntries(url.searchParams) }));
       if (route.raw) return;
       if (out && 'cookie' in out) {
         const { cookie, ...rest } = out;

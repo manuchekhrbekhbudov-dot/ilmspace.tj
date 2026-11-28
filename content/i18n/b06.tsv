@@ -1,0 +1,174 @@
+1144	Часы и минуты: 0 0	Hours and minutes: 0 0
+1145	Цифры трёхзначного числа	Digits of a three-digit number
+1146	Трёхзначное число n. Выведите его цифры через пробел.	A three-digit number n. Print its digits separated by spaces.
+1147	Три цифры.	Three digits.
+1148	Секунды в часы и минуты	Seconds to hours and minutes
+1149	Дано s секунд. Сколько это полных часов и затем полных минут? (Оставшиеся секунды не выводятся.)	s seconds are given. How many full hours and then full minutes is that? (The remaining seconds are not printed.)
+1150	3725 секунд: 1 2	3725 seconds: 1 2
+1151	59 секунд: 0 0	59 seconds: 0 0
+1152	Квадрат и треугольник	Square and triangle
+1153	Участок состоит из квадрата со стороной a и треугольника с основанием b и высотой h. Найдите целую часть общей площади: a² + b·h/2.	A plot consists of a square with side a and a triangle with base b and height h. Find the integer part of the total area: a² + b·h/2.
+1154	Хлеб для семьи	Bread for the family
+1155	В семье n человек. Каждый съедает k лепёшек в день. Лепёшка стоит p сомони. Сколько сомони нужно на d дней?	A family has n people. Each eats k loaves a day. A loaf costs p somoni. How many somoni are needed for d days?
+1156	Одна строка: n, k, p, d (0 ≤ x ≤ 1000).	One line: n, k, p, d (0 ≤ x ≤ 1000).
+1157	Остаток суммы	Remainder of a sum
+1158	Три числа a, b, k. Найдите остаток от деления (a + b) на k.	Three numbers a, b, k. Find the remainder of (a + b) divided by k.
+1159	Месяц через k месяцев	Month after k months
+1160	Сейчас месяц m (1 — январь, …, 12 — декабрь). Какой месяц будет через k месяцев?	It is month m now (1 — January, …, 12 — December). Which month will it be after k months?
+1161	Одна строка: m, k (1 ≤ m ≤ 12, 0 ≤ k ≤ 10⁹).	One line: m, k (1 ≤ m ≤ 12, 0 ≤ k ≤ 10⁹).
+1162	Страницы тетради	Notebook pages
+1163	На страницу помещается l строк. Текст — n строк (n ≥ 1). Сколько страниц нужно и сколько строк будет на последней странице?	A page holds l lines. A text has n lines (n ≥ 1). How many pages are needed and how many lines are on the last page?
+1164	Одна строка: n, l (1 ≤ n ≤ 10⁹, 1 ≤ l ≤ 1000).	One line: n, l (1 ≤ n ≤ 10⁹, 1 ≤ l ≤ 1000).
+1165	Страницы и строки: 3 5	Pages and lines: 3 5
+1166	Страницы и строки: 3 10	Pages and lines: 3 10
+1167	Выражение (a + b)·(a − b)	The expression (a + b)·(a − b)
+1168	Два числа a и b. Найдите значение (a + b)·(a − b).	Two numbers a and b. Find the value of (a + b)·(a − b).
+1169	Переворот четырёхзначного числа	Reversing a four-digit number
+1170	Четырёхзначное число n. Запишите цифры в обратном порядке и выведите как число (2025 → 5202, 1200 → 21).	A four-digit number n. Reverse its digits and print the result as a number (2025 → 5202, 1200 → 21).
+1171	Разница во времени	Time difference
+1172	Два момента одного дня: h1:m1:s1 и h2:m2:s2 (второй позже или равен). Выведите разницу в часах, минутах и секундах.	Two times on one day: h1:m1:s1 and h2:m2:s2 (the second is later or equal). Print the difference in hours, minutes and seconds.
+1173	Одна строка: h1 m1 s1 h2 m2 s2.	One line: h1 m1 s1 h2 m2 s2.
+1174	Разница: 1 30 15	Difference: 1 30 15
+1175	Разница: 0 0 0	Difference: 0 0 0
+1176	Очередь в кассу	Queue at the checkout
+1177	Перед вами n человек. Работает k касс, каждая касса тратит на одного человека t минут. Через сколько минут вы дойдёте до кассы? Формула: n / k · t.	There are n people ahead of you. k checkouts are open and each spends t minutes per person. After how many minutes do you reach a checkout? Formula: n / k · t.
+1178	Площадь кольца	Area of a ring
+1179	Кольцо между двумя кругами с радиусами R и r (r ≤ R). Возьмите π ≈ 3. Площадь: 3·(R² − r²).	A ring lies between two circles with radii R and r (r ≤ R). Take π ≈ 3. Area: 3·(R² − r²).
+1180	Одна строка: R, r (0 ≤ r ≤ R ≤ 10⁹).	One line: R, r (0 ≤ r ≤ R ≤ 10⁹).
+1181	Такси берёт b сомони за посадку и p сомони за каждый км. Расстояние d км. Цена округляется вверх до полных 10 сомони. Сколько сомони?	A taxi charges b somoni to get in and p somoni per km. The distance is d km. The price is rounded up to a whole 10 somoni. How many somoni?
+1182	Одна строка: b, p, d (0 ≤ x ≤ 10⁶).	One line: b, p, d (0 ≤ x ≤ 10⁶).
+1183	Цена: 20	Price: 20
+1184	Возраст в днях	Age in days
+1185	Возраст человека — y лет, m месяцев и d дней. Если в году 365 дней, а в месяце 30, сколько дней он прожил?	A person is y years, m months and d days old. If a year has 365 days and a month 30, how many days has he lived?
+1186	Одна строка: y, m, d (0 ≤ y ≤ 150, 0 ≤ m ≤ 11, 0 ≤ d ≤ 29).	One line: y, m, d (0 ≤ y ≤ 150, 0 ≤ m ≤ 11, 0 ≤ d ≤ 29).
+1187	Три выражения	Three expressions
+1188	Три числа a, b, c. Выведите значения (a + b)·c, a + b·c и a·b + c через пробел.	Three numbers a, b, c. Print the values of (a + b)·c, a + b·c and a·b + c separated by spaces.
+1189	Выражения: 9 7 5	Expressions: 9 7 5
+1190	Выражения: -5 -5 -1	Expressions: -5 -5 -1
+1191	Дата в число	Date to a number
+1192	Даны день d, месяц m и год y. Запишите дату одним числом в виде YYYYMMDD (например, 28 11 2026 → 20261128).	Day d, month m and year y are given. Write the date as one number in the form YYYYMMDD (e.g. 28 11 2026 → 20261128).
+1193	Одна строка: d, m, y (1 ≤ d ≤ 31, 1 ≤ m ≤ 12, 1000 ≤ y ≤ 9999).	One line: d, m, y (1 ≤ d ≤ 31, 1 ≤ m ≤ 12, 1000 ≤ y ≤ 9999).
+1194	Время бега	Running time
+1195	Спортсмен пробегает n кругов по L метров и ещё e метров. Его скорость — v метров в минуту. За сколько минут он закончит? (Неполная минута тоже считается.)	An athlete runs n laps of L metres plus e metres more. His speed is v metres per minute. In how many minutes does he finish? (A partial minute counts too.)
+1196	Одна строка: n, L, e, v (0 ≤ n, L, e ≤ 10⁶, 1 ≤ v ≤ 10⁶).	One line: n, L, e, v (0 ≤ n, L, e ≤ 10⁶, 1 ≤ v ≤ 10⁶).
+1197	Минут: 9	Minutes: 9
+1198	Минут: 1	Minutes: 1
+1199	Равны?	Equal?
+1200	Два числа a и b. Если они равны — выведите YES, иначе NO.	Two numbers a and b. If they are equal print YES, otherwise NO.
+1201	Сумма больше 100	Sum over 100
+1202	Два числа a и b. Если a + b больше 100 — YES, иначе NO.	Two numbers a and b. If a + b is greater than 100 print YES, otherwise NO.
+1203	Положительная разность	Positive difference
+1204	Два числа a и b. С помощью if найдите разность большего и меньшего (всегда положительная или 0).	Two numbers a and b. Using if, find the difference of the larger and the smaller (always positive or 0).
+1205	Большее − меньшее = 7	Larger − smaller = 7
+1206	Есть температура?	Has a fever?
+1207	Температура тела t (в десятых долях, например 372 = 37,2°). Если t больше 370 — FEVER, иначе NORMAL.	Body temperature t (in tenths, e.g. 372 = 37.2°). If t is greater than 370 print FEVER, otherwise NORMAL.
+1208	Одно число t (340 ≤ t ≤ 420).	One number t (340 ≤ t ≤ 420).
+1209	FEVER или NORMAL.	FEVER or NORMAL.
+1210	Условие истинно, поэтому FEVER.	The condition is true, so FEVER.
+1211	Условие ложно, поэтому NORMAL.	The condition is false, so NORMAL.
+1212	Больше удвоенного	Greater than double
+1213	Два числа a и b. Если a больше 2·b — YES, иначе NO.	Two numbers a and b. If a is greater than 2·b print YES, otherwise NO.
+1214	Два числа по порядку	Two numbers in order
+1215	Два числа a и b. Выведите их по возрастанию (сначала меньшее).	Two numbers a and b. Print them in increasing order (smaller first).
+1216	Сначала меньшее, потом большее.	Smaller first, then larger.
+1217	Детский билет	Child ticket
+1218	Дети до 7 лет (a < 7) едут бесплатно, остальные платят p сомони. Выведите цену.	Children under 7 (a < 7) ride free, others pay p somoni. Print the price.
+1219	Одна строка: a, p (0 ≤ a ≤ 150, 0 ≤ p ≤ 1000).	One line: a, p (0 ≤ a ≤ 150, 0 ≤ p ≤ 1000).
+1220	До 7 лет бесплатно.	Free under 7.
+1221	С 7 лет платит полную цену.	From 7 years pays the full price.
+1222	Места в автобусе	Seats on a bus
+1223	В автобусе s мест, пришло p пассажиров. Если всем хватает мест — OK, иначе выведите число пассажиров без места.	A bus has s seats and p passengers came. If everyone gets a seat print OK, otherwise print the number of passengers without a seat.
+1224	Одна строка: s, p (0 ≤ x ≤ 10⁹).	One line: s, p (0 ≤ x ≤ 10⁹).
+1225	OK или число.	OK or a number.
+1226	Мест хватает.	There are enough seats.
+1227	До полудня	Before noon
+1228	Час h (0 ≤ h ≤ 23). Если h < 12 — выведите AM, иначе PM.	Hour h (0 ≤ h ≤ 23). If h < 12 print AM, otherwise PM.
+1229	AM или PM.	AM or PM.
+1230	Условие истинно, поэтому AM.	The condition is true, so AM.
+1231	Условие ложно, поэтому PM.	The condition is false, so PM.
+1232	Штраф за скорость	Speeding fine
+1233	Разрешённая скорость l км/ч. Машина ехала со скоростью v. Если v > l, штраф (v − l)·k сомони, иначе 0. Выведите штраф.	The speed limit is l km/h. A car drove at v. If v > l the fine is (v − l)·k somoni, otherwise 0. Print the fine.
+1234	Одна строка: v, l, k (0 ≤ x ≤ 10⁶).	One line: v, l, k (0 ≤ x ≤ 10⁶).
+1235	Скорость не превышена.	The speed is within the limit.
+1236	Большее или равны	Larger or equal
+1237	Два числа a и b. Если они равны — EQUAL, иначе выведите большее.	Two numbers a and b. If they are equal print EQUAL, otherwise print the larger.
+1238	EQUAL или число.	EQUAL or a number.
+1239	Сначала проверьте равенство.	Check equality first.
+1240	Ближе к нулю	Closer to zero
+1241	Два числа a и b. Выведите то, которое ближе к 0 (модуль меньше). Если модули равны, выведите большее.	Two numbers a and b. Print the one closer to 0 (smaller absolute value). If the absolute values are equal, print the larger.
+1242	Сравните модули.	Compare the absolute values.
+1243	Большая скидка	Big discount
+1244	Сумма покупки p сомони. Если p ≥ 1000, делается скидка 10% (p − p/10), иначе цена та же. Выведите сумму к оплате.	A purchase costs p somoni. If p ≥ 1000 there is a 10% discount (p − p/10), otherwise the price stays. Print the amount to pay.
+1245	Одно число p (0 ≤ p ≤ 10⁹).	One number p (0 ≤ p ≤ 10⁹).
+1246	Скидка 10%.	10% discount.
+1247	Скидки нет.	No discount.
+1248	Сдача или нехватка	Change or shortfall
+1249	В кармане m сомони, товар стоит p. Если m ≥ p — выведите «CHANGE сдача», иначе «NEED нехватка».	There are m somoni in the pocket and the item costs p. If m ≥ p print “CHANGE change”, otherwise “NEED shortfall”.
+1250	Одна строка: m, p (0 ≤ x ≤ 10⁹).	One line: m, p (0 ≤ x ≤ 10⁹).
+1251	CHANGE x или NEED x.	CHANGE x or NEED x.
+1252	Денег хватает.	There is enough money.
+1253	Денег не хватает.	There is not enough money.
+1254	Квадрат или прямоугольник	Square or rectangle
+1255	Стороны прямоугольника a и b. Если они равны — SQUARE, иначе RECTANGLE.	The sides of a rectangle are a and b. If they are equal print SQUARE, otherwise RECTANGLE.
+1256	Одна строка: a, b (1 ≤ x ≤ 10⁹).	One line: a, b (1 ≤ x ≤ 10⁹).
+1257	SQUARE или RECTANGLE.	SQUARE or RECTANGLE.
+1258	Условие истинно, поэтому SQUARE.	The condition is true, so SQUARE.
+1259	Условие ложно, поэтому RECTANGLE.	The condition is false, so RECTANGLE.
+1260	Больше среднего	Above the average
+1261	Три числа a, b, c. Если c больше среднего арифметического a и b — YES, иначе NO. (Совет: 2·c > a + b.)	Three numbers a, b, c. If c is greater than the arithmetic mean of a and b print YES, otherwise NO. (Tip: 2·c > a + b.)
+1262	Такси берёт 10 сомони за первые 3 км. Если путь больше 3 км, за каждый дополнительный км — 2 сомони. Сколько сомони за d км?	A taxi charges 10 somoni for the first 3 km. If the trip is longer than 3 km, each extra km costs 2 somoni. How many somoni for d km?
+1263	До 3 км — 10 сомони.	Up to 3 km — 10 somoni.
+1264	Победитель забега	Race winner
+1265	Два спортсмена пробежали дистанцию за t1 и t2 секунд. Если быстрее первый — выведите 1, если второй — 2, если поровну — DRAW.	Two athletes ran the distance in t1 and t2 seconds. Print 1 if the first was faster, 2 if the second was faster, DRAW if they were equal.
+1266	Одна строка: t1, t2 (1 ≤ x ≤ 10⁹).	One line: t1, t2 (1 ≤ x ≤ 10⁹).
+1267	1, 2 или DRAW.	1, 2 or DRAW.
+1268	Меньше время — быстрее.	Less time means faster.
+1269	Проверка ответа	Checking an answer
+1270	Правильный ответ x, ответ ученика y. Если они равны — CORRECT, иначе выведите «WRONG d», где d — их разность (положительная).	The correct answer is x and the student’s answer is y. If they are equal print CORRECT, otherwise “WRONG d”, where d is their (positive) difference.
+1271	Одна строка: x, y (|x| ≤ 10⁹).	One line: x, y (|x| ≤ 10⁹).
+1272	CORRECT или WRONG d.	CORRECT or WRONG d.
+1273	Разность всегда положительная.	The difference is always positive.
+1274	a² или b³	a² or b³
+1275	Два числа a и b. Если a² > b³ — A, если a² < b³ — B, иначе EQUAL.	Two numbers a and b. If a² > b³ print A, if a² < b³ print B, otherwise EQUAL.
+1276	Одна строка: a, b (|a| ≤ 10⁹, |b| ≤ 10⁶).	One line: a, b (|a| ≤ 10⁹, |b| ≤ 10⁶).
+1277	Делится на 5?	Divisible by 5?
+1278	Число n. Если делится на 5 без остатка — YES, иначе NO.	A number n. If it divides by 5 without remainder print YES, otherwise NO.
+1279	Половина или удвоение	Half or double
+1280	Число n. Если оно чётное, выведите его половину, если нечётное — удвоенное.	A number n. If it is even print half of it, if odd print double it.
+1281	Чётное → половина.	Even → half.
+1282	Нечётное → удвоение.	Odd → double.
+1283	Сумма чётная?	Is the sum even?
+1284	Два числа a и b. Если a + b чётное — EVEN, иначе ODD.	Two numbers a and b. If a + b is even print EVEN, otherwise ODD.
+1285	Произведение положительное?	Is the product positive?
+1286	Два числа a и b. Если a·b больше 0 — YES, иначе NO.	Two numbers a and b. If a·b is greater than 0 print YES, otherwise NO.
+1287	Ближайшее нечётное	Nearest odd
+1288	Число n. Если оно нечётное — выведите его, если чётное — n + 1.	A number n. If it is odd print it, if even print n + 1.
+1289	Одно нечётное число.	One odd number.
+1290	Нечётное.	It is odd.
+1291	Чётное, прибавляем 1.	It is even, add 1.
+1292	Наименьшее чётное	Smallest even
+1293	Число n. Выведите наименьшее чётное число, не меньшее n.	A number n. Print the smallest even number not less than n.
+1294	Одно чётное число.	One even number.
+1295	Нечётное, прибавляем 1.	It is odd, add 1.
+1296	Чётное.	It is even.
+1297	Кратное 7	Multiple of 7
+1298	Число n. Если делится на 7 — YES, иначе NO.	A number n. If it is divisible by 7 print YES, otherwise NO.
+1299	Последняя цифра нечётная	Last digit odd
+1300	Неотрицательное число n. Если его последняя цифра нечётная — YES, иначе NO.	A non-negative number n. If its last digit is odd print YES, otherwise NO.
+1301	Знак суммы	Sign of the sum
+1302	Два числа a и b. Выведите знак a + b: POSITIVE, NEGATIVE или ZERO.	Two numbers a and b. Print the sign of a + b: POSITIVE, NEGATIVE or ZERO.
+1303	Сумма = 2.	Sum = 2.
+1304	Сумма = -2.	Sum = -2.
+1305	Чётное или нечётное с текстом	Even or odd with text
+1306	Число n. Выведите строку «n — ҷуфт» или «n — тоқ».	A number n. Print the line “n — ҷуфт” or “n — тоқ”.
+1307	Например: 7 — тоқ	For example: 7 — тоқ
+1308	Проверьте остаток от деления на 2.	Check the remainder of division by 2.
+1309	На 2 или на 3	By 2 or by 3
+1310	Число n. Если делится на 2 или на 3 — YES, иначе NO.	A number n. If it is divisible by 2 or by 3 print YES, otherwise NO.
+1311	Знак произведения трёх чисел	Sign of a product of three numbers
+1312	Три числа a, b, c. Определите знак их произведения, не умножая: POSITIVE, NEGATIVE или ZERO.	Three numbers a, b, c. Determine the sign of their product without multiplying: POSITIVE, NEGATIVE or ZERO.
+1313	Одна строка: a, b, c (|x| ≤ 10¹⁸).	One line: a, b, c (|x| ≤ 10¹⁸).
+1314	Посчитайте количество отрицательных.	Count the negatives.
+1315	Ближайшее чётное	Nearest even
+1316	Число n. Выведите ближайшее к n чётное число. Если n нечётное, два чётных одинаково близки — выведите меньшее.	A number n. Print the even number nearest to n. If n is odd, two evens are equally near — print the smaller.
+1317	6 и 8 — берём меньшее.	6 and 8 — take the smaller.

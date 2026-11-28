@@ -1,0 +1,211 @@
+392	Границы 500 и 1000.	Thresholds 500 and 1000.
+393	Дни в году	Days in a year
+394	Год y. Если високосный — выведите 366, иначе 365.	Year y. Print 366 if it is a leap year, otherwise 365.
+395	Правило високосного года.	The leap year rule.
+396	Дни в месяце	Days in a month
+397	Месяц m и год y. Сколько дней в этом месяце?	Month m and year y. How many days are in this month?
+398	Одна строка: m, y.	One line: m, y.
+399	Февраль — отдельно.	February separately.
+400	Наибольшее и наименьшее из четырёх	Largest and smallest of four
+401	Четыре числа. Выведите наибольшее и наименьшее через пробел.	Four numbers. Print the largest and the smallest separated by a space.
+402	4 и 1	4 and 1
+403	5 и 5	5 and 5
+404	Знак и чётность	Sign and parity
+405	Число n (≠ 0). Сначала выведите POSITIVE или NEGATIVE, затем через пробел EVEN или ODD.	A number n (≠ 0). First print POSITIVE or NEGATIVE, then, after a space, EVEN or ODD.
+406	Одно число n.	One number n.
+407	Два слова.	Two words.
+408	Два отдельных условия.	Two separate conditions.
+409	Тариф на электричество	Electricity tariff
+410	До 200 кВт·ч — 1 сомони за каждый кВт·ч, свыше 200 — 2 сомони за каждый дополнительный кВт·ч. Потребление k. Найдите сумму оплаты.	Up to 200 kWh costs 1 somoni per kWh, above 200 — 2 somoni per extra kWh. Usage is k. Find the bill.
+411	Две части.	Two parts.
+412	Разность наибольшего и наименьшего	Difference of largest and smallest
+413	Три числа. Выведите разность наибольшего и наименьшего.	Three numbers. Print the difference between the largest and the smallest.
+414	Наибольшее − наименьшее.	Largest − smallest.
+415	Правильная дата с учётом високосного года	Valid date with leap years
+416	День d, месяц m, год y. Если дата правильная — YES, иначе NO.	Day d, month m, year y. If the date is valid print YES, otherwise NO.
+417	Одна строка: d m y (1 ≤ y ≤ 10⁹).	One line: d m y (1 ≤ y ≤ 10⁹).
+418	Месяц, день и високосный год.	Month, day and leap year.
+419	Безопасный калькулятор	Safe calculator
+420	Выражение «a op b» (op: + - * /). Если деление на ноль — выведите ERROR, иначе результат (деление целочисленное, числа неотрицательные).	An expression “a op b” (op: + - * /). If it is division by zero print ERROR, otherwise the result (integer division, non-negative numbers).
+421	Одна строка: a op b.	One line: a op b.
+422	Число или ERROR.	A number or ERROR.
+423	Деление на ноль проверьте отдельно.	Check division by zero separately.
+424	Количество цифр	Number of digits
+425	Число n (≥ 0). Сколько в нём цифр?	A number n (≥ 0). How many digits does it have?
+426	2025 — 4 цифры.	2025 — 4 digits.
+427	7 — 1 цифра.	7 — 1 digit.
+428	Сумма цифр	Sum of digits
+429	Число n. Найдите сумму его цифр.	A number n. Find the sum of its digits.
+430	Произведение цифр	Product of digits
+431	Число n (≥ 1). Найдите произведение его цифр.	A number n (≥ 1). Find the product of its digits.
+432	Одно число n (1 ≤ n ≤ 10¹⁸).	One number n (1 ≤ n ≤ 10¹⁸).
+433	Первая цифра	First digit
+434	Число n. Выведите его первую (левую) цифру.	A number n. Print its first (leftmost) digit.
+435	Первая цифра — 2.	The first digit is 2.
+436	Первая цифра — 7.	The first digit is 7.
+437	Чётные цифры	Even digits
+438	Число n. Сколько в нём чётных цифр? (0 тоже чётная)	A number n. How many even digits does it have? (0 is even too)
+439	Проверяйте каждую цифру отдельно.	Check each digit separately.
+440	Наибольшая цифра	Largest digit
+441	Число n. Выведите его наибольшую цифру.	A number n. Print its largest digit.
+442	Сколько раз цифра d	How many times digit d
+443	Число n и цифра d. Сколько раз цифра d встречается в n?	A number n and a digit d. How many times does d occur in n?
+444	Одна строка: n, d (0 ≤ n ≤ 10¹⁸, 0 ≤ d ≤ 9).	One line: n, d (0 ≤ n ≤ 10¹⁸, 0 ≤ d ≤ 9).
+445	Сравнивайте каждую цифру с d.	Compare each digit with d.
+446	Нули	Zeros
+447	Число n. Сколько в нём нулей?	A number n. How many zeros does it have?
+448	Нулей: 2.	Zeros: 2.
+449	Нулей: 0.	Zeros: 0.
+450	Нечётные цифры	Odd digits
+451	Число n. Сколько в нём нечётных цифр?	A number n. How many odd digits does it have?
+452	Нечётные: 1, 3, 5, 7, 9.	Odd: 1, 3, 5, 7, 9.
+453	Сумма делится на 3	Sum divisible by 3
+454	Число n. Если сумма его цифр делится на 3 — YES, иначе NO.	A number n. If the sum of its digits is divisible by 3 print YES, otherwise NO.
+455	Сумма цифр 6.	Digit sum 6.
+456	Сумма цифр 7.	Digit sum 7.
+457	Перевёрнутое число	Reversed number
+458	Число n. Запишите его цифры в обратном порядке и выведите как число (120 → 21).	A number n. Reverse its digits and print the result as a number (120 → 21).
+459	Число-палиндром	Palindrome number
+460	Число n. Если оно одинаково читается слева и справа — YES, иначе NO.	A number n. If it reads the same left to right and right to left print YES, otherwise NO.
+461	Сравните перевёрнутое число с исходным.	Compare the reversed number with the original.
+462	Цифры через пробел	Digits with spaces
+463	Число n. Выведите его цифры слева направо через пробел.	A number n. Print its digits from left to right separated by spaces.
+464	Цифры через пробел.	Digits separated by spaces.
+465	Цифры с конца	Digits from the end
+466	Число n. Выведите его цифры с конца в начало через пробел.	A number n. Print its digits from last to first separated by spaces.
+467	Больше: число или его перевёрнутое	Larger: the number or its reverse
+468	Число n. Выведите большее из n и его перевёрнутого числа.	A number n. Print the larger of n and its reverse.
+469	Одно число n (0 ≤ n ≤ 10¹⁷).	One number n (0 ≤ n ≤ 10¹⁷).
+470	12 и 21	12 and 21
+471	21 и 12	21 and 12
+472	Без первой и последней цифры	Without the first and last digit
+473	Число n (≥ 100). Уберите первую и последнюю цифры и выведите как число (12345 → 234, 1005 → 0).	A number n (≥ 100). Remove the first and last digits and print the result as a number (12345 → 234, 1005 → 0).
+474	Одно число n (100 ≤ n ≤ 10¹⁸).	One number n (100 ≤ n ≤ 10¹⁸).
+475	Число и его перевёрнутое	A number and its reverse
+476	Число n. Выведите сумму n и его перевёрнутого числа.	A number n. Print the sum of n and its reverse.
+477	Только чётные цифры	Only even digits
+478	Число n. Оставьте только чётные цифры в том же порядке и выведите как число. Если чётных цифр нет — 0.	A number n. Keep only its even digits in the same order and print them as a number. If there are no even digits print 0.
+479	Нечётные цифры отбросьте.	Drop the odd digits.
+480	Поменяй две последние цифры	Swap the last two digits
+481	Число n (≥ 10). Поменяйте местами две последние цифры (1234 → 1243) и выведите как число.	A number n (≥ 10). Swap its last two digits (1234 → 1243) and print it as a number.
+482	Поменяйте цифры единиц и десятков.	Swap the ones and tens digits.
+483	Возрастающие цифры	Increasing digits
+484	Число n. Если его цифры слева направо строго возрастают (1359) — YES, иначе NO. Однозначное число — YES.	A number n. If its digits strictly increase from left to right (1359) print YES, otherwise NO. A one-digit number is YES.
+485	Каждая цифра больше предыдущей.	Each digit is larger than the previous one.
+486	НОД	GCD
+487	Два числа a и b. Найдите их наибольший общий делитель.	Two numbers a and b. Find their greatest common divisor.
+488	Одна строка: a, b (1 ≤ a, b ≤ 10¹⁸).	One line: a, b (1 ≤ a, b ≤ 10¹⁸).
+489	Алгоритм Евклида.	The Euclidean algorithm.
+490	НОК	LCM
+491	Два числа a и b. Найдите наименьшее общее кратное (НОК = a / НОД · b).	Two numbers a and b. Find the least common multiple (LCM = a / GCD · b).
+492	Сначала найдите НОД.	Find the GCD first.
+493	Количество делителей	Number of divisors
+494	Число n. Сколько у него делителей (включая 1 и само число)?	A number n. How many divisors does it have (including 1 and itself)?
+495	Одно число n (1 ≤ n ≤ 10¹²).	One number n (1 ≤ n ≤ 10¹²).
+496	Делители идут парами.	Divisors come in pairs.
+497	Сумма делителей	Sum of divisors
+498	Число n. Найдите сумму всех его делителей.	A number n. Find the sum of all its divisors.
+499	Одно число n (1 ≤ n ≤ 10⁶).	One number n (1 ≤ n ≤ 10⁶).
+500	Все i, для которых n % i == 0.	All i such that n % i == 0.
+501	Простое число	Prime number
+502	Число n. Если оно простое — YES, иначе NO. (1 не простое)	A number n. If it is prime print YES, otherwise NO. (1 is not prime)
+503	Проверяйте до √n.	Check up to √n.
+504	Наименьший делитель	Smallest divisor
+505	Число n (≥ 2). Найдите его наименьший делитель, больший 1.	A number n (≥ 2). Find its smallest divisor greater than 1.
+506	Одно число n (2 ≤ n ≤ 10¹²).	One number n (2 ≤ n ≤ 10¹²).
+507	Ищите, начиная с 2.	Search starting from 2.
+508	Совершенное число	Perfect number
+509	Число совершенное, если равно сумме своих делителей (без самого себя): 6 = 1 + 2 + 3. YES или NO.	A number is perfect if it equals the sum of its divisors (excluding itself): 6 = 1 + 2 + 3. YES or NO.
+510	Сложите делители без самого n.	Add the divisors except n itself.
+511	Сокращение дроби	Reducing a fraction
+512	Дробь a/b. Сократите её и выведите числитель и знаменатель через пробел.	A fraction a/b. Reduce it and print the numerator and denominator separated by a space.
+513	Разделите на НОД.	Divide by the GCD.
+514	Взаимно простые	Coprime
+515	Два числа. Если их НОД равен 1 — YES, иначе NO.	Two numbers. If their GCD is 1 print YES, otherwise NO.
+516	НОД == 1?	GCD == 1?
+517	Простые множители	Prime factors
+518	Число n (≥ 2). Разложите его на простые множители и выведите их от меньшего к большему через пробел (12 → 2 2 3).	A number n (≥ 2). Factor it into primes and print them from smallest to largest separated by spaces (12 → 2 2 3).
+519	Числа через пробел.	Numbers separated by spaces.
+520	Делите, начиная с 2.	Divide starting from 2.
+521	Деление пополам до 1	Halving down to 1
+522	Число n. Делим его на 2 (целая часть), пока не получится 1. Сколько шагов нужно?	A number n. We divide it by 2 (integer part) until it becomes 1. How many steps are needed?
+523	Каждый шаг n = n / 2.	Each step n = n / 2.
+524	Степени двойки	Powers of two
+525	Число n. Выведите через пробел все степени 2, не превышающие n (1, 2, 4, …).	A number n. Print all powers of 2 not exceeding n (1, 2, 4, …) separated by spaces.
+526	Степень двойки?	A power of two?
+527	Число n. Если n — степень 2 (1, 2, 4, 8, …), выведите YES, иначе NO.	A number n. If n is a power of 2 (1, 2, 4, 8, …) print YES, otherwise NO.
+528	Пока число чётное, делите на 2.	While the number is even, divide by 2.
+529	Последовательность Коллатца	Collatz sequence
+530	Число n. Если оно чётное, n = n / 2, иначе n = 3n + 1. Сколько шагов нужно до 1?	A number n. If it is even, n = n / 2, otherwise n = 3n + 1. How many steps until 1?
+531	Повторяйте правило до 1.	Repeat the rule until 1.
+532	Степень тройки	Power of three
+533	Число n. Найдите наибольшее k, при котором 3ᵏ ≤ n.	A number n. Find the largest k such that 3ᵏ ≤ n.
+534	Степень	Power
+535	Числа a и b. Вычислите aᵇ (результат ≤ 10¹⁸).	Numbers a and b. Compute aᵇ (the result is ≤ 10¹⁸).
+536	Одна строка: a, b (0 ≤ b ≤ 60).	One line: a, b (0 ≤ b ≤ 60).
+537	Умножьте a на себя b раз.	Multiply a by itself b times.
+538	Вклад	Savings deposit
+539	Сумма s. Каждый месяц добавляется p процентов (s = s + s·p/100, целочисленное деление). Через сколько месяцев сумма достигнет t или больше? (s ≥ 100, p ≥ 1)	An amount s. Each month p percent is added (s = s + s·p/100, integer division). After how many months does the amount reach t or more? (s ≥ 100, p ≥ 1)
+540	Одна строка: s, p, t (100 ≤ s ≤ t ≤ 10¹²).	One line: s, p, t (100 ≤ s ≤ t ≤ 10¹²).
+541	Каждый месяц обновляйте сумму.	Update the amount every month.
+542	Удвоение до большего	Doubling past n
+543	Начиная с 1, удваиваем число, пока оно не станет больше n. Сколько раз удвоили?	Starting from 1, we double the number until it becomes greater than n. How many times did we double?
+544	Число в двоичной системе	A number in binary
+545	Число n. Выведите его в двоичной системе.	A number n. Print it in binary.
+546	Строка из 0 и 1.	A string of 0s and 1s.
+547	Остатки от деления на 2 — с конца.	Remainders of division by 2, read from the end.
+548	Цифровой корень	Digital root
+549	Число n. Берите сумму цифр, пока не останется одна цифра (9875 → 29 → 11 → 2).	A number n. Keep taking the digit sum until one digit remains (9875 → 29 → 11 → 2).
+550	Цикл в цикле.	A loop inside a loop.
+551	Сумма до нуля	Sum until zero
+552	Числа даны одно за другим, последнее — 0. Найдите сумму чисел (без 0).	Numbers are given one after another, the last is 0. Find the sum of the numbers (without the 0).
+553	Числа, последнее 0 (|x| ≤ 10⁹, не более 10⁵ чисел).	Numbers, the last is 0 (|x| ≤ 10⁹, at most 10⁵ numbers).
+554	Суммируйте до 0.	Add up until 0.
+555	Количество до нуля	Count until zero
+556	Даны числа, последнее — 0. Сколько чисел было до 0?	Numbers are given, the last is 0. How many numbers were there before 0?
+557	Числа, последнее 0.	Numbers, the last is 0.
+558	Счётчик.	A counter.
+559	Наибольшее до нуля	Largest until zero
+560	Даны числа, последнее — 0 (хотя бы одно число до 0). Найдите наибольшее.	Numbers are given, the last is 0 (at least one number before 0). Find the largest.
+561	Начните с первого числа.	Start from the first number.
+562	Чётные до −1	Evens until −1
+563	Даны числа, последнее — −1. Сколько было чётных? (числа неотрицательные)	Numbers are given, the last is −1. How many were even? (the numbers are non-negative)
+564	Числа, последнее −1 (0 ≤ x ≤ 10⁹).	Numbers, the last is −1 (0 ≤ x ≤ 10⁹).
+565	0 тоже чётное.	0 is even too.
+566	Фибоначчи больше n	Fibonacci greater than n
+567	Последовательность Фибоначчи: 1, 1, 2, 3, 5, 8, … Найдите первое число Фибоначчи, большее n.	The Fibonacci sequence: 1, 1, 2, 3, 5, 8, … Find the first Fibonacci number greater than n.
+568	Каждое число — сумма двух предыдущих.	Each number is the sum of the previous two.
+569	Среднее до нуля	Average until zero
+570	Даны положительные числа, последнее — 0 (хотя бы одно число). Найдите целую часть среднего арифметического.	Positive numbers are given, the last is 0 (at least one number). Find the integer part of the arithmetic mean.
+571	Числа, последнее 0 (1 ≤ x ≤ 10⁹).	Numbers, the last is 0 (1 ≤ x ≤ 10⁹).
+572	Сумма / количество.	Sum / count.
+573	Положительные до нуля	Positives until zero
+574	Даны числа, последнее — 0. Сколько из них положительных?	Numbers are given, the last is 0. How many of them are positive?
+575	Только x > 0.	Only x > 0.
+576	Квадраты до n	Squares up to n
+577	Число n. Выведите через пробел все квадраты целых положительных чисел (1, 4, 9, …), не превышающие n.	A number n. Print all squares of positive integers (1, 4, 9, …) not exceeding n, separated by spaces.
+578	Одно число n (1 ≤ n ≤ 10¹⁰).	One number n (1 ≤ n ≤ 10¹⁰).
+579	Следующее простое число	Next prime number
+580	Число n. Найдите наименьшее простое число, большее n.	A number n. Find the smallest prime number greater than n.
+581	Одно число n (0 ≤ n ≤ 10¹²).	One number n (0 ≤ n ≤ 10¹²).
+582	Проверяйте, начиная с n + 1.	Check starting from n + 1.
+583	Мелочь	Small change
+584	Сумму n дирамов выдают монетами 50, 20, 10, 5 и 1 дирам. Сначала крупные монеты. Сколько монет нужно минимум?	An amount of n dirams is paid with coins of 50, 20, 10, 5 and 1 diram, large coins first. What is the minimum number of coins?
+585	Одно число n (0 ≤ n ≤ 10⁹).	One number n (0 ≤ n ≤ 10⁹).
+586	Начните с крупной монеты.	Start with the largest coin.
+587	Цифры: количество и сумма	Digits: count and sum
+588	Число n. Выведите количество и сумму его цифр через пробел.	A number n. Print the count and the sum of its digits separated by a space.
+589	Оба — в одном цикле.	Both in one loop.
+590	Перевёрнутое и палиндром	Reverse and palindrome
+591	Число n. Сначала выведите его перевёрнутое, затем YES (если палиндром) или NO.	A number n. First print its reverse, then YES (if it is a palindrome) or NO.
+592	Число и слово.	A number and a word.
+593	Переворот и сравнение.	Reverse and compare.
+594	НОД и НОК	GCD and LCM
+595	Два числа. Выведите НОД и НОК через пробел.	Two numbers. Print the GCD and the LCM separated by a space.
+596	НОК = a / НОД · b.	LCM = a / GCD · b.
+597	Множители	Factors
+598	Число n (≥ 2). Выведите его простые множители от меньшего к большему через пробел.	A number n (≥ 2). Print its prime factors from smallest to largest separated by spaces.
+599	Числа.	Numbers.
+600	Последовательное деление.	Repeated division.
+601	Двоичная система: сколько единиц	Binary: how many ones
+602	Число n. Сколько единиц в его двоичной записи?	A number n. How many 1s are in its binary representation?

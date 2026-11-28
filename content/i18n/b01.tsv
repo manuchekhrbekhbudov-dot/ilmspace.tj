@@ -1,0 +1,201 @@
+191	Сумма и произведение: 6 6	Sum and product: 6 6
+192	Сумма и произведение: 6 -10	Sum and product: 6 -10
+193	Часы и минуты	Hours and minutes
+194	Фильм длится m минут. Переведите это в часы и минуты.	A film lasts m minutes. Convert it to hours and minutes.
+195	135 мин = 2 15	135 min = 2 15
+196	60 мин = 1 0	60 min = 1 0
+197	Сумма цифр трёхзначного числа	Sum of digits of a three-digit number
+198	Дано трёхзначное число n. Найдите сумму его цифр.	A three-digit number n is given. Find the sum of its digits.
+199	Одно число n (100 ≤ n ≤ 999).	One number n (100 ≤ n ≤ 999).
+200	Цифры 123: сумма 6	Digits of 123: sum 6
+201	Цифры 100: сумма 1	Digits of 100: sum 1
+202	Площадь и периметр	Area and perimeter
+203	Прямоугольник со сторонами a и b. Выведите площадь и периметр через пробел.	A rectangle with sides a and b. Print the area and perimeter separated by a space.
+204	S и P: 15 16	S and P: 15 16
+205	S и P: 1 4	S and P: 1 4
+206	Строй учеников	Lines of students
+207	n учеников стоят в рядах по k человек. Сколько рядов нужно и сколько мест останется свободными в последнем ряду?	n students stand in rows of k. How many rows are needed and how many places are empty in the last row?
+208	Для 25 и 6: 5 5	For 25 and 6: 5 5
+209	Для 24 и 6: 4 0	For 24 and 6: 4 0
+210	Больше?	Is it greater?
+211	Два числа a и b. Если a больше b, выведите YES, иначе NO.	Two numbers a and b. If a is greater than b, print YES, otherwise NO.
+212	Одна строка: a, b (|x| ≤ 10⁹).	One line: a, b (|x| ≤ 10⁹).
+213	YES или NO.	YES or NO.
+214	Условие истинно, поэтому YES.	The condition is true, so YES.
+215	Условие ложно, поэтому NO.	The condition is false, so NO.
+216	Большее из двух чисел	The larger of two numbers
+217	Даны два числа. Выведите большее.	Two numbers are given. Print the larger one.
+218	Из 5 и 3 большее — 5.	The larger of 5 and 3 is 5.
+219	Из 3 и 5 большее — 5.	The larger of 3 and 5 is 5.
+220	Меньшее из двух чисел	The smaller of two numbers
+221	Даны два числа. Выведите меньшее.	Two numbers are given. Print the smaller one.
+222	Меньшее — 3.	The smaller is 3.
+223	Сравнение двух чисел	Comparing two numbers
+224	Два числа a и b. Если больше первое — выведите A, если второе — B, если равны — EQUAL.	Two numbers a and b. Print A if the first is greater, B if the second is greater, EQUAL if they are equal.
+225	A, B или EQUAL.	A, B or EQUAL.
+226	Три случая: больше, меньше или равно.	Three cases: greater, smaller or equal.
+227	Положительное число	A positive number
+228	Дано число n. Если оно положительное, выведите POSITIVE, иначе NOT POSITIVE.	A number n is given. If it is positive print POSITIVE, otherwise NOT POSITIVE.
+229	Одно число n (|n| ≤ 10⁹).	One number n (|n| ≤ 10⁹).
+230	POSITIVE или NOT POSITIVE.	POSITIVE or NOT POSITIVE.
+231	Условие истинно, поэтому POSITIVE.	The condition is true, so POSITIVE.
+232	Условие ложно, поэтому NOT POSITIVE.	The condition is false, so NOT POSITIVE.
+233	Экзамен сдан?	Exam passed?
+234	Ученик набрал s баллов. Если баллов 56 или больше, выведите PASS, иначе FAIL.	A student scored s points. If the score is 56 or more print PASS, otherwise FAIL.
+235	Одно число s (0 ≤ s ≤ 100).	One number s (0 ≤ s ≤ 100).
+236	PASS или FAIL.	PASS or FAIL.
+237	Условие истинно, поэтому PASS.	The condition is true, so PASS.
+238	Условие ложно, поэтому FAIL.	The condition is false, so FAIL.
+239	Взрослый	Adult
+240	Возраст человека a. Если 18 или больше — ADULT, иначе CHILD.	A person is a years old. If 18 or more print ADULT, otherwise CHILD.
+241	Одно число a (0 ≤ a ≤ 150).	One number a (0 ≤ a ≤ 150).
+242	ADULT или CHILD.	ADULT or CHILD.
+243	Условие истинно, поэтому ADULT.	The condition is true, so ADULT.
+244	Условие ложно, поэтому CHILD.	The condition is false, so CHILD.
+245	Модуль числа	Absolute value
+246	Число n. Выведите его модуль (без знака минус).	A number n. Print its absolute value (without the minus sign).
+247	Одно число n (|n| ≤ 10¹⁸).	One number n (|n| ≤ 10¹⁸).
+248	Хватит денег?	Is there enough money?
+249	В кармане m сомони, товар стоит p. Если денег хватает, выведите YES и остаток, иначе NO и сколько сомони не хватает.	There are m somoni in the pocket and the item costs p. If the money is enough print YES and the change, otherwise NO and how much is missing.
+250	Одна строка: m, p (0 ≤ m, p ≤ 10⁹).	One line: m, p (0 ≤ m, p ≤ 10⁹).
+251	YES остаток или NO нехватка.	YES change or NO shortfall.
+252	Сравнение m и p.	Compare m and p.
+253	Сумма или произведение?	Sum or product?
+254	Два числа a и b. Если больше a + b — выведите SUM, если больше a · b — PRODUCT, если равны — EQUAL.	Two numbers a and b. Print SUM if a + b is larger, PRODUCT if a · b is larger, EQUAL if they are equal.
+255	Одна строка: a, b (|x| ≤ 10⁵).	One line: a, b (|x| ≤ 10⁵).
+256	SUM, PRODUCT или EQUAL.	SUM, PRODUCT or EQUAL.
+257	Чётное или нечётное	Even or odd
+258	Число n. Если чётное — выведите EVEN, иначе ODD.	A number n. Print EVEN if it is even, otherwise ODD.
+259	EVEN или ODD.	EVEN or ODD.
+260	Условие истинно, поэтому EVEN.	The condition is true, so EVEN.
+261	Условие ложно, поэтому ODD.	The condition is false, so ODD.
+262	Знак числа	Sign of a number
+263	Число n. Если положительное — POSITIVE, отрицательное — NEGATIVE, ноль — ZERO.	A number n. Print POSITIVE if positive, NEGATIVE if negative, ZERO if zero.
+264	POSITIVE, NEGATIVE или ZERO.	POSITIVE, NEGATIVE or ZERO.
+265	Три случая: > 0, < 0, = 0.	Three cases: > 0, < 0, = 0.
+266	Делится на 3?	Divisible by 3?
+267	Число n. Если делится на 3 без остатка — YES, иначе NO.	A number n. If it divides by 3 without remainder print YES, otherwise NO.
+268	Число n. Если делится на 3 и на 5 — FizzBuzz, только на 3 — Fizz, только на 5 — Buzz, иначе выведите само n.	A number n. If divisible by 3 and 5 print FizzBuzz, only by 3 — Fizz, only by 5 — Buzz, otherwise print n itself.
+269	Одна строка.	One line.
+270	Сначала проверьте делимость на 15.	Check divisibility by 15 first.
+271	Оканчивается нулём?	Ends with zero?
+272	Число n. Если его последняя цифра 0 — YES, иначе NO.	A number n. If its last digit is 0 print YES, otherwise NO.
+273	Одной чётности	Same parity
+274	Два числа. Если оба чётные или оба нечётные — YES, иначе NO.	Two numbers. If both are even or both are odd print YES, otherwise NO.
+275	Делится?	Divisible?
+276	Два числа a и b (b ≠ 0). Если a делится на b без остатка — YES, иначе NO.	Two numbers a and b (b ≠ 0). If a divides by b without remainder print YES, otherwise NO.
+277	Последняя цифра чётная	Last digit even
+278	Число n. Если его последняя цифра чётная — YES, иначе NO.	A number n. If its last digit is even print YES, otherwise NO.
+279	На 4, но не на 100	By 4 but not by 100
+280	Число n. Если делится на 4 и не делится на 100 — YES, иначе NO.	A number n. If it is divisible by 4 and not by 100 print YES, otherwise NO.
+281	Сколько отрицательных	How many negatives
+282	Даны три числа. Сколько из них отрицательных?	Three numbers are given. How many of them are negative?
+283	Одна строка: a, b, c (|x| ≤ 10⁹).	One line: a, b, c (|x| ≤ 10⁹).
+284	Одно число (0–3).	One number (0–3).
+285	Каждое отрицательное число увеличивает счётчик на 1.	Each negative number increases the counter by 1.
+286	Оценка по баллам	Grade by score
+287	Балл s (0–100). 86–100 → 5, 71–85 → 4, 56–70 → 3, меньше → 2.	Score s (0–100). 86–100 → 5, 71–85 → 4, 56–70 → 3, less → 2.
+288	Одно число s.	One number s.
+289	Оценка.	The grade.
+290	Проверяйте границы от большей к меньшей.	Check the bounds from high to low.
+291	Время года	Season
+292	Номер месяца m (1–12). Зима (12, 1, 2) — WINTER, весна (3–5) — SPRING, лето (6–8) — SUMMER, осень (9–11) — AUTUMN.	Month number m (1–12). Winter (12, 1, 2) — WINTER, spring (3–5) — SPRING, summer (6–8) — SUMMER, autumn (9–11) — AUTUMN.
+293	Одно число m.	One number m.
+294	Название сезона.	The season name.
+295	Сравните месяц с границами.	Compare the month with the bounds.
+296	Погода	Weather
+297	Температура t. Если t < 0 — COLD, 0…15 — COOL, 16…25 — WARM, больше 25 — HOT.	Temperature t. If t < 0 — COLD, 0…15 — COOL, 16…25 — WARM, above 25 — HOT.
+298	Одно число t (−100 ≤ t ≤ 100).	One number t (−100 ≤ t ≤ 100).
+299	Одно слово.	One word.
+300	Четыре интервала.	Four ranges.
+301	Цена билета	Ticket price
+302	Полная цена билета p (чётная). Дети до 7 лет — бесплатно (0), до 18 лет и 65+ — половина цены, остальные — полная. Возраст a.	The full ticket price is p (even). Children under 7 are free (0), under 18 and 65+ pay half, others pay full. Age a.
+303	Одна строка: a, p.	One line: a, p.
+304	Одно число — цена.	One number — the price.
+305	Три возрастные группы.	Three age groups.
+306	День недели	Day of the week
+307	Номер дня d (1 — понедельник … 7 — воскресенье). Выведите название дня.	Day number d (1 — Monday … 7 — Sunday). Print the day name.
+308	Одно число d (1 ≤ d ≤ 7).	One number d (1 ≤ d ≤ 7).
+309	Название дня с большой буквы.	The day name with a capital letter.
+310	Каждому номеру — один день.	Each number is one day.
+311	Калькулятор	Calculator
+312	Выражение «a op b», где op — одно из + - * /. Выведите результат (деление целочисленное, b ≠ 0, числа неотрицательные).	An expression “a op b” where op is one of + - * /. Print the result (integer division, b ≠ 0, non-negative numbers).
+313	Одна строка: a op b (0 ≤ a, b ≤ 10⁹).	One line: a op b (0 ≤ a, b ≤ 10⁹).
+314	Выберите действие по знаку.	Choose the operation by the sign.
+315	Координатная четверть	Coordinate quadrant
+316	Точка (x, y), где x ≠ 0 и y ≠ 0. Выведите номер четверти (1–4).	A point (x, y) with x ≠ 0 and y ≠ 0. Print the quadrant number (1–4).
+317	Одна строка: x, y.	One line: x, y.
+318	Посмотрите на знаки x и y.	Look at the signs of x and y.
+319	Цена такси	Taxi fare
+320	До 3 км — 10 сомони. Каждый дополнительный километр — 2 сомони. Расстояние d км. Найдите цену.	Up to 3 km costs 10 somoni. Each extra kilometre is 2 somoni. The distance is d km. Find the fare.
+321	Одно число d (0 ≤ d ≤ 10⁶).	One number d (0 ≤ d ≤ 10⁶).
+322	До 3 км цена постоянная.	Up to 3 km the price is fixed.
+323	Буквенная оценка	Letter grade
+324	Балл s (0–100): 90+ → A, 80+ → B, 70+ → C, 60+ → D, иначе F.	Score s (0–100): 90+ → A, 80+ → B, 70+ → C, 60+ → D, otherwise F.
+325	Одна буква.	One letter.
+326	От большего к меньшему.	From high to low.
+327	Тариф телефона	Phone plan
+328	Абонплата 50 сомони в месяц, 100 минут бесплатно. Каждая дополнительная минута — 1 сомони. Сколько платить за m минут?	The monthly fee is 50 somoni with 100 free minutes. Each extra minute costs 1 somoni. How much is paid for m minutes?
+329	Одно число m (0 ≤ m ≤ 10⁶).	One number m (0 ≤ m ≤ 10⁶).
+330	100 минут бесплатно.	100 minutes are free.
+331	В промежутке?	In the range?
+332	Три числа x, a, b (a ≤ b). Если a ≤ x ≤ b — YES, иначе NO.	Three numbers x, a, b (a ≤ b). If a ≤ x ≤ b print YES, otherwise NO.
+333	Одна строка: x, a, b.	One line: x, a, b.
+334	Високосный год	Leap year
+335	Год y. Он високосный, если делится на 4 и не делится на 100, или делится на 400. YES или NO.	Year y. It is a leap year if divisible by 4 and not by 100, or divisible by 400. YES or NO.
+336	Одно число y (1 ≤ y ≤ 10⁹).	One number y (1 ≤ y ≤ 10⁹).
+337	Выходной день	Day off
+338	Номер дня недели d (1–7). Суббота (6) и воскресенье (7) — WEEKEND, остальные — WORKDAY.	Weekday number d (1–7). Saturday (6) and Sunday (7) — WEEKEND, others — WORKDAY.
+339	Одно число d.	One number d.
+340	WEEKEND или WORKDAY.	WEEKEND or WORKDAY.
+341	Условие истинно, поэтому WEEKEND.	The condition is true, so WEEKEND.
+342	Условие ложно, поэтому WORKDAY.	The condition is false, so WORKDAY.
+343	Треугольник существует?	Does the triangle exist?
+344	Три отрезка a, b, c. Если из них можно составить треугольник (любые две стороны вместе больше третьей) — YES, иначе NO.	Three segments a, b, c. If a triangle can be made of them (any two sides together are longer than the third) print YES, otherwise NO.
+345	Бесплатный билет	Free ticket
+346	Возраст a. Дети младше 7 и взрослые 70+ — бесплатно (FREE), остальные платят (PAY).	Age a. Children under 7 and adults 70+ go free (FREE), others pay (PAY).
+347	FREE или PAY.	FREE or PAY.
+348	Условие истинно, поэтому FREE.	The condition is true, so FREE.
+349	Условие ложно, поэтому PAY.	The condition is false, so PAY.
+350	Три равных числа	Three equal numbers
+351	Три числа. Если все три равны — ALL, если равны ровно два — TWO, иначе NONE.	Three numbers. If all three are equal print ALL, if exactly two are equal — TWO, otherwise NONE.
+352	Одна строка: a, b, c.	One line: a, b, c.
+353	ALL, TWO или NONE.	ALL, TWO or NONE.
+354	Сначала проверьте случай «все три».	Check the “all three” case first.
+355	Правильная дата	Valid date
+356	День d и месяц m (невисокосный год). Если такая дата существует — YES, иначе NO. В месяцах 4, 6, 9, 11 — 30 дней, в феврале — 28, в остальных — 31.	Day d and month m (non-leap year). If such a date exists print YES, otherwise NO. Months 4, 6, 9, 11 have 30 days, February 28, others 31.
+357	Одна строка: d, m.	One line: d, m.
+358	Определите количество дней в месяце.	Determine the number of days in the month.
+359	Цвет клетки шахматной доски	Chessboard square colour
+360	Клетка шахматной доски (x, y), 1 ≤ x, y ≤ 8. Клетка (1,1) чёрная. Если x + y чётно — BLACK, иначе WHITE.	A chessboard square (x, y), 1 ≤ x, y ≤ 8. Square (1,1) is black. If x + y is even print BLACK, otherwise WHITE.
+361	BLACK или WHITE.	BLACK or WHITE.
+362	Условие истинно, поэтому BLACK.	The condition is true, so BLACK.
+363	Условие ложно, поэтому WHITE.	The condition is false, so WHITE.
+364	Ход короля	King’s move
+365	Может ли король перейти из (x1, y1) в (x2, y2) одним ходом? (в любую сторону и по диагонали, но не на ту же клетку)	Can a king move from (x1, y1) to (x2, y2) in one move? (any direction including diagonals, but not onto the same square)
+366	Одна строка: x1 y1 x2 y2 (1–8).	One line: x1 y1 x2 y2 (1–8).
+367	Хотя бы одно чётное	At least one even
+368	Два числа. Если хотя бы одно чётное — YES, иначе NO.	Two numbers. If at least one is even print YES, otherwise NO.
+369	Наибольшее из трёх чисел	The largest of three numbers
+370	Три числа. Выведите наибольшее.	Three numbers. Print the largest.
+371	Наибольшее — 5.	The largest is 5.
+372	Наибольшее — 7.	The largest is 7.
+373	Наименьшее из трёх чисел	The smallest of three numbers
+374	Три числа. Выведите наименьшее.	Three numbers. Print the smallest.
+375	Наименьшее — 1.	The smallest is 1.
+376	Наименьшее — 7.	The smallest is 7.
+377	Три числа по порядку	Three numbers in order
+378	Три числа. Выведите их от меньшего к большему.	Three numbers. Print them from smallest to largest.
+379	Три числа.	Three numbers.
+380	Достаточно трёх перестановок.	Three swaps are enough.
+381	Среднее число	The middle number
+382	Три разных числа. Выведите то, которое не наибольшее и не наименьшее.	Three different numbers. Print the one that is neither the largest nor the smallest.
+383	Среднее — 2.	The middle one is 2.
+384	Вид треугольника	Type of triangle
+385	Стороны a, b, c. NO — не треугольник, EQUILATERAL — все три равны, ISOSCELES — две равны, SCALENE — все разные.	Sides a, b, c. NO — not a triangle, EQUILATERAL — all three equal, ISOSCELES — two equal, SCALENE — all different.
+386	Сначала проверьте, что треугольник существует.	First check that the triangle exists.
+387	Картина поместится в коробку?	Does the picture fit in the box?
+388	Картина a×b, коробка c×d. Картину можно поворачивать. Если она помещается (a ≤ c и b ≤ d или a ≤ d и b ≤ c) — YES, иначе NO.	A picture a×b, a box c×d. The picture may be rotated. If it fits (a ≤ c and b ≤ d, or a ≤ d and b ≤ c) print YES, otherwise NO.
+389	Одна строка: a b c d (1–10⁹).	One line: a b c d (1–10⁹).
+390	Скидка в магазине	Shop discount
+391	Покупка на s сомони. Если s ≥ 1000 — скидка 10%, если s ≥ 500 — 5%, иначе скидки нет. Выведите сумму к оплате (целую часть).	A purchase of s somoni. If s ≥ 1000 there is a 10% discount, if s ≥ 500 — 5%, otherwise no discount. Print the amount to pay (integer part).

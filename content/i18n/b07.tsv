@@ -1,0 +1,179 @@
+1318	Сколько чётных из трёх	How many evens of three
+1319	Три числа a, b, c. Сколько из них чётных?	Three numbers a, b, c. How many of them are even?
+1320	Одно число от 0 до 3.	One number from 0 to 3.
+1321	Проверьте каждое число отдельно.	Check each number separately.
+1322	Поровну	Equal sharing
+1323	n конфет для k детей. Если делятся поровну, выведите, сколько получит каждый, иначе NO.	n sweets for k children. If they can be shared equally, print how many each gets, otherwise NO.
+1324	Число или NO.	A number or NO.
+1325	Остаток 0.	The remainder is 0.
+1326	Есть остаток.	There is a remainder.
+1327	Нечётное и кратное 3	Odd and a multiple of 3
+1328	Число n. Если оно нечётное и делится на 3 — YES, иначе NO.	A number n. If it is odd and divisible by 3 print YES, otherwise NO.
+1329	Две последние цифры равны	The last two digits are equal
+1330	Число n (n ≥ 10). Если его две последние цифры равны — YES, иначе NO.	A number n (n ≥ 10). If its last two digits are equal print YES, otherwise NO.
+1331	Слева или справа	Left or right
+1332	В ряду нечётные места слева, чётные — справа. С какой стороны место i? LEFT или RIGHT.	In a row, odd seats are on the left and even seats on the right. Which side is seat i on? LEFT or RIGHT.
+1333	Одно число i (1 ≤ i ≤ 10⁹).	One number i (1 ≤ i ≤ 10⁹).
+1334	LEFT или RIGHT.	LEFT or RIGHT.
+1335	Условие истинно, поэтому LEFT.	The condition is true, so LEFT.
+1336	Условие ложно, поэтому RIGHT.	The condition is false, so RIGHT.
+1337	Разность чётная?	Is the difference even?
+1338	Два числа a и b. Если их разность чётная — YES, иначе NO.	Two numbers a and b. If their difference is even print YES, otherwise NO.
+1339	Большая цифра чётная?	Is the larger digit even?
+1340	Двузначное число n. Если его большая цифра чётная — YES, иначе NO.	A two-digit number n. If its larger digit is even print YES, otherwise NO.
+1341	Большая цифра: 8.	The larger digit: 8.
+1342	Большая цифра: 7.	The larger digit: 7.
+1343	Состояние воды	State of water
+1344	Температура воды t. Если t ≤ 0 — ICE, если t < 100 — WATER, иначе STEAM.	Water temperature t. If t ≤ 0 print ICE, if t < 100 — WATER, otherwise STEAM.
+1345	Одно число t (|t| ≤ 1000).	One number t (|t| ≤ 1000).
+1346	ICE, WATER или STEAM.	ICE, WATER or STEAM.
+1347	Проверяйте условия по порядку.	Check the conditions in order.
+1348	Возрастная группа	Age group
+1349	Возраст a. a < 7 — KID, a < 18 — TEEN, a < 60 — ADULT, иначе SENIOR.	Age a. a < 7 — KID, a < 18 — TEEN, a < 60 — ADULT, otherwise SENIOR.
+1350	KID, TEEN, ADULT или SENIOR.	KID, TEEN, ADULT or SENIOR.
+1351	Внимательно проверьте границы.	Check the bounds carefully.
+1352	Название месяца	Month name
+1353	Номер месяца m (1–12). Выведите название месяца: Январ, Феврал, Март, Апрел, Май, Июн, Июл, Август, Сентябр, Октябр, Ноябр, Декабр.	Month number m (1–12). Print the month name: Январ, Феврал, Март, Апрел, Май, Июн, Июл, Август, Сентябр, Октябр, Ноябр, Декабр.
+1354	Одно число m (1 ≤ m ≤ 12).	One number m (1 ≤ m ≤ 12).
+1355	Название месяца.	The month name.
+1356	1-й месяц.	Month 1.
+1357	9-й месяц.	Month 9.
+1358	Индекс массы тела	Body mass index
+1359	Вес w кг и рост h см. Индекс i = w·10000 / (h·h) (целая часть). i < 18 — THIN, i < 25 — NORMAL, i < 30 — OVER, иначе OBESE.	Weight w kg and height h cm. Index i = w·10000 / (h·h) (integer part). i < 18 — THIN, i < 25 — NORMAL, i < 30 — OVER, otherwise OBESE.
+1360	Одна строка: w, h (1 ≤ w ≤ 500, 50 ≤ h ≤ 250).	One line: w, h (1 ≤ w ≤ 500, 50 ≤ h ≤ 250).
+1361	THIN, NORMAL, OVER или OBESE.	THIN, NORMAL, OVER or OBESE.
+1362	Индекс = 15.	Index = 15.
+1363	Индекс = 22.	Index = 22.
+1364	Предупреждение о скорости	Speed warning
+1365	Скорость машины v. v ≤ 60 — OK, v ≤ 80 — WARNING, иначе FINE.	Car speed v. v ≤ 60 — OK, v ≤ 80 — WARNING, otherwise FINE.
+1366	Одно число v (0 ≤ v ≤ 300).	One number v (0 ≤ v ≤ 300).
+1367	OK, WARNING или FINE.	OK, WARNING or FINE.
+1368	Три случая.	Three cases.
+1369	Цифра словом	A digit as a word
+1370	Цифра d (0–9). Выведите её словом: сифр, як, ду, се, чор, панҷ, шаш, ҳафт, ҳашт, нӯҳ.	A digit d (0–9). Print it as a word: сифр, як, ду, се, чор, панҷ, шаш, ҳафт, ҳашт, нӯҳ.
+1371	Одна цифра d.	One digit d.
+1372	5 — панҷ.	5 — панҷ.
+1373	0 — сифр.	0 — сифр.
+1374	Тариф интернета	Internet tariff
+1375	За g гигабайт: до 5 ГБ — 50 сомони, до 20 ГБ — 100, до 50 ГБ — 150, больше — 200. Выведите цену.	For g gigabytes: up to 5 GB — 50 somoni, up to 20 GB — 100, up to 50 GB — 150, more — 200. Print the price.
+1376	Одно число g (0 ≤ g ≤ 10⁶).	One number g (0 ≤ g ≤ 10⁶).
+1377	Ступени тарифа.	Tariff steps.
+1378	Медаль	Medal
+1379	Место спортсмена p. 1 — GOLD, 2 — SILVER, 3 — BRONZE, другое — NONE.	An athlete’s place p. 1 — GOLD, 2 — SILVER, 3 — BRONZE, otherwise NONE.
+1380	Одно число p (1 ≤ p ≤ 1000).	One number p (1 ≤ p ≤ 1000).
+1381	GOLD, SILVER, BRONZE или NONE.	GOLD, SILVER, BRONZE or NONE.
+1382	Медали получают только первые три места.	Only the first three places get medals.
+1383	Направление ветра	Wind direction
+1384	Направление в градусах d (0–359). 45–134 — E, 135–224 — S, 225–314 — W, остальное — N.	Direction in degrees d (0–359). 45–134 — E, 135–224 — S, 225–314 — W, the rest — N.
+1385	Одно число d (0 ≤ d ≤ 359).	One number d (0 ≤ d ≤ 359).
+1386	N, E, S или W.	N, E, S or W.
+1387	Каждое направление — 90 градусов.	Each direction covers 90 degrees.
+1388	Время суток	Time of day
+1389	Час h. 5–11 — MORNING, 12–16 — DAY, 17–21 — EVENING, остальное — NIGHT.	Hour h. 5–11 — MORNING, 12–16 — DAY, 17–21 — EVENING, the rest — NIGHT.
+1390	MORNING, DAY, EVENING или NIGHT.	MORNING, DAY, EVENING or NIGHT.
+1391	Проверьте интервалы.	Check the ranges.
+1392	Подоходный налог	Income tax
+1393	Доход x. До 1000 налога нет. От 1001 до 5000 — 10% от части сверх 1000. Свыше 5000 — 400 + 20% от части сверх 5000. Выведите налог (целую часть).	Income x. Up to 1000 there is no tax. From 1001 to 5000 — 10% of the part above 1000. Above 5000 — 400 + 20% of the part above 5000. Print the tax (integer part).
+1394	Одно число x (0 ≤ x ≤ 10⁹).	One number x (0 ≤ x ≤ 10⁹).
+1395	Налог по ступеням.	Tax step by step.
+1396	Вид треугольника по углам	Triangle type by angles
+1397	Три угла треугольника a, b, c (в сумме 180). Если один равен 90 — RIGHT, если один больше 90 — OBTUSE, иначе ACUTE.	Three angles of a triangle a, b, c (sum 180). If one is 90 print RIGHT, if one is greater than 90 — OBTUSE, otherwise ACUTE.
+1398	RIGHT, OBTUSE или ACUTE.	RIGHT, OBTUSE or ACUTE.
+1399	Проверьте наибольший угол.	Check the largest angle.
+1400	Цена билета по возрасту	Ticket price by age
+1401	Полная цена p (чётная). До 7 лет — 0, до 18 лет — половина (p/2), старше 65 — половина, остальные — полная.	The full price is p (even). Under 7 — 0, under 18 — half (p/2), over 65 — half, others — full.
+1402	Одна строка: a, p (0 ≤ a ≤ 150, p чётное, 0 ≤ p ≤ 10⁶).	One line: a, p (0 ≤ a ≤ 150, p even, 0 ≤ p ≤ 10⁶).
+1403	Четыре возрастные группы.	Four age groups.
+1404	Какое время раньше	Which time is earlier
+1405	Два времени: h1:m1 и h2:m2. Если первое раньше — EARLIER, если позже — LATER, если равны — SAME.	Two times: h1:m1 and h2:m2. If the first is earlier print EARLIER, if later — LATER, if equal — SAME.
+1406	Одна строка: h1, m1, h2, m2.	One line: h1, m1, h2, m2.
+1407	EARLIER, LATER или SAME.	EARLIER, LATER or SAME.
+1408	Переведите оба времени в минуты.	Convert both times to minutes.
+1409	Четверть часа	Quarter of an hour
+1410	Минута m (0–59). 0–14 — 1, 15–29 — 2, 30–44 — 3, 45–59 — 4. Выведите номер четверти.	Minute m (0–59). 0–14 — 1, 15–29 — 2, 30–44 — 3, 45–59 — 4. Print the quarter number.
+1411	Одно число m (0 ≤ m ≤ 59).	One number m (0 ≤ m ≤ 59).
+1412	Одно число от 1 до 4.	One number from 1 to 4.
+1413	Каждая четверть — 15 минут.	Each quarter is 15 minutes.
+1414	Температура тела	Body temperature
+1415	Температура t в десятых долях (366 = 36,6°). t < 350 — LOW, t ≤ 372 — NORMAL, t ≤ 380 — HIGH, иначе VERY HIGH.	Temperature t in tenths (366 = 36.6°). t < 350 — LOW, t ≤ 372 — NORMAL, t ≤ 380 — HIGH, otherwise VERY HIGH.
+1416	Одно число t (300 ≤ t ≤ 450).	One number t (300 ≤ t ≤ 450).
+1417	LOW, NORMAL, HIGH или VERY HIGH.	LOW, NORMAL, HIGH or VERY HIGH.
+1418	Четыре случая.	Four cases.
+1419	Ступенчатая скидка	Tiered discount
+1420	Сумма покупки s. s ≥ 10000 — скидка 15%, s ≥ 5000 — 10%, s ≥ 1000 — 5%, иначе 0%. Сумма к оплате: s − s·процент/100 (целая часть скидки).	Purchase amount s. s ≥ 10000 — 15% discount, s ≥ 5000 — 10%, s ≥ 1000 — 5%, otherwise 0%. Amount to pay: s − s·percent/100 (integer part of the discount).
+1421	Сначала определите процент.	Determine the percent first.
+1422	Сколько цифр	How many digits
+1423	Число n. Если 0 — ZERO, если модуль меньше 10 — ONE, если меньше 100 — TWO, иначе MANY.	A number n. If it is 0 print ZERO, if its absolute value is below 10 — ONE, below 100 — TWO, otherwise MANY.
+1424	ZERO, ONE, TWO или MANY.	ZERO, ONE, TWO or MANY.
+1425	Проверьте модуль.	Check the absolute value.
+1426	Цена воды	Water price
+1427	За v литров воды: первые 10 литров по 2 сомони, следующие 20 литров по 3 сомони, остальные по 5 сомони за литр. Сколько сомони всего?	For v litres of water: the first 10 litres cost 2 somoni each, the next 20 litres 3 somoni each, the rest 5 somoni per litre. How many somoni in total?
+1428	Одно число v (0 ≤ v ≤ 10⁶).	One number v (0 ≤ v ≤ 10⁶).
+1429	10·2 = 20, 20·3 = 60 → до 30 литров 80 сомони.	10·2 = 20, 20·3 = 60 → up to 30 litres costs 80 somoni.
+1430	Римская цифра	Roman numeral
+1431	Число n (1–10). Выведите его римскими цифрами: I, II, III, IV, V, VI, VII, VIII, IX, X.	A number n (1–10). Print it in Roman numerals: I, II, III, IV, V, VI, VII, VIII, IX, X.
+1432	Одно число n (1 ≤ n ≤ 10).	One number n (1 ≤ n ≤ 10).
+1433	Римская цифра.	A Roman numeral.
+1434	Вне промежутка	Outside the range
+1435	Числа x, a, b (a ≤ b). Если x вне [a; b] — YES, иначе NO.	Numbers x, a, b (a ≤ b). If x is outside [a; b] print YES, otherwise NO.
+1436	Одна строка: x, a, b (|x| ≤ 10⁹).	One line: x, a, b (|x| ≤ 10⁹).
+1437	Оба положительные	Both positive
+1438	Два числа a и b. Если оба положительные — YES, иначе NO.	Two numbers a and b. If both are positive print YES, otherwise NO.
+1439	Только одно положительное	Exactly one positive
+1440	Два числа a и b. Если ровно одно из них положительное — YES, иначе NO.	Two numbers a and b. If exactly one of them is positive print YES, otherwise NO.
+1441	Двузначное число	Two-digit number
+1442	Число n. Если оно двузначное (10–99 или −99…−10) — YES, иначе NO.	A number n. If it has two digits (10–99 or −99…−10) print YES, otherwise NO.
+1443	Правильное время	Valid time
+1444	Час h и минута m. Если время правильное (0 ≤ h ≤ 23 и 0 ≤ m ≤ 59) — YES, иначе NO.	Hour h and minute m. If the time is valid (0 ≤ h ≤ 23 and 0 ≤ m ≤ 59) print YES, otherwise NO.
+1445	Одна строка: h, m (|x| ≤ 100).	One line: h, m (|x| ≤ 100).
+1446	Цифра или буква	Digit or letter
+1447	Один символ c (латинская буква, цифра или другой знак). Если цифра — DIGIT, если латинская буква — LETTER, иначе OTHER.	One character c (a Latin letter, a digit or another symbol). If it is a digit print DIGIT, if a Latin letter — LETTER, otherwise OTHER.
+1448	Один символ.	One character.
+1449	DIGIT, LETTER или OTHER.	DIGIT, LETTER or OTHER.
+1450	Проверьте диапазоны символов.	Check the character ranges.
+1451	На 3 или на 7	By 3 or by 7
+1452	Число n. Если делится на 3 или на 7 — YES, иначе NO.	A number n. If it is divisible by 3 or by 7 print YES, otherwise NO.
+1453	Вождение машины	Driving a car
+1454	Возраст a и права l (1 — есть, 0 — нет). Если a ≥ 18 и l = 1 — YES, иначе NO.	Age a and licence l (1 — has one, 0 — doesn’t). If a ≥ 18 and l = 1 print YES, otherwise NO.
+1455	Одна строка: a, l.	One line: a, l.
+1456	В одном из двух промежутков	In one of two ranges
+1457	Число x и два промежутка [a; b] и [c; d]. Если x хотя бы в одном из них — YES, иначе NO.	A number x and two ranges [a; b] and [c; d]. If x is in at least one of them print YES, otherwise NO.
+1458	Одна строка: x, a, b, c, d (a ≤ b, c ≤ d).	One line: x, a, b, c, d (a ≤ b, c ≤ d).
+1459	Все три положительные	All three positive
+1460	Три числа a, b, c. Если все три положительные — YES, иначе NO.	Three numbers a, b, c. If all three are positive print YES, otherwise NO.
+1461	Три разных числа	Three different numbers
+1462	Три числа a, b, c. Если все разные — YES, иначе NO.	Three numbers a, b, c. If they are all different print YES, otherwise NO.
+1463	Ровно два равны	Exactly two equal
+1464	Три числа a, b, c. Если ровно два числа равны (третье другое) — YES, иначе NO.	Three numbers a, b, c. If exactly two numbers are equal (the third differs) print YES, otherwise NO.
+1465	Точка в прямоугольнике	A point in a rectangle
+1466	Точка (x, y) и прямоугольник с углами (a, b) и (c, d), где a ≤ c, b ≤ d. Если точка внутри или на границе — YES, иначе NO.	A point (x, y) and a rectangle with corners (a, b) and (c, d), where a ≤ c, b ≤ d. If the point is inside or on the border print YES, otherwise NO.
+1467	Одна строка: x, y, a, b, c, d.	One line: x, y, a, b, c, d.
+1468	Прямоугольный треугольник	Right triangle
+1469	Три стороны a, b, c (в любом порядке). Если треугольник прямоугольный (теорема Пифагора) — YES, иначе NO.	Three sides a, b, c (in any order). If the triangle is right-angled (Pythagorean theorem) print YES, otherwise NO.
+1470	Магазин открыт?	Is the shop open?
+1471	День недели d (1 — понедельник … 7 — воскресенье) и час h. Понедельник–пятница с 9 до 18 (в h = 18 закрыт), суббота с 10 до 14 (в h = 14 закрыт), воскресенье — закрыт. OPEN или CLOSED.	Weekday d (1 — Monday … 7 — Sunday) and hour h. Monday–Friday from 9 to 18 (closed at h = 18), Saturday from 10 to 14 (closed at h = 14), Sunday closed. OPEN or CLOSED.
+1472	Одна строка: d, h (1 ≤ d ≤ 7, 0 ≤ h ≤ 23).	One line: d, h (1 ≤ d ≤ 7, 0 ≤ h ≤ 23).
+1473	OPEN или CLOSED.	OPEN or CLOSED.
+1474	Условие истинно, поэтому OPEN.	The condition is true, so OPEN.
+1475	Условие ложно, поэтому CLOSED.	The condition is false, so CLOSED.
+1476	Ход коня	Knight’s move
+1477	Конь в шахматах идёт с клетки (x1, y1) на (x2, y2). Если это правильный ход коня — YES, иначе NO. (Совет: dx² + dy² = 5.)	A chess knight moves from (x1, y1) to (x2, y2). If this is a valid knight move print YES, otherwise NO. (Tip: dx² + dy² = 5.)
+1478	Одна строка: x1, y1, x2, y2 (1 ≤ x ≤ 8).	One line: x1, y1, x2, y2 (1 ≤ x ≤ 8).
+1479	Ход слона	Bishop’s move
+1480	Слон идёт с клетки (x1, y1) на (x2, y2) (слон ходит по диагонали и должен сменить клетку). YES или NO.	A bishop moves from (x1, y1) to (x2, y2) (a bishop moves diagonally and must change square). YES or NO.
+1481	Национальный праздник	National holiday
+1482	День d и месяц m. Праздники: 1.1, 8.3, 21.3, 22.3, 9.5, 27.6, 9.9, 6.11. Если праздник — HOLIDAY, иначе WORKDAY.	Day d and month m. Holidays: 1.1, 8.3, 21.3, 22.3, 9.5, 27.6, 9.9, 6.11. If it is a holiday print HOLIDAY, otherwise WORKDAY.
+1483	HOLIDAY или WORKDAY.	HOLIDAY or WORKDAY.
+1484	Условие истинно, поэтому HOLIDAY.	The condition is true, so HOLIDAY.
+1485	Разные цифры	Different digits
+1486	Трёхзначное число n. Если все его цифры разные — YES, иначе NO.	A three-digit number n. If all its digits are different print YES, otherwise NO.
+1487	Клетки одного цвета	Squares of the same colour
+1488	Две клетки шахматной доски (x1, y1) и (x2, y2). Если они одного цвета — YES, иначе NO.	Two chessboard squares (x1, y1) and (x2, y2). If they are the same colour print YES, otherwise NO.
+1489	Сумма двух наибольших	Sum of the two largest
+1490	Три числа a, b, c. Найдите сумму двух наибольших.	Three numbers a, b, c. Find the sum of the two largest.
+1491	Сумма − наименьшее.	Sum − smallest.
+1492	Два наименьших числа	The two smallest numbers
+1493	Три числа a, b, c. Выведите два наименьших по возрастанию.	Three numbers a, b, c. Print the two smallest in increasing order.
+1494	Упорядочьте числа.	Put the numbers in order.
+1495	Ближайшее к k	Nearest to k
+1496	Три числа a, b, c и число k. Выведите число, ближайшее к k. Если одинаково близки — меньшее.	Three numbers a, b, c and a number k. Print the number nearest to k. If equally near, print the smaller.

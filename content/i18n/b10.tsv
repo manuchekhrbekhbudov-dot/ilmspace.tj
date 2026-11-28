@@ -1,0 +1,173 @@
+1846	Каждый час число бактерий удваивается. Сначала было a бактерий. Сколько их будет через h часов?	Every hour the number of bacteria doubles. At first there were a bacteria. How many will there be after h hours?
+1847	Одна строка: a, h (1 ≤ a ≤ 10⁶, 0 ≤ h ≤ 40).	One line: a, h (1 ≤ a ≤ 10⁶, 0 ≤ h ≤ 40).
+1848	Разрезание верёвки	Cutting a rope
+1849	Верёвка длиной L метров. Каждый раз её режут пополам и берут половину (целая часть), пока длина не станет меньше k. Сколько раз резали?	A rope is L metres long. Each time it is cut in half and one half (integer part) is kept, until the length is less than k. How many cuts were made?
+1850	Одна строка: L, k (0 ≤ L ≤ 10¹⁸, 1 ≤ k ≤ 10¹⁸).	One line: L, k (0 ≤ L ≤ 10¹⁸, 1 ≤ k ≤ 10¹⁸).
+1851	Делить пополам, пока длина < k.	Halve until the length is < k.
+1852	Степень числа k?	A power of k?
+1853	Два числа n и k (k ≥ 2). Если n — степень k (1, k, k², …), выведите YES, иначе NO.	Two numbers n and k (k ≥ 2). If n is a power of k (1, k, k², …) print YES, otherwise NO.
+1854	Одна строка: n, k (1 ≤ n ≤ 10¹⁸, 2 ≤ k ≤ 10⁹).	One line: n, k (1 ≤ n ≤ 10¹⁸, 2 ≤ k ≤ 10⁹).
+1855	Делите на k, пока не появится остаток.	Divide by k until a remainder appears.
+1856	Сумма цифр 2ⁿ	Digit sum of 2ⁿ
+1857	Число n. Найдите сумму цифр числа 2ⁿ.	A number n. Find the digit sum of 2ⁿ.
+1858	Одно число n (0 ≤ n ≤ 60).	One number n (0 ≤ n ≤ 60).
+1859	Быстрое возведение в степень по модулю	Fast modular exponentiation
+1860	Три числа a, b, m. Найдите aᵇ mod m (b очень большое — используйте быстрое возведение в степень).	Three numbers a, b, m. Find aᵇ mod m (b is very large — use fast exponentiation).
+1861	Одна строка: a, b, m (0 ≤ a ≤ 10⁹, 0 ≤ b ≤ 10¹⁸, 1 ≤ m ≤ 10⁹).	One line: a, b, m (0 ≤ a ≤ 10⁹, 0 ≤ b ≤ 10¹⁸, 1 ≤ m ≤ 10⁹).
+1862	Быстрая степень: делите b пополам.	Fast power: halve b.
+1863	Из двоичной в десятичную	Binary to decimal
+1864	Дано число в двоичной системе (строка из 0 и 1, до 60 цифр). Выведите его в десятичной системе.	A number is given in binary (a string of 0s and 1s, up to 60 digits). Print it in decimal.
+1865	Одна строка из 0 и 1.	One line of 0s and 1s.
+1866	v = v · 2 + цифра.	v = v · 2 + digit.
+1867	Коллатц: наибольшее значение	Collatz: the largest value
+1868	Число n. Последовательность Коллатца: если чётное — n/2, если нечётное — 3n + 1, до 1. Найдите наибольшее встретившееся значение.	A number n. The Collatz sequence: if even — n/2, if odd — 3n + 1, until 1. Find the largest value that appears.
+1869	Число n. Запишите его как сумму различных степеней 2: выведите степени от меньшей к большей (13 → 1 4 8).	A number n. Write it as a sum of distinct powers of 2: print the powers from smallest to largest (13 → 1 4 8).
+1870	Это двоичные цифры n.	These are the binary digits of n.
+1871	Нули в конце n!	Trailing zeros of n!
+1872	Число n. n! = 1·2·…·n. Сколько нулей в его конце? (Совет: n/5 + n/25 + n/125 + …)	A number n. n! = 1·2·…·n. How many zeros does it end with? (Tip: n/5 + n/25 + n/125 + …)
+1873	Каждая 5 даёт один ноль.	Each 5 gives one zero.
+1874	Степень двойки в n	Power of 2 in n
+1875	Число n (n ≥ 1). Выведите наибольшую степень 2, на которую делится n (12 → 4).	A number n (n ≥ 1). Print the largest power of 2 that divides n (12 → 4).
+1876	Каждое деление на 2 — p · 2.	Each division by 2 means p · 2.
+1877	Система с основанием k	Base k
+1878	Два числа n и k (2 ≤ k ≤ 9). Выведите n в системе с основанием k.	Two numbers n and k (2 ≤ k ≤ 9). Print n in base k.
+1879	Одна строка: n, k (0 ≤ n ≤ 10¹⁸).	One line: n, k (0 ≤ n ≤ 10¹⁸).
+1880	Цифры.	Digits.
+1881	Остатки — с конца в начало.	Remainders from last to first.
+1882	Цифры числа 2ⁿ	Digits of 2ⁿ
+1883	Число n. Сколько цифр в числе 2ⁿ?	A number n. How many digits does 2ⁿ have?
+1884	Ближайшая степень двойки	Nearest power of two
+1885	Число n (n ≥ 1). Выведите степень 2, ближайшую к n. Если две степени одинаково близки — меньшую.	A number n (n ≥ 1). Print the power of 2 nearest to n. If two powers are equally near, the smaller one.
+1886	p ≤ n < 2p — какая ближе?	p ≤ n < 2p — which is nearer?
+1887	Наименьшее до нуля	Smallest until zero
+1888	Числа читаются до 0 (0 не считается, хотя бы одно число есть). Выведите наименьшее.	Numbers are read until 0 (0 doesn’t count; there is at least one number). Print the smallest.
+1889	Числа, последнее 0 (|x| ≤ 10⁹).	Numbers, the last is 0 (|x| ≤ 10⁹).
+1890	Произведение до нуля	Product until zero
+1891	Числа до 0. Найдите их произведение.	Numbers until 0. Find their product.
+1892	Числа, последнее 0 (|x| ≤ 10, не более 15 чисел).	Numbers, the last is 0 (|x| ≤ 10, at most 15 numbers).
+1893	Чётные до нуля	Evens until zero
+1894	Числа до 0. Сколько из них чётных?	Numbers until 0. How many of them are even?
+1895	Сумма положительных до нуля	Sum of positives until zero
+1896	Числа до 0. Найдите сумму положительных чисел.	Numbers until 0. Find the sum of the positive numbers.
+1897	Только положительные.	Only the positive ones.
+1898	Наибольшее и наименьшее	Largest and smallest
+1899	Числа до 0 (хотя бы одно число). Выведите наибольшее и наименьшее через пробел.	Numbers until 0 (at least one number). Print the largest and the smallest separated by a space.
+1900	Две переменные.	Two variables.
+1901	Отрицательные до нуля	Negatives until zero
+1902	Числа до 0. Сколько из них отрицательных?	Numbers until 0. How many of them are negative?
+1903	Последнее число	The last number
+1904	Числа до 0 (хотя бы одно число). Выведите число, которое было перед 0.	Numbers until 0 (at least one number). Print the number that came before 0.
+1905	Каждый раз обновляем последнее.	Update the last one every time.
+1906	Первое и последнее	First and last
+1907	Числа до 0 (хотя бы одно число). Выведите первое и последнее через пробел.	Numbers until 0 (at least one number). Print the first and the last separated by a space.
+1908	Первое прочитайте до цикла.	Read the first one before the loop.
+1909	Как первое	Like the first
+1910	Числа до 0 (хотя бы одно число). Сколько из них равны первому числу (включая само первое)?	Numbers until 0 (at least one number). How many of them equal the first number (including the first itself)?
+1911	Сравнивайте с первым.	Compare with the first.
+1912	Сумма двузначных	Sum of two-digit numbers
+1913	Числа до 0. Найдите сумму двузначных чисел (10–99 или −99…−10).	Numbers until 0. Find the sum of the two-digit numbers (10–99 or −99…−10).
+1914	Числа, последнее 0 (|x| ≤ 1000).	Numbers, the last is 0 (|x| ≤ 1000).
+1915	Модуль от 10 до 99.	Absolute value from 10 to 99.
+1916	Числа до 0 (хотя бы два числа). Выведите второе по величине (с повторами: 5 5 3 → 5).	Numbers until 0 (at least two numbers). Print the second largest (with repeats: 5 5 3 → 5).
+1917	Храните два наибольших.	Keep the two largest.
+1918	Сколько раз наибольшее	How many times the largest
+1919	Числа до 0 (хотя бы одно число). Сколько раз встретилось наибольшее?	Numbers until 0 (at least one number). How many times does the largest appear?
+1920	Новое наибольшее — счёт с 1.	A new largest — count from 1.
+1921	Самый длинный возрастающий участок	Longest increasing run
+1922	Числа до 0 (хотя бы одно число). Найдите длину самого длинного подряд идущего строго возрастающего участка.	Numbers until 0 (at least one number). Find the length of the longest consecutive strictly increasing run.
+1923	Если больше — продолжение, иначе сначала.	If larger — continue, otherwise start over.
+1924	Смена знака	Sign changes
+1925	Числа до 0. Сколько раз два соседних числа имеют разные знаки?	Numbers until 0. How many times do two neighbouring numbers have different signs?
+1926	Проверяйте соседние пары.	Check neighbouring pairs.
+1927	По порядку?	In order?
+1928	Числа до 0. Если каждое число не меньше предыдущего (неубывающие) — YES, иначе NO.	Numbers until 0. If each number is not less than the previous one (non-decreasing) print YES, otherwise NO.
+1929	Числа, последнее 0 (хотя бы одно число).	Numbers, the last is 0 (at least one number).
+1930	Если хоть одно меньше — NO.	If any one is smaller — NO.
+1931	Сумма наибольшего и наименьшего	Sum of the largest and smallest
+1932	Числа до 0 (хотя бы одно число). Найдите сумму наибольшего и наименьшего.	Numbers until 0 (at least one number). Find the sum of the largest and the smallest.
+1933	Наибольшее + наименьшее.	Largest + smallest.
+1934	Среднее положительных	Average of positives
+1935	Числа до 0. Найдите целую часть среднего положительных чисел. Если положительных нет — NONE.	Numbers until 0. Find the integer part of the average of the positive numbers. If there are none, print NONE.
+1936	Число или NONE.	A number or NONE.
+1937	Сумма и количество положительных.	Sum and count of the positives.
+1938	Соседи с суммой k	Neighbours summing to k
+1939	Сначала число k, затем числа до 0. Сколько соседних пар имеют сумму, равную k?	First a number k, then numbers until 0. How many neighbouring pairs have a sum equal to k?
+1940	k, затем числа, последнее 0.	k, then numbers, the last is 0.
+1941	Проверяйте каждую соседнюю пару.	Check each neighbouring pair.
+1942	Место наибольшего	Position of the largest
+1943	Числа до 0 (хотя бы одно число). Выведите место наибольшего (1, 2, …; если таких несколько — первое).	Numbers until 0 (at least one number). Print the position of the largest (1, 2, …; if several, the first).
+1944	Числа до 0 (хотя бы одно число). Найдите разность наибольшего и наименьшего.	Numbers until 0 (at least one number). Find the difference between the largest and the smallest.
+1945	Последняя и первая цифра	Last and first digit
+1946	Число n. Выведите последнюю и первую цифры через пробел.	A number n. Print its last and first digits separated by a space.
+1947	Последняя: n % 10.	The last: n % 10.
+1948	Количество девяток	Count of nines
+1949	Число n. Сколько в нём цифр 9?	A number n. How many 9s does it have?
+1950	Сравнивайте каждую цифру с 9.	Compare each digit with 9.
+1951	Сумма и количество цифр	Sum and count of digits
+1952	Число n. Выведите сумму и количество цифр через пробел.	A number n. Print the sum and the count of its digits separated by a space.
+1953	Два счётчика в одном цикле.	Two counters in one loop.
+1954	Кратные в промежутке	Multiples in a range
+1955	Числа a, b и k. Сколько чисел в промежутке [a; b] делится на k? Посчитайте циклом.	Numbers a, b and k. How many numbers in [a; b] are divisible by k? Count them with a loop.
+1956	Одна строка: a, b, k (0 ≤ a ≤ b ≤ 10⁶, 1 ≤ k ≤ 10⁶).	One line: a, b, k (0 ≤ a ≤ b ≤ 10⁶, 1 ≤ k ≤ 10⁶).
+1957	Деление пополам до нечётного	Halving down to odd
+1958	Число n (n ≥ 1). Пока оно чётное, делите его на 2. Выведите получившееся нечётное число.	A number n (n ≥ 1). While it is even, divide it by 2. Print the resulting odd number.
+1959	Пока не станет нечётным.	Until it becomes odd.
+1960	Сумма нечётных до нуля	Sum of odds until zero
+1961	Числа до 0. Найдите сумму нечётных чисел.	Numbers until 0. Find the sum of the odd numbers.
+1962	Только нечётные.	Only the odd ones.
+1963	Количество степеней двойки	Count of powers of two
+1964	Число n. Сколько степеней 2 (1, 2, 4, 8, …) не превышают n?	A number n. How many powers of 2 (1, 2, 4, 8, …) do not exceed n?
+1965	Наибольшая цифра и её повторы	Largest digit and its repeats
+1966	Число n. Выведите наибольшую цифру и сколько раз она повторяется через пробел.	A number n. Print its largest digit and how many times it occurs, separated by a space.
+1967	Предыдущее простое	Previous prime
+1968	Число n (n ≥ 3). Найдите наибольшее простое число, меньшее n.	A number n (n ≥ 3). Find the largest prime number smaller than n.
+1969	Одно число n (3 ≤ n ≤ 10⁶).	One number n (3 ≤ n ≤ 10⁶).
+1970	От n − 1 вниз.	From n − 1 downward.
+1971	НОД четырёх чисел	GCD of four numbers
+1972	Четыре положительных числа. Найдите их НОД.	Four positive numbers. Find their GCD.
+1973	Одна строка: четыре числа (1 ≤ x ≤ 10¹⁸).	One line: four numbers (1 ≤ x ≤ 10¹⁸).
+1974	НОД по очереди.	GCD one after another.
+1975	Произведение цифр до одной цифры	Digit product down to one digit
+1976	Число n. Пока n больше 9, заменяйте n произведением его цифр. Выведите итоговую цифру.	A number n. While n is greater than 9, replace n with the product of its digits. Print the final digit.
+1977	Например: 39 → 27 → 14 → 4.	For example: 39 → 27 → 14 → 4.
+1978	Цифры больше среднего	Digits above the average
+1979	Число n. Сколько его цифр больше среднего арифметического цифр? (Совет: d · количество > сумма.)	A number n. How many of its digits are greater than the average of the digits? (Tip: d · count > sum.)
+1980	Сначала сумма и количество, потом сравнение.	First the sum and count, then compare.
+1981	Нули в двоичной записи	Zeros in binary
+1982	Число n (n ≥ 1). Сколько нулей в его двоичной записи?	A number n (n ≥ 1). How many 0s are in its binary representation?
+1983	Сумма двух наибольших до нуля	Sum of the two largest until zero
+1984	Числа до 0 (хотя бы два числа). Найдите сумму двух наибольших.	Numbers until 0 (at least two numbers). Find the sum of the two largest.
+1985	Два наибольших.	The two largest.
+1986	Число n. Сколько совершенных чисел от 1 до n? (Совершенное — равное сумме своих меньших делителей, например 6 = 1 + 2 + 3.)	A number n. How many perfect numbers are there from 1 to n? (A perfect number equals the sum of its smaller divisors, e.g. 6 = 1 + 2 + 3.)
+1987	Для каждого k посчитайте сумму делителей.	For each k compute the sum of divisors.
+1988	Знакочередующаяся сумма цифр	Alternating digit sum
+1989	Число n. Начиная с последней цифры, сложите цифры с чередующимися знаками: d₁ − d₂ + d₃ − … (d₁ — последняя цифра).	A number n. Starting from the last digit, add the digits with alternating signs: d₁ − d₂ + d₃ − … (d₁ is the last digit).
+1990	Знак меняется каждый раз.	The sign changes each time.
+1991	Число Армстронга	Armstrong number
+1992	Число n. Если n равно сумме своих цифр, каждая из которых возведена в степень количества цифр, — YES, иначе NO (153 = 1³ + 5³ + 3³).	A number n. If n equals the sum of its digits each raised to the power of the number of digits print YES, otherwise NO (153 = 1³ + 5³ + 3³).
+1993	Количество цифр = степень.	The number of digits is the power.
+1994	Сумма простых	Sum of primes
+1995	Число n. Найдите сумму всех простых чисел, не превышающих n.	A number n. Find the sum of all primes not exceeding n.
+1996	Проверяйте каждое число и складывайте.	Check each number and add it.
+1997	НОК от 1 до n	LCM of 1 to n
+1998	Число n. Найдите наименьшее число, которое делится на все 1, 2, …, n.	A number n. Find the smallest number divisible by all of 1, 2, …, n.
+1999	Одно число n (1 ≤ n ≤ 40).	One number n (1 ≤ n ≤ 40).
+2000	НОК по очереди.	LCM one after another.
+2001	Последняя цифра aᵇ	Last digit of aᵇ
+2002	Два числа a и b. Найдите последнюю цифру aᵇ (0⁰ = 1).	Two numbers a and b. Find the last digit of aᵇ (0⁰ = 1).
+2003	Одна строка: a, b (0 ≤ a ≤ 10⁹, 0 ≤ b ≤ 10¹⁸).	One line: a, b (0 ≤ a ≤ 10⁹, 0 ≤ b ≤ 10¹⁸).
+2004	Храните только последнюю цифру.	Keep only the last digit.
+2005	Счастливое число	Happy number
+2006	Число n. Заменяем n суммой квадратов его цифр. Если дойдём до 1 — YES, если до 4 (цикл) — NO.	A number n. Replace n with the sum of the squares of its digits. If we reach 1 print YES, if we reach 4 (a cycle) print NO.
+2007	Например: 19 → 82 → 68 → 100 → 1.	For example: 19 → 82 → 68 → 100 → 1.
+2008	Сумма дробей	Sum of fractions
+2009	Число n. Выведите 1/1 + 1/2 + … + 1/n сокращённой дробью «p q».	A number n. Print 1/1 + 1/2 + … + 1/n as a reduced fraction “p q”.
+2010	Одно число n (1 ≤ n ≤ 20).	One number n (1 ≤ n ≤ 20).
+2011	Каждый шаг: p/q + 1/k и сокращение.	Each step: p/q + 1/k and reduce.
+2012	Цифры n!	Digits of n!
+2013	Число n. Сколько цифр в n! = 1·2·…·n?	A number n. How many digits does n! = 1·2·…·n have?
+2014	Серия равных	Run of equal numbers
+2015	Числа до 0 (хотя бы одно число). Найдите длину самого длинного подряд идущего участка равных чисел.	Numbers until 0 (at least one number). Find the length of the longest consecutive run of equal numbers.
+2016	Равно — продолжение, иначе сначала.	Equal — continue, otherwise start over.
+2017	Шестнадцатеричная система	Hexadecimal
+2018	Число n. Выведите его в шестнадцатеричной системе (цифры 0–9 и A–F; 255 → FF).	A number n. Print it in hexadecimal (digits 0–9 and A–F; 255 → FF).

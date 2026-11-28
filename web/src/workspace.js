@@ -177,7 +177,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
     ${problem.constraints && html`<div class="io-desc"><div><div class="lbl">Маҳдудиятҳо</div><p class="mono">${problem.constraints}</p></div></div>`}
     ${ex0 && html`<section class="sample ex" aria-label="Мисол">
       <div class="row sample-h"><b>Мисоли вуруд:</b><div class="spacer"></div>${exs.length > 1 && html`<button class="linkbtn" onClick=${() => setAllEx(true)}>Ҳамаи мисолҳо (${exs.length}) →</button>`}</div>
-      <pre class="sample-pre">${ex0.input.trim() ? ex0.input : html`<span class="muted">(вуруд нест)</span>`}</pre>
+      <pre class="sample-pre">${ex0.input.trim() ? ex0.input : html`<span class="muted i18n">(вуруд нест)</span>`}</pre>
       <b>Мисоли баромад:</b>
       <pre class="sample-pre">${ex0.output}</pre>
       ${ex0.explain && html`<div class="sample-why">💡 ${ex0.explain}</div>`}

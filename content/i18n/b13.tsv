@@ -1,0 +1,14 @@
+2371	Для 20: 1–9, 10, 12 — 11 чисел.	For 20: 1–9, 10, 12 — 11 numbers.
+2372	Гипотеза Гольдбаха	Goldbach’s conjecture
+2373	Чётное число n (n ≥ 4). Запишите его как сумму двух простых p + q (p ≤ q); выведите пару, где p наименьшее.	An even number n (n ≥ 4). Write it as a sum of two primes p + q (p ≤ q); print the pair with the smallest p.
+2374	Одно чётное число n (4 ≤ n ≤ 10⁶).	One even number n (4 ≤ n ≤ 10⁶).
+2375	Два числа: p и q.	Two numbers: p and q.
+2376	Начните с p = 2.	Start with p = 2.
+2377	Ходы коня	Knight moves
+2378	Доска n×n и конь на клетке (x, y). На сколько клеток конь может пойти одним ходом?	An n×n board with a knight on square (x, y). To how many squares can the knight move in one move?
+2379	Одна строка: n, x, y (1 ≤ x, y ≤ n ≤ 10⁹).	One line: n, x, y (1 ≤ x, y ≤ n ≤ 10⁹).
+2380	Одно число от 0 до 8.	One number from 0 to 8.
+2381	Проверьте все 8 ходов.	Check all 8 moves.
+2382	Буква Z	The letter Z
+2383	Число n. Выведите квадрат n×n: первая и последняя строки полностью из «*», в остальных строках «*» только на обратной диагонали (i + j = n − 1), в других местах «.».	A number n. Print an n×n square: the first and last rows are all “*”, in the other rows “*” only on the anti-diagonal (i + j = n − 1), “.” elsewhere.
+2384	Три условия через ||.	Three conditions with ||.

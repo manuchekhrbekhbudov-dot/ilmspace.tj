@@ -1,0 +1,153 @@
+991	Одно число F (−1000 ≤ F ≤ 1000).	One number F (−1000 ≤ F ≤ 1000).
+992	Сумма арифметической прогрессии	Sum of an arithmetic progression
+993	Первый член a, разность d и количество членов n. Найдите сумму n членов: n · (2a + (n − 1)·d) / 2.	The first term a, the difference d and the number of terms n. Find the sum of n terms: n · (2a + (n − 1)·d) / 2.
+994	Одна строка: a, d, n (|a|, |d| ≤ 10⁴, 1 ≤ n ≤ 10⁴).	One line: a, d, n (|a|, |d| ≤ 10⁴, 1 ≤ n ≤ 10⁴).
+995	Сумма = 55	Sum = 55
+996	Сумма = 15	Sum = 15
+997	n-й член прогрессии	The n-th term of a progression
+998	Первый член a и разность d. Найдите n-й член: a + (n − 1) · d.	The first term a and the difference d. Find the n-th term: a + (n − 1) · d.
+999	Одна строка: a, d, n (|a|, |d| ≤ 10⁹, 1 ≤ n ≤ 10⁹).	One line: a, d, n (|a|, |d| ≤ 10⁹, 1 ≤ n ≤ 10⁹).
+1000	Среднее трёх чисел	Average of three numbers
+1001	Даны три неотрицательных числа. Найдите целую часть их среднего арифметического.	Three non-negative numbers are given. Find the integer part of their arithmetic mean.
+1002	Время поездки в минутах	Trip time in minutes
+1003	Расстояние d км, скорость v км/ч. Сколько минут займёт поездка? Найдите целую часть: d · 60 / v.	The distance is d km and the speed is v km/h. How many minutes does the trip take? Find the integer part: d · 60 / v.
+1004	Одна строка: d, v (0 ≤ d ≤ 10⁹, 1 ≤ v ≤ 1000).	One line: d, v (0 ≤ d ≤ 10⁹, 1 ≤ v ≤ 1000).
+1005	Сумма квадратов по формуле	Sum of squares by formula
+1006	Число n. Найдите 1² + 2² + … + n² по формуле n·(n+1)·(2n+1)/6.	A number n. Find 1² + 2² + … + n² using the formula n·(n+1)·(2n+1)/6.
+1007	Сумма кубов	Sum of cubes
+1008	Число n. Найдите 1³ + 2³ + … + n³. Формула: (n·(n+1)/2)².	A number n. Find 1³ + 2³ + … + n³. Formula: (n·(n+1)/2)².
+1009	Одно число n (1 ≤ n ≤ 10⁴).	One number n (1 ≤ n ≤ 10⁴).
+1010	Диагонали многоугольника	Diagonals of a polygon
+1011	У выпуклого многоугольника n углов. Сколько у него диагоналей? Формула: n·(n − 3)/2.	A convex polygon has n corners. How many diagonals does it have? Formula: n·(n − 3)/2.
+1012	Одно число n (3 ≤ n ≤ 10⁹).	One number n (3 ≤ n ≤ 10⁹).
+1013	Сумма первых n нечётных чисел (1 + 3 + 5 + …) равна n². Найдите сумму для n.	The sum of the first n odd numbers (1 + 3 + 5 + …) equals n². Find the sum for n.
+1014	Углы многоугольника	Angles of a polygon
+1015	Сумма углов n-угольника равна (n − 2) · 180 градусов. Найдите её.	The sum of the angles of an n-gon is (n − 2) · 180 degrees. Find it.
+1016	Вклад на два года	Deposit for two years
+1017	В банк положили s сомони. Каждый год сумма растёт на p процентов (процент от новой суммы). Сколько будет через 2 года? Формула: s·(100+p)·(100+p)/10000 (целая часть).	s somoni were deposited in a bank. Each year the amount grows by p percent (of the new amount). How much after 2 years? Formula: s·(100+p)·(100+p)/10000 (integer part).
+1018	Одна строка: s, p (0 ≤ s ≤ 10⁹, 0 ≤ p ≤ 100).	One line: s, p (0 ≤ s ≤ 10⁹, 0 ≤ p ≤ 100).
+1019	Расстояние и средняя скорость	Distance and average speed
+1020	Машина ехала t1 часов со скоростью v1 и t2 часов со скоростью v2. Выведите общее расстояние и целую часть средней скорости (расстояние / время).	A car drove t1 hours at speed v1 and t2 hours at speed v2. Print the total distance and the integer part of the average speed (distance / time).
+1021	Одна строка: v1, t1, v2, t2 (0 ≤ v ≤ 1000, 1 ≤ t ≤ 1000).	One line: v1, t1, v2, t2 (0 ≤ v ≤ 1000, 1 ≤ t ≤ 1000).
+1022	Расстояние и средняя скорость: 210 70	Distance and average speed: 210 70
+1023	Расстояние и средняя скорость: 100 50	Distance and average speed: 100 50
+1024	Время от полуночи	Time since midnight
+1025	Сейчас h часов m минут. Сколько минут прошло с полуночи и сколько осталось до следующей полуночи?	It is h hours m minutes now. How many minutes have passed since midnight and how many remain until the next midnight?
+1026	Одна строка: h, m (0 ≤ h ≤ 23, 0 ≤ m ≤ 59).	One line: h, m (0 ≤ h ≤ 23, 0 ≤ m ≤ 59).
+1027	Прошло и осталось: 870 570	Passed and left: 870 570
+1028	Прошло и осталось: 0 1440	Passed and left: 0 1440
+1029	Сумма от a до b	Sum from a to b
+1030	Два числа a и b (0 ≤ a ≤ b). Найдите сумму всех целых чисел от a до b без цикла: (a + b)·(b − a + 1)/2.	Two numbers a and b (0 ≤ a ≤ b). Find the sum of all integers from a to b without a loop: (a + b)·(b − a + 1)/2.
+1031	Одна строка: a, b (0 ≤ a ≤ b ≤ 10⁹).	One line: a, b (0 ≤ a ≤ b ≤ 10⁹).
+1032	Прямоугольники на доске	Rectangles on a board
+1033	Доска n × m клеток. Сколько на ней прямоугольников (любого размера)? Формула: (n·(n+1)/2) · (m·(m+1)/2).	A board has n × m cells. How many rectangles (of any size) are on it? Formula: (n·(n+1)/2) · (m·(m+1)/2).
+1034	Одна строка: n, m (1 ≤ n, m ≤ 10⁴).	One line: n, m (1 ≤ n, m ≤ 10⁴).
+1035	Ответ: 1	Answer: 1
+1036	Ответ: 9	Answer: 9
+1037	Сумма первых чётных	Sum of the first evens
+1038	Сумма первых n чётных чисел (2 + 4 + … + 2n) равна n·(n+1). Найдите её.	The sum of the first n even numbers (2 + 4 + … + 2n) equals n·(n+1). Find it.
+1039	Расход топлива	Fuel cost
+1040	Машина проезжает d км и тратит l литров топлива на 100 км. Литр стоит p сомони. Сколько сомони стоит поездка? Целая часть d·l·p/100.	A car drives d km and uses l litres of fuel per 100 km. One litre costs p somoni. How much does the trip cost? The integer part of d·l·p/100.
+1041	Одна строка: d, l, p (0 ≤ x ≤ 10⁵).	One line: d, l, p (0 ≤ x ≤ 10⁵).
+1042	Тетради и ручки	Notebooks and pens
+1043	Ученик купил n тетрадей по a и m ручек по b. У него было s сомони (хватает). Выведите расход и остаток.	A student bought n notebooks at a and m pens at b. He had s somoni (enough). Print the spending and the change.
+1044	Одна строка: n, a, m, b, s.	One line: n, a, m, b, s.
+1045	Расход и остаток: 23 27	Spent and left: 23 27
+1046	Расход и остаток: 0 7	Spent and left: 0 7
+1047	Деревья в саду	Trees in a garden
+1048	Сад размером a × b метров. Каждому дереву нужна площадка c × c метров. Сколько деревьев поместится максимум? (a/c) · (b/c).	A garden is a × b metres. Each tree needs a c × c metre plot. What is the maximum number of trees? (a/c) · (b/c).
+1049	Наполнение бака	Filling a tank
+1050	Бак вмещает V литров. Каждую минуту поступает f литров воды. За сколько минут бак наполнится? (Неполная минута тоже считается.)	A tank holds V litres. f litres of water flow in each minute. In how many minutes is the tank full? (A partial minute counts too.)
+1051	Одна строка: V, f (0 ≤ V ≤ 10⁹, 1 ≤ f ≤ 10⁹).	One line: V, f (0 ≤ V ≤ 10⁹, 1 ≤ f ≤ 10⁹).
+1052	Отец и сын	Father and son
+1053	Сыну s лет, отец старше его на f лет (f ≥ s). Сколько лет отцу сейчас и через сколько лет отец будет ровно вдвое старше сына?	The son is s years old and the father is f years older (f ≥ s). How old is the father now, and in how many years will the father be exactly twice as old as the son?
+1054	Одна строка: s, f (0 ≤ s ≤ f ≤ 100).	One line: s, f (0 ≤ s ≤ f ≤ 100).
+1055	Возраст отца и годы: 35 15	Father’s age and years: 35 15
+1056	Возраст отца и годы: 35 25	Father’s age and years: 35 25
+1057	Очки команды	Team points
+1058	За победу дают 3 очка, за ничью — 1. У команды w побед и d ничьих. Сколько всего очков?	A win gives 3 points and a draw gives 1. A team has w wins and d draws. How many points in total?
+1059	Одна строка: w, d (0 ≤ x ≤ 10⁹).	One line: w, d (0 ≤ x ≤ 10⁹).
+1060	Пассажиры автобуса	Bus passengers
+1061	В автобусе было n человек. На остановке вышли a и вошли b человек, затем на другой остановке вышли c человек. Сколько осталось?	There were n people on a bus. At a stop a got off and b got on, then at the next stop c got off. How many are left?
+1062	Одна строка: n, a, b, c (ответ ≥ 0).	One line: n, a, b, c (the answer is ≥ 0).
+1063	Торт для гостей	Cake for guests
+1064	Каждый торт режут на k кусков. Каждому из n гостей дают 2 куска. Сколько тортов нужно минимум?	Each cake is cut into k pieces. Each of n guests gets 2 pieces. What is the minimum number of cakes?
+1065	Одна строка: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 1000).	One line: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 1000).
+1066	Покраска стены	Painting a wall
+1067	Стена a × b метров. Литр краски покрывает c квадратных метров. Сколько литров краски нужно? (Неполный литр тоже считается.)	A wall is a × b metres. A litre of paint covers c square metres. How many litres are needed? (A partial litre counts too.)
+1068	Накопление денег	Saving money
+1069	Ученик каждый месяц откладывает s сомони. Для покупки велосипеда нужно t сомони. Через сколько месяцев денег хватит?	A student saves s somoni every month. A bicycle costs t somoni. After how many months will there be enough?
+1070	Одна строка: s, t (1 ≤ s ≤ 10⁹, 0 ≤ t ≤ 10⁹).	One line: s, t (1 ≤ s ≤ 10⁹, 0 ≤ t ≤ 10⁹).
+1071	Длительность урока	Lesson length
+1072	Урок начался в h1:m1 и закончился в h2:m2 (в тот же день). Сколько минут длился урок?	A lesson started at h1:m1 and ended at h2:m2 (the same day). How many minutes did it last?
+1073	Одна строка: h1, m1, h2, m2 (второе время не меньше первого).	One line: h1, m1, h2, m2 (the second time is not earlier than the first).
+1074	Длительность: 90 мин	Length: 90 min
+1075	Длительность: 0 мин	Length: 0 min
+1076	Плитка для пола	Floor tiles
+1077	Пол a × b см. Плитка c × c см. Плитки обрезаются, если нужно. Сколько плиток нужно? ((a + c − 1)/c) · ((b + c − 1)/c).	The floor is a × b cm and a tile is c × c cm. Tiles are cut if needed. How many tiles are needed? ((a + c − 1)/c) · ((b + c − 1)/c).
+1078	Плиток: 8	Tiles: 8
+1079	Плиток: 4	Tiles: 4
+1080	Обмен валюты	Currency exchange
+1081	У туриста d долларов. Один доллар — r сомони. Сколько товаров по p сомони он купит на эти деньги и сколько сомони останется?	A tourist has d dollars. One dollar is r somoni. How many items at p somoni can he buy and how many somoni are left?
+1082	Одна строка: d, r, p (0 ≤ d, r ≤ 10⁶, 1 ≤ p ≤ 10⁹).	One line: d, r, p (0 ≤ d, r ≤ 10⁶, 1 ≤ p ≤ 10⁹).
+1083	Товаров и остаток: 22 0	Items and change: 22 0
+1084	Товаров и остаток: 14 2	Items and change: 14 2
+1085	Лифт	Elevator
+1086	n человек поднимаются на лифте. Лифт за раз везёт k человек, одна поездка туда и обратно занимает t минут. Сколько минут нужно всего?	n people go up in an elevator. It carries k people at a time and one round trip takes t minutes. How many minutes are needed in total?
+1087	Одна строка: n, k, t (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 100, 1 ≤ t ≤ 100).	One line: n, k, t (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 100, 1 ≤ t ≤ 100).
+1088	Книжные шкафы	Bookcases
+1089	Есть n книг. На полку помещается k книг, в шкаф — m полок. Сколько шкафов нужно минимум?	There are n books. A shelf holds k books and a bookcase has m shelves. What is the minimum number of bookcases?
+1090	Одна строка: n, k, m (0 ≤ n ≤ 10⁹, 1 ≤ k, m ≤ 1000).	One line: n, k, m (0 ≤ n ≤ 10⁹, 1 ≤ k, m ≤ 1000).
+1091	Шкафов: 3	Bookcases: 3
+1092	Шкафов: 1	Bookcases: 1
+1093	Круги по стадиону	Laps of a stadium
+1094	Один круг стадиона — L метров. Спортсмен пробежал D метров. Сколько полных кругов он пробежал и сколько метров в последнем круге?	One lap of a stadium is L metres. An athlete ran D metres. How many full laps did he run and how many metres in the last lap?
+1095	Одна строка: L, D (1 ≤ L ≤ 10⁶, 0 ≤ D ≤ 10⁹).	One line: L, D (1 ≤ L ≤ 10⁶, 0 ≤ D ≤ 10⁹).
+1096	Круги и метры: 2 200	Laps and metres: 2 200
+1097	Круги и метры: 2 0	Laps and metres: 2 0
+1098	Оплата интернета	Internet bill
+1099	Месячный тариф f сомони включает g гигабайт. Каждый дополнительный гигабайт — e сомони. Пользователь использовал u гигабайт (u ≥ g). Сколько сомони он заплатит?	A monthly plan of f somoni includes g gigabytes. Each extra gigabyte costs e somoni. A user used u gigabytes (u ≥ g). How much does he pay?
+1100	Одна строка: f, g, e, u (0 ≤ x ≤ 10⁶, u ≥ g).	One line: f, g, e, u (0 ≤ x ≤ 10⁶, u ≥ g).
+1101	Полные группы	Full groups
+1102	n учеников делят на группы по k человек. Сколько получится полных групп и сколько ещё учеников нужно для следующей полной группы? (Если все группы полные — 0.)	n students are split into groups of k. How many full groups are there, and how many more students are needed for the next full group? (If all groups are full — 0.)
+1103	Групп и нужно: 4 5	Groups and needed: 4 5
+1104	Групп и нужно: 4 0	Groups and needed: 4 0
+1105	Скидка и налог	Discount and tax
+1106	Цена товара p сомони. Сначала делается скидка d процентов (целая часть), затем к новой цене прибавляется налог t процентов (целая часть). Какова итоговая цена?	An item costs p somoni. First a d percent discount is applied (integer part), then a t percent tax is added to the new price (integer part). What is the final price?
+1107	Одна строка: p, d, t (0 ≤ p ≤ 10⁹, 0 ≤ d, t ≤ 100).	One line: p, d, t (0 ≤ p ≤ 10⁹, 0 ≤ d, t ≤ 100).
+1108	Итоговая цена: 1080	Final price: 1080
+1109	Итоговая цена: 49	Final price: 49
+1110	Прибытие поезда	Train arrival
+1111	Поезд отправляется в h:m и едет d минут. Через сколько дней (0 — в тот же день), в котором часу и на какой минуте он прибудет?	A train leaves at h:m and travels d minutes. After how many days (0 — the same day), at what hour and minute does it arrive?
+1112	Одна строка: h, m, d (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 0 ≤ d ≤ 10⁹).	One line: h, m, d (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 0 ≤ d ≤ 10⁹).
+1113	Три числа: день, час, минута.	Three numbers: day, hour, minute.
+1114	День, час, минута: 1 0 30	Day, hour, minute: 1 0 30
+1115	День, час, минута: 0 8 30	Day, hour, minute: 0 8 30
+1116	Сумма и разность	Sum and difference
+1117	Два числа a и b. Выведите a + b и a − b через пробел.	Two numbers a and b. Print a + b and a − b separated by a space.
+1118	Сумма и разность: 10 4	Sum and difference: 10 4
+1119	Сумма и разность: 5 -5	Sum and difference: 5 -5
+1120	Книги со скидкой	Books on discount
+1121	Покупают n книг. Цена каждой книги p сомони, скидка на каждую книгу k сомони (k ≤ p). Сколько сомони всего?	n books are bought. Each costs p somoni with a k somoni discount per book (k ≤ p). How many somoni in total?
+1122	Одна строка: n, p, k (0 ≤ k ≤ p ≤ 10⁶, 0 ≤ n ≤ 10⁶).	One line: n, p, k (0 ≤ k ≤ p ≤ 10⁶, 0 ≤ n ≤ 10⁶).
+1123	Две последние цифры	The last two digits
+1124	Число n (n ≥ 10). Выведите последнюю цифру и цифру перед ней через пробел.	A number n (n ≥ 10). Print the last digit and the digit before it separated by a space.
+1125	Цифры: 5 2	Digits: 5 2
+1126	Цифры: 0 1	Digits: 0 1
+1127	Минуты в секунды	Minutes to seconds
+1128	Время — m минут. Сколько это секунд?	The time is m minutes. How many seconds is that?
+1129	Среднее и остаток	Average and remainder
+1130	Два неотрицательных числа a и b. Выведите целую часть (a + b)/2 и остаток (a + b) % 2.	Two non-negative numbers a and b. Print the integer part of (a + b)/2 and the remainder (a + b) % 2.
+1131	Результат: 3 1	Result: 3 1
+1132	Результат: 3 0	Result: 3 0
+1133	Мать и ребёнок	Mother and child
+1134	Ребёнку c лет, матери m лет (m ≥ c). Выведите разницу в возрасте и сумму их возрастов.	A child is c years old and the mother is m (m ≥ c). Print the age difference and the sum of their ages.
+1135	Одна строка: c, m (0 ≤ c ≤ m ≤ 150).	One line: c, m (0 ≤ c ≤ m ≤ 150).
+1136	Разница и сумма: 25 45	Difference and sum: 25 45
+1137	Разница и сумма: 20 20	Difference and sum: 20 20
+1138	Коробки для яиц	Egg boxes
+1139	В одну коробку помещается 10 яиц. Есть n яиц. Сколько будет полных коробок и сколько яиц останется снаружи?	A box holds 10 eggs. There are n eggs. How many full boxes are there and how many eggs are left over?
+1140	Рабочие часы	Working hours
+1141	Рабочий работал d дней по h часов в день. Сколько всего часов и сколько минут он работал?	A worker worked d days, h hours a day. How many hours and how many minutes did he work in total?
+1142	Одна строка: d, h (0 ≤ x ≤ 10⁶).	One line: d, h (0 ≤ x ≤ 10⁶).
+1143	Часы и минуты: 40 2400	Hours and minutes: 40 2400

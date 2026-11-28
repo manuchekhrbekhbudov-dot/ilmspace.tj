@@ -1,0 +1,180 @@
+1666	Количество чётных и нечётных	Count of evens and odds
+1667	Число n. Выведите количество чётных и количество нечётных цифр через пробел.	A number n. Print the count of even digits and the count of odd digits separated by a space.
+1668	Два счётчика.	Two counters.
+1669	Счастливый билет	Lucky ticket
+1670	Номер билета n из 6 цифр (в начале может быть 0). Если сумма первых 3 цифр равна сумме последних 3 — YES, иначе NO.	A ticket number n has 6 digits (it may start with 0). If the sum of the first 3 digits equals the sum of the last 3 print YES, otherwise NO.
+1671	Одно число n (0 ≤ n ≤ 999999).	One number n (0 ≤ n ≤ 999999).
+1672	Сравните две суммы.	Compare the two sums.
+1673	Число n. Если все его цифры разные — YES, иначе NO.	A number n. If all its digits are different print YES, otherwise NO.
+1674	Отмечайте встреченные цифры.	Mark the digits you have seen.
+1675	Сумма на нечётных местах	Sum at odd positions
+1676	Число n. Пронумеруйте цифры справа (последняя — 1). Найдите сумму цифр на нечётных местах (1, 3, 5, …).	A number n. Number its digits from the right (the last is 1). Find the sum of the digits at odd positions (1, 3, 5, …).
+1677	Цифры 1-я, 3-я, … справа.	Digits 1st, 3rd, … from the right.
+1678	Вторая цифра слева	Second digit from the left
+1679	Число n (n ≥ 10). Выведите вторую цифру слева.	A number n (n ≥ 10). Print the second digit from the left.
+1680	Вторая цифра — 0.	The second digit is 0.
+1681	Цифр поровну?	Same number of digits?
+1682	Два числа a и b. Если у них одинаковое количество цифр — YES, иначе NO.	Two numbers a and b. If they have the same number of digits print YES, otherwise NO.
+1683	Одна строка: a, b (0 ≤ x ≤ 10¹⁸).	One line: a, b (0 ≤ x ≤ 10¹⁸).
+1684	Сравните количество цифр.	Compare the digit counts.
+1685	Произведение ненулевых цифр	Product of non-zero digits
+1686	Число n. Найдите произведение его ненулевых цифр. Если n = 0, выведите 0.	A number n. Find the product of its non-zero digits. If n = 0, print 0.
+1687	Нули пропускайте.	Skip the zeros.
+1688	Число без нулей	Number without zeros
+1689	Число n. Уберите из него все нули и выведите число (1020300 → 123). Если ничего не останется, выведите 0.	A number n. Remove all zeros from it and print the number (1020300 → 123). If nothing remains, print 0.
+1690	Сначала перевернуть без нулей, потом снова перевернуть.	First reverse without zeros, then reverse again.
+1691	Наибольшая цифра и её место	The largest digit and its position
+1692	Число n. Выведите наибольшую цифру и её место слева (1, 2, …). Если таких несколько — место первой.	A number n. Print its largest digit and its position from the left (1, 2, …). If several, the position of the first.
+1693	Считайте место слева.	Count positions from the left.
+1694	У кого сумма цифр больше?	Whose digit sum is larger?
+1695	Два числа a и b. Если сумма цифр a больше — A, если b — B, если равны — EQUAL.	Two numbers a and b. If the digit sum of a is larger print A, if of b — B, if equal — EQUAL.
+1696	Две суммы.	Two sums.
+1697	Число + его перевёрнутое	A number + its reverse
+1698	Число n. Найдите сумму n и его перевёрнутого числа.	A number n. Find the sum of n and its reversed number.
+1699	Число − его перевёрнутое	A number − its reverse
+1700	Число n. Найдите разность n и его перевёрнутого числа (может быть отрицательной).	A number n. Find the difference of n and its reversed number (may be negative).
+1701	Цифры через запятую	Digits with commas
+1702	Число n. Выведите его цифры с конца в начало через ", ".	A number n. Print its digits from last to first separated by “, ”.
+1703	Например: 3, 2, 1	For example: 3, 2, 1
+1704	После последней цифры запятой нет.	No comma after the last digit.
+1705	Удвоенное перевёрнутое	Double of the reverse
+1706	Число n. Выведите удвоенное перевёрнутое число.	A number n. Print twice its reversed number.
+1707	Первая и последняя равны	First and last equal
+1708	Число n. Если его первая и последняя цифры равны — YES, иначе NO.	A number n. If its first and last digits are equal print YES, otherwise NO.
+1709	1 и 1	1 and 1
+1710	1 и 4	1 and 4
+1711	Обмен первой и последней	Swap first and last
+1712	Число n (n ≥ 10). Поменяйте первую и последнюю цифры и выведите число (1234 → 4231, 120 → 21).	A number n (n ≥ 10). Swap the first and last digits and print the number (1234 → 4231, 120 → 21).
+1713	Одно число n (10 ≤ n ≤ 10¹⁷).	One number n (10 ≤ n ≤ 10¹⁷).
+1714	Первая и последняя цифры меняются местами.	The first and last digits swap places.
+1715	Чей переворот больше	Whose reverse is larger
+1716	Два числа a и b. Если перевёрнутое a больше — A, если перевёрнутое b — B, если равны — EQUAL.	Two numbers a and b. If the reverse of a is larger print A, if the reverse of b — B, if equal — EQUAL.
+1717	Сначала переверните оба числа.	Reverse both numbers first.
+1718	Первую цифру в конец	First digit to the end
+1719	Число n. Переставьте первую цифру в конец (1234 → 2341, 105 → 51).	A number n. Move the first digit to the end (1234 → 2341, 105 → 51).
+1720	Остаток · 10 + первая цифра.	Remainder · 10 + first digit.
+1721	Последнюю цифру в начало	Last digit to the front
+1722	Число n. Переставьте последнюю цифру в начало (1234 → 4123, 120 → 12).	A number n. Move the last digit to the front (1234 → 4123, 120 → 12).
+1723	Последняя цифра · 10^(k−1) + n / 10.	Last digit · 10^(k−1) + n / 10.
+1724	Переворот отрицательного числа	Reversing a negative number
+1725	Целое число n (может быть отрицательным). Выведите перевёрнутое число с тем же знаком (−120 → −21).	An integer n (may be negative). Print its reverse with the same sign (−120 → −21).
+1726	Знак храните отдельно.	Keep the sign separately.
+1727	Палиндром после сложения	Palindrome after adding
+1728	Число n. Если n + перевёрнутое n — палиндром, выведите YES, иначе NO.	A number n. If n + reverse(n) is a palindrome print YES, otherwise NO.
+1729	Ближайший палиндром	Nearest palindrome
+1730	Число n. Найдите наименьший палиндром, не меньший n.	A number n. Find the smallest palindrome not less than n.
+1731	Одно число n (0 ≤ n ≤ 10⁶).	One number n (0 ≤ n ≤ 10⁶).
+1732	Увеличивайте по одному и проверяйте.	Increase by one and check.
+1733	Количество палиндромов	Count of palindromes
+1734	Число n. Сколько палиндромов от 1 до n?	A number n. How many palindromes are there from 1 to n?
+1735	Проверьте каждое число.	Check each number.
+1736	Перевёрнутые друг друга	Reverses of each other
+1737	Два числа a и b. Если b — перевёрнутое a, выведите YES, иначе NO.	Two numbers a and b. If b is the reverse of a print YES, otherwise NO.
+1738	Сравните перевёрнутое a с b.	Compare the reverse of a with b.
+1739	Чётные цифры с конца	Even digits from the end
+1740	Число n. Выведите его чётные цифры с конца в начало через пробел. Если таких нет — NONE.	A number n. Print its even digits from last to first separated by spaces. If there are none, print NONE.
+1741	Цифры или NONE.	Digits or NONE.
+1742	Начните с последней цифры.	Start from the last digit.
+1743	Зеркальное число	Mirror number
+1744	Число n. Запишите подряд число и его перевёрнутое (123 → 123321, 120 → 120021).	A number n. Write the number followed by its reverse (123 → 123321, 120 → 120021).
+1745	Одно число n (0 ≤ n ≤ 10⁸).	One number n (0 ≤ n ≤ 10⁸).
+1746	Добавьте к n цифры с конца.	Append the digits of n from the end.
+1747	Наибольшее из цифр	Largest from the digits
+1748	Число n. Составьте из его цифр наибольшее число (расставьте цифры по убыванию).	A number n. Build the largest number from its digits (put the digits in decreasing order).
+1749	Посчитайте цифры и начните с 9.	Count the digits and start from 9.
+1750	Наименьшее из цифр	Smallest from the digits
+1751	Число n (n ≥ 1). Составьте из его цифр наименьшее число без 0 в начале (3010 → 1003).	A number n (n ≥ 1). Build the smallest number from its digits without a leading 0 (3010 → 1003).
+1752	Сначала наименьшая ненулевая цифра, затем нули и остальные.	First the smallest non-zero digit, then the zeros and the rest.
+1753	Двоичный палиндром	Binary palindrome
+1754	Число n. Если его двоичная запись — палиндром, выведите YES, иначе NO (например, 5 = 101 — YES).	A number n. If its binary representation is a palindrome print YES, otherwise NO (e.g. 5 = 101 — YES).
+1755	5 = 101 (двоичная)	5 = 101 (binary)
+1756	6 = 110 (двоичная)	6 = 110 (binary)
+1757	Шаги до палиндрома	Steps to a palindrome
+1758	Число n. Пока n не палиндром, делаем n = n + перевёрнутое n. Выведите количество шагов и полученный палиндром.	A number n. While n is not a palindrome, do n = n + reverse(n). Print the number of steps and the resulting palindrome.
+1759	Одно число n (1 ≤ n ≤ 10⁴; ответ обязательно существует).	One number n (1 ≤ n ≤ 10⁴; an answer always exists).
+1760	Например: 87 → 165 → 726 → 1353 → 4884.	For example: 87 → 165 → 726 → 1353 → 4884.
+1761	Наибольший делитель	Largest divisor
+1762	Число n (n ≥ 2). Найдите его наибольший делитель, меньший n.	A number n (n ≥ 2). Find its largest divisor smaller than n.
+1763	n / (наименьший делитель).	n / (smallest divisor).
+1764	НОД трёх чисел	GCD of three numbers
+1765	Три положительных числа. Найдите их наибольший общий делитель.	Three positive numbers. Find their greatest common divisor.
+1766	Одна строка: a, b, c (1 ≤ x ≤ 10¹⁸).	One line: a, b, c (1 ≤ x ≤ 10¹⁸).
+1767	НОД(НОД(a, b), c).	GCD(GCD(a, b), c).
+1768	НОК трёх чисел	LCM of three numbers
+1769	Три положительных числа. Найдите их наименьшее общее кратное.	Three positive numbers. Find their least common multiple.
+1770	НОК(a, b) = a / НОД · b.	LCM(a, b) = a / GCD · b.
+1771	Чётные делители	Even divisors
+1772	Число n. Сколько у него чётных делителей?	A number n. How many even divisors does it have?
+1773	Проверяйте только 2, 4, 6, …	Check only 2, 4, 6, …
+1774	Сумма нечётных делителей	Sum of odd divisors
+1775	Число n. Найдите сумму его нечётных делителей.	A number n. Find the sum of its odd divisors.
+1776	Общие делители	Common divisors
+1777	Два положительных числа a и b. Сколько у них общих делителей? (Совет: делители НОД.)	Two positive numbers a and b. How many common divisors do they have? (Tip: the divisors of the GCD.)
+1778	НОД = 6.	GCD = 6.
+1779	НОД = 1.	GCD = 1.
+1780	Простые-близнецы	Twin primes
+1781	Число n. Если n и n + 2 оба простые — YES, иначе NO.	A number n. If n and n + 2 are both prime print YES, otherwise NO.
+1782	11 и 13	11 and 13
+1783	7 и 9	7 and 9
+1784	Смешанная дробь	Mixed fraction
+1785	Дробь a / b. Выведите целую часть и сокращённую дробную часть: q p d. Если остатка нет: q 0 1.	A fraction a / b. Print the whole part and the reduced remaining fraction: q p d. If there is no remainder: q 0 1.
+1786	Сначала целая часть, затем сократите остаток / b.	First the whole part, then reduce remainder / b.
+1787	Сумма двух дробей	Sum of two fractions
+1788	Две дроби a/b и c/d. Выведите их сумму сокращённой дробью «p q».	Two fractions a/b and c/d. Print their sum as a reduced fraction “p q”.
+1789	Одна строка: a, b, c, d (1 ≤ x ≤ 10⁴).	One line: a, b, c, d (1 ≤ x ≤ 10⁴).
+1790	a·d + c·b в числителе, b·d в знаменателе.	a·d + c·b in the numerator, b·d in the denominator.
+1791	Числа, взаимно простые с n	Numbers coprime with n
+1792	Число n. Сколько чисел от 1 до n взаимно просты с n (НОД = 1)?	A number n. How many numbers from 1 to n are coprime with n (GCD = 1)?
+1793	НОД каждого k с n.	The GCD of each k with n.
+1794	Наибольший простой множитель	Largest prime factor
+1795	Число n (n ≥ 2). Найдите его наибольший простой множитель.	A number n (n ≥ 2). Find its largest prime factor.
+1796	Делите на каждый делитель до конца.	Divide by each divisor completely.
+1797	Различные простые множители	Distinct prime factors
+1798	Число n (n ≥ 1). Сколько у него различных простых множителей?	A number n (n ≥ 1). How many distinct prime factors does it have?
+1799	Каждое простое считайте один раз.	Count each prime once.
+1800	Избыточное число	Abundant number
+1801	Число n. Если сумма его делителей, меньших n, больше n — YES, иначе NO.	A number n. If the sum of its divisors smaller than n is greater than n print YES, otherwise NO.
+1802	Сумма = 16.	Sum = 16.
+1803	Сумма = 28.	Sum = 28.
+1804	Дружественные числа	Amicable numbers
+1805	Два числа a и b (a ≠ b) дружественные, если сумма меньших делителей a равна b, а сумма меньших делителей b равна a. YES или NO.	Two numbers a and b (a ≠ b) are amicable if the sum of the proper divisors of a equals b and the sum of the proper divisors of b equals a. YES or NO.
+1806	Одна строка: a, b (1 ≤ x ≤ 10⁶).	One line: a, b (1 ≤ x ≤ 10⁶).
+1807	Сравните суммы.	Compare the sums.
+1808	Шаги Евклида	Euclid’s steps
+1809	Два положительных числа a и b. Алгоритм Евклида: пока b ≠ 0: (a, b) = (b, a % b). Выведите НОД и количество шагов.	Two positive numbers a and b. Euclid’s algorithm: while b ≠ 0: (a, b) = (b, a % b). Print the GCD and the number of steps.
+1810	Одна строка: a, b (1 ≤ x ≤ 10¹⁸).	One line: a, b (1 ≤ x ≤ 10¹⁸).
+1811	Каждое повторение — один шаг.	Each repetition is one step.
+1812	Простые в промежутке	Primes in a range
+1813	Два числа a и b (a ≤ b). Сколько простых чисел в промежутке [a; b]?	Two numbers a and b (a ≤ b). How many primes are in the range [a; b]?
+1814	Одна строка: a, b (1 ≤ a ≤ b ≤ 10⁶, b − a ≤ 10⁴).	One line: a, b (1 ≤ a ≤ b ≤ 10⁶, b − a ≤ 10⁴).
+1815	Попарно взаимно простые	Pairwise coprime
+1816	Три числа a, b, c. Если любые два из них взаимно просты (НОД = 1) — YES, иначе NO.	Three numbers a, b, c. If every two of them are coprime (GCD = 1) print YES, otherwise NO.
+1817	Проверьте три пары.	Check three pairs.
+1818	Делители от большего	Divisors from the largest
+1819	Число n. Выведите все его делители от большего к меньшему через пробел.	A number n. Print all its divisors from largest to smallest separated by spaces.
+1820	Полный квадрат	Perfect square
+1821	Число n. Если оно является квадратом целого числа — YES, иначе NO.	A number n. If it is the square of an integer print YES, otherwise NO.
+1822	Увеличивайте i, пока i·i < n.	Increase i while i·i < n.
+1823	Сумма НОД-ов	Sum of GCDs
+1824	Число n. Найдите НОД(1, n) + НОД(2, n) + … + НОД(n, n).	A number n. Find GCD(1, n) + GCD(2, n) + … + GCD(n, n).
+1825	Степени тройки	Powers of three
+1826	Число n. Выведите через пробел все степени 3 (1, 3, 9, …), не превышающие n.	A number n. Print all powers of 3 (1, 3, 9, …) not exceeding n, separated by spaces.
+1827	Каждый раз умножайте на 3.	Multiply by 3 each time.
+1828	Целый логарифм	Integer logarithm
+1829	Число n. Найдите наибольшее k, при котором 2ᵏ ≤ n.	A number n. Find the largest k such that 2ᵏ ≤ n.
+1830	Сколько раз на 2	How many times by 2
+1831	Число n (n ≥ 1). Сколько раз подряд его можно разделить на 2 без остатка?	A number n (n ≥ 1). How many times in a row can it be divided by 2 without remainder?
+1832	Делите, пока не станет нечётным.	Divide until it becomes odd.
+1833	Степень десяти?	A power of ten?
+1834	Число n (n ≥ 1). Если оно степень 10 (1, 10, 100, …) — YES, иначе NO.	A number n (n ≥ 1). If it is a power of 10 (1, 10, 100, …) print YES, otherwise NO.
+1835	Уберите нули и проверьте 1.	Remove the zeros and check for 1.
+1836	Деление на 3 до нуля	Dividing by 3 down to zero
+1837	Число n. Делим его на 3 (целая часть), пока не получится 0. Сколько делений нужно?	A number n. We divide it by 3 (integer part) until it becomes 0. How many divisions are needed?
+1838	Это количество цифр n в троичной системе.	It is the number of digits of n in base 3.
+1839	Сумма степеней двойки	Sum of powers of two
+1840	Число n. Найдите сумму всех степеней 2 (1 + 2 + 4 + …), не превышающих n.	A number n. Find the sum of all powers of 2 (1 + 2 + 4 + …) not exceeding n.
+1841	Троичная система	Base 3
+1842	Число n. Выведите его в троичной системе (10 → 101).	A number n. Print it in base 3 (10 → 101).
+1843	Цифры 0, 1, 2.	Digits 0, 1, 2.
+1844	Остатки от деления на 3 — с конца.	Remainders of division by 3, read from the end.
+1845	Бактерии	Bacteria

@@ -1,0 +1,191 @@
+0	Привет, ILMSPACE!	Hello, ILMSPACE!
+1	Напишите программу, которая выводит строку «Салом, ILMSPACE!».	Write a program that prints the line “Салом, ILMSPACE!”.
+2	Ввода нет.	No input.
+3	Одна строка: Салом, ILMSPACE!	One line: Салом, ILMSPACE!
+4	Текст выводится точно так же.	The text is printed exactly like this.
+5	Сумма двух чисел	Sum of two numbers
+6	Даны два целых числа a и b. Выведите их сумму.	Two integers a and b are given. Print their sum.
+7	Одна строка: a и b (−10⁹ ≤ a, b ≤ 10⁹).	One line: a and b (−10⁹ ≤ a, b ≤ 10⁹).
+8	Одно число — a + b.	One number — a + b.
+9	Сумма трёх чисел	Sum of three numbers
+10	Даны три целых числа. Найдите их сумму.	Three integers are given. Find their sum.
+11	Одна строка: a, b, c (|a|, |b|, |c| ≤ 10⁹).	One line: a, b, c (|a|, |b|, |c| ≤ 10⁹).
+12	Одно число — сумма.	One number — the sum.
+13	Предыдущее и следующее число	Previous and next number
+14	Дано число n. Выведите через пробел число перед ним и число после него.	A number n is given. Print the number before it and the number after it, separated by a space.
+15	Одно целое число n (|n| ≤ 10⁹).	One integer n (|n| ≤ 10⁹).
+16	Два числа: n−1 и n+1.	Two numbers: n−1 and n+1.
+17	Перед 5 — 5−1, после него — 5+1: 4 6	Before 5 — 5−1, after it — 5+1: 4 6
+18	Перед 0 — 0−1, после него — 0+1: -1 1	Before 0 — 0−1, after it — 0+1: -1 1
+19	Вдвое и втрое	Double and triple
+20	Дано число n. Выведите 2·n и 3·n через пробел.	A number n is given. Print 2·n and 3·n separated by a space.
+21	Два числа: 2n и 3n.	Two numbers: 2n and 3n.
+22	2·4 и 3·4: 8 12	2·4 and 3·4: 8 12
+23	2·0 и 3·0: 0 0	2·0 and 3·0: 0 0
+24	Очки двух игр	Points of two games
+25	Команда в первой игре набрала a очков, а во второй — b очков. Сколько очков всего?	A team scored a points in the first game and b points in the second. How many points in total?
+26	Одна строка: a и b (0 ≤ a, b ≤ 1000).	One line: a and b (0 ≤ a, b ≤ 1000).
+27	Одно число — всего очков.	One number — total points.
+28	Вывод со знаками	Printing with symbols
+29	Даны два числа a и b. Выведите строку вида «a + b = s», где s — их сумма.	Two numbers a and b are given. Print a line of the form “a + b = s”, where s is their sum.
+30	Одна строка: a и b (0 ≤ a, b ≤ 10⁹).	One line: a and b (0 ≤ a, b ≤ 10⁹).
+31	Одна строка, например: 2 + 3 = 5	One line, for example: 2 + 3 = 5
+32	Пробелы вокруг + и = обязательны.	Spaces around + and = are required.
+33	Сумма четырёх чисел	Sum of four numbers
+34	Даны четыре целых числа. Выведите их сумму.	Four integers are given. Print their sum.
+35	Одна строка: четыре числа (|x| ≤ 10⁹).	One line: four numbers (|x| ≤ 10⁹).
+36	Одно число.	One number.
+37	Привет ученику	Hello to a student
+38	Дано имя ученика (одно слово). Выведите «Салом, ИМЯ!».	A student’s name (one word) is given. Print “Салом, NAME!”.
+39	Одно слово — имя.	One word — the name.
+40	Салом, ИМЯ!	Салом, NAME!
+41	После запятой пробел, в конце «!».	A space after the comma and “!” at the end.
+42	Две суммы в двух строках	Two sums on two lines
+43	Даны четыре числа a, b, c, d. В первой строке выведите a + b, во второй — c + d.	Four numbers a, b, c, d are given. Print a + b on the first line and c + d on the second.
+44	Одна строка: a, b, c, d (|x| ≤ 10⁹).	One line: a, b, c, d (|x| ≤ 10⁹).
+45	Две строки.	Two lines.
+46	Разность двух чисел	Difference of two numbers
+47	Даны два числа a и b. Выведите a − b.	Two numbers a and b are given. Print a − b.
+48	Одна строка: a, b (|a|, |b| ≤ 10⁹).	One line: a, b (|a|, |b| ≤ 10⁹).
+49	Произведение	Product
+50	Даны два числа a и b. Выведите a · b.	Two numbers a and b are given. Print a · b.
+51	Остаток денег	Money left
+52	В кармане у Сино было s сомони. Он купил книгу за p сомони. Сколько сомони осталось?	Sino had s somoni in his pocket. He bought a book for p somoni. How many somoni are left?
+53	Одна строка: s и p (0 ≤ p ≤ s ≤ 10⁹).	One line: s and p (0 ≤ p ≤ s ≤ 10⁹).
+54	Площадь прямоугольника	Area of a rectangle
+55	Даны длина a и ширина b прямоугольника. Найдите площадь.	The length a and width b of a rectangle are given. Find the area.
+56	Одна строка: a, b (1 ≤ a, b ≤ 10⁹).	One line: a, b (1 ≤ a, b ≤ 10⁹).
+57	Одно число — площадь.	One number — the area.
+58	Периметр прямоугольника	Perimeter of a rectangle
+59	Даны длина a и ширина b прямоугольника. Найдите периметр.	The length a and width b of a rectangle are given. Find the perimeter.
+60	Квадрат и куб	Square and cube
+61	Дано число n. Выведите n² и n³ через пробел.	A number n is given. Print n² and n³ separated by a space.
+62	Одно число n (|n| ≤ 10⁵).	One number n (|n| ≤ 10⁵).
+63	Два числа.	Two numbers.
+64	3² и 3³: 9 27	3² and 3³: 9 27
+65	-2² и -2³: 4 -8	-2² and -2³: 4 -8
+66	Цена тетрадей	Price of notebooks
+67	Мадина купила n тетрадей. Каждая тетрадь стоит c сомони. Сколько сомони она заплатила всего?	Madina bought n notebooks. Each notebook costs c somoni. How many somoni did she pay in total?
+68	Одна строка: n, c (0 ≤ n, c ≤ 10⁶).	One line: n, c (0 ≤ n, c ≤ 10⁶).
+69	Разница в возрасте	Age difference
+70	Старшему брату a лет, младшему — b лет (a ≥ b). На сколько лет они отличаются?	The older brother is a years old and the younger is b (a ≥ b). What is their age difference?
+71	Одна строка: a, b (0 ≤ b ≤ a ≤ 150).	One line: a, b (0 ≤ b ≤ a ≤ 150).
+72	Секунды в часах	Seconds in hours
+73	В одном часе 3600 секунд. Сколько секунд в h часах?	There are 3600 seconds in an hour. How many seconds are in h hours?
+74	Одно число h (0 ≤ h ≤ 10⁹).	One number h (0 ≤ h ≤ 10⁹).
+75	Остаток на проездном	Bus card balance
+76	На автобусной карте s сомони. Одна поездка стоит p сомони. Сколько сомони останется после k поездок? (p·k ≤ s)	A bus card has s somoni. One ride costs p somoni. How many somoni remain after k rides? (p·k ≤ s)
+77	Одна строка: s, p, k.	One line: s, p, k.
+78	Целочисленное деление	Integer division
+79	Даны два положительных числа a и b. Выведите целую часть a / b.	Two positive numbers a and b are given. Print the integer part of a / b.
+80	Одна строка: a, b (0 ≤ a ≤ 10⁹, 1 ≤ b ≤ 10⁹).	One line: a, b (0 ≤ a ≤ 10⁹, 1 ≤ b ≤ 10⁹).
+81	7 / 2 = 3 (целая часть)	7 / 2 = 3 (integer part)
+82	6 / 3 = 2 (целая часть)	6 / 3 = 2 (integer part)
+83	Остаток от деления	Remainder of division
+84	Даны два положительных числа a и b. Выведите остаток от деления a на b.	Two positive numbers a and b are given. Print the remainder of a divided by b.
+85	Разделите яблоки	Share the apples
+86	n яблок делят поровну между k учениками. Сколько яблок получит каждый и сколько останется?	n apples are shared equally among k students. How many does each get and how many are left?
+87	Одна строка: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 10⁹).	One line: n, k (0 ≤ n ≤ 10⁹, 1 ≤ k ≤ 10⁹).
+88	Два числа: каждому и остаток.	Two numbers: per person and the remainder.
+89	Каждому 10/3, остаток 10%3: 3 1	Each gets 10/3, remainder 10%3: 3 1
+90	Каждому 12/4, остаток 12%4: 3 0	Each gets 12/4, remainder 12%4: 3 0
+91	Минуты в часы	Minutes to hours
+92	Урок длился m минут. Сколько это часов и минут?	A lesson lasted m minutes. How many hours and minutes is that?
+93	Одно число m (0 ≤ m ≤ 10⁹).	One number m (0 ≤ m ≤ 10⁹).
+94	Два числа: часы и минуты.	Two numbers: hours and minutes.
+95	90 мин = 1 30	90 min = 1 30
+96	45 мин = 0 45	45 min = 0 45
+97	Сомони и дирамы	Somoni and dirams
+98	Цена — d дирамов. В одном сомони 100 дирамов. Выведите цену в сомони и дирамах.	The price is d dirams. One somoni is 100 dirams. Print the price in somoni and dirams.
+99	Одно число d (0 ≤ d ≤ 10⁹).	One number d (0 ≤ d ≤ 10⁹).
+100	Два числа: сомони и дирамы.	Two numbers: somoni and dirams.
+101	750 дирамов = 7 50	750 dirams = 7 50
+102	500 дирамов = 5 0	500 dirams = 5 0
+103	Последняя цифра	Last digit
+104	Дано положительное число n. Выведите его последнюю цифру.	A positive number n is given. Print its last digit.
+105	Одно число n (0 ≤ n ≤ 10¹⁸).	One number n (0 ≤ n ≤ 10¹⁸).
+106	Одна цифра.	One digit.
+107	Цифра десятков	Tens digit
+108	Дано число n (n ≥ 10). Выведите его цифру десятков (например, для 2025 — 2).	A number n (n ≥ 10) is given. Print its tens digit (for example, 2 for 2025).
+109	Одно число n (10 ≤ n ≤ 10¹⁸).	One number n (10 ≤ n ≤ 10¹⁸).
+110	Остаток от деления на 2	Remainder by 2
+111	Дано положительное число n. Выведите остаток от его деления на 2 (0 — чётное, 1 — нечётное).	A positive number n is given. Print the remainder of dividing it by 2 (0 — even, 1 — odd).
+112	0 или 1.	0 or 1.
+113	Недели и дни	Weeks and days
+114	До каникул осталось d дней. Сколько это полных недель и сколько лишних дней?	There are d days left until the holidays. How many full weeks and extra days is that?
+115	17 дней = 2 3	17 days = 2 3
+116	14 дней = 2 0	14 days = 2 0
+117	Автобусы	Buses
+118	На экскурсию едут n человек, в каждом автобусе k мест. Сколько автобусов нужно минимум?	n people go on a trip, each bus has k seats. What is the minimum number of buses?
+119	Одна строка: n, k (1 ≤ n, k ≤ 10⁹).	One line: n, k (1 ≤ n, k ≤ 10⁹).
+120	Среднее двух чисел	Average of two numbers
+121	Даны два неотрицательных числа. Выведите целую часть их среднего.	Two non-negative numbers are given. Print the integer part of their average.
+122	Одна строка: a, b (0 ≤ a, b ≤ 10⁹).	One line: a, b (0 ≤ a, b ≤ 10⁹).
+123	Периметр треугольника	Perimeter of a triangle
+124	Даны стороны треугольника a, b, c. Найдите периметр.	The sides a, b, c of a triangle are given. Find the perimeter.
+125	Одна строка: a, b, c (1 ≤ x ≤ 10⁹).	One line: a, b, c (1 ≤ x ≤ 10⁹).
+126	Площадь прямоугольного треугольника	Area of a right triangle
+127	Даны катеты a и b. Выведите целую часть площади (a·b/2).	The legs a and b are given. Print the integer part of the area (a·b/2).
+128	Километры в метры	Kilometres to metres
+129	Расстояние — k километров. Переведите его в метры.	The distance is k kilometres. Convert it to metres.
+130	Одно число k (0 ≤ k ≤ 10⁹).	One number k (0 ≤ k ≤ 10⁹).
+131	Цельсий в Фаренгейт	Celsius to Fahrenheit
+132	Температура — C градусов Цельсия (C делится на 5). Переведите её в Фаренгейт: F = C · 9 / 5 + 32.	The temperature is C degrees Celsius (C is divisible by 5). Convert it to Fahrenheit: F = C · 9 / 5 + 32.
+133	Одно число C (−1000 ≤ C ≤ 1000, C делится на 5).	One number C (−1000 ≤ C ≤ 1000, C divisible by 5).
+134	Скорость	Speed
+135	Машина проехала d километров за t часов (d делится на t). Какова её скорость в км/ч?	A car drove d kilometres in t hours (d is divisible by t). What is its speed in km/h?
+136	Одна строка: d, t (1 ≤ t ≤ 1000).	One line: d, t (1 ≤ t ≤ 1000).
+137	Сумма от 1 до n	Sum from 1 to n
+138	Дано число n. Найдите сумму 1 + 2 + … + n по формуле n·(n+1)/2.	A number n is given. Find 1 + 2 + … + n using the formula n·(n+1)/2.
+139	Одно число n (1 ≤ n ≤ 10⁹).	One number n (1 ≤ n ≤ 10⁹).
+140	Время в секунды	Time to seconds
+141	Время — h часов, m минут и s секунд. Сколько всего секунд?	The time is h hours, m minutes and s seconds. How many seconds in total?
+142	Одна строка: h, m, s (0 ≤ h ≤ 10⁶, 0 ≤ m, s ≤ 59).	One line: h, m, s (0 ≤ h ≤ 10⁶, 0 ≤ m, s ≤ 59).
+143	Секунды во время	Seconds to time
+144	Дано s секунд. Переведите их в часы, минуты и секунды.	s seconds are given. Convert them to hours, minutes and seconds.
+145	Одно число s (0 ≤ s ≤ 10⁹).	One number s (0 ≤ s ≤ 10⁹).
+146	Три числа: часы, минуты, секунды.	Three numbers: hours, minutes, seconds.
+147	3661 секунда = 1 1 1	3661 seconds = 1 1 1
+148	59 секунд = 0 0 59	59 seconds = 0 0 59
+149	Цена со скидкой	Discounted price
+150	Цена товара — p сомони. Скидка q процентов. Найдите новую цену (целую часть): p · (100 − q) / 100.	An item costs p somoni. The discount is q percent. Find the new price (integer part): p · (100 − q) / 100.
+151	Одна строка: p, q (0 ≤ p ≤ 10⁹, 0 ≤ q ≤ 100).	One line: p, q (0 ≤ p ≤ 10⁹, 0 ≤ q ≤ 100).
+152	Подарок для класса	A gift for the class
+153	Для n учеников покупают подарки по c сомони. Собрано s сомони (s ≥ n·c). Сколько всего потратят и сколько останется?	Gifts costing c somoni are bought for n students. s somoni were collected (s ≥ n·c). How much is spent in total and how much is left?
+154	Одна строка: n, c, s.	One line: n, c, s.
+155	Два числа: расход и остаток.	Two numbers: spent and left.
+156	20·15 и 400 − 20·15: 300 100	20·15 and 400 − 20·15: 300 100
+157	10·10 и 100 − 10·10: 100 0	10·10 and 100 − 10·10: 100 0
+158	Свободные места	Empty seats
+159	В зале q рядов, в каждом ряду k мест. Пришло g гостей (g ≤ q·k). Сколько мест осталось свободными?	A hall has q rows with k seats each. g guests came (g ≤ q·k). How many seats are empty?
+160	Одна строка: q, k, g.	One line: q, k, g.
+161	Конец урока	End of the lesson
+162	Урок начался в h часов m минут и длится d минут. Во сколько он закончится? (24-часовое время, после 23:59 — 0:00)	A lesson started at h hours m minutes and lasts d minutes. When does it end? (24-hour time, after 23:59 comes 0:00)
+163	Одна строка: h, m, d (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 0 ≤ d ≤ 10⁶).	One line: h, m, d (0 ≤ h ≤ 23, 0 ≤ m ≤ 59, 0 ≤ d ≤ 10⁶).
+164	14:0 + 45 мин → 14 45	14:0 + 45 min → 14 45
+165	23:30 + 45 мин → 0 15	23:30 + 45 min → 0 15
+166	Простые проценты	Simple interest
+167	Человек положил в банк s сомони. Каждый год добавляется p процентов (от начальной суммы). Сколько будет через y лет? Результат = s + s·p·y/100 (целая часть).	A person deposited s somoni in a bank. Each year p percent (of the initial amount) is added. How much will there be after y years? Result = s + s·p·y/100 (integer part).
+168	Одна строка: s, p, y (0 ≤ s ≤ 10⁶, 0 ≤ p ≤ 100, 0 ≤ y ≤ 100).	One line: s, p, y (0 ≤ s ≤ 10⁶, 0 ≤ p ≤ 100, 0 ≤ y ≤ 100).
+169	Чтение книги	Reading a book
+170	В книге n страниц. Мадина читает k страниц в день. За сколько дней она закончит книгу?	A book has n pages. Madina reads k pages a day. In how many days will she finish it?
+171	Коробки	Boxes
+172	n тетрадей кладут в коробки по k штук. Сколько будет полных коробок и сколько тетрадей останется снаружи?	n notebooks are put into boxes of k. How many full boxes are there and how many notebooks are left over?
+173	25/10 и 25%10: 2 5	25/10 and 25%10: 2 5
+174	30/10 и 30%10: 3 0	30/10 and 30%10: 3 0
+175	Теннисный турнир	Tennis tournament
+176	В турнире n игроков. Каждый играет с каждым один раз. Сколько всего игр? (n·(n−1)/2)	A tournament has n players. Everyone plays everyone once. How many games in total? (n·(n−1)/2)
+177	Деревья на аллее	Trees on the alley
+178	Аллея длиной L метров. От начала до конца через каждые d метров сажают дерево (L делится на d). Сколько деревьев нужно?	An alley is L metres long. A tree is planted every d metres from start to end (L is divisible by d). How many trees are needed?
+179	Одна строка: L, d (1 ≤ d ≤ 10⁶).	One line: L, d (1 ≤ d ≤ 10⁶).
+180	Бумажные деньги	Paper money
+181	Товар стоит c сомони. У покупателя только купюры по 100 сомони. Сколько купюр он отдаст и сколько сомони сдачи получит?	An item costs c somoni. The buyer has only 100-somoni notes. How many notes does he give and how much change does he get?
+182	Одно число c (1 ≤ c ≤ 10⁹).	One number c (1 ≤ c ≤ 10⁹).
+183	Для 250: 3 50	For 250: 3 50
+184	Для 300: 3 0	For 300: 3 0
+185	Две дороги	Two roads
+186	От дома до базара a км, от базара до школы b км. Скорость v км/ч (a + b делится на v). Сколько часов займёт дорога?	From home to the bazaar is a km, from the bazaar to school is b km. The speed is v km/h (a + b is divisible by v). How many hours does the trip take?
+187	Одна строка: a, b, v (1 ≤ v ≤ 1000).	One line: a, b, v (1 ≤ v ≤ 1000).
+188	Сумма и произведение	Sum and product
+189	Даны три числа a, b, c. Выведите их сумму и произведение.	Three numbers a, b, c are given. Print their sum and product.
+190	Одна строка: a, b, c (|x| ≤ 10⁵).	One line: a, b, c (|x| ≤ 10⁵).
