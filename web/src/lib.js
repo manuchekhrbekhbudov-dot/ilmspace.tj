@@ -41,6 +41,7 @@ export async function api(path, opts = {}) {
     newVersion(res.headers.get('x-build'));
     if (get && attempt < 2 && [502, 503, 504].includes(res.status)) { await sleep(2000 * (attempt + 1)); continue; }
     const data = await res.json().catch(() => ({}));
+    if (data && typeof data.now === 'string') syncNow(data.now);
     if (!res.ok) throw new ApiError(res.status, data);
     return data;
   }
@@ -197,3 +198,27 @@ export function DiffView({ a, b }) {
 }
 export const TOPIC = { io: 'Вуруд/баромад ва ҳисоб', cond: 'Шартҳо', loops: 'Даврҳо', arrays: 'Массивҳо', strings: 'Сатрҳо', funcs: 'Функсияҳо' };
 export const TOPIC_KEYS = Object.keys(TOPIC);
+
+// Соати сервер: фарқи соати дастгоҳ бо сервер (то таймери имтиҳон дуруст бошад)
+let skew = 0;
+export function syncNow(iso) { const t = Date.parse(iso); if (!Number.isNaN(t)) skew = t - Date.now(); }
+export const serverNow = () => Date.now() + skew;
+export function useTick(ms = 1000) {
+  const [, f] = useState(0);
+  useEffect(() => { const t = setInterval(() => f(x => x + 1), ms); return () => clearInterval(t); }, [ms]);
+}
+const pad2 = n => String(n).padStart(2, '0');
+/** Таймери калон: соат : дақиқа : сония то вақти `to` */
+export function Countdown({ to, label, onEnd, size = 'big', note }) {
+  useTick(1000);
+  const ended = useRef(false);
+  const left = Math.max(0, Date.parse(to) - serverNow());
+  useEffect(() => { if (left <= 0 && !ended.current) { ended.current = true; onEnd && setTimeout(onEnd, 400); } if (left > 0) ended.current = false; }, [left <= 0]);
+  const s = Math.floor(left / 1000), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  const tone = left <= 120000 ? ' danger' : left <= 600000 ? ' warn' : '';
+  return html`<div class=${'cdown ' + size + tone} role="timer" aria-live="off" aria-label=${`${label || ''} ${hh} соат ${mm} дақиқа ${ss} сония`}>
+    ${label && html`<div class="cd-l">${label}</div>`}
+    <div class="cd-d"><span class="cd-u"><b>${pad2(hh)}</b><small>соат</small></span><i>:</i><span class="cd-u"><b>${pad2(mm)}</b><small>дақиқа</small></span><i>:</i><span class="cd-u"><b>${pad2(ss)}</b><small>сония</small></span></div>
+    ${note && html`<div class="cd-n">${note}</div>`}
+  </div>`;
+}

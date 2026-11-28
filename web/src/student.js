@@ -1,5 +1,5 @@
 // Саҳифаҳои шогирд
-import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTime, fDate, fDateTime, fWeekday, TOPIC, Verdict, toast } from './lib.js';
+import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTime, fDate, fDateTime, fWeekday, TOPIC, Verdict, toast, Countdown, serverNow, useTick } from './lib.js';
 import { CodeView } from './lib.js';
 
 const STATE = {
@@ -21,7 +21,7 @@ export function StudentHome({ user }) {
     ${error && html`<${ErrorBox} error=${error} retry=${reload} />`}
     <div class="grid2">
       <div class="col" style="gap:18px">
-        ${L && !L.opened ? html`<div class="card" style="padding:22px">
+        ${L && L.kind === 'exam' && L.exam_start && !L.exam?.finished && !L.exam?.blocked ? html`<${ExamCard} L=${L} reload=${reload} />` : L && !L.opened ? html`<div class="card" style="padding:22px">
           <div class="kicker">🔒 ${L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
           <h1 style="margin:6px 0">${L.title}</h1>
           <div class="muted">Ин рӯз ҳанӯз пӯшида аст. Вақте устод онро мекушояд, масъалаҳо пайдо мешаванд.</div>
@@ -186,5 +186,17 @@ function QuizStep({ s, onDone }) {
     ${!r && html`<div><button class="btn p" disabled=${a === null || busy} onClick=${send}>Фирист</button></div>`}
     ${err && html`<div class="err">${err}</div>`}
     ${r && html`<div class=${'notice ' + (r.correct ? 'ok' : 'warn')}>${r.correct ? 'Дуруст!' : 'Ҷавоби дуруст дигар аст.'} ${r.reveal?.explain || ''}</div>`}
+  </div>`;
+}
+
+function ExamCard({ L, reload }) {
+  useTick(1000);
+  const before = serverNow() < Date.parse(L.exam_start);
+  return html`<div class="card hl examcard" style="padding:22px">
+    <div class="kicker">🛡️ Имтиҳон · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}</div>
+    <h1 style="margin:6px 0">${L.title}</h1>
+    <div class="examchip big">⏰ ${fTime(L.exam_start)} – ${fTime(L.exam_end)}</div>
+    <${Countdown} to=${before ? L.exam_start : L.exam_end} label=${before ? 'То оғози имтиҳон' : 'Имтиҳон меравад — то анҷом'} size="mid" onEnd=${() => reload(true)} />
+    <div style="margin-top:14px">${before ? html`<span class="muted">Дар вақти оғоз тугма пайдо мешавад.</span>` : html`<a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон ворид шав'} →</a>`}</div>
   </div>`;
 }

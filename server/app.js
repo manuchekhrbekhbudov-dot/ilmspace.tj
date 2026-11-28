@@ -317,7 +317,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         todayLesson = { ...l, opened: isOpen(l), isToday: dushanbeDate(l.scheduled_at) === today,
           steps: steps.map((s, i) => ({ id: s.id, title: s.problem?.title || s.title, kind: s.kind, done: done[i] })), currentStep: cur < 0 ? null : cur + 1,
           sets: { class: cnt(ls.class), home: cnt(ls.home), extra: cnt(ls.extra) },
-          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at, blocked: !!ex.blocked } : undefined };
+          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked } : undefined };
       }
     }
     const lastDraft = Q.get('SELECT d.problem_id, d.updated_at FROM drafts d WHERE d.user_id=? ORDER BY d.updated_at DESC LIMIT 1', u.id);
@@ -351,7 +351,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     }
     homework.sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
     const contOk = cont && acc.open.has(cont.problem_id) && !acc.exam.has(cont.problem_id);
-    return { groups, todayLesson, continue: contOk ? cont : null, nearestAssignment: nearest, assignments, homework: homework.slice(0, 3), progress, recommendation: recommend(u.id, solved, openList) };
+    return { now: new Date().toISOString(), groups, todayLesson, continue: contOk ? cont : null, nearestAssignment: nearest, assignments, homework: homework.slice(0, 3), progress, recommendation: recommend(u.id, solved, openList) };
   }
   function recommend(uid, solved, all) {
     const failed = Q.all(`SELECT g.failed_tags, s.problem_id FROM submissions s JOIN gradings g ON g.submission_id=s.id
@@ -738,7 +738,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   // ───── Нақшаи курс: ҳафта → рӯз → маҷмӯаҳо (синфӣ, хонагӣ, иловагӣ) ─────
   // Рӯзро танҳо устод мекушояд (ё бо оғози дарс). То кушодан шогирд ба он даромада наметавонад.
   // Рӯз танҳо бо қарори устод кушода аст («Рӯзро кушо» ё оғози «Дарси зинда»). «Рӯзро пӯш» ҳамеша мепӯшад.
-  const isOpen = l => !!l.opened;
+  // Имтиҳон бо вақт: аз оғоз худкор кушода мешавад, баъди анҷом — худкор тамом
+  const nowMs = () => Date.now();
+  const examBefore = l => l.kind === 'exam' && !!l.exam_start && nowMs() < Date.parse(l.exam_start);
+  const examEnded = l => l.kind === 'exam' && !!l.exam_end && nowMs() >= Date.parse(l.exam_end);
+  const examWin = l => l.kind === 'exam' ? { exam_start: l.exam_start || null, exam_end: l.exam_end || null } : {};
+  const isOpen = l => !!l.opened || (l.kind === 'exam' && !!l.exam_start && !examBefore(l));
   const isLocked = (u, l) => u.role !== 'teacher' && !isOpen(l);
   // Масъалаҳое, ки шогирд дида метавонад: аз рӯзҳои кушода ва вазифаҳои хонагии гурӯҳҳояш
   function studentAccess(uid) {
@@ -762,6 +767,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const lid = exam.get(pid);
     if (lid) {
       const e = examRow(lid, u.id);
+      const xl = Q.get('SELECT * FROM lessons WHERE id=?', lid);
+      if (xl && examEnded(xl)) throw new HttpError(403, 'Вақти имтиҳон тамом шуд.', { finished: true, lesson_id: lid });
       if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед (3 вайронкунӣ). Ба устод муроҷиат кунед.', { blocked: true });
       if (!e.accepted_at) throw new HttpError(403, 'Аввал шартҳои имтиҳонро хонед ва қабул кунед.', { needAccept: true, lesson_id: lid });
       if (e.finished_at) throw new HttpError(403, 'Шумо ин имтиҳонро тамом кардед.', { finished: true, lesson_id: lid });
@@ -796,14 +803,14 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         : date < today ? 'progress' : 'planned';
       const examStat = u.role === 'teacher' && l.kind === 'exam'
         ? Q.get('SELECT SUM(blocked) blocked, SUM(CASE WHEN count>0 AND blocked=0 THEN 1 ELSE 0 END) warned, SUM(CASE WHEN accepted_at IS NOT NULL THEN 1 ELSE 0 END) entered FROM exam_violations WHERE lesson_id=?', l.id) : null;
-      return { id: l.id, number: l.number, week: w, day: d, kind: l.kind, title: l.title, topic: l.topic, scheduled_at: l.scheduled_at, status: l.status, state, locked, opened: isOpen(l),
+      return { id: l.id, number: l.number, week: w, day: d, kind: l.kind, title: l.title, topic: l.topic, scheduled_at: l.scheduled_at, status: l.status, state, locked, opened: isOpen(l), ...examWin(l),
         exam: examStat ? { blocked: examStat.blocked || 0, warned: examStat.warned || 0, entered: examStat.entered || 0 } : undefined,
-        my: u.role === 'student' && l.kind === 'exam' ? (e => ({ finished: !!e.finished_at, blocked: !!e.blocked }))(examRow(l.id, u.id)) : undefined,
+        my: u.role === 'student' && l.kind === 'exam' ? (e => ({ finished: !!e.finished_at || examEnded(l), blocked: !!e.blocked }))(examRow(l.id, u.id)) : undefined,
         sets: { class: count(sets.class), home: count(sets.home), extra: count(sets.extra) } };
     });
     const weeks = [];
     for (const x of days) { if (!weeks[x.week - 1]) weeks[x.week - 1] = { week: x.week, days: [] }; weeks[x.week - 1].days.push(x); }
-    return { group: { id: g.id, name: g.name, lesson_time: g.lesson_time, lock_days: !!g.lock_days }, weeks, role: u.role };
+    return { now: new Date().toISOString(), group: { id: g.id, name: g.name, lesson_time: g.lesson_time, lock_days: !!g.lock_days }, weeks, role: u.role };
   }
   R('GET', '/api/groups/:id/course', ({ user, params }) => courseFor(need(user), Number(params.id)));
   R('GET', '/api/course', ({ user }) => {
@@ -814,17 +821,18 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   });
   R('GET', '/api/lessons/:id/sets', ({ user, params }) => {
     need(user); const l = lessonFor(user, Number(params.id));
+    if (user.role === 'student' && examBefore(l)) throw new HttpError(403, 'Имтиҳон ҳанӯз оғоз нашудааст.', { notStarted: true, ...examWin(l), now: new Date().toISOString(), title: l.title });
     if (isLocked(user, l)) throw forbidden('Ин рӯз ҳанӯз кушода нашудааст — устод онро мекушояд.');
     let exam;
     if (l.kind === 'exam' && user.role === 'student') {
       const e = examRow(l.id, user.id);
       if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед (3 вайронкунӣ). Танҳо устод метавонад шуморо боз кунад.', { blocked: true });
-      exam = { count: e.count, max: 3, accepted: !!e.accepted_at, finished: !!e.finished_at };
+      exam = { count: e.count, max: 3, accepted: !!e.accepted_at, finished: !!e.finished_at || examEnded(l), timeUp: examEnded(l) };
     }
     const sets = lessonSets(l);
     const solved = user.role === 'student' ? solvedSet(user.id) : new Set();
     const mk = ids => ids.map(pid => ({ id: pid, title: titleOf(pid), solved: solved.has(pid) }));
-    return { lesson: { id: l.id, number: l.number, title: l.title, kind: l.kind, status: l.status, group_id: l.group_id, scheduled_at: l.scheduled_at, opened: isOpen(l) },
+    return { now: new Date().toISOString(), lesson: { id: l.id, number: l.number, title: l.title, kind: l.kind, status: l.status, group_id: l.group_id, scheduled_at: l.scheduled_at, opened: isOpen(l), ...examWin(l) },
       sets: { class: mk(sets.class), home: mk(sets.home), extra: mk(sets.extra) }, exam };
   });
   R('POST', '/api/lessons/:id/open', ({ user, params, body }) => {
@@ -882,7 +890,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         let sc = scores.get(m.id)?.get(l.id); let auto = false;
         if (sc == null && l.kind === 'exam' && w.held && w.examIds.length) {
           const e = examRow(l.id, m.id);
-          if (!(l.opened && !e.finished_at && !e.blocked)) { sc = Math.round((5 * w.examIds.filter(id => solved.has(id)).length) / w.examIds.length); auto = true; }
+          if (!(isOpen(l) && !e.finished_at && !e.blocked && !examEnded(l))) { sc = Math.round((5 * w.examIds.filter(id => solved.has(id)).length) / w.examIds.length); auto = true; }
         }
         return { id: l.id, att: att.get(m.id)?.get(l.id) || null, score: sc ?? null, auto, comments: teacher ? comm.get(m.id)?.get(l.id) || 0 : undefined };
       }))];
@@ -1044,6 +1052,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('POST', '/api/lessons/:id/exam/accept', ({ user, params }) => {
     need(user, 'student'); const l = lessonFor(user, Number(params.id));
     if (l.kind !== 'exam') throw bad('Ин имтиҳон нест.');
+    if (examBefore(l)) throw forbidden('Имтиҳон ҳанӯз оғоз нашудааст.');
+    if (examEnded(l)) throw forbidden('Вақти имтиҳон тамом шуд.');
     if (isLocked(user, l)) throw forbidden('Ин рӯз ҳанӯз кушода нашудааст — устод онро мекушояд.');
     const e = examRow(l.id, user.id);
     if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед. Танҳо устод метавонад шуморо боз кунад.', { blocked: true });
@@ -1072,6 +1082,21 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       return { user: m, count: e.count, blocked: !!e.blocked, last_type: e.last_type || null, accepted_at: e.accepted_at || null, finished_at: e.finished_at || null,
         solved, total: ids.length, points: solved * 10, max: ids.length * 10, percent: ids.length ? Math.round((100 * solved) / ids.length) : 0 };
     });
+  });
+  // Устод вақти имтиҳонро мегузорад: { start: 'HH:MM', end: 'HH:MM', date?: 'YYYY-MM-DD' } ё { clear: true }
+  R('PUT', '/api/lessons/:id/exam-time', ({ user, params, body }) => {
+    need(user, 'teacher'); const l = lessonFor(user, Number(params.id));
+    if (l.kind !== 'exam') throw bad('Ин рӯз имтиҳон нест.');
+    if (body.clear) { Q.run('UPDATE lessons SET exam_start=NULL, exam_end=NULL WHERE id=?', l.id); lessonEvent(l); return { exam_start: null, exam_end: null }; }
+    const hm = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!hm.test(String(body.start || '')) || !hm.test(String(body.end || ''))) throw bad('Вақти оғоз ва анҷомро дар шакли СС:ДД нависед (масалан, 14:00 ва 16:00).');
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(body.date || '') ? body.date : dushanbeDate(l.scheduled_at);
+    const start = localToUtcIso(date, body.start), end = localToUtcIso(date, body.end);
+    if (Date.parse(end) <= Date.parse(start)) throw bad('Вақти анҷом бояд баъд аз оғоз бошад.');
+    if (Date.parse(end) - Date.parse(start) > 12 * 3600000) throw bad('Имтиҳон аз 12 соат дароз буда наметавонад.');
+    Q.run('UPDATE lessons SET exam_start=?, exam_end=? WHERE id=?', start, end, l.id);
+    lessonEvent(l);
+    return { exam_start: start, exam_end: end };
   });
   R('POST', '/api/lessons/:id/unblock', ({ user, params, body }) => {
     need(user, 'teacher'); const l = lessonFor(user, Number(params.id));

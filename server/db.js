@@ -287,6 +287,9 @@ export function openDb(file) {
   if (!cols.includes('opened')) db.exec('ALTER TABLE lessons ADD COLUMN opened INTEGER NOT NULL DEFAULT 0');
   if (!cols.includes('extra_problem_ids')) db.exec("ALTER TABLE lessons ADD COLUMN extra_problem_ids TEXT NOT NULL DEFAULT '[]'");
   // Кай бори аввал кушода шуд (рӯз пас аз пӯшидан ҳам «гузашта» ҳисоб мешавад — барои холи ҳафта)
+  // Вақти имтиҳон: устод оғоз ва анҷомро мегузорад (UTC ISO)
+  if (!cols.includes('exam_start')) db.exec('ALTER TABLE lessons ADD COLUMN exam_start TEXT');
+  if (!cols.includes('exam_end')) db.exec('ALTER TABLE lessons ADD COLUMN exam_end TEXT');
   if (!cols.includes('opened_at')) {
     db.exec('ALTER TABLE lessons ADD COLUMN opened_at TEXT');
     db.exec("UPDATE lessons SET opened_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE opened=1 OR status!='planned'");
