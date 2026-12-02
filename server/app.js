@@ -7,6 +7,7 @@ import path from 'node:path';
 import { openDb, q } from './db.js';
 import { judgeAll, runOnce, judgeStatus, normalizeOutput, queueDepth } from './judge.js';
 import { persistStatus } from './persist.js';
+import { buildXlsx, pctStyle } from './xlsx.js';
 import { explainCompile, explainRuntime } from './explain.js';
 import { seedDemo, createGroup, applyTemplate, problemData, ensureTeacher, migrateCourse, coursePlan, fillLesson, COURSE } from './seed.js';
 import { TOPICS, DEFAULT_STARTER } from './seed/problems.js';
@@ -317,7 +318,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         todayLesson = { ...l, opened: isOpen(l), isToday: dushanbeDate(l.scheduled_at) === today,
           steps: steps.map((s, i) => ({ id: s.id, title: s.problem?.title || s.title, kind: s.kind, done: done[i] })), currentStep: cur < 0 ? null : cur + 1,
           sets: { class: cnt(ls.class), home: cnt(ls.home), extra: cnt(ls.extra) },
-          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked } : undefined };
+          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked } : undefined,
+          feedback: Q.get('SELECT mood, text FROM lesson_feedback WHERE lesson_id=? AND user_id=?', l.id, u.id) || null };
       }
     }
     const lastDraft = Q.get('SELECT d.problem_id, d.updated_at FROM drafts d WHERE d.user_id=? ORDER BY d.updated_at DESC LIMIT 1', u.id);
@@ -522,7 +524,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       const today_lesson = tl ? { ...tl, opened: isOpen(tl),
         attendance: Q.get('SELECT COUNT(*) c FROM attendance WHERE lesson_id=?', tl.id).c,
         scored: Q.get('SELECT COUNT(*) c FROM day_scores WHERE lesson_id=? AND score IS NOT NULL', tl.id).c,
-        submissions: Q.get('SELECT COUNT(*) c FROM submissions WHERE lesson_id=?', tl.id).c } : null;
+        submissions: Q.get('SELECT COUNT(*) c FROM submissions WHERE lesson_id=?', tl.id).c,
+        feedback: Q.get('SELECT COUNT(*) n, SUM(mood=3) good, SUM(mood=2) ok, SUM(mood=1) bad FROM lesson_feedback WHERE lesson_id=?', tl.id) } : null;
       const live = ls.find(l => l.status === 'live');
       const next = ls.find(l => l.status !== 'finished' && dushanbeDate(l.scheduled_at) >= today);
       return { ...g, students: Q.get("SELECT COUNT(*) c FROM group_members WHERE group_id=? AND status='active'", g.id).c,
@@ -926,7 +929,70 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user, 'student');
     const g = Q.get("SELECT g.id, g.name FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND m.status='active' ORDER BY m.created_at LIMIT 1", user.id);
     if (!g) throw notFound('Шумо ҳанӯз дар гурӯҳ нестед.');
-    return { group: g, role: 'student', me: user.id, ...journalData(g.id, false) };
+    return { group: g, role: 'student', me: user.id, teacher: Q.get('SELECT u.name FROM groups g JOIN users u ON u.id=g.teacher_id WHERE g.id=?', g.id)?.name || '', ...journalData(g.id, false) };
+  });
+  // Журнал ба Excel (.xlsx): варақи «Хулоса» ва як варақ барои ҳар ҳафта
+  R('GET', '/api/groups/:id/journal.xlsx', ({ user, params, res }) => {
+    need(user, 'teacher'); const gid = Number(params.id); if (!ownsGroup(user, gid)) throw forbidden();
+    const g = Q.get('SELECT name FROM groups WHERE id=?', gid);
+    const j = journalData(gid, true);
+    const H = v => ({ v, s: 1 }), C = v => ({ v, s: 2 }), P = v => ({ v: v == null ? '–' : v / 100 * 100, s: pctStyle(v) });
+    const absences = s => s.weeks.reduce((a, w) => a + w.days.filter(d => d.att === 'absent').length, 0);
+    const lates = s => s.weeks.reduce((a, w) => a + w.days.filter(d => d.att === 'late').length, 0);
+    const sumRows = [
+      [{ v: `${g.name} — журнал`, s: 3 }], [{ v: `Сана: ${dushanbeDate()} · ${j.students.length} шогирд · фоиз = (холҳо + бонус) ÷ (5 × рӯзҳо) × 100` }], [],
+      { h: 32, cells: [H('№'), H('Шогирд'), H('Логин'), ...j.weeks.map(w => H(`Ҳафтаи ${w.week}, %`)), H('Миёна, %'), H('Ғоибӣ'), H('Дермонӣ'), H('Телефони падар'), H('Телефони модар')] },
+      ...j.students.map((st, i) => [C(i + 1), { v: st.name, s: 7 }, C(st.login), ...st.weeks.map(w => P(w.percent)), P(st.overall), C(absences(st)), C(lates(st)), C(st.info?.father_phone || ''), C(st.info?.mother_phone || '')]),
+    ];
+    const sheets = [{ name: 'Хулоса', cols: [5, 28, 14, ...j.weeks.map(() => 13), 12, 9, 10, 18, 18], rows: sumRows, merges: ['A1:H1'], freeze: [3, 4] }];
+    const ATT = { present: 'Ҳ', late: 'Д', absent: 'Ғ' };
+    j.weeks.forEach((w, wi) => {
+      if (!w.graded && !j.students.some(st => st.weeks[wi].days.some(d => d.att))) return;
+      sheets.push({ name: `Ҳафтаи ${w.week}`, cols: [5, 28, ...w.days.flatMap(() => [7, 7]), 9, 11],
+        rows: [[{ v: `Ҳафтаи ${w.week} · ${w.days[0].date} – ${w.days.at(-1).date}`, s: 3 }], [{ v: 'Ҳ — ҳозир, Д — дер омад, Ғ — ғоиб; хол аз 0 то 5' }], [],
+          { h: 30, cells: [H('№'), H('Шогирд'), ...w.days.flatMap(d => [H(`${d.date.slice(8)}.${d.date.slice(5, 7)} ${d.kind === 'exam' ? 'имтиҳон' : 'ҳоз.'}`), H('хол')]), H('Бонус'), H('Ҳафта, %')] },
+          ...j.students.map((st, i) => { const sw = st.weeks[wi]; return [C(i + 1), { v: st.name, s: 7 }, ...sw.days.flatMap(d => [{ v: ATT[d.att] || '', s: d.att === 'absent' ? 6 : 2 }, C(d.score ?? '')]), C(sw.bonus || ''), P(sw.percent)]; })],
+        freeze: [2, 4] });
+    });
+    const name = encodeURIComponent(`${g.name} — журнал ${dushanbeDate()}.xlsx`);
+    res.writeHead(200, { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': `attachment; filename*=UTF-8''${name}` });
+    res.end(buildXlsx(sheets));
+  }, { raw: true });
+  // Ҳисоботи ҳафта барои волидон: ҳозирӣ, хол ва шарҳҳои ҳар рӯз
+  R('GET', '/api/groups/:id/parent-note/:uid', ({ user, params, query }) => {
+    need(user, 'teacher'); const gid = Number(params.id), uid = Number(params.uid); if (!ownsGroup(user, gid) || !isMember(uid, gid)) throw forbidden();
+    const j = journalData(gid, true); const st = j.students.find(x => x.id === uid); if (!st) throw notFound('Шогирд ёфт нашуд.');
+    const wi = Math.max(0, Math.min(j.weeks.length - 1, query.week ? Number(query.week) - 1 : (() => { let k = 0; j.weeks.forEach((w, i) => { if (w.graded) k = i; }); return k; })()));
+    const w = j.weeks[wi], sw = st.weeks[wi];
+    const days = w.days.map((d, di) => ({ ...d, att: sw.days[di].att, score: sw.days[di].score,
+      comments: Q.all('SELECT kind, text, late_min FROM journal_comments WHERE lesson_id=? AND user_id=? ORDER BY id', d.id, uid) }));
+    const g = Q.get('SELECT name FROM groups WHERE id=?', gid);
+    const solvedWeek = Q.get(`SELECT COUNT(DISTINCT s.problem_id) c FROM submissions s JOIN gradings gr ON gr.submission_id=s.id WHERE s.user_id=? AND gr.verdict='AC' AND s.created_at>=? AND s.created_at<?`,
+      uid, localToUtcIso(w.days[0].date), localToUtcIso(w.days.at(-1).date, '23:59')).c;
+    return { group: g.name, teacher: user.name, student: { id: st.id, name: st.name }, info: st.info, week: w.week, weeks: j.weeks.length,
+      days, bonus: sw.bonus, percent: sw.percent, overall: st.overall, solved: solvedWeek };
+  });
+  // Фикри шогирд дар бораи дарс: 1 😟, 2 😐, 3 😀
+  R('POST', '/api/lessons/:id/feedback', ({ user, params, body }) => {
+    need(user, 'student'); const l = lessonFor(user, Number(params.id));
+    if (!isOpen(l)) throw forbidden('Ин дарс ҳанӯз кушода нашудааст.');
+    const mood = Number(body.mood); if (![1, 2, 3].includes(mood)) throw bad('Як эмодзиро интихоб кунед.');
+    const text = String(body.text || '').trim().slice(0, 500);
+    Q.run(`INSERT INTO lesson_feedback (lesson_id, user_id, mood, text) VALUES (?,?,?,?)
+      ON CONFLICT(lesson_id, user_id) DO UPDATE SET mood=excluded.mood, text=excluded.text, created_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')`, l.id, user.id, mood, text);
+    const t = Q.get('SELECT teacher_id FROM groups WHERE id=?', l.group_id);
+    publish([t.teacher_id], { type: 'feedback', lesson_id: l.id, group_id: l.group_id });
+    return { ok: true, mood, text };
+  });
+  const feedbackSummary = lid => {
+    const rows = Q.all('SELECT f.mood, f.text, f.created_at, u.name FROM lesson_feedback f JOIN users u ON u.id=f.user_id WHERE f.lesson_id=? ORDER BY f.created_at DESC', lid);
+    return { count: rows.length, good: rows.filter(r => r.mood === 3).length, ok: rows.filter(r => r.mood === 2).length, bad: rows.filter(r => r.mood === 1).length,
+      comments: rows.filter(r => r.text).map(r => ({ mood: r.mood, text: r.text, name: r.name, at: r.created_at })) };
+  };
+  R('GET', '/api/lessons/:id/feedback', ({ user, params }) => {
+    need(user); const l = lessonFor(user, Number(params.id));
+    if (user.role === 'student') { const r = Q.get('SELECT mood, text FROM lesson_feedback WHERE lesson_id=? AND user_id=?', l.id, user.id); return { mine: r || null }; }
+    return feedbackSummary(l.id);
   });
   const journalEvent = gid => { const t = Q.get('SELECT teacher_id FROM groups WHERE id=?', gid); publish([t.teacher_id, ...members(gid).map(m => m.id)], { type: 'journal', group_id: gid }); };
   // «Кӣ қафо мондааст»: шогирдоне, ки 2+ рӯз кор накардаанд, вазифаи хонагиашон боқӣ мондааст,

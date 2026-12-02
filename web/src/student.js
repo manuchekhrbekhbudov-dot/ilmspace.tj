@@ -1,6 +1,7 @@
 // Саҳифаҳои шогирд
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTime, fDate, fDateTime, fWeekday, TOPIC, Verdict, toast, Countdown, serverNow, useTick } from './lib.js';
 import { CodeView } from './lib.js';
+import { FeedbackCard } from './extras.js';
 
 const STATE = {
   submitted: ['Супорида шуд', 'v-ok'], late: ['Дер супорида шуд', 'v-warn'],
@@ -39,6 +40,7 @@ export function StudentHome({ user }) {
             ? html`<a class="btn p lg" href=${'#/lesson/' + L.id}>${L.currentStep > 1 ? 'Идома деҳ' : 'Оғоз кун'}</a>`
             : html`<a class="btn p lg" href=${`#/set/${L.id}/class/${Math.max(0, (L.currentStep || 1) - 1)}`}>${L.currentStep > 1 ? 'Идома деҳ' : 'Кушо'}</a>`}</div>
         </div>` : html`<div class="card"><div class="kicker">Дарси имрӯз</div><p style="margin-top:6px">Имрӯз дарс нест. Аз ҷои охирин идома деҳ ё машқ кун.</p></div>`}
+        ${L && L.opened && L.kind !== 'exam' && (L.isToday || L.status === 'live') && html`<${FeedbackCard} key=${L.id} lesson=${L} />`}
         <a class="card setcard" href="#/course"><div class="row"><span class="seticon">▦</span><div style="flex:1"><b>Нақшаи курс</b><div class="muted small">Ҳафтаҳо, рӯзҳо ва вазифаҳои синфӣ, хонагӣ ва иловагӣ</div></div><span>→</span></div></a>
         <div class="card">
           <div class="kicker">Аз ҷои охирин идома деҳ</div>

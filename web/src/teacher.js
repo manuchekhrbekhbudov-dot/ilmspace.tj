@@ -3,6 +3,7 @@ import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, 
 import { AsgState } from './student.js';
 import { CourseMap } from './course.js';
 import { Journal } from './journal.js';
+import { FeedbackSummary } from './extras.js';
 
 // Шогирдони блокшуда дар ҳамаи гурӯҳҳо — бо тугмаи «Блокро бардор»
 function BlockedPanel() {
@@ -61,6 +62,7 @@ export function TodayCard({ g, reload, compact }) {
       ${!compact && html`<h2 class="tc-group">${g.name}</h2>`}
       <div class="tc-lesson">${exam ? '🛡️ Имтиҳон' : `Дарси ${t.number}`}: <b>${t.title}</b></div>
       ${g.helpOpen > 0 && html`<a class="chip warn tc-help" href=${'#/live/' + t.id}>✋ ${g.helpOpen} шогирд ёрӣ мехоҳад</a>`}
+      ${t.feedback?.n > 0 && html`<a class="tc-fb" href=${'#/report/' + t.id} title="Фикри шогирдон дар бораи дарс">💬 Фикри шогирдон: 😀 ${t.feedback.good || 0} · 😐 ${t.feedback.ok || 0} · 😟 ${t.feedback.bad || 0}</a>`}
     </div>
     <ol class="tc-steps">${steps.map((s, i) => {
       const inner = html`<span class="tc-n">${s.done ? '✓' : i + 1}</span><span class="tc-ico" aria-hidden="true">${s.ico}</span><span class="tc-t"><b>${s.title}</b><small>${s.sub}</small></span><span class="tc-go" aria-hidden="true">›</span>`;
@@ -347,6 +349,7 @@ export function Report({ id }) {
   return html`<div class="page">
     <a href=${'#/live/' + id} class="small">← Ба дарс</a>
     <div class="row" style="margin:6px 0 16px"><h1>Ҳисоботи дарс: ${r.lesson.title}</h1><div class="spacer"></div><button class="btn p" onClick=${() => setHw(true)}>Вазифаи хонагӣ фирист</button></div>
+    <${FeedbackSummary} lid=${id} />
     <div class="grid3">
       <div class="card"><div class="kicker">1. Кадом масъала мушкил буд?</div>
         ${r.hardest ? html`<h2 style="margin:8px 0">${r.hardest.problem.title}</h2>

@@ -1,6 +1,7 @@
 // Журнал (CRM): ҳозирӣ ва холи ҳар рӯз (0–5), бонуси ҳафта, фоизи ҳафта ва миёна, диаграмма.
 // Устод менависад; шогирд ҳамин ҷадвалро мебинад (бе шарҳҳо ва бе маълумоти падару модар).
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Modal, toast, fDateTime, store } from './lib.js';
+import { ParentNote, Podium } from './extras.js';
 
 // Рангҳои ҷавоҳирӣ (тилло, зумуррад, ёқут, сапфир…)
 const COLORS = ['#e0bd6e', '#5fbf9a', '#d9776f', '#6f9fd8', '#b58ad6', '#e39a5c', '#4fb3b8', '#c9a0a8', '#9fc26a', '#8c8fe0', '#d6b48a', '#6cc4e0', '#e07fa3', '#a3a3a3', '#78c98d', '#c78f4f'];
@@ -14,6 +15,7 @@ export function Journal({ gid }) {
   const [open, setOpen] = useState({});
   const [cm, setCm] = useState(null);      // шарҳ: { student, day }
   const [info, setInfo] = useState(null);  // маълумоти шогирд
+  const [note, setNote] = useState(null);  // паём ба волидон
   useEvents(ev => { if (ev.type === 'journal' || ev.type === 'exam') reload(true); }, [gid]);
   if (loading) return html`<${Loading} />`;
   if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
@@ -26,6 +28,12 @@ export function Journal({ gid }) {
   const isOpen = w => open[w.week] ?? w.week === lastGraded?.week;
   return html`<div class=${gid ? '' : 'page'}>
     ${!gid && html`<h1 style="margin:0 0 14px">Журнал · ${data.group.name}</h1>`}
+    <div class="jtools">${T ? html`
+      <a class="jtool jt-xl" href=${`/api/groups/${gid}/journal.xlsx`} download><span>📊</span><b>Ба Excel</b><small>Ҷадвал барои чоп ё директор</small></a>
+      <a class="jtool jt-cert" href=${`#/cert/${gid}`}><span>🎓</span><b>Шаҳодатномаҳо</b><small>PDF барои ҳамаи шогирдон</small></a>
+      <div class="jtool jt-tip"><span>📩</span><b>Паём ба волидон</b><small>Дар ҷадвал тугмаи 📩-ро назди номи шогирд пахш кунед</small></div>`
+      : html`<a class="jtool jt-cert" href="#/cert/me"><span>🎓</span><b>Шаҳодатномаи ман</b><small>Чоп ё PDF</small></a>`}</div>
+    <${Podium} data=${data} />
     <${Chart} data=${data} />
     <div class="jhelp small muted">Холи ҳар рӯз аз 0 то 5. <b>Фоизи ҳафта</b> = (ҷамъи холҳо + бонус) ÷ (5 × рӯзҳои холгузошта) × 100.
       <b>Миёна</b> = ҷамъи фоизи ҳафтаҳо ÷ шумораи ҳафтаҳо (масалан, 100% ва 40% → 70%). Рӯзи имтиҳон хол худкор аз натиҷаи имтиҳон гузошта мешавад.</div>
@@ -34,14 +42,15 @@ export function Journal({ gid }) {
         <span>Ҳафтаи ${w.week}</span><span class="jweek-d">${ddmm(w.days[0].date)} – ${ddmm(w.days[w.days.length - 1].date)}</span>
         ${weekAvg(data, w) != null && html`<span class="jweek-avg">миёнаи гурӯҳ <${Pct} v=${weekAvg(data, w)} /></span>`}
         <span class="caret">${isOpen(w) ? '▴' : '▾'}</span></button>
-      ${isOpen(w) && html`<${WeekTable} w=${w} data=${data} T=${T} act=${act} onComment=${(s, d) => setCm({ s, d })} onInfo=${setInfo} gid=${gid} />`}
+      ${isOpen(w) && html`<${WeekTable} w=${w} data=${data} T=${T} act=${act} onComment=${(s, d) => setCm({ s, d })} onInfo=${setInfo} onNote=${setNote} gid=${gid} />`}
     </section>`)}
     ${cm && html`<${Comments} s=${cm.s} d=${cm.d} onClose=${() => { setCm(null); reload(true); }} />`}
-    ${info && html`<${InfoCard} s=${info} data=${data} onClose=${() => { setInfo(null); reload(true); }} />`}
+    ${info && html`<${InfoCard} s=${info} data=${data} gid=${gid} onNote=${() => { setNote(info); setInfo(null); }} onClose=${() => { setInfo(null); reload(true); }} />`}
+    ${note && html`<${ParentNote} gid=${gid} s=${note} onClose=${() => setNote(null)} />`}
   </div>`;
 }
 
-function WeekTable({ w, data, T, act, onComment, onInfo, gid }) {
+function WeekTable({ w, data, T, act, onComment, onInfo, onNote, gid }) {
   const wi = data.weeks.indexOf(w);
   const allPresent = d => data.students.length > 0 && data.students.every(s => ['present', 'late'].includes(s.weeks[wi].days.find(x => x.id === d.id)?.att));
   return html`<div class="jwrap"><table class="jt">
@@ -53,7 +62,7 @@ function WeekTable({ w, data, T, act, onComment, onInfo, gid }) {
           onChange=${e => act(() => api(`/api/lessons/${d.id}/attendance/all`, { method: 'POST', body: { status: e.target.checked ? 'present' : null } }))} /> Ҳоз.</label>` : 'Ҳоз.'}</th><th class="jsub">Хол</th>`)}</tr>
     </thead>
     <tbody>${data.students.map((s, i) => { const sw = s.weeks[wi]; return html`<tr class=${!T && s.id === data.me ? 'me' : ''}>
-      <td class="jname"><span class="jav" style=${`background:${COLORS[i % COLORS.length]}`}>${s.name.trim().charAt(0).toUpperCase()}</span>${T ? html`<button class="jnamebtn" onClick=${() => onInfo(s)}>${i + 1}. ${s.name}</button>` : html`${i + 1}. ${s.name}`}</td>
+      <td class="jname"><span class="jav" style=${`background:${COLORS[i % COLORS.length]}`}>${s.name.trim().charAt(0).toUpperCase()}</span>${T ? html`<button class="jnamebtn" onClick=${() => onInfo(s)}>${i + 1}. ${s.name}</button><button class="jnote" title="Паём ба волидон" aria-label=${'Паём ба волидон: ' + s.name} onClick=${() => onNote(s)}>📩</button>` : html`${i + 1}. ${s.name}`}</td>
       ${sw.days.map(c => html`<td class="jatt">
           ${T && html`<button class=${'jc' + (c.comments ? ' has' : '')} title="Шарҳ" aria-label=${'Шарҳ: ' + s.name} onClick=${() => onComment(s, w.days.find(d => d.id === c.id))}><${Bubble} on=${c.comments > 0} /></button>`}
           <input type="checkbox" aria-label=${'Ҳозирӣ: ' + s.name} checked=${c.att === 'present' || c.att === 'late'} disabled=${!T}
@@ -132,7 +141,7 @@ function Comments({ s, d, onClose }) {
   <//>`;
 }
 
-function InfoCard({ s, data, onClose }) {
+function InfoCard({ s, data, gid, onNote, onClose }) {
   const [f, setF] = useState({ ...s.info });
   const [busy, setBusy] = useState(false);
   const save = async () => { setBusy(true); try { await api(`/api/students/${s.id}/info`, { method: 'PUT', body: f }); toast('Захира шуд.'); onClose(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
@@ -146,7 +155,7 @@ function InfoCard({ s, data, onClose }) {
     </div>
     <label class="f" style="margin-top:10px">Қайдҳо<textarea class="i" rows="3" value=${f.notes} onInput=${e => setF({ ...f, notes: e.target.value })}></textarea></label>
     <div class="small muted" style="margin:8px 0">Ин маълумотро танҳо устод мебинад — шогирд намебинад.</div>
-    <div class="row"><button class="btn p" disabled=${busy} onClick=${save}>Захира кун</button><button class="btn" onClick=${onClose}>Бекор</button></div>
+    <div class="row"><button class="btn p" disabled=${busy} onClick=${save}>Захира кун</button><button class="btn" onClick=${onNote}>📩 Паём ба волидон</button><a class="btn" href=${`#/cert/${gid}/${s.id}`}>🎓 Шаҳодатнома</a><button class="btn ghost" onClick=${onClose}>Бекор</button></div>
   <//>`;
 }
 

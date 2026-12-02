@@ -257,6 +257,14 @@ CREATE TABLE IF NOT EXISTS week_bonus (
   bonus INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (group_id, week, user_id)
 );
+CREATE TABLE IF NOT EXISTS lesson_feedback (
+  lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  mood INTEGER NOT NULL CHECK (mood BETWEEN 1 AND 3),
+  text TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  PRIMARY KEY (lesson_id, user_id)
+);
 CREATE TABLE IF NOT EXISTS journal_comments (
   id INTEGER PRIMARY KEY,
   lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
