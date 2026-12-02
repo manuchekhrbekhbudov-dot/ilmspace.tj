@@ -1,5 +1,5 @@
 // «Дарси зинда» — асбоби устод назди тахта, ва ҳолати проектор
-import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Modal, fTime, fDateTime, since, Verdict, toast, CodeView } from './lib.js';
+import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Modal, fTime, fDate, fDateTime, since, Verdict, toast, CodeView } from './lib.js';
 import { AttemptsModal } from './teacher.js';
 import { SubmissionResult } from './result.js';
 
@@ -42,7 +42,7 @@ export function LiveLesson({ id }) {
     <div class="live-head">
       <div><div class="k">Гурӯҳ</div><div class="vv">${group.name}</div></div>
       <div><div class="k">Мавзӯъ</div><div class="vv">${l.title}</div></div>
-      <div><div class="k">Оғоз</div><div class="vv">${l.started_at ? `${fTime(l.started_at)} · ${since(l.started_at)} гузашт` : `ба нақша: ${fTime(l.scheduled_at)}`}</div></div>
+      <div><div class="k">Оғоз</div><div class="vv">${l.started_at ? (Date.now() - Date.parse(l.started_at) > 86400000 ? `${fDate(l.started_at)}, ${fTime(l.started_at)}` : `${fTime(l.started_at)} · ${since(l.started_at)} гузашт`) : `ба нақша: ${fTime(l.scheduled_at)}`}</div></div>
       <div><div class="k">Шогирдон</div><div class="vv">${students.length}</div></div>
       <div><div class="k">Дархости ёрӣ</div><div class="vv" style=${help.length ? 'color:var(--warn)' : ''} data-testid="help-count">${help.length ? `✋ ${help.length}` : '0'}</div></div>
       <div class="spacer"></div>

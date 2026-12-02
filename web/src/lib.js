@@ -76,6 +76,7 @@ export function dushanbeDateOf(iso) { return new Date(new Date(iso).getTime() + 
 export function since(iso) {
   if (!iso) return '';
   const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m >= 24 * 60) return `${Math.floor(m / 1440)} рӯз`;
   return m < 60 ? `${m} дақ.` : `${Math.floor(m / 60)} соат ${m % 60} дақ.`;
 }
 

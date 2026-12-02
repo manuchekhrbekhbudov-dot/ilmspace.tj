@@ -167,8 +167,14 @@ function DayPanel({ d, role, group, onClose, onChanged }) {
       <div><b>${d.opened ? '🔓 Рӯз барои шогирдон кушода аст' : d.kind === 'exam' && d.exam_start ? `⏰ Имтиҳон соати ${fTime(d.exam_start)} худкор кушода мешавад` : '🔒 Рӯз барои шогирдон пӯшида аст'}</b><div class="small muted">${d.opened ? 'Шогирдони ҳамин гурӯҳ масъалаҳоро мебинанд ва ҳал мекунанд.' : d.kind === 'exam' && d.exam_start ? 'Ягон тугма пахш кардан лозим нест. Пеш аз оғоз шогирдон таймерро мебинанд.' : 'Шогирдони ҳамин гурӯҳ ба ин рӯз даромада наметавонанд.'}</div></div>
       <button class=${'btn ' + (d.opened ? '' : 'p')} disabled=${busy} onClick=${toggleOpen}>${d.opened ? 'Рӯзро пӯш' : 'Рӯзро кушо'}</button></div>`}
     ${role === 'teacher' && d.kind === 'exam' && html`<${ExamTime} d=${d} onChanged=${onChanged} />`}
-    ${d.locked ? html`<div class="notice" style="margin-top:12px">🔒 Ин рӯз ҳанӯз пӯшида аст. Устод онро мекушояд.</div>`
-      : loading ? html`<${Loading} />` : error ? html`<${ErrorBox} error=${error} retry=${reload} />` : html`<div class="col" style="margin-top:14px">
+    ${d.locked && d.kind === 'exam' && d.exam_start && examPhase(d) === 'before' ? html`<div class="examwait mini"><div class="kicker">⏳ Имтиҳон</div>
+          <p class="eg-lead">Имтиҳон соати <b>${fTime(d.exam_start)}</b> оғоз мешавад ва соати <b>${fTime(d.exam_end)}</b> тамом мешавад.</p>
+          <${Countdown} to=${d.exam_start} label="То оғози имтиҳон монд" size="mid" onEnd=${onChanged} /></div>`
+    : d.locked ? html`<div class="notice" style="margin-top:12px">🔒 Ин рӯз ҳанӯз пӯшида аст. Устод онро мекушояд.</div>`
+      : loading ? html`<${Loading} />` : error?.data?.notStarted ? html`<div class="examwait mini" style="margin-top:14px"><div class="kicker">⏳ Имтиҳон</div>
+          <p class="eg-lead">Имтиҳон соати <b>${fTime(error.data.exam_start)}</b> оғоз мешавад ва соати <b>${fTime(error.data.exam_end)}</b> тамом мешавад.</p>
+          <${Countdown} to=${error.data.exam_start} label="То оғози имтиҳон монд" size="mid" onEnd=${() => reload()} /></div>`
+      : error ? html`<${ErrorBox} error=${error} retry=${reload} />` : html`<div class="col" style="margin-top:14px">
       ${role === 'teacher' && html`<div class="row"><a class="btn" href=${'#/live/' + d.id}>Дарси зинда</a><a class="btn" href=${'#/report/' + d.id}>Ҳисобот</a><button class="btn" onClick=${() => setEdit(true)}>Маҷмӯаҳоро таҳрир кун</button>
         ${d.state !== 'live' && html`<button class="btn" title="Масъалаҳои ин рӯзро аз нақшаи курс аз нав мегузорад" onClick=${replan}>↺ Аз нақшаи курс</button>`}</div>`}
       ${role === 'student' && data.exam?.finished && (() => { const all = ['class', 'home', 'extra'].flatMap(k => data.sets[k]); const sv = all.filter(p => p.solved).length; const p = pct(sv, all.length);

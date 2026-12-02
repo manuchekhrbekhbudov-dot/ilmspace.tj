@@ -748,7 +748,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   // Рӯз танҳо бо қарори устод кушода аст («Рӯзро кушо» ё оғози «Дарси зинда»). «Рӯзро пӯш» ҳамеша мепӯшад.
   // Имтиҳон бо вақт: аз оғоз худкор кушода мешавад, баъди анҷом — худкор тамом
   const nowMs = () => Date.now();
-  const examBefore = l => l.kind === 'exam' && !!l.exam_start && nowMs() < Date.parse(l.exam_start);
+  // Агар устод рӯзро дастӣ кушода ё дарси зиндаро оғоз карда бошад — имтиҳон фавран кушода аст (интизории вақт нест)
+  const examBefore = l => l.kind === 'exam' && !!l.exam_start && !l.opened && l.status !== 'live' && nowMs() < Date.parse(l.exam_start);
   const examEnded = l => l.kind === 'exam' && !!l.exam_end && nowMs() >= Date.parse(l.exam_end);
   const examWin = l => l.kind === 'exam' ? { exam_start: l.exam_start || null, exam_end: l.exam_end || null } : {};
   const isOpen = l => !!l.opened || (l.kind === 'exam' && !!l.exam_start && !examBefore(l));
@@ -1189,6 +1190,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (Date.parse(end) <= Date.parse(start)) throw bad('Вақти анҷом бояд баъд аз оғоз бошад.');
     if (Date.parse(end) - Date.parse(start) > 12 * 3600000) throw bad('Имтиҳон аз 12 соат дароз буда наметавонад.');
     Q.run('UPDATE lessons SET exam_start=?, exam_end=? WHERE id=?', start, end, l.id);
+    // Вақти оянда гузошта шуд — рӯз то оғоз пӯшида мемонад ва дар вақташ худкор кушода мешавад
+    if (Date.parse(start) > Date.now() && l.status !== 'live') Q.run('UPDATE lessons SET opened=0 WHERE id=?', l.id);
     lessonEvent(l);
     return { exam_start: start, exam_end: end };
   });

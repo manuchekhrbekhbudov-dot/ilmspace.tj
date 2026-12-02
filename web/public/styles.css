@@ -1381,3 +1381,4 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 @media print{.cx-tname{box-shadow:none!important;background:none!important}}
 .backbtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)!important;text-decoration:none;margin-bottom:6px}
 .backbtn:hover{border-color:var(--acc)}
+.examwait.mini{margin:14px 0 0;padding:20px;box-shadow:none}
