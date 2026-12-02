@@ -257,6 +257,20 @@ CREATE TABLE IF NOT EXISTS week_bonus (
   bonus INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (group_id, week, user_id)
 );
+CREATE TABLE IF NOT EXISTS copy_flags (
+  id INTEGER PRIMARY KEY,
+  problem_id INTEGER NOT NULL REFERENCES problems(id) ON DELETE CASCADE,
+  group_id INTEGER REFERENCES groups(id) ON DELETE CASCADE,
+  teacher_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_a INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_b INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  sub_a INTEGER NOT NULL, sub_b INTEGER NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'same',
+  exam_lesson INTEGER,
+  status TEXT NOT NULL DEFAULT 'new',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  UNIQUE (problem_id, user_a, user_b)
+);
 CREATE TABLE IF NOT EXISTS teacher_settings (
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   cert TEXT NOT NULL DEFAULT '{}'
@@ -300,6 +314,8 @@ export function openDb(file) {
   if (!cols.includes('extra_problem_ids')) db.exec("ALTER TABLE lessons ADD COLUMN extra_problem_ids TEXT NOT NULL DEFAULT '[]'");
   // Кай бори аввал кушода шуд (рӯз пас аз пӯшидан ҳам «гузашта» ҳисоб мешавад — барои холи ҳафта)
   // Вақти имтиҳон: устод оғоз ва анҷомро мегузорад (UTC ISO)
+  const tcols = db.prepare('PRAGMA table_info(teacher_settings)').all().map(c => c.name);
+  if (tcols.length && !tcols.includes('tg_chat')) { db.exec('ALTER TABLE teacher_settings ADD COLUMN tg_chat TEXT'); db.exec('ALTER TABLE teacher_settings ADD COLUMN tg_code TEXT'); }
   if (!cols.includes('exam_start')) db.exec('ALTER TABLE lessons ADD COLUMN exam_start TEXT');
   if (!cols.includes('exam_end')) db.exec('ALTER TABLE lessons ADD COLUMN exam_end TEXT');
   if (!cols.includes('opened_at')) {

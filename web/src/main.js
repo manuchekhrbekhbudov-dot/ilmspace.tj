@@ -7,7 +7,7 @@ import { ProblemEditor, TemplateEditor } from './authoring.js';
 import { CourseMap, SetPage, VIOL } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
 import { LANGS, getLang, setLang, startI18n } from './i18n.js';
-import { CertificatePage } from './extras.js';
+import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
 
 function useHash() {
   const [h, setH] = useState(location.hash || '#/');
@@ -153,6 +153,7 @@ function Profile({ me, onSaved }) {
       ${msg && html`<div class="notice ok" role="status">${msg}</div>`}
       <div><button class="btn p lg" disabled=${busy}>Захира кун</button></div>
     </form>
+    ${me.role === 'teacher' && html`<div style="margin-top:16px"><${TelegramCard} /></div>`}
   </div>`;
 }
 
@@ -189,6 +190,10 @@ function App() {
   useEffect(() => { load(); }, []);
   useEffect(() => { if (me) { store.set('me', me); connectEvents(); } else disconnectEvents(); }, [me?.id]);
   useEvents(ev => {
+    if (me?.role === 'teacher' && ev.type === 'copy' && ev.a) {
+      toast(ev.exam ? `🚨 ИМТИҲОН: ${ev.a} ва ${ev.b} коди якхела фиристоданд («${ev.problem}»). «Коди якхела»-ро бинед.` : `🕵️ ${ev.a} ва ${ev.b} коди якхела фиристоданд («${ev.problem}»).`, { big: !!ev.exam });
+      return;
+    }
     if (me?.role === 'teacher' && ev.type === 'exam' && ev.name) {
       if (ev.blocked) toast(`⛔ ${ev.name} аз имтиҳон блок шуд (3 вайронкунӣ). Дар «Шогирдон» ё дар рӯзи имтиҳон «Блокро бардор»-ро пахш кунед.`, { big: true });
       else if (ev.count) toast(`⚠ ${ev.name}: вайронкунӣ ${ev.count} аз 3 — ${VIOL[ev.vtype]?.[0] || ev.vtype}`);
@@ -216,6 +221,7 @@ function App() {
   else if (seg[0] === 'set') page = html`<${SetPage} key=${seg[1]} user=${me} lid=${seg[1]} kind=${seg[2]} idx=${seg[3]} />`;
   else if (seg[0] === 'journal') page = T ? html`<${TeacherJournals} />` : html`<${Journal} />`;
   else if (seg[0] === 'cert') page = html`<${CertificatePage} key=${path} gid=${T && seg[1] !== 'me' ? Number(seg[1]) : null} uid=${seg[2]} me=${me} />`;
+  else if (seg[0] === 'copies' && T) page = html`<${CopiesPage} openId=${q.id} />`;
   else if (seg[0] === 'profile') page = html`<${Profile} me=${me} onSaved=${u => setMe(u)} />`;
   else if (seg[0] === 'problems') page = html`<${ProblemsList} user=${me} />`;
   else if (seg[0] === 'p' && !T) page = html`<${Workspace} key=${seg[1] + (q.lesson || '')} user=${me} pid=${Number(seg[1])} lessonId=${q.lesson ? Number(q.lesson) : null} />`;

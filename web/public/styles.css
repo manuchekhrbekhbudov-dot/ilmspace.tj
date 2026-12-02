@@ -1382,3 +1382,13 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .backbtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)!important;text-decoration:none;margin-bottom:6px}
 .backbtn:hover{border-color:var(--acc)}
 .examwait.mini{margin:14px 0 0;padding:20px;box-shadow:none}
+.copypanel{margin-bottom:18px;border-color:rgba(245,158,11,.4)!important}.copypanel.exam{border-color:rgba(244,63,94,.55)!important;box-shadow:0 0 0 3px rgba(244,63,94,.12)!important}
+.cprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:var(--panel2);margin-top:6px;color:var(--text)!important;text-decoration:none}
+.cprow:hover{outline:1px solid var(--acc)}
+.cpitem.exam{border-color:rgba(244,63,94,.5)!important}
+.chip.ok{background:var(--ok-bg)!important;color:var(--ok)!important;border-color:transparent!important}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.cmp2{grid-template-columns:1fr}}
+.cmp-h{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.cmp-code{margin:0;max-height:52vh;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 var(--mono);white-space:pre}
+.tgcard .tg-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#2AABEE,#229ED9)}
+.cmp2>div{min-width:0}

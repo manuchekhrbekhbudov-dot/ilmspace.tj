@@ -1,5 +1,5 @@
 // Иловаҳо: паём ба волидон, шаҳодатнома, беҳтаринҳои ҳафта, фикри шогирд дар бораи дарс
-import { html, useState, useEffect, api, useLoad, Loading, ErrorBox, Modal, toast, fDate } from './lib.js';
+import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Modal, toast, fDate } from './lib.js';
 import { getLang } from './i18n.js';
 // Матни шаҳодатнома бо забони интихобшуда
 const CERT = {
@@ -262,5 +262,77 @@ export function StepStrip({ onHelp }) {
   return html`<div class="stepstrip" aria-label="Қадамҳо">
     ${[['📖', 'Шартро хон'], ['⌨️', 'Код навис'], ['▶', 'Иҷро кун'], ['✓', 'Фирист']].map(([i, t], k) => html`<span class="ss"><b>${k + 1}</b>${i} ${t}</span>${k < 3 ? html`<span class="ss-a" aria-hidden="true">→</span>` : ''}`)}
     <button class="ss-help" onClick=${onHelp}>❓ Ёрӣ</button>
+  </div>`;
+}
+
+// ───── Коди якхела (нусхабардорӣ): устод як бор мебинад ва қарор медиҳад ─────
+const CSTAT = { new: ['Нав — бинед', 'warn'], ok: ['✓ Мустақил', 'ok'], copied: ['⚠ Нусхабардорӣ', 'bad'] };
+export function CopyPanel() {
+  const [{ data }, reload] = useLoad(() => api('/api/teacher/copies?status=new'));
+  useEvents(ev => { if (ev.type === 'copy') reload(true); });
+  if (!data?.items?.length) return null;
+  const exam = data.items.filter(x => x.exam).length;
+  return html`<section class=${'card copypanel' + (exam ? ' exam' : '')}>
+    <div class="row"><h2 style="margin:0">🕵️ Коди якхела</h2><span class=${'chip ' + (exam ? 'bad' : 'warn')}>${data.items.length} нав${exam ? ` · ${exam} дар имтиҳон` : ''}</span><div class="spacer"></div>
+      <a class="btn p" href="#/copies">Бин ва қарор деҳ</a></div>
+    <div class="small muted" style="margin:6px 0 10px">Программа масъаларо рад намекунад — шумо худатон як бор мебинед: мустақил ҳал карданд ё нусха бардоштанд.</div>
+    ${data.items.slice(0, 3).map(x => html`<a class="cprow" href=${'#/copies?id=' + x.id}>${x.exam ? html`<span class="chip bad">🚨 Имтиҳон</span>` : ''}<b>${x.first.name}</b> ↔ <b>${x.second.name}</b><span class="muted small">· ${x.problem.title} · ${x.group?.name || ''}</span></a>`)}
+  </section>`;
+}
+export function CopiesPage({ openId }) {
+  const [tab, setTab] = useState('new');
+  const [{ data, loading, error }, reload] = useLoad(() => api('/api/teacher/copies' + (tab === 'all' ? '' : '?status=' + tab)), [tab]);
+  const [open, setOpen] = useState(openId ? Number(openId) : null);
+  useEvents(ev => { if (ev.type === 'copy') reload(true); }, [tab]);
+  if (loading && !data) return html`<${Loading} />`;
+  if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
+  const c = data.counts;
+  return html`<div class="page">
+    <h1 style="margin:0 0 6px">🕵️ Коди якхела</h1>
+    <p class="muted" style="margin:0 0 14px">Вақте ду шогирд коди якхела мефиристанд, программа <b>рад намекунад</b> — ин ҷо нишон медиҳад. Шумо кодҳоро паҳлуи ҳам мебинед ва як бор қарор медиҳед. Дар имтиҳон хабар фавран меояд (ва ба Telegram, агар пайваст бошад).</p>
+    <div class="seg" style="margin-bottom:14px">${[['new', `Нав (${c.new})`], ['copied', `Нусхабардорӣ (${c.copied})`], ['ok', `Мустақил (${c.ok})`], ['all', 'Ҳама']].map(([k, t]) => html`<button class=${tab === k ? 'on' : ''} onClick=${() => setTab(k)}>${t}</button>`)}</div>
+    ${!data.items.length ? html`<div class="card"><div class="muted">Ҳеҷ чиз нест. 👍</div></div>` : html`<div class="col" style="gap:10px">${data.items.map(x => html`<div class=${'card cpitem' + (x.exam ? ' exam' : '')}>
+      <div class="row" style="gap:8px;align-items:center">
+        ${x.exam && html`<span class="chip bad">🚨 Имтиҳон</span>`}<span class=${'chip ' + CSTAT[x.status][1]}>${CSTAT[x.status][0]}</span>
+        <b style="font-size:17px">${x.first.name}</b><span class="muted">↔</span><b style="font-size:17px">${x.second.name}</b>
+        <div class="spacer"></div><button class="btn p" onClick=${() => setOpen(x.id)}>Кодҳоро бин</button></div>
+      <div class="small muted" style="margin-top:6px">📝 ${x.problem.title} · 👥 ${x.group?.name || ''} · ${x.kind === 'renamed' ? 'якхела, танҳо номҳо дигар' : 'айнан якхела'} · ${fDate(x.created_at)}</div>
+    </div>`)}</div>`}
+    ${open && html`<${CopyCompare} id=${open} onClose=${() => { setOpen(null); reload(true); }} />`}
+  </div>`;
+}
+function CopyCompare({ id, onClose }) {
+  const [{ data, loading, error }] = useLoad(() => api('/api/copies/' + id), [id]);
+  const [busy, setBusy] = useState(false);
+  const decide = async st => { setBusy(true); try { await api('/api/copies/' + id, { method: 'POST', body: { status: st } }); toast(st === 'copied' ? '⚠ Ҳамчун нусхабардорӣ қайд шуд.' : '✓ Ҳамчун мустақил қайд шуд.'); onClose(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  return html`<${Modal} title="Кодҳо паҳлуи ҳам" onClose=${onClose} wide>
+    ${loading ? html`<${Loading} />` : error ? html`<${ErrorBox} error=${error} />` : html`<div>
+      <div class="small muted" style="margin-bottom:10px">📝 <b>${data.problem.title}</b> · ${data.kind === 'renamed' ? 'Код якхела аст, танҳо номи тағйирёбандаҳо дигар.' : 'Код айнан якхела аст (фосила ва шарҳҳо ба ҳисоб гирифта намешаванд).'}</div>
+      <div class="cmp2">${[data.first, data.second].map((u, i) => html`<div>
+        <div class="cmp-h"><b>${i + 1}) ${u.name}</b><span class="small muted">${i === 0 ? 'аввал фиристод' : 'баъд фиристод'} · ${fDate(u.sub?.created_at)} ${u.sub?.created_at ? new Date(u.sub.created_at).toTimeString().slice(0, 5) : ''}</span></div>
+        <pre class="cmp-code" data-noi18n>${u.code}</pre></div>`)}</div>
+      <div class="row" style="margin-top:14px;gap:10px">
+        <button class="btn lg" disabled=${busy} onClick=${() => decide('ok')}>✓ Мустақил ҳал карданд</button>
+        <button class="btn lg danger" disabled=${busy} onClick=${() => decide('copied')}>⚠ Нусхабардорӣ</button>
+        <div class="spacer"></div><span class="small muted">Хол худкор кам намешавад — шумо худатон дар журнал қарор медиҳед.</span></div>
+    </div>`}
+  <//>`;
+}
+
+// ───── Telegram-и устод ─────
+export function TelegramCard() {
+  const [{ data }, reload] = useLoad(() => api('/api/teacher/telegram'));
+  const [busy, setBusy] = useState(false);
+  useEvents(ev => { if (ev.type === 'telegram') { reload(true); toast('✅ Telegram пайваст шуд.'); } });
+  if (!data) return null;
+  const link = async () => { setBusy(true); try { const r = await api('/api/teacher/telegram/link', { method: 'POST' }); window.open(r.url, '_blank'); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const test = async () => { try { await api('/api/teacher/telegram/test', { method: 'POST' }); toast('✓ Паёми санҷишӣ фиристода шуд — Telegram-ро бинед.'); } catch (e) { toast(e.message); } };
+  const off = async () => { await api('/api/teacher/telegram', { method: 'DELETE' }); reload(true); };
+  return html`<div class="card tgcard">
+    <div class="row" style="align-items:center;gap:12px"><span class="tg-ico">✈️</span><div style="flex:1"><b style="font-size:17px">Хабарҳо ба Telegram</b>
+      <div class="small muted">Дар имтиҳон агар шогирдон кодро нусха кунанд — хабар фавран ба Telegram-и шумо меояд.</div></div></div>
+    <div style="margin-top:12px">${!data.on ? html`<div class="notice">Telegram ҳанӯз дар сервер танзим нашудааст. Маъмур бояд дар Render тағйирёбандаи <b class="mono">TELEGRAM_BOT_TOKEN</b>-ро гузорад (боти нав аз @BotFather).</div>`
+      : data.linked ? html`<div class="row" style="gap:8px"><span class="chip ok">✓ Пайваст аст${data.bot ? ` · @${data.bot}` : ''}</span><button class="btn" onClick=${test}>Паёми санҷишӣ</button><button class="btn ghost" onClick=${off}>Ҷудо кун</button></div>`
+      : html`<button class="btn p lg" disabled=${busy} onClick=${link}>✈️ Telegram-ро пайваст кун</button><div class="small muted" style="margin-top:6px">Telegram кушода мешавад — дар он «Start»-ро пахш кунед. Тамом.</div>`}</div>
   </div>`;
 }

@@ -3,7 +3,7 @@ import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, 
 import { AsgState } from './student.js';
 import { CourseMap } from './course.js';
 import { Journal } from './journal.js';
-import { FeedbackSummary } from './extras.js';
+import { FeedbackSummary, CopyPanel } from './extras.js';
 
 // Шогирдони блокшуда дар ҳамаи гурӯҳҳо — бо тугмаи «Блокро бардор»
 function BlockedPanel() {
@@ -103,6 +103,7 @@ export function TeacherHome() {
         <div class="muted">${todayG.length ? 'Қадамҳоро бо тартиб иҷро кунед: 1 → 2 → 3 → 4.' : 'Дарси навбатӣ дар рӯйхати гурӯҳҳо нишон дода шудааст.'}</div></div>
       <button class="btn helpbtn" onClick=${() => setHelp(true)}>❓ Чӣ кор кунам?</button>
     </div>
+    <${CopyPanel} />
     ${todayG.length > 0 && html`<div class="col" style="gap:16px;margin-bottom:26px">${todayG.map(g => html`<${TodayCard} g=${g} reload=${reload} />`)}</div>`}
     <div class="row" style="margin:6px 0 12px"><h2 style="margin:0">👥 Гурӯҳҳои ман</h2><div class="spacer"></div><button class="btn" onClick=${() => setCreating(true)}>+ Гурӯҳи нав</button></div>
     ${!groups.length && html`<div class="card"><${Empty} title="Ҳанӯз гурӯҳ нест">Гурӯҳи аввалро созед — 24 дарс (ҳафтае 6 бор) худкор ба нақша гирифта мешаванд.<div style="margin-top:12px"><button class="btn p" onClick=${() => setCreating(true)}>Гурӯҳ соз</button></div><//></div>`}

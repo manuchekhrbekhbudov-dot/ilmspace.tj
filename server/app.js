@@ -8,6 +8,7 @@ import { openDb, q } from './db.js';
 import { judgeAll, runOnce, judgeStatus, normalizeOutput, queueDepth } from './judge.js';
 import { persistStatus } from './persist.js';
 import { buildXlsx, pctStyle } from './xlsx.js';
+import { telegramOn, botUsername, sendTelegram, startTelegramPolling } from './telegram.js';
 import { explainCompile, explainRuntime } from './explain.js';
 import { seedDemo, createGroup, applyTemplate, problemData, ensureTeacher, migrateCourse, migrateIntSolutions, coursePlan, fillLesson, COURSE } from './seed.js';
 import { TOPICS, DEFAULT_STARTER } from './seed/problems.js';
@@ -184,6 +185,46 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       Q.run("UPDATE submissions SET status='done' WHERE id=?", id);
     });
     notifySub(s, 'done');
+    try { checkCopies(s); } catch (e) { console.error('copy check', e); }
+  }
+  // ───────── Коди якхела (нусхабардорӣ) ─────────
+  // Код рад карда намешавад — танҳо ба устод хабар меравад; устод як бор мебинад ва қарор медиҳад.
+  const KW = new Set('int long double float char bool void return if else for while do break continue using namespace std include iostream cin cout endl main const auto string vector struct class switch case default true false bits stdc unsigned short signed sizeof static getline max min swap abs sqrt pow size push_back begin end sort'.split(' '));
+  function fingerprint(code) {
+    const src = String(code).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const toks = src.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|\d+(?:\.\d+)?|\S/g) || [];
+    return { n: toks.length, exact: toks.join(' '), ren: toks.map(t => /^[A-Za-z_]\w*$/.test(t) && !KW.has(t) ? 'ID' : t).join(' ') };
+  }
+  const tgChat = tid => Q.get('SELECT tg_chat FROM teacher_settings WHERE user_id=?', tid)?.tg_chat;
+  const siteUrl = () => process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || '';
+  function checkCopies(s) {
+    const me = fingerprint(s.code);
+    if (me.n < 45) return;                                    // коди хеле кӯтоҳ (масалан, «Салом») — ҳама якхела менависанд
+    const exam = studentAccess(s.user_id).exam.get(s.problem_id) || (s.lesson_id && Q.get("SELECT id FROM lessons WHERE id=? AND kind='exam'", s.lesson_id)?.id) || null;
+    for (const { t: teacher, gid } of teachersOf(s.user_id)) {
+      const others = Q.all(`SELECT s.id, s.user_id, s.code, s.created_at FROM submissions s JOIN group_members m ON m.user_id=s.user_id AND m.group_id=? AND m.status='active'
+        WHERE s.problem_id=? AND s.user_id!=? ORDER BY s.id DESC LIMIT 400`, gid, s.problem_id, s.user_id);
+      const seen = new Set();
+      for (const o of others) {
+        if (seen.has(o.user_id)) continue;
+        const f = fingerprint(o.code);
+        const kind = f.exact === me.exact ? 'same' : (me.n >= 70 && f.ren === me.ren ? 'renamed' : null);
+        if (!kind) continue;
+        seen.add(o.user_id);
+        const [ua, sa, ub, sb] = o.id < s.id ? [o.user_id, o.id, s.user_id, s.id] : [s.user_id, s.id, o.user_id, o.id];
+        const r = Q.run(`INSERT OR IGNORE INTO copy_flags (problem_id, group_id, teacher_id, user_a, user_b, sub_a, sub_b, kind, exam_lesson) VALUES (?,?,?,?,?,?,?,?,?)`,
+          s.problem_id, gid, teacher, Math.min(ua, ub), Math.max(ua, ub), sa, sb, kind, exam);
+        if (!r.changes) continue;
+        const nm = id => Q.get('SELECT name FROM users WHERE id=?', id)?.name || '?';
+        const title = titleOf(s.problem_id), first = nm(ua), second = nm(ub);
+        publish([teacher], { type: 'copy', id: Number(r.lastInsertRowid), exam: !!exam, group_id: gid, a: first, b: second, problem: title });
+        const g = Q.get('SELECT name FROM groups WHERE id=?', gid)?.name || '';
+        const esc = x => String(x).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]);
+        const msg = `${exam ? '🚨 <b>ИМТИҲОН: коди якхела!</b>' : '🕵️ <b>Коди якхела</b>'}\n👥 ${esc(g)}\n📝 ${esc(title)}\n1) ${esc(first)} — аввал фиристод\n2) ${esc(second)}\n${kind === 'renamed' ? 'Код якхела, танҳо номи тағйирёбандаҳо дигар аст.' : 'Код айнан якхела аст.'}${siteUrl() ? `\n\nБинед: ${siteUrl()}/#/copies` : ''}`;
+        if (exam) sendTelegram(tgChat(teacher), msg);
+        else if (Q.get("SELECT COUNT(*) c FROM copy_flags WHERE teacher_id=? AND status='new'", teacher).c <= 20) sendTelegram(tgChat(teacher), msg);
+      }
+    }
   }
   function notifySub(s, state) {
     publish([s.user_id], { type: 'submission', id: s.id, problem_id: s.problem_id, state });
@@ -996,6 +1037,60 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     }
     Q.run('INSERT INTO teacher_settings (user_id, cert) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET cert=excluded.cert', user.id, JSON.stringify(out));
     return out;
+  });
+  // Устод: рӯйхати кодҳои якхела ва қарор (ok — мустақил, copied — нусхабардорӣ)
+  const copyView = f => {
+    const nm = id => Q.get('SELECT id, name, login FROM users WHERE id=?', id);
+    const sub = id => Q.get('SELECT s.id, s.user_id, s.created_at, s.number, g.verdict FROM submissions s LEFT JOIN gradings g ON g.submission_id=s.id WHERE s.id=?', id);
+    const a = sub(f.sub_a), b = sub(f.sub_b);
+    return { id: f.id, kind: f.kind, status: f.status, exam: !!f.exam_lesson, exam_lesson: f.exam_lesson, created_at: f.created_at, problem: { id: f.problem_id, title: titleOf(f.problem_id) },
+      group: Q.get('SELECT id, name FROM groups WHERE id=?', f.group_id), first: { ...nm(a?.user_id), sub: a }, second: { ...nm(b?.user_id), sub: b } };
+  };
+  R('GET', '/api/teacher/copies', ({ user, query }) => {
+    need(user, 'teacher');
+    const st = ['new', 'ok', 'copied'].includes(query.status) ? query.status : null;
+    const rows = Q.all(`SELECT * FROM copy_flags WHERE teacher_id=? ${st ? 'AND status=?' : ''} ORDER BY (status='new') DESC, exam_lesson IS NULL, id DESC LIMIT 200`, ...(st ? [user.id, st] : [user.id]));
+    return { items: rows.map(copyView), counts: Object.fromEntries(['new', 'ok', 'copied'].map(k => [k, Q.get('SELECT COUNT(*) c FROM copy_flags WHERE teacher_id=? AND status=?', user.id, k).c])) };
+  });
+  R('GET', '/api/copies/:id', ({ user, params }) => {
+    need(user, 'teacher'); const f = Q.get('SELECT * FROM copy_flags WHERE id=? AND teacher_id=?', Number(params.id), user.id); if (!f) throw notFound();
+    const v = copyView(f);
+    v.first.code = Q.get('SELECT code FROM submissions WHERE id=?', f.sub_a)?.code || '';
+    v.second.code = Q.get('SELECT code FROM submissions WHERE id=?', f.sub_b)?.code || '';
+    return v;
+  });
+  R('POST', '/api/copies/:id', ({ user, params, body }) => {
+    need(user, 'teacher'); const f = Q.get('SELECT * FROM copy_flags WHERE id=? AND teacher_id=?', Number(params.id), user.id); if (!f) throw notFound();
+    const st = ['new', 'ok', 'copied'].includes(body.status) ? body.status : 'ok';
+    Q.run('UPDATE copy_flags SET status=? WHERE id=?', st, f.id);
+    publish([user.id], { type: 'copy', id: f.id });
+    return { ok: true, status: st };
+  });
+  // Telegram-и устод
+  R('GET', '/api/teacher/telegram', async ({ user }) => {
+    need(user, 'teacher');
+    const r = Q.get('SELECT tg_chat FROM teacher_settings WHERE user_id=?', user.id);
+    return { on: telegramOn(), bot: await botUsername(), linked: !!r?.tg_chat };
+  });
+  R('POST', '/api/teacher/telegram/link', async ({ user }) => {
+    need(user, 'teacher');
+    if (!telegramOn()) throw bad('Telegram ҳанӯз танзим нашудааст (TELEGRAM_BOT_TOKEN дар Render).');
+    const code = token(6);
+    Q.run(`INSERT INTO teacher_settings (user_id, tg_code) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET tg_code=excluded.tg_code`, user.id, code);
+    return { url: `https://t.me/${await botUsername()}?start=${code}` };
+  });
+  R('POST', '/api/teacher/telegram/test', async ({ user }) => {
+    need(user, 'teacher'); const chat = tgChat(user.id); if (!chat) throw bad('Telegram пайваст нашудааст.');
+    const ok = await sendTelegram(chat, '✅ Санҷиш: хабарҳои ILMSPACE CodeLab ба ин ҷо меоянд.');
+    if (!ok) throw bad('Паём нарафт. Боз кӯшиш кунед.');
+    return { ok: true };
+  });
+  R('DELETE', '/api/teacher/telegram', ({ user }) => { need(user, 'teacher'); Q.run('UPDATE teacher_settings SET tg_chat=NULL, tg_code=NULL WHERE user_id=?', user.id); return { ok: true }; });
+  startTelegramPolling((code, chatId) => {
+    const r = Q.get('SELECT user_id FROM teacher_settings WHERE tg_code=?', code); if (!r) return false;
+    Q.run('UPDATE teacher_settings SET tg_chat=?, tg_code=NULL WHERE user_id=?', chatId, r.user_id);
+    publish([r.user_id], { type: 'telegram', linked: true });
+    return true;
   });
   // Фикри шогирд дар бораи дарс: 1 😟, 2 😐, 3 😀
   R('POST', '/api/lessons/:id/feedback', ({ user, params, body }) => {
