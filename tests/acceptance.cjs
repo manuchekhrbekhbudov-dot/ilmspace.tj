@@ -306,7 +306,7 @@ async function main() {
   const ceTxt = await A.page.textContent('.out');
   check('Хатои компилятсия: паёми аслӣ + шарҳи тоҷикӣ, рақами сатр аз g++ (5)', ceTxt.includes('expected initializer before') && ceTxt.includes('Сатри 5') && ceTxt.includes('нуқтавергул'), ceTxt.match(/Сатри \d+[^С]*/)?.[0]);
   await shot(A.page, '06-compile-error');
-  await A.page.click('text=Иҷро');
+  await A.page.click('.out .tabs button:text-is("Иҷро")');
   await setCode(A.page, 'int main() { }');
   await A.page.fill('.out textarea', '1 2');
   await A.page.click('.wsx-actions [data-testid=run]');
@@ -328,7 +328,7 @@ async function main() {
   const boardAfter = (await api(T.page, 'GET', `/api/lessons/${LID}/board`)).data;
   const cellAfter = boardAfter.cols.find(c => c.stepId === stepCmp).cells[uidA];
   check('Хатои хидмат ба пешрафт ва шумораи кӯшишҳо таъсир нарасонд', cellAfter.solved && cellAfter.attempts === cellBefore.attempts, `кӯшишҳо ${cellBefore.attempts} → ${cellAfter.attempts}, ҳал шуд: ${cellAfter.solved}`);
-  await A.page.click('text=Иҷро');
+  await A.page.click('.out .tabs button:text-is("Иҷро")');
   await A.page.click('.wsx-actions [data-testid=run]');
   check('«Иҷро кун» ҳангоми қатъи хидмат: «Хидмати иҷро ҷавоб надод»', await A.page.waitForSelector('text=Хидмати иҷро ҷавоб надод', { timeout: 30000 }).then(() => true).catch(() => false));
   servers.push(await startServer(P_NONE, { JUDGE_DRIVER: 'judge0', JUDGE0_URL: '' }));

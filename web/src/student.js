@@ -1,7 +1,8 @@
 // Саҳифаҳои шогирд
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTime, fDate, fDateTime, fWeekday, TOPIC, Verdict, toast, Countdown, serverNow, useTick } from './lib.js';
 import { CodeView } from './lib.js';
-import { FeedbackCard } from './extras.js';
+import { FeedbackCard, StudentGuide } from './extras.js';
+import { store } from './lib.js';
 
 const STATE = {
   submitted: ['Супорида шуд', 'v-ok'], late: ['Дер супорида шуд', 'v-warn'],
@@ -18,8 +19,10 @@ export function StudentHome({ user }) {
   const pending = data.groups.filter(g => g.status === 'pending');
   if (!active.length) return html`<div class="page" style="max-width:640px"><${JoinCard} pending=${pending} onDone=${reload} login=${user.login} /></div>`;
   const L = data.todayLesson, C = data.continue, A = data.nearestAssignment;
+  const first = user.name.trim().split(/\s+/)[0];
   return html`<div class="page">
     ${error && html`<${ErrorBox} error=${error} retry=${reload} />`}
+    <${StudentHero} first=${first} L=${L} />
     <div class="grid2">
       <div class="col" style="gap:18px">
         ${L && L.kind === 'exam' && L.exam_start && !L.exam?.finished && !L.exam?.blocked ? html`<${ExamCard} L=${L} reload=${reload} />` : L && !L.opened ? html`<div class="card" style="padding:22px">
@@ -31,7 +34,7 @@ export function StudentHome({ user }) {
           <h1 style="margin:6px 0">${L.title}</h1>
           <div class="muted">${L.exam?.blocked ? 'Шумо аз ин имтиҳон блок шудед — ба устод муроҷиат кунед.' : L.exam?.finished ? 'Шумо имтиҳонро тамом кардед. Натиҷаро бинед.' : `3 қисм: A, B ва мураккаб — ҳамагӣ ${L.sets.class.total + L.sets.home.total + L.sets.extra.total} масъала, ҳар кадом 10 хол.`}</div>
           <div style="margin-top:16px"><a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.finished ? 'Натиҷа' : L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон'} →</a></div>
-        </div>` : L ? html`<div class="card hl" style="padding:22px">
+        </div>` : L && L.kind !== 'exam' ? html`<${TodaySteps} L=${L} />` : L ? html`<div class="card hl" style="padding:22px">
           <div class="kicker">${L.status === 'live' ? '● Дарс ҳозир меравад' : L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
           <h1 style="margin:6px 0">${L.title}</h1>
           <div class="muted">${L.currentStep ? html`Масъалаи навбатӣ: <b>${L.currentStep}. ${L.steps[L.currentStep - 1].title}</b>` : L.steps.length ? '🎉 Ҳамаи масъалаҳои синфӣ ҳал шуданд!' : ''}</div>
@@ -42,13 +45,13 @@ export function StudentHome({ user }) {
         </div>` : html`<div class="card"><div class="kicker">Дарси имрӯз</div><p style="margin-top:6px">Имрӯз дарс нест. Аз ҷои охирин идома деҳ ё машқ кун.</p></div>`}
         ${L && L.opened && L.kind !== 'exam' && (L.isToday || L.status === 'live') && html`<${FeedbackCard} key=${L.id} lesson=${L} />`}
         <a class="card setcard" href="#/course"><div class="row"><span class="seticon">▦</span><div style="flex:1"><b>Нақшаи курс</b><div class="muted small">Ҳафтаҳо, рӯзҳо ва вазифаҳои синфӣ, хонагӣ ва иловагӣ</div></div><span>→</span></div></a>
-        <div class="card">
+        ${C && html`<div class="card">
           <div class="kicker">Аз ҷои охирин идома деҳ</div>
           ${C ? html`<div class="row" style="margin-top:6px"><b>${C.title}</b><span class="muted small">${C.topic} · ${C.last ? `кӯшиши №${C.last.number}${C.last.verdict ? ' — ' + (C.last.verdict === 'AC' ? 'дуруст' : 'нодуруст') : ''}` : 'ҳанӯз фиристода нашуд'}</span><div class="spacer"></div><a class="btn" href=${'#/p/' + C.problem_id}>Идома деҳ</a></div>`
-            : html`<div class="muted" style="margin-top:6px">Ҳанӯз масъала накушодаӣ.</div>`}
-        </div>
+            : ''}
+        </div>`}
         <div class="card">
-          <div class="kicker">Вазифаи хонагӣ</div>
+          <div class="kicker">🏠 Вазифаҳои хонагии боқимонда</div>
           ${(data.homework || []).map(h => html`<a class="hwrow" href=${`#/set/${h.lesson_id}/home`}><span><b>Ҳ${h.week} · Рӯзи ${h.day}</b> <span class="muted">${h.title}</span></span><span class="hwn">${h.solved}/${h.total}</span><span aria-hidden="true">→</span></a>`)}
           ${A && html`<div style="margin-top:8px"><div class="row"><b>${A.title}</b><span class="chip warn">муҳлат: ${fWeekday(A.due_at)}, ${fDateTime(A.due_at)} (вақти Душанбе)</span></div>
               <table class="t" style="margin-top:8px"><tbody>${A.problems.map(p => html`<tr><td><a href=${'#/p/' + p.problem_id}>${p.title}</a></td><td style="text-align:right"><${AsgState} s=${p.state} /></td></tr>`)}</tbody></table></div>`}
@@ -201,4 +204,35 @@ function ExamCard({ L, reload }) {
     <${Countdown} to=${before ? L.exam_start : L.exam_end} label=${before ? 'То оғози имтиҳон' : 'Имтиҳон меравад — то анҷом'} size="mid" onEnd=${() => reload(true)} />
     <div style="margin-top:14px">${before ? html`<span class="muted">Дар вақти оғоз тугма пайдо мешавад.</span>` : html`<a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон ворид шав'} →</a>`}</div>
   </div>`;
+}
+
+// Саломи калон ва тугмаи роҳнамо; бори аввал — паёми «Бори аввал?»
+function StudentHero({ first, L }) {
+  const [guide, setGuide] = useState(false);
+  const [seen, setSeen] = useState(() => store.get('guideSeen', false));
+  const open = () => { setGuide(true); setSeen(true); store.set('guideSeen', true); };
+  return html`<div class="shero">
+    <div class="sh-txt"><h1>Салом, ${first}! 👋</h1>
+      <div class="sh-sub">${L && L.opened && L.kind !== 'exam' ? 'Имрӯз 3 қадам: аввал масъалаҳои синфӣ, баъд хонагӣ, баъд иловагӣ.' : 'Дар ин ҷо дарсҳо, вазифаҳо ва натиҷаҳои шумо ҳастанд.'}</div></div>
+    <button class="btn helpbtn" onClick=${open}>❓ Чӣ тавр масъала ҳал кунам?</button>
+    ${!seen && html`<div class="sh-first"><span>🌟</span><div><b>Бори аввал ин ҷо ҳастед?</b> Дар 1 дақиқа бинед, ки масъала чӣ тавр ҳал мешавад.</div><button class="btn p" onClick=${open}>Нишон деҳ</button><button class="btn ghost sm" onClick=${() => { setSeen(true); store.set('guideSeen', true); }} aria-label="Пӯшидан">✕</button></div>`}
+    ${guide && html`<${StudentGuide} onClose=${() => setGuide(false)} />`}
+  </div>`;
+}
+// Дарси имрӯз: 3 қадами рақамдор (синфӣ → хонагӣ → иловагӣ)
+const TSTEPS = [['class', '✏️', 'Масъалаҳои синфӣ', 'Дар дарс бо устод'], ['home', '🏠', 'Вазифаи хонагӣ', 'Дар хона ҳал кунед'], ['extra', '🚀', 'Иловагӣ', 'Душвортар — барои қавӣ шудан']];
+function TodaySteps({ L }) {
+  const sets = TSTEPS.filter(([k]) => L.sets?.[k]?.total);
+  const cur = sets.find(([k]) => L.sets[k].solved < L.sets[k].total)?.[0];
+  const liveBtn = L.status === 'live';
+  return html`<section class="tsteps-card">
+    <div class="ts-head"><div class="kicker">${liveBtn ? '● Дарс ҳозир меравад' : L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
+      <h2>${L.title}</h2>
+      ${liveBtn && html`<a class="btn p lg ts-live" href=${'#/lesson/' + L.id}>${L.currentStep > 1 ? 'Идома деҳ' : 'Оғоз кун'} — дарс бо устод</a>`}</div>
+    <ol class="tsteps">${sets.map(([k, ico, t, sub], i) => { const s = L.sets[k]; const done = s.solved === s.total; const now = k === cur;
+      return html`<li class=${'tstep' + (done ? ' done' : '') + (now ? ' now' : '')}><a href=${`#/set/${L.id}/${k}/${k === 'class' && L.currentStep ? Math.max(0, L.currentStep - 1) : 0}`}>
+        <span class="tst-n">${done ? '✓' : i + 1}</span><span class="tst-i" aria-hidden="true">${ico}</span>
+        <span class="tst-t"><b>${t}</b><small>${sub}</small><span class="tst-bar"><i style=${`width:${(100 * s.solved) / s.total}%`}></i></span><small class="tst-c"><b>${s.solved}</b> аз ${s.total} ҳал шуд</small></span>
+        <span class="tst-go">${done ? 'Тайёр 🎉' : now ? (s.solved ? 'Идома деҳ ›' : 'Оғоз ›') : 'Кушо ›'}</span></a></li>`; })}</ol>
+  </section>`;
 }

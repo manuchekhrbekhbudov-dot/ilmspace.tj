@@ -2,6 +2,7 @@
 import { html, useState, useEffect, useRef, useCallback, api, store, uuid, deviceId, toast, useEvents, Verdict, fTime, fDateTime, Loading, ErrorBox, Modal, CodeView, DiffView, TOPIC } from './lib.js';
 import { CodeEditor, search, gotoLine } from './editor.js';
 import { RunResult, SubmissionResult } from './result.js';
+import { StepStrip, StudentGuide } from './extras.js';
 
 export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   const [problem, setProblem] = useState(() => store.get(`prob:${pid}`));
@@ -21,6 +22,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   const [fs, setFs] = useState(store.get('fontSize', 15));
   const [full, setFull] = useState(false);
   const [hints, setHints] = useState(store.get(`hints:${user.id}:${pid}`, 0));
+  const [guide, setGuide] = useState(false);
   const [allEx, setAllEx] = useState(false);
   const outRef = useRef(null);
   const [cmp, setCmp] = useState([]);
@@ -169,10 +171,11 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
       <span class="chip">${TOPIC[problem.topic] || problem.topic}</span><span class="chip">${problem.level}</span>
       <span class="chip">${(problem.timeMs || 2000) / 1000} с · ${problem.memoryMb || 256} МБ</span>
     </div>
+    ${!exam && html`<${StepStrip} onHelp=${() => setGuide(true)} />`}
     <div class="stmt">${problem.statement}</div>
     ${(problem.input || problem.output) && html`<div class="io-desc">
-      ${problem.input && html`<div><div class="lbl">Вуруд</div><p>${problem.input}</p></div>`}
-      ${problem.output && html`<div><div class="lbl">Баромад</div><p>${problem.output}</p></div>`}
+      ${problem.input && html`<div><div class="lbl">📥 Вуруд <span class="lbl-x">— барнома чӣ мехонад (cin)</span></div><p>${problem.input}</p></div>`}
+      ${problem.output && html`<div><div class="lbl">📤 Баромад <span class="lbl-x">— барнома чӣ чоп мекунад (cout)</span></div><p>${problem.output}</p></div>`}
     </div>`}
     ${problem.constraints && html`<div class="io-desc"><div><div class="lbl">Маҳдудиятҳо</div><p class="mono">${problem.constraints}</p></div></div>`}
     ${ex0 && html`<section class="sample ex" aria-label="Мисол">
@@ -183,12 +186,12 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
       ${ex0.explain && html`<div class="sample-why">💡 ${ex0.explain}</div>`}
       <button class="btn sm" onClick=${() => tryExample(ex0)} disabled=${running}>▶ Бо ҳамин вуруд санҷ</button>
     </section>`}
-    ${!exam && hintList.length > 0 && html`<section class="hints"><div class="lbl">Ишораҳо</div>
+    ${!exam && hintList.length > 0 && html`<section class="hints"><div class="lbl">💡 Мондед? Ишораро кушоед</div>
       ${hintList.slice(0, hints).map((t, i) => html`<div class="notice" style="margin-bottom:8px"><b>${i + 1}.</b> ${t}</div>`)}
       ${hints < hintList.length ? html`<button class="btn sm" onClick=${openHint}>💡 Ишораи ${hints + 1}-ро кушо</button>` : html`<div class="small muted">Ҳамаи ишораҳо кушода шуданд.</div>`}
     </section>`}
 
-    <h2 class="wsx-sec">Барномаро нависед</h2>
+    <h2 class="wsx-sec">⌨️ Барномаро ин ҷо нависед</h2>
     <div class=${'edbox' + (full ? ' full' : '')} onKeyDown=${e => e.key === 'Escape' && full && setFull(false)}>
       <div class="edbar">
         <span class="chip mono">C++17</span>
@@ -204,6 +207,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
     </div>
     <div class="wsx-actions">
       ${sendBtn('big')}${runBtn('big ghostline')}
+      <div class="act-help small muted"><b>▶ Иҷро кун</b> — худат бо мисол санҷ (баҳо нест). <b>✓ Фирист</b> — система бо ҳамаи тестҳо месанҷад.</div>
       <div class="spacer"></div>
       ${nav && html`<a class=${'navbtn' + (nav.prev ? '' : ' off')} href=${nav.prev || undefined} aria-label="Масъалаи пешина" title="Масъалаи пешина">‹</a>
         <a class=${'navbtn' + (nav.next ? '' : ' off')} href=${nav.next || undefined} aria-label="Масъалаи навбатӣ" title="Масъалаи навбатӣ">›</a>`}
@@ -230,6 +234,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
     </section>
   </article>
   <div class="mbar">${runBtn('')}${sendBtn('')}</div>
+  ${guide && html`<${StudentGuide} onClose=${() => setGuide(false)} />`}
   ${allEx && html`<${Modal} title=${`Ҳамаи мисолҳо (${exs.length})`} onClose=${() => setAllEx(false)} wide>
     <div class="col">${exs.map((ex, i) => html`<div class="ex excard">
       <div class="row" style="margin-bottom:8px"><b>Мисоли ${i + 1}</b><div class="spacer"></div><button class="btn sm" onClick=${() => { setAllEx(false); tryExample(ex); }} disabled=${running}>▶ Бо ҳамин вуруд санҷ</button></div>
