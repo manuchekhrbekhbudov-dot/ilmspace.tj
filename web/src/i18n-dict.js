@@ -1133,4 +1133,6 @@ export const DICT = [
 ["✓ Захира шуд.", "✓ Сохранено.", "✓ Saved."],
 ["Сурат бояд PNG ё JPG ва хурдтар аз 500 КБ бошад.", "Изображение должно быть PNG или JPG и меньше 500 КБ.", "The image must be PNG or JPG and under 500 KB."],
 ["Пахш кунед ва номро иваз кунед", "Нажмите и измените имя", "Click to change the name"],
+["Номи шогирд ва номи устодро рост дар шаҳодатнома пахш карда, иваз кунед.", "Нажмите на имя ученика или учителя прямо в сертификате и измените его.", "Click the student’s or teacher’s name right on the certificate to change it."],
+["Пахш кунед ва номи устодро нависед", "Нажмите и введите имя учителя", "Click and type the teacher’s name"],
 ];

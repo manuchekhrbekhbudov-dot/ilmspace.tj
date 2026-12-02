@@ -168,7 +168,7 @@ export function CertificatePage({ gid, uid, me }) {
       <button class="btn p lg" onClick=${() => print()}>🖨️ Чоп / PDF</button>
     </div>
     ${T && html`<div class="noprint card cert-tools">
-      <div class="ct-item"><b>✎ Ном</b><span class="small muted">Номро рост дар шаҳодатнома пахш карда, иваз кунед.</span>
+      <div class="ct-item"><b>✎ Ном</b><span class="small muted">Номи шогирд ва номи устодро рост дар шаҳодатнома пахш карда, иваз кунед.</span>
         <button class="btn p" disabled=${!changed || busy} onClick=${() => save({ names })}>💾 Номҳоро захира кун${changed ? ` (${changed})` : ''}</button></div>
       <div class="ct-item"><b>🔏 Мӯҳри марказ</b><span class="small muted">Сурати мӯҳр (PNG, беҳтараш бо заминаи шаффоф)</span>
         <div class="row"><label class="btn">📤 Бор кун<input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange=${upload('stamp')} /></label>${cs.stamp && html`<button class="btn ghost" onClick=${() => save({ stamp: null })}>✕ Нест кун</button>`}</div></div>
@@ -195,8 +195,10 @@ export function CertificatePage({ gid, uid, me }) {
           <div class="cx-box">${Ico.cal}<div><b class=${pw.length > 1 ? 'sm' : ''}>${pw.map(w => w.percent + '%').join(' · ') || '–'}</b><small>${C.wk}</small></div></div>
         </div>
         <div class="cx-foot">
-          <div class="cx-sig">${cs.signature ? html`<img class="cx-sigimg" src=${cs.signature} alt="" />` : html`<span class="cx-sigtxt">${teacher.split(' ')[0] || ''}</span>`}
-            ${cs.stamp && html`<img class="cx-stamp" src=${cs.stamp} alt="" />`}<i></i><div>${C.teacher}: <b>${teacher}</b></div></div>
+          <div class="cx-sig">${cs.signature ? html`<img class="cx-sigimg" src=${cs.signature} alt="" />` : html`<span class="cx-sigtxt"> </span>`}
+            ${cs.stamp && html`<img class="cx-stamp" src=${cs.stamp} alt="" />`}<i></i><div>${C.teacher}: <b class="cx-tname" contenteditable=${T ? 'true' : 'false'} spellcheck="false" title=${T ? 'Пахш кунед ва номи устодро нависед' : ''}
+              onBlur=${e => { const v = e.currentTarget.textContent.trim(); if (T && v && v !== teacher) save({ teacher: v }); }}
+              onKeyDown=${e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}>${teacher}</b></div></div>
           <${Medal} />
           <div class="cx-sig"><span class="cx-sigtxt"> </span><i></i><div>${Ico.cal} ${C.date}: <b>${date}</b></div></div>
         </div>
