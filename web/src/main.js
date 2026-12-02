@@ -22,7 +22,7 @@ function useOnline() {
 function toggleTheme() {
   const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next; store.set('theme', next); try { localStorage.setItem('theme', next); } catch {}
+  document.documentElement.dataset.theme = next; try { localStorage.setItem('theme2', next); } catch {}
 }
 
 // Устод: шумораи шогирдони блокшуда дар ҳама саҳифаҳо (ба саҳифаи асосӣ мебарад)
@@ -76,7 +76,7 @@ function Header({ user, hash, onLogout, judge, storage }) {
     ${user.role === 'teacher' && html`<${BlockedBadge} />`}
     <${InstallButton} />
     <${LangSwitch} />
-    <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан">◐</button>
+    <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <a class="userpill" href="#/profile" title="Ҳисоби ман: ном, логин ва парол"><span class="avatar" aria-hidden="true">${(user.name || '?').trim().charAt(0).toUpperCase()}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : 'шогирд'} · ${user.login}</small></span></a>
     <button class="btn ghost sm" onClick=${onLogout}>Баромад</button>
   </header>`;
@@ -86,6 +86,7 @@ function Auth({ onAuth }) {
   const [mode, setMode] = useState('login');
   const [f, setF] = useState({ name: '', login: '', password: '' });
   const [err, setErr] = useState(null); const [busy, setBusy] = useState(false);
+  const [showPw, setShowPw] = useState(false);
   const submit = async e => {
     e.preventDefault(); setErr(null);
     if (mode === 'register' && f.name.trim().length < 2) return setErr('Ном ва насабро нависед.');
@@ -95,25 +96,36 @@ function Auth({ onAuth }) {
     try { const r = await api(mode === 'login' ? '/api/login' : '/api/register', { method: 'POST', body: f }); onAuth(r.user); }
     catch (x) { setErr(x.message); } finally { setBusy(false); }
   };
-  return html`<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px">
-    <div class="card" style="width:100%;max-width:420px;padding:26px">
-      <div class="logo" style="font-size:22px">ILMSPACE <b>CodeLab</b></div>
-      <p class="muted" style="margin:6px 0 18px">Синфхонаи онлайни C++ барои маркази омӯзишии ilmspace.tj</p>
-      <div style="margin:-6px 0 16px"><${LangSwitch} /></div>
-      <div class="tabs" style="margin:0 0 16px;position:static;padding:0">
-        <button class=${mode === 'login' ? 'on' : ''} onClick=${() => setMode('login')}>Ворид шав</button>
-        <button class=${mode === 'register' ? 'on' : ''} onClick=${() => setMode('register')}>Сабти ном (шогирд)</button>
+  const FEAT = [['📚', '745 масъала аз осон то душвор'], ['⚡', 'Санҷиши худкор — натиҷа дар чанд сония'], ['📊', 'Журнал, баҳо ва пешрафт дар як ҷо']];
+  return html`<div class="auth">
+    <aside class="auth-l">
+      <div class="auth-brand"><span class="auth-logo"><${LogoMark} /><i></i></span><b>ILMSPACE</b> <span>CodeLab</span></div>
+      <div class="auth-hero"><h1>Барномасозиро бо C++ дар як ҷо омӯзед</h1>
+        <p>Дарсҳо, масъалаҳо, имтиҳонҳо ва журнал — барои шогирд ва устоди маркази ilmspace.tj.</p>
+        <div class="auth-feats">${FEAT.map(([i, t]) => html`<div class="auth-feat"><span>${i}</span>${t}</div>`)}</div></div>
+      <div class="auth-foot">© ILMSPACE CodeLab · Омӯзиши барномасозӣ бо забони тоҷикӣ</div>
+    </aside>
+    <main class="auth-r">
+      <div class="auth-top"><div class="auth-brand mob"><span class="auth-logo"><${LogoMark} /><i></i></span><b>ILMSPACE</b> <span>CodeLab</span></div><${LangSwitch} /></div>
+      <div class="auth-box">
+        <h2>${mode === 'login' ? 'Хуш омадед' : 'Сабти ном'}</h2>
+        <p class="muted">${mode === 'login' ? 'Барои идома ба ҳисоби худ ворид шавед' : 'Ҳисоби нави шогирд созед — 1 дақиқа'}</p>
+        <div class="seg auth-seg">
+          <button class=${mode === 'login' ? 'on' : ''} onClick=${() => { setMode('login'); setErr(null); }}>Ворид шав</button>
+          <button class=${mode === 'register' ? 'on' : ''} onClick=${() => { setMode('register'); setErr(null); }}>Сабти ном (шогирд)</button>
+        </div>
+        <form class="col" onSubmit=${submit} noValidate>
+          ${mode === 'register' && html`<label class="f">Ном ва насаб<span class="inico"><i aria-hidden="true">👤</i><input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Мадина Азизова" /></span></label>`}
+          <label class="f">Логин<span class="inico"><i aria-hidden="true">@</i><input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode === 'register' ? 'масалан: madina2012' : 'логини шумо'} /></span></label>
+          <label class="f">Парол<span class="inico"><i aria-hidden="true">🔒</i><input class="i" type=${showPw ? 'text' : 'password'} autocomplete=${mode === 'login' ? 'current-password' : 'new-password'} value=${f.password} onInput=${e => setF({ ...f, password: e.target.value })} /><button type="button" class="eye" onClick=${() => setShowPw(v => !v)} aria-label="Паролро нишон деҳ">${showPw ? '🙈' : '👁'}</button></span></label>
+          ${mode === 'register' && html`<div class="small muted">Логин: 3–32 аломат, бе фосила. Парол: ҳадди ақал 8 аломат.</div>`}
+          ${err && html`<div class="err" role="alert">${err}</div>`}
+          <button class="btn p lg auth-go" disabled=${busy}>${busy ? html`<span class="spin"></span>` : ''} ${mode === 'login' ? 'Ворид шудан' : 'Сабти ном кун'}</button>
+          ${mode === 'login' ? html`<div class="auth-alt">Ҳисоб надоред? <a href="#" onClick=${e => { e.preventDefault(); setMode('register'); setErr(null); }}>Сабти ном</a></div>`
+            : html`<div class="small muted" style="text-align:center">Пас аз сабти ном логини худро ба устод гӯед ё рамзи даъвати гурӯҳро ворид кунед.</div>`}
+        </form>
       </div>
-      <form class="col" onSubmit=${submit} noValidate>
-        ${mode === 'register' && html`<label class="f">Ном ва насаб<input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Мадина Азизова" /></label>`}
-        <label class="f">Логин<input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode === 'register' ? 'масалан: madina2012 ё мадина' : ''} /></label>
-        <label class="f">Парол<input class="i" type="password" autocomplete=${mode === 'login' ? 'current-password' : 'new-password'} value=${f.password} onInput=${e => setF({ ...f, password: e.target.value })} /></label>
-        ${mode === 'register' && html`<div class="small muted">Логин: 3–32 аломат, бе фосила. Парол: ҳадди ақал 8 аломат.</div>`}
-        ${err && html`<div class="err" role="alert">${err}</div>`}
-        <button class="btn p lg" disabled=${busy}>${busy ? html`<span class="spin"></span>` : ''} ${mode === 'login' ? 'Ворид шав' : 'Сабти ном кун'}</button>
-        ${mode === 'register' && html`<div class="small muted">Пас аз сабти ном логини худро ба устод гӯед ё рамзи даъвати гурӯҳро ворид кунед.</div>`}
-      </form>
-    </div>
+    </main>
   </div>`;
 }
 
