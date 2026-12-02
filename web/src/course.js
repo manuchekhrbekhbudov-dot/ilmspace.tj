@@ -351,7 +351,7 @@ export function SetPage({ user, lid, kind, idx }) {
   const L = data.lesson;
   if (user.role === 'teacher') {
     const ps = data.sets[kind] || [];
-    return html`<div class="page"><a href=${'#/g/' + L.group_id}>← Гурӯҳ</a><h1 style="margin:8px 0">${setName(L.kind, kind, true)}: ${L.title}</h1>${ps.map((p, j) => html`<div class="row" style="padding:6px 0"><span class="chip">${j + 1}</span><a href=${'#/problem/' + p.id + '/edit'}>${p.title}</a></div>`)}</div>`;
+    return html`<div class="page"><a class="backbtn" href=${`#/g/${L.group_id}?tab=course&day=${L.id}`}>← Ба рӯзи курс</a><h1 style="margin:8px 0">${setName(L.kind, kind, true)}: ${L.title}</h1>${ps.map((p, j) => html`<div class="row" style="padding:6px 0"><span class="chip">${j + 1}</span><a href=${'#/problem/' + p.id + '/edit'}>${p.title}</a></div>`)}</div>`;
   }
   const all = ['class', 'home', 'extra'].flatMap(k => data.sets[k] || []);
   if (isExam && !ex.accepted) {

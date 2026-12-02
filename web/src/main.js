@@ -11,7 +11,7 @@ import { CertificatePage } from './extras.js';
 
 function useHash() {
   const [h, setH] = useState(location.hash || '#/');
-  useEffect(() => { const f = () => setH(location.hash || '#/'); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = e => { try { const old = new URL(e.oldURL).hash || '#/'; if (old.split('?')[0] !== (location.hash || '#/').split('?')[0]) window.__prevHash = old; } catch {} setH(location.hash || '#/'); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return h;
 }
 function useOnline() {

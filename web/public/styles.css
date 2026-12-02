@@ -1379,3 +1379,5 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .cx-tname{outline:none;border-radius:.4cqw;padding:0 .4cqw}
 .cx-tname[contenteditable=true]{cursor:text;box-shadow:0 .12cqw 0 #E0B44C}.cx-tname[contenteditable=true]:hover,.cx-tname[contenteditable=true]:focus{box-shadow:0 0 0 .18cqw #0B4BD6 inset;background:#EEF4FF}
 @media print{.cx-tname{box-shadow:none!important;background:none!important}}
+.backbtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)!important;text-decoration:none;margin-bottom:6px}
+.backbtn:hover{border-color:var(--acc)}

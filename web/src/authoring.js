@@ -27,7 +27,7 @@ export function ProblemEditor({ id }) {
   };
   const tags = t => Array.isArray(t) ? t.join(', ') : t;
   return html`<div class="page">
-    <a href="#/problems" class="small">← Масъалаҳо</a>
+    <${BackLink} />
     <div class="row" style="margin:6px 0 14px">
       <h1>${d.title || 'Масъалаи нав'}</h1>
       <span class="chip">${data.current_version ? `нашр: версияи ${data.current_version}` : 'нашр нашудааст'}</span>
@@ -141,4 +141,11 @@ export function TemplateEditor({ id }) {
     <div class="row" style="margin-top:12px">${Object.entries(KINDS).map(([k, v]) => html`<button class="btn" onClick=${() => setT({ ...t, steps: [...t.steps, { kind: k, title: v, payload: k === 'quiz' ? { question: '', options: ['', ''], correct: 0 } : k === 'predict' ? { question: '', code: '', input: '' } : {} }] })}>+ ${v}</button>`)}</div>
     <p class="small muted" style="margin-top:14px">Барои додан ба гурӯҳ: дар саҳифаи асосӣ «Ба гурӯҳ деҳ» ё дар ҷадвали дарсҳои гурӯҳ «Қолаб гузор». ${groups.length} гурӯҳ дастрас аст.</p>
   </div>`;
+}
+
+// «← Бозгашт»: ба ҳамон ҷое, ки муаллим аз он омад (рӯзи курс, гурӯҳ, ҳисобот), на ҳамеша ба бонки масъалаҳо
+function BackLink() {
+  const prev = window.__prevHash && !/^#\/problem\//.test(window.__prevHash) ? window.__prevHash : null;
+  const label = !prev ? '← Масъалаҳо' : /^#\/set\//.test(prev) ? '← Ба маҷмӯаи рӯз' : /^#\/g\//.test(prev) ? '← Ба гурӯҳ' : /^#\/live\//.test(prev) ? '← Ба дарси зинда' : /^#\/report\//.test(prev) ? '← Ба ҳисобот' : /^#\/problems/.test(prev) ? '← Масъалаҳо' : '← Бозгашт';
+  return html`<a href=${prev || '#/problems'} class="backbtn">${label}</a>`;
 }

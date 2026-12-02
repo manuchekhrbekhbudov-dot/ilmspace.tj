@@ -1135,4 +1135,10 @@ export const DICT = [
 ["Пахш кунед ва номро иваз кунед", "Нажмите и измените имя", "Click to change the name"],
 ["Номи шогирд ва номи устодро рост дар шаҳодатнома пахш карда, иваз кунед.", "Нажмите на имя ученика или учителя прямо в сертификате и измените его.", "Click the student’s or teacher’s name right on the certificate to change it."],
 ["Пахш кунед ва номи устодро нависед", "Нажмите и введите имя учителя", "Click and type the teacher’s name"],
+["← Ба маҷмӯаи рӯз", "← К набору дня", "← Back to the day’s set"],
+["← Ба гурӯҳ", "← К группе", "← Back to the group"],
+["← Ба дарси зинда", "← К живому уроку", "← Back to the live lesson"],
+["← Ба ҳисобот", "← К отчёту", "← Back to the report"],
+["← Бозгашт", "← Назад", "← Back"],
+["← Ба рӯзи курс", "← К дню курса", "← Back to the course day"],
 ];
