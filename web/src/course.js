@@ -1,6 +1,7 @@
 // «Нақшаи курс»: ҳафта → рӯз → маҷмӯаҳо, саҳифаи маҷмӯа ва ҳифзи имтиҳон
 import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, fTime, fDate, fWeekday, TOPIC, TOPIC_KEYS, toast, Countdown, serverNow, useTick } from './lib.js';
 import { Workspace } from './workspace.js';
+import { hasTheory } from './theory.js';
 
 const SET = { class: 'Синфӣ', home: 'Хонагӣ', extra: 'Иловагӣ' };
 const SET_LONG = { class: 'Вазифаи синфӣ', home: 'Вазифаи хонагӣ', extra: 'Вазифаи иловагӣ' };
@@ -177,6 +178,7 @@ function DayPanel({ d, role, group, onClose, onChanged }) {
       : error ? html`<${ErrorBox} error=${error} retry=${reload} />` : html`<div class="col" style="margin-top:14px">
       ${role === 'teacher' && html`<div class="row"><a class="btn" href=${'#/live/' + d.id}>Дарси зинда</a><a class="btn" href=${'#/report/' + d.id}>Ҳисобот</a><button class="btn" onClick=${() => setEdit(true)}>Маҷмӯаҳоро таҳрир кун</button>
         ${d.state !== 'live' && html`<button class="btn" title="Масъалаҳои ин рӯзро аз нақшаи курс аз нав мегузорад" onClick=${replan}>↺ Аз нақшаи курс</button>`}</div>`}
+      ${hasTheory(d.key) && html`<a class="card setcard thcard" href=${'#/theory/' + d.id}><div class="row"><span class="seticon">📖</span><div style="flex:1"><b>Назарияи рӯз</b><div class="muted small">Шарҳ, мисолҳо ва саволи санҷишӣ</div></div><span class="chev"><${Icon} name="chevron" /></span></div></a>`}
       ${role === 'student' && data.exam?.finished && (() => { const all = ['class', 'home', 'extra'].flatMap(k => data.sets[k]); const sv = all.filter(p => p.solved).length; const p = pct(sv, all.length);
         return all.length ? html`<div class="dayscore" style=${`--c:${pctColor(p)}`}><b>${p}%</b><div><div>Натиҷаи имтиҳон: <b>${sv * 10} / ${all.length * 10}</b> хол</div><div class="small muted">Ҳал шуд ${sv} аз ${all.length} масъала · ҳар масъала 10 хол</div></div></div>` : ''; })()}
       ${data.exam && !data.exam.finished && html`<div class="notice warn"><b>Имтиҳон.</b> Нусхабардорӣ (copy/paste) ва рафтан ба равзанаи дигар манъ аст. Пас аз 3 вайронкунӣ шумо блок мешавед. Ҳозир: ${data.exam.count}/3.</div>`}

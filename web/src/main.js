@@ -8,6 +8,7 @@ import { CourseMap, SetPage, VIOL } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
 import { LANGS, getLang, setLang, startI18n } from './i18n.js';
 import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
+import { TheoryPage } from './theory.js';
 
 function useHash() {
   const [h, setH] = useState(location.hash || '#/');
@@ -221,6 +222,7 @@ function App() {
   else if (seg[0] === 'set') page = html`<${SetPage} key=${seg[1]} user=${me} lid=${seg[1]} kind=${seg[2]} idx=${seg[3]} />`;
   else if (seg[0] === 'journal') page = T ? html`<${TeacherJournals} />` : html`<${Journal} />`;
   else if (seg[0] === 'cert') page = html`<${CertificatePage} key=${path} gid=${T && seg[1] !== 'me' ? Number(seg[1]) : null} uid=${seg[2]} me=${me} />`;
+  else if (seg[0] === 'theory') page = html`<${TheoryPage} key=${seg[1]} lid=${seg[1]} user=${me} />`;
   else if (seg[0] === 'copies' && T) page = html`<${CopiesPage} openId=${q.id} />`;
   else if (seg[0] === 'profile') page = html`<${Profile} me=${me} onSaved=${u => setMe(u)} />`;
   else if (seg[0] === 'problems') page = html`<${ProblemsList} user=${me} />`;

@@ -1392,3 +1392,37 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .cmp-code{margin:0;max-height:52vh;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 var(--mono);white-space:pre}
 .tgcard .tg-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#2AABEE,#229ED9)}
 .cmp2>div{min-width:0}
+
+/* ───── Назарияи рӯз ───── */
+.theorypage{max-width:900px}
+.theory{display:flex;flex-direction:column;gap:14px}
+.th-goal{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(37,99,235,.10));border:1px solid rgba(139,92,246,.3)}
+.th-goal>span{font-size:30px}.th-goal b{font-size:17px}.th-goal p{margin:4px 0 0;font-size:16px;line-height:1.5}
+.th-h{font-size:22px;margin:10px 0 0}
+.th-p{font-size:17px;line-height:1.65;margin:0;color:var(--text)}
+.th-list{margin:0;padding-left:22px;font-size:16px;line-height:1.8}.th-list li::marker{color:var(--acc)}
+.th-code{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.th-pre{margin:0;padding:14px 16px;background:#0B0B14;color:#E6E9F5;font:15px/1.6 var(--mono);overflow:auto;border-bottom:1px solid var(--line)}
+:root[data-theme="light"] .th-pre{background:#F7F6FC;color:#1B1B2F}
+.th-run{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.th-in{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.th-in input{width:160px;height:38px}
+.th-out{display:flex;gap:10px;align-items:flex-start;padding:0 14px 12px}.th-out>span{font-weight:700;font-size:14px;padding-top:8px;white-space:nowrap}
+.th-out pre{margin:0;flex:1;background:var(--ok-bg);border:1px solid rgba(34,197,94,.3);border-radius:10px;padding:8px 12px;font:15px var(--mono);white-space:pre-wrap}
+.th-tip,.th-warn{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;font-size:16px;line-height:1.5}
+.th-tip{background:var(--info-bg);border:1px solid rgba(96,165,250,.3)}.th-warn{background:var(--warn-bg);border:1px solid rgba(245,158,11,.35)}
+.th-tip>span,.th-warn>span{font-size:22px}
+.th-table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:auto;max-width:420px}
+.th-table td{padding:8px 16px;border-bottom:1px solid var(--line);font-size:16px}.th-table tr:last-child td{border-bottom:0}.th-table td.mono{font-weight:800;color:#A78BFA;background:var(--panel2)}
+.th-quiz{padding:16px 18px;border-radius:18px;background:var(--panel);border:2px dashed rgba(139,92,246,.45)}
+.th-qh{font-weight:800;font-size:17px}.th-q{margin:8px 0 12px;font:15px/1.6 var(--mono);white-space:pre-wrap;color:var(--text);background:none;padding:0}
+.th-opts{display:flex;gap:10px;flex-wrap:wrap}
+.th-opt{min-width:90px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:700 16px var(--mono);cursor:pointer}
+.th-opt:hover:not(:disabled){border-color:var(--acc)}.th-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.th-opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.th-why{margin-top:10px;font-size:16px;font-weight:600}.th-why.ok{color:var(--ok)}.th-why.bad{color:var(--bad)}
+.th-sum{padding:14px 18px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}.th-sum b{font-size:17px}.th-sum ul{margin:6px 0 0;padding-left:22px;line-height:1.8;font-size:16px}
+.th-next{margin:20px 0 10px;display:flex;justify-content:flex-end}
+.tstep-th{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px dashed rgba(139,92,246,.55);border-radius:18px;padding:12px 14px;margin-bottom:10px;color:var(--text);text-decoration:none}
+.tstep-th>span:first-child{width:44px;height:44px;display:grid;place-items:center;font-size:22px;border-radius:12px;background:var(--grad-d)}
+.tstep-th>div{flex:1;display:flex;flex-direction:column}.tstep-th b{font-size:17px}.tstep-th small{color:var(--muted)}
+.tstep-th.done{border-style:solid;border-color:rgba(34,197,94,.35);background:var(--ok-bg)}
+.thcard .seticon{background:var(--grad-d)!important}

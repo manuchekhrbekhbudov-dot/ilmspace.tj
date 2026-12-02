@@ -357,7 +357,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         const ls = lessonSets(l);
         const cnt = ids => ({ total: ids.length, solved: ids.filter(id => solved.has(id)).length });
         const ex = l.kind === 'exam' ? examRow(l.id, u.id) : null;
-        todayLesson = { ...l, opened: isOpen(l), isToday: dushanbeDate(l.scheduled_at) === today,
+        todayLesson = { ...l, key: lessonKey(l), opened: isOpen(l), isToday: dushanbeDate(l.scheduled_at) === today,
           steps: steps.map((s, i) => ({ id: s.id, title: s.problem?.title || s.title, kind: s.kind, done: done[i] })), currentStep: cur < 0 ? null : cur + 1,
           sets: { class: cnt(ls.class), home: cnt(ls.home), extra: cnt(ls.extra) },
           exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked } : undefined,
@@ -825,6 +825,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       if (e.finished_at) throw new HttpError(403, 'Шумо ин имтиҳонро тамом кардед.', { finished: true, lesson_id: lid });
     }
   }
+  // Калиди рӯз дар нақшаи курс (масалан, w1d1) — барои саҳифаи назария
+  function lessonKey(l) {
+    const i = Q.all('SELECT id FROM lessons WHERE group_id=? ORDER BY scheduled_at, number', l.group_id).findIndex(x => x.id === l.id);
+    const plan = coursePlan(); const p = i < 0 ? null : plan[i % plan.length];
+    return p ? `w${p.week}d${p.day}` : null;
+  }
   function lessonSets(l) {
     const cls = Q.all("SELECT problem_id FROM lesson_steps WHERE lesson_id=? AND kind='problem' AND skipped=0 AND problem_id IS NOT NULL ORDER BY position", l.id).map(r => r.problem_id);
     return { class: [...new Set(cls)], home: J(l.homework_problem_ids) || [], extra: J(l.extra_problem_ids) || [] };
@@ -854,7 +860,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         : date < today ? 'progress' : 'planned';
       const examStat = u.role === 'teacher' && l.kind === 'exam'
         ? Q.get('SELECT SUM(blocked) blocked, SUM(CASE WHEN count>0 AND blocked=0 THEN 1 ELSE 0 END) warned, SUM(CASE WHEN accepted_at IS NOT NULL THEN 1 ELSE 0 END) entered FROM exam_violations WHERE lesson_id=?', l.id) : null;
-      return { id: l.id, number: l.number, week: w, day: d, kind: l.kind, title: l.title, topic: l.topic, scheduled_at: l.scheduled_at, status: l.status, state, locked, opened: isOpen(l), ...examWin(l),
+      return { id: l.id, number: l.number, week: w, day: d, key: `w${w}d${d}`, kind: l.kind, title: l.title, topic: l.topic, scheduled_at: l.scheduled_at, status: l.status, state, locked, opened: isOpen(l), ...examWin(l),
         exam: examStat ? { blocked: examStat.blocked || 0, warned: examStat.warned || 0, entered: examStat.entered || 0 } : undefined,
         my: u.role === 'student' && l.kind === 'exam' ? (e => ({ finished: !!e.finished_at || examEnded(l), blocked: !!e.blocked }))(examRow(l.id, u.id)) : undefined,
         sets: { class: count(sets.class), home: count(sets.home), extra: count(sets.extra) } };
@@ -883,7 +889,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const sets = lessonSets(l);
     const solved = user.role === 'student' ? solvedSet(user.id) : new Set();
     const mk = ids => ids.map(pid => ({ id: pid, title: titleOf(pid), solved: solved.has(pid) }));
-    return { now: new Date().toISOString(), lesson: { id: l.id, number: l.number, title: l.title, kind: l.kind, status: l.status, group_id: l.group_id, scheduled_at: l.scheduled_at, opened: isOpen(l), ...examWin(l) },
+    return { now: new Date().toISOString(), lesson: { id: l.id, number: l.number, title: l.title, kind: l.kind, status: l.status, group_id: l.group_id, scheduled_at: l.scheduled_at, opened: isOpen(l), key: lessonKey(l), ...examWin(l) },
       sets: { class: mk(sets.class), home: mk(sets.home), extra: mk(sets.extra) }, exam };
   });
   R('POST', '/api/lessons/:id/open', ({ user, params, body }) => {

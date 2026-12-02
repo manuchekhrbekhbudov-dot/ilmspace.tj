@@ -2,6 +2,7 @@
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTime, fDate, fDateTime, fWeekday, TOPIC, Verdict, toast, Countdown, serverNow, useTick } from './lib.js';
 import { CodeView } from './lib.js';
 import { FeedbackCard, StudentGuide } from './extras.js';
+import { hasTheory, theorySeen } from './theory.js';
 import { store } from './lib.js';
 
 const STATE = {
@@ -34,7 +35,7 @@ export function StudentHome({ user }) {
           <h1 style="margin:6px 0">${L.title}</h1>
           <div class="muted">${L.exam?.blocked ? 'Шумо аз ин имтиҳон блок шудед — ба устод муроҷиат кунед.' : L.exam?.finished ? 'Шумо имтиҳонро тамом кардед. Натиҷаро бинед.' : `3 қисм: A, B ва мураккаб — ҳамагӣ ${L.sets.class.total + L.sets.home.total + L.sets.extra.total} масъала, ҳар кадом 10 хол.`}</div>
           <div style="margin-top:16px"><a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.finished ? 'Натиҷа' : L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон'} →</a></div>
-        </div>` : L && L.kind !== 'exam' ? html`<${TodaySteps} L=${L} />` : L ? html`<div class="card hl" style="padding:22px">
+        </div>` : L && L.kind !== 'exam' ? html`<${TodaySteps} L=${L} uid=${user.id} />` : L ? html`<div class="card hl" style="padding:22px">
           <div class="kicker">${L.status === 'live' ? '● Дарс ҳозир меравад' : L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
           <h1 style="margin:6px 0">${L.title}</h1>
           <div class="muted">${L.currentStep ? html`Масъалаи навбатӣ: <b>${L.currentStep}. ${L.steps[L.currentStep - 1].title}</b>` : L.steps.length ? '🎉 Ҳамаи масъалаҳои синфӣ ҳал шуданд!' : ''}</div>
@@ -221,7 +222,7 @@ function StudentHero({ first, L }) {
 }
 // Дарси имрӯз: 3 қадами рақамдор (синфӣ → хонагӣ → иловагӣ)
 const TSTEPS = [['class', '✏️', 'Масъалаҳои синфӣ', 'Дар дарс бо устод'], ['home', '🏠', 'Вазифаи хонагӣ', 'Дар хона ҳал кунед'], ['extra', '🚀', 'Иловагӣ', 'Душвортар — барои қавӣ шудан']];
-function TodaySteps({ L }) {
+function TodaySteps({ L, uid }) {
   const sets = TSTEPS.filter(([k]) => L.sets?.[k]?.total);
   const cur = sets.find(([k]) => L.sets[k].solved < L.sets[k].total)?.[0];
   const liveBtn = L.status === 'live';
@@ -229,6 +230,7 @@ function TodaySteps({ L }) {
     <div class="ts-head"><div class="kicker">${liveBtn ? '● Дарс ҳозир меравад' : L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
       <h2>${L.title}</h2>
       ${liveBtn && html`<a class="btn p lg ts-live" href=${'#/lesson/' + L.id}>${L.currentStep > 1 ? 'Идома деҳ' : 'Оғоз кун'} — дарс бо устод</a>`}</div>
+    ${hasTheory(L.key) && html`<a class=${'tstep-th' + (theorySeen(L.key, uid) ? ' done' : '')} href=${'#/theory/' + L.id}><span>📖</span><div><b>Аввал назарияро хонед</b><small>${theorySeen(L.key, uid) ? '✓ Хондед — боз кушодан мумкин' : '5 дақиқа: шарҳ, мисол ва як савол'}</small></div><span class="tst-go">Кушо ›</span></a>`}
     <ol class="tsteps">${sets.map(([k, ico, t, sub], i) => { const s = L.sets[k]; const done = s.solved === s.total; const now = k === cur;
       return html`<li class=${'tstep' + (done ? ' done' : '') + (now ? ' now' : '')}><a href=${`#/set/${L.id}/${k}/${k === 'class' && L.currentStep ? Math.max(0, L.currentStep - 1) : 0}`}>
         <span class="tst-n">${done ? '✓' : i + 1}</span><span class="tst-i" aria-hidden="true">${ico}</span>
