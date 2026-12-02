@@ -113,6 +113,29 @@ export function migrateCourse(Q) {
   return true;
 }
 
+// Ҳалли намунавӣ бо «int» ба ҷои «long long» (агар устод ҳалро худаш иваз накарда бошад)
+export function migrateIntSolutions(Q) {
+  Q.run('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)');
+  const key = 'int_solutions_v1';
+  if (Q.get('SELECT value FROM meta WHERE key=?', key)) return 0;
+  const toInt = s => String(s).replace(/\blong long\b/g, 'int').replace(/\bLLONG_MAX\b/g, 'INT_MAX').replace(/\bLLONG_MIN\b/g, 'INT_MIN').replace(/(\d)LL\b/g, '$1');
+  let n = 0;
+  Q.tx(() => {
+    for (const p of COURSE.problems) {
+      if (/long long/.test(p.solution)) continue;
+      const row = Q.get('SELECT pr.id, pv.version, pv.data FROM problems pr JOIN problem_versions pv ON pv.problem_id=pr.id AND pv.version=pr.current_version WHERE pr.slug=?', p.slug);
+      if (!row) continue;
+      const d = JSON.parse(row.data);
+      if (d.solution === p.solution || !/long long/.test(d.solution) || toInt(d.solution) !== p.solution) continue;
+      d.solution = p.solution;
+      Q.run('UPDATE problem_versions SET data=? WHERE problem_id=? AND version=?', JSON.stringify(d), row.id, row.version);
+      n++;
+    }
+    Q.run("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", key, String(n));
+  });
+  return n;
+}
+
 export function createGroup(Q, { teacherId, name, startDate, lessonTime = '14:00', weekdays = '1,2,3,4,5,6', count = 24 }) {
   let code; do { code = inviteCode(); } while (Q.get('SELECT 1 FROM groups WHERE invite_code=?', code));
   const g = Q.run('INSERT INTO groups (teacher_id, name, invite_code, start_date, lesson_time, weekdays) VALUES (?,?,?,?,?,?)',
