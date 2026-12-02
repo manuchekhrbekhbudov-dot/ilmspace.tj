@@ -929,7 +929,10 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user, 'student');
     const g = Q.get("SELECT g.id, g.name FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND m.status='active' ORDER BY m.created_at LIMIT 1", user.id);
     if (!g) throw notFound('Шумо ҳанӯз дар гурӯҳ нестед.');
-    return { group: g, role: 'student', me: user.id, teacher: Q.get('SELECT u.name FROM groups g JOIN users u ON u.id=g.teacher_id WHERE g.id=?', g.id)?.name || '', ...journalData(g.id, false) };
+    const tch = Q.get('SELECT u.id, u.name FROM groups g JOIN users u ON u.id=g.teacher_id WHERE g.id=?', g.id);
+    const ct = tch ? certOf(tch.id) : {};
+    const cert = { stamp: ct.stamp, signature: ct.signature, center: ct.center, teacher: ct.teacher, name: ct.names?.[user.id] };
+    return { group: g, role: 'student', me: user.id, teacher: tch?.name || '', cert, ...journalData(g.id, false) };
   });
   // Журнал ба Excel (.xlsx): варақи «Хулоса» ва як варақ барои ҳар ҳафта
   R('GET', '/api/groups/:id/journal.xlsx', ({ user, params, res }) => {
@@ -971,6 +974,26 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       uid, localToUtcIso(w.days[0].date), localToUtcIso(w.days.at(-1).date, '23:59')).c;
     return { group: g.name, teacher: user.name, student: { id: st.id, name: st.name }, info: st.info, week: w.week, weeks: j.weeks.length,
       days, bonus: sw.bonus, percent: sw.percent, overall: st.overall, solved: solvedWeek };
+  });
+  // Танзимоти шаҳодатнома: мӯҳри марказ, имзо, номҳои ивазшуда (танҳо устод менависад)
+  const certOf = tid => { const r = Q.get('SELECT cert FROM teacher_settings WHERE user_id=?', tid); return r ? J(r.cert) || {} : {}; };
+  const IMG = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+  R('GET', '/api/teacher/cert', ({ user }) => { need(user, 'teacher'); return certOf(user.id); });
+  R('PUT', '/api/teacher/cert', ({ user, body }) => {
+    need(user, 'teacher');
+    const cur = certOf(user.id), out = { ...cur };
+    for (const k of ['stamp', 'signature']) if (k in body) {
+      const v = body[k]; if (v === null || v === '') { delete out[k]; continue; }
+      if (typeof v !== 'string' || !IMG.test(v) || v.length > 700_000) throw bad('Сурат бояд PNG ё JPG ва хурдтар аз 500 КБ бошад.');
+      out[k] = v;
+    }
+    for (const k of ['center', 'teacher']) if (k in body) { const v = String(body[k] || '').trim().slice(0, 120); if (v) out[k] = v; else delete out[k]; }
+    if (body.names && typeof body.names === 'object') {
+      out.names = { ...(cur.names || {}) };
+      for (const [id, n] of Object.entries(body.names)) { const v = String(n || '').trim().slice(0, 80); if (!teacherSeesUser(user, Number(id))) continue; if (v) out.names[id] = v; else delete out.names[id]; }
+    }
+    Q.run('INSERT INTO teacher_settings (user_id, cert) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET cert=excluded.cert', user.id, JSON.stringify(out));
+    return out;
   });
   // Фикри шогирд дар бораи дарс: 1 😟, 2 😐, 3 😀
   R('POST', '/api/lessons/:id/feedback', ({ user, params, body }) => {

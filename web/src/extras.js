@@ -3,8 +3,8 @@ import { html, useState, useEffect, api, useLoad, Loading, ErrorBox, Modal, toas
 import { getLang } from './i18n.js';
 // Матни шаҳодатнома бо забони интихобшуда
 const CERT = {
-  tg: { title: 'ШАҲОДАТНОМА', sub: 'Маркази таълимии ilmspace.tj', given: 'Ин шаҳодатнома дода мешавад ба', good: 'барои иштирок ва натиҷаи хуб дар курси', plain: 'барои иштирок дар курси', course: 'барномасозӣ бо забони C++', group: 'гурӯҳи', weeks: n => `${n} ҳафтаи омӯзиш`, res: 'Натиҷаи умумӣ', grade: 'Баҳо', wk: 'Ҳафтаҳо', teacher: 'Устод', date: 'Сана', g: ['Аъло', 'Хуб', 'Қаноатбахш', 'Иштирок'] },
-  ru: { title: 'СЕРТИФИКАТ', sub: 'Учебный центр ilmspace.tj', given: 'Настоящий сертификат выдан', good: 'за участие и хорошие результаты в курсе', plain: 'за участие в курсе', course: 'программирование на языке C++', group: 'группа', weeks: n => `${n} нед. обучения`, res: 'Общий результат', grade: 'Оценка', wk: 'Недели', teacher: 'Учитель', date: 'Дата', g: ['Отлично', 'Хорошо', 'Удовлетворительно', 'Участие'] },
+  tg: { title: 'ШАҲОДАТНОМА', sub: 'Маркази таълимии ilmspace.tj', given: 'Ин шаҳодатнома дода мешавад ба', good: 'барои иштирок ва натиҷаи хуб дар курси', plain: 'барои иштирок дар курси', course: 'Барномасозӣ бо забони C++', group: 'гурӯҳи', weeks: n => `${n} ҳафтаи омӯзиш`, res: 'Натиҷаи умумӣ', grade: 'Баҳо', wk: 'Ҳафтаҳо', teacher: 'Устод', date: 'Сана', g: ['Аъло', 'Хуб', 'Қаноатбахш', 'Иштирок'] },
+  ru: { title: 'СЕРТИФИКАТ', sub: 'Учебный центр ilmspace.tj', given: 'Настоящий сертификат выдан', good: 'за участие и хорошие результаты в курсе', plain: 'за участие в курсе', course: 'Программирование на языке C++', group: 'группа', weeks: n => `${n} нед. обучения`, res: 'Общий результат', grade: 'Оценка', wk: 'Недели', teacher: 'Учитель', date: 'Дата', g: ['Отлично', 'Хорошо', 'Удовлетворительно', 'Участие'] },
   en: { title: 'CERTIFICATE', sub: 'ilmspace.tj learning centre', given: 'This certificate is awarded to', good: 'for participation and good results in the course', plain: 'for participation in the course', course: 'Programming in C++', group: 'group', weeks: n => `${n} weeks of study`, res: 'Overall result', grade: 'Grade', wk: 'Weeks', teacher: 'Teacher', date: 'Date', g: ['Excellent', 'Good', 'Satisfactory', 'Participation'] },
 };
 const gradeIdx = p => p == null ? null : p >= 85 ? 0 : p >= 70 ? 1 : p >= 50 ? 2 : 3;
@@ -100,39 +100,105 @@ export function Podium({ data }) {
   </section>`;
 }
 
-// ───── Шаҳодатнома ─────
+// ───── Шаҳодатнома (кабуди тира ва тиллоӣ) ─────
+const GOLD = 'url(#cgold)';
+const CertDefs = () => html`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCE7A8"/><stop offset=".45" stop-color="#E0B44C"/><stop offset=".75" stop-color="#B8862B"/><stop offset="1" stop-color="#F2D27C"/></linearGradient>
+  <linearGradient id="cnavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2A6B"/><stop offset=".6" stop-color="#0B3A9C"/><stop offset="1" stop-color="#0A2458"/></linearGradient>
+  <linearGradient id="cblue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E5BD8"/><stop offset="1" stop-color="#0A2A6B"/></linearGradient>
+</defs></svg>`;
+// Шохаи барги ғор (тиллоӣ); flip — барои тарафи рост
+const Laurel = ({ flip, cls }) => html`<svg class=${cls} viewBox="0 0 60 120" style=${flip ? 'transform:scaleX(-1)' : ''} aria-hidden="true">
+  <path d="M44 116 C20 96 10 64 22 8" fill="none" stroke=${GOLD} stroke-width="3" stroke-linecap="round"/>
+  ${[[30, 104, -38], [22, 90, -30], [16, 75, -22], [13, 60, -14], [13, 45, -6], [16, 31, 4], [21, 18, 14]].map(([x, y, r]) => html`
+    <ellipse cx=${x - 8} cy=${y} rx="9" ry="4.2" transform=${`rotate(${r - 25} ${x - 8} ${y})`} fill=${GOLD}/>
+    <ellipse cx=${x + 6} cy=${y - 5} rx="8.5" ry="4" transform=${`rotate(${r + 35} ${x + 6} ${y - 5})`} fill=${GOLD}/>`)}
+</svg>`;
+const Medal = () => html`<svg class="cx-medal" viewBox="0 0 200 230" aria-hidden="true">
+  <path d="M62 120 L40 226 L66 206 L82 230 L100 132 Z" fill="url(#cblue)"/><path d="M138 120 L160 226 L134 206 L118 230 L100 132 Z" fill="url(#cblue)"/>
+  <polygon points=${Array.from({ length: 48 }, (_, i) => { const a = (i * Math.PI) / 24, r = i % 2 ? 78 : 88; return `${100 + r * Math.cos(a)},${92 + r * Math.sin(a)}`; }).join(' ')} fill=${GOLD}/>
+  <circle cx="100" cy="92" r="66" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="100" cy="92" r="60" fill=${GOLD} stroke="#A9781F" stroke-width="1.5"/>
+  <text x="100" y="70" text-anchor="middle" font-size="13" fill="#0A2A6B">★ ★ ★</text>
+  <text x="100" y="92" text-anchor="middle" font-size="17" font-weight="900" fill="#0A2A6B" font-family="Inter,Arial">ILMSPACE</text>
+  <text x="100" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#0A2A6B" font-family="Inter,Arial">CodeLab</text>
+  <text x="100" y="132" text-anchor="middle" font-size="13" fill="#0A2A6B">★ ★ ★</text>
+</svg>`;
+const Swoosh = () => html`<svg class="cx-bg" viewBox="0 0 297 210" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0 H66 C44 4 23 17 12 37 C7 46 3 55 0 64 Z" fill="url(#cnavy)"/>
+  <path d="M0 72 C8 46 28 18 72 2" fill="none" stroke=${GOLD} stroke-width="2"/>
+  <path d="M0 80 C10 52 34 22 80 4" fill="none" stroke=${GOLD} stroke-width=".7" opacity=".8"/>
+  <path d="M297 210 H231 C253 206 274 193 285 173 C290 164 294 155 297 146 Z" fill="url(#cnavy)"/>
+  <path d="M297 138 C289 164 269 192 225 208" fill="none" stroke=${GOLD} stroke-width="2"/>
+  <path d="M297 130 C287 158 263 188 217 210" fill="none" stroke=${GOLD} stroke-width=".7" opacity=".8"/>
+</svg>`;
+const Ico = { chart: html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill=${GOLD}/><rect x="10" y="8" width="4" height="13" rx="1" fill=${GOLD}/><rect x="17" y="3" width="4" height="18" rx="1" fill=${GOLD}/></svg>`,
+  cal: html`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C99A3B" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2" stroke-linecap="round"/></svg>`,
+  cap: html`<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 2 L62 14 L32 26 L2 14 Z" fill=${GOLD}/><path d="M14 20 V30 C20 37 44 37 50 30 V20 L32 28 Z" fill=${GOLD}/><path d="M58 15 V30" stroke="#E0B44C" stroke-width="2.5"/></svg>` };
+
+// Хурд кардани сурат (мӯҳр/имзо) то 520px пеш аз фиристодан
+function shrink(file, max = 520) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onerror = rej; r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+    const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/png')); }; im.src = r.result; }; r.readAsDataURL(file); });
+}
+
 export function CertificatePage({ gid, uid, me }) {
-  const [{ data, loading, error }, reload] = useLoad(() => api(gid ? `/api/groups/${gid}/journal` : '/api/my/journal'), [gid]);
+  const [{ data, loading, error }, reload] = useLoad(() => gid ? Promise.all([api(`/api/groups/${gid}/journal`), api('/api/teacher/cert')]) : api('/api/my/journal').then(d => [d, d.cert || {}]), [gid]);
+  const [names, setNames] = useState({});
+  const [busy, setBusy] = useState(false);
   if (loading) return html`<${Loading} />`;
   if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
-  const list = data.students.filter(s => gid ? (!uid || s.id === Number(uid)) : s.id === data.me);
-  const teacher = gid ? me.name : data.teacher || '';
+  const [j, cs] = data;
+  const T = !!gid;
+  const list = j.students.filter(s => T ? (!uid || s.id === Number(uid)) : s.id === j.me);
+  const teacher = cs.teacher || (T ? me.name : j.teacher || '');
   const date = fDate(new Date().toISOString());
   const C = CERT[getLang()] || CERT.tg;
+  const nameOf = s => T ? (cs.names?.[s.id] || s.name) : (cs.name || s.name);
+  const save = async body => { setBusy(true); try { await api('/api/teacher/cert', { method: 'PUT', body }); toast('✓ Захира шуд.'); setNames({}); reload(true); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const upload = k => async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { await save({ [k]: await shrink(f) }); } catch { toast('Суратро хондан нашуд.'); } };
+  const changed = Object.keys(names).length;
   return html`<div class="page certpage">
+    <${CertDefs} />
     <div class="noprint cert-bar">
-      <a href=${gid ? `#/g/${gid}?tab=journal` : '#/journal'}>← Ба журнал</a>
+      <a href=${T ? `#/g/${gid}?tab=journal` : '#/journal'}>← Ба журнал</a>
       <div class="spacer"></div>
       <span class="muted small">${list.length} шаҳодатнома · барои PDF дар равзанаи чоп «Сохранить как PDF»-ро интихоб кунед</span>
       <button class="btn p lg" onClick=${() => print()}>🖨️ Чоп / PDF</button>
     </div>
-    ${list.map(s => { const g = gradeOf(s.overall); const weeks = s.weeks.filter(w => w.percent != null).length; return html`<article class=${'cert ' + (g ? g[2] : 'plain')} data-noi18n>
-      <div class="cert-in">
-        <div class="cert-top"><svg viewBox="0 0 64 64" class="cert-logo" aria-hidden="true"><path d="M14 20 L32 8 L50 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="24" width="36" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><text x="32" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Inter,Arial">ILM</text></svg>
-          <div><div class="cert-brand">ILMSPACE <b>CodeLab</b></div><div class="cert-sub">${C.sub}</div></div></div>
-        <div class="cert-title">${C.title}</div>
-        <div class="cert-given">${C.given}</div>
-        <div class="cert-name">${s.name}</div>
-        <div class="cert-text">${g && g[2] !== 'plain' ? C.good : C.plain} <b>${C.course}</b><br />${C.group} «${data.group.name}»${weeks ? ` · ${C.weeks(weeks)}` : ''}</div>
-        <div class="cert-result">
-          <div class="cr-box"><div class="cr-v">${s.overall == null ? '–' : s.overall + '%'}</div><div class="cr-l">${C.res}</div></div>
-          ${g && html`<div class="cr-box grade"><div class="cr-v">${C.g[gradeIdx(s.overall)]}</div><div class="cr-l">${C.grade}</div></div>`}
-          <div class="cr-box"><div class="cr-v">${s.weeks.filter(w => w.percent != null).map(w => w.percent + '%').join(' · ') || '–'}</div><div class="cr-l">${C.wk}</div></div>
+    ${T && html`<div class="noprint card cert-tools">
+      <div class="ct-item"><b>✎ Ном</b><span class="small muted">Номро рост дар шаҳодатнома пахш карда, иваз кунед.</span>
+        <button class="btn p" disabled=${!changed || busy} onClick=${() => save({ names })}>💾 Номҳоро захира кун${changed ? ` (${changed})` : ''}</button></div>
+      <div class="ct-item"><b>🔏 Мӯҳри марказ</b><span class="small muted">Сурати мӯҳр (PNG, беҳтараш бо заминаи шаффоф)</span>
+        <div class="row"><label class="btn">📤 Бор кун<input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange=${upload('stamp')} /></label>${cs.stamp && html`<button class="btn ghost" onClick=${() => save({ stamp: null })}>✕ Нест кун</button>`}</div></div>
+      <div class="ct-item"><b>✍️ Имзо</b><span class="small muted">Имзоро дар коғази сафед кашед ва сурат гиред</span>
+        <div class="row"><label class="btn">📤 Бор кун<input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange=${upload('signature')} /></label>${cs.signature && html`<button class="btn ghost" onClick=${() => save({ signature: null })}>✕ Нест кун</button>`}</div></div>
+      <div class="ct-item"><b>👤 Номи устод дар шаҳодатнома</b>
+        <div class="row"><input class="i" style="flex:1" value=${cs.teacher || ''} placeholder=${me.name} onChange=${e => save({ teacher: e.target.value })} /></div></div>
+    </div>`}
+    ${list.map(s => { const gi = gradeIdx(s.overall); const pw = s.weeks.filter(w => w.percent != null); return html`<article class="cx" data-noi18n>
+      <${Swoosh} />
+      <div class="cx-ribbon" aria-hidden="true"><${Laurel} cls="cr-l1" /><${Laurel} cls="cr-l2" flip /><b>${'</>'}</b></div>
+      <div class="cx-in">
+        <div class="cx-brand"><span class="cx-logo"><svg viewBox="0 0 64 64"><path d="M12 22 L32 8 L52 22" fill="none" stroke="#0B4BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="40" height="30" rx="7" fill="none" stroke="#0B4BD6" stroke-width="5"/><text x="32" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#0B4BD6" font-family="Inter,Arial">ILM</text></svg></span>
+          <span class="cx-bar"></span><div><div class="cx-bn">ILMSPACE <b>CodeLab</b></div><div class="cx-bs">${cs.center || C.sub}</div></div></div>
+        <div class="cx-titlerow"><${Laurel} cls="cx-lau" /><div class="cx-title">${C.title}</div><${Laurel} cls="cx-lau" flip /></div>
+        <div class="cx-given"><i></i><span>${C.given}</span><i></i></div>
+        <div class="cx-name" contenteditable=${T ? 'true' : 'false'} spellcheck="false" title=${T ? 'Пахш кунед ва номро иваз кунед' : ''}
+          onInput=${e => setNames(n => ({ ...n, [s.id]: e.currentTarget.textContent }))}>${nameOf(s)}</div>
+        <div class="cx-text">${gi != null && gi < 3 ? C.good : C.plain} <span class="cx-course">${C.course.replace('C++', '')}<b>C++</b></span></div>
+        <div class="cx-group">${C.group} «${j.group.name}»${pw.length ? ` • ${C.weeks(pw.length)}` : ''}</div>
+        <div class="cx-stats">
+          <div class="cx-box">${Ico.chart}<div><b>${s.overall == null ? '–' : s.overall + '%'}</b><small>${C.res}</small></div></div>
+          <div class="cx-grade"><${Laurel} cls="cg-l" /><div>${Ico.cap}<b>${gi == null ? '–' : C.g[gi]}</b><small>${C.grade}</small></div><${Laurel} cls="cg-l" flip /></div>
+          <div class="cx-box">${Ico.cal}<div><b class=${pw.length > 1 ? 'sm' : ''}>${pw.map(w => w.percent + '%').join(' · ') || '–'}</b><small>${C.wk}</small></div></div>
         </div>
-        <div class="cert-foot">
-          <div class="cf-sig"><div class="cf-line"></div><div>${C.teacher}: <b>${teacher}</b></div></div>
-          <div class="cert-seal" aria-hidden="true"><span>ILMSPACE</span><b>★</b><span>CodeLab</span></div>
-          <div class="cf-sig"><div class="cf-line"></div><div>${C.date}: <b>${date}</b></div></div>
+        <div class="cx-foot">
+          <div class="cx-sig">${cs.signature ? html`<img class="cx-sigimg" src=${cs.signature} alt="" />` : html`<span class="cx-sigtxt">${teacher.split(' ')[0] || ''}</span>`}
+            ${cs.stamp && html`<img class="cx-stamp" src=${cs.stamp} alt="" />`}<i></i><div>${C.teacher}: <b>${teacher}</b></div></div>
+          <${Medal} />
+          <div class="cx-sig"><span class="cx-sigtxt"> </span><i></i><div>${Ico.cal} ${C.date}: <b>${date}</b></div></div>
         </div>
       </div>
     </article>`; })}
