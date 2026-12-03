@@ -35,7 +35,7 @@ export function Journal({ gid }) {
       <a class="jtool jt-xl" href=${`/api/groups/${gid}/journal.xlsx`} download><span>📊</span><b>Ба Excel</b><small>Ҷадвал барои чоп ё директор</small></a>
       <a class="jtool jt-cert" href=${`#/cert/${gid}`}><span>🎓</span><b>Шаҳодатномаҳо</b><small>PDF барои ҳамаи шогирдон</small></a>
       <div class="jtool jt-tip"><span>📩</span><b>Паём ба волидон</b><small>Дар ҷадвал тугмаи 📩-ро назди номи шогирд пахш кунед</small></div>`
-      : html`<a class="jtool jt-cert" href="#/cert/me"><span>🎓</span><b>Шаҳодатномаи ман</b><small>Чоп ё PDF</small></a>`}</div>
+      : ''}</div>
     <${Podium} data=${data} />
     <${Chart} data=${data} />
     <div class="jhelp small muted">Холи ҳар рӯз аз 0 то 5; холи имтиҳонро устод худаш муайян мекунад (масалан, аз 15). <b>Фоизи ҳафта</b> = (ҷамъи холҳо + бонус) ÷ (ҷамъи холҳои ҳадди аксар) × 100.

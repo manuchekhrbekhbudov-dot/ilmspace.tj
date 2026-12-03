@@ -220,7 +220,7 @@ function App() {
   else if (seg[0] === 'course') page = html`<${CourseMap} key=${seg[1] || 'mine'} gid=${seg[1] ? Number(seg[1]) : null} />`;
   else if (seg[0] === 'set') page = html`<${SetPage} key=${seg[1]} user=${me} lid=${seg[1]} kind=${seg[2]} idx=${seg[3]} />`;
   else if (seg[0] === 'journal') page = T ? html`<${TeacherJournals} />` : html`<${Journal} />`;
-  else if (seg[0] === 'cert') page = html`<${CertificatePage} key=${path} gid=${T && seg[1] !== 'me' ? Number(seg[1]) : null} uid=${seg[2]} me=${me} />`;
+  else if (seg[0] === 'cert') page = T ? html`<${CertificatePage} key=${path} gid=${Number(seg[1])} uid=${seg[2]} me=${me} />` : html`<div class="page"><div class="card">Ин саҳифа танҳо барои устод аст.</div></div>`;
   else if (seg[0] === 'copies' && T) page = html`<${CopiesPage} openId=${q.id} />`;
   else if (seg[0] === 'profile') page = html`<${Profile} me=${me} onSaved=${u => setMe(u)} />`;
   else if (seg[0] === 'problems') page = html`<${ProblemsList} user=${me} />`;

@@ -976,10 +976,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user, 'student');
     const g = Q.get("SELECT g.id, g.name FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND m.status='active' ORDER BY m.created_at LIMIT 1", user.id);
     if (!g) throw notFound('Шумо ҳанӯз дар гурӯҳ нестед.');
-    const tch = Q.get('SELECT u.id, u.name FROM groups g JOIN users u ON u.id=g.teacher_id WHERE g.id=?', g.id);
-    const ct = tch ? certOf(tch.id) : {};
-    const cert = { stamp: ct.stamp, signature: ct.signature, center: ct.center, teacher: ct.teacher, name: ct.names?.[user.id] };
-    return { group: g, role: 'student', me: user.id, teacher: tch?.name || '', cert, ...journalData(g.id, false) };
+    return { group: g, role: 'student', me: user.id, ...journalData(g.id, false) };
   });
   // Журнал ба Excel (.xlsx): варақи «Хулоса» ва як варақ барои ҳар ҳафта
   R('GET', '/api/groups/:id/journal.xlsx', ({ user, params, res }) => {
