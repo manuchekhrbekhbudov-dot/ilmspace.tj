@@ -101,6 +101,7 @@ function SetChip({ k, s, role, kind }) {
 export function CourseMap({ gid, embedded, openDay }) {
   const [{ data, loading, error }, reload] = useLoad(() => api(gid ? `/api/groups/${gid}/course` : '/api/course'), [gid]);
   const [open, setOpen] = useState(null);
+  const [wopen, setWopen] = useState({});
   useEffect(() => { if (openDay && data) { const d = data.weeks.flatMap(w => w.days).find(x => x.id === openDay); if (d) setOpen(d); } }, [openDay, !!data]);
   useEvents(ev => { if (['lesson', 'submission', 'activity', 'exam'].includes(ev.type)) reload(true); }, [gid]);
   if (loading) return html`<${Loading} />`;
@@ -108,6 +109,8 @@ export function CourseMap({ gid, embedded, openDay }) {
   const { group, weeks, role } = data;
   const all = weeks.flatMap(w => w.days);
   const live = all.find(d => d.state === 'live');
+  const todayD = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
+  const curWeek = (all.find(d => d.state === 'live') || all.find(d => d.scheduled_at && new Date(Date.parse(d.scheduled_at) + 5 * 3600000).toISOString().slice(0, 10) >= todayD) || all.at(-1))?.week || 1;
   const openCount = all.filter(d => d.opened).length;
   return html`<div class=${embedded ? '' : 'page'}>
     <div class="course-head">
@@ -122,11 +125,11 @@ export function CourseMap({ gid, embedded, openDay }) {
     </div>
     ${role === 'teacher' && html`<p class="muted small" style="margin:-4px 0 18px">Рӯзҳо барои шогирдон пӯшидаанд, то шумо онҳоро кушоед: рӯзро пахш кунед → «Рӯзро кушо». Оғози «Дарси зинда» ҳам рӯзро мекушояд.</p>`}
     ${role === 'student' && !openCount && html`<div class="notice info" style="margin-bottom:18px">Ҳанӯз ягон рӯз кушода нашудааст. Устод рӯзи дарсро мекушояд — он гоҳ масъалаҳо дар ин ҷо пайдо мешаванд.</div>`}
-    <div class="col" style="gap:30px">${weeks.map(w => html`<section>
-      <div class="weekhead"><span class="weekicon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+    <div class="col" style="gap:30px">${weeks.map(w => { const isCur = w.week === curWeek; const shown = wopen[w.week] ?? isCur; return html`<section class=${'wsec' + (shown ? '' : ' shut')}>
+      <div class="weekhead" role="button" tabindex="0" onClick=${() => setWopen({ ...wopen, [w.week]: !shown })}><span class="weekicon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
         <div><b>Ҳафтаи ${w.week}</b><div class="muted small">${fDate(w.days[0].scheduled_at)} – ${fDate(w.days.at(-1).scheduled_at)}</div></div>
-        <span class="pill pill-acc">${w.days.length} рӯз</span></div>
-      <div class="days">${w.days.map(d => html`<button type="button" class=${'daycard' + (d.state === 'live' || d.state === 'today' ? ' hot' : '') + (d.locked ? ' locked' : '')} onClick=${() => setOpen(d)}
+        <span class="pill pill-acc">${isCur ? 'ҳафтаи ҳозира' : `${w.days.length} рӯз`}</span><span class="wcaret">${shown ? '▴' : '▾'}</span></div>
+      ${shown && html`<div class="days">${w.days.map(d => html`<button type="button" class=${'daycard' + (d.state === 'live' || d.state === 'today' ? ' hot' : '') + (d.locked ? ' locked' : '')} onClick=${() => setOpen(d)}
           aria-label=${`Ҳафтаи ${w.week}, ${d.kind === 'exam' ? 'имтиҳон' : 'рӯзи ' + d.day}`}>
         <div class="daytop">
           <span class=${'dayicon' + (d.kind === 'exam' ? ' exam' : '') + (d.state === 'done' || d.my?.finished ? ' done' : '')}><${Icon} name=${dayIcon(d.my?.finished ? { ...d, state: 'done' } : d)} /></span>
@@ -144,8 +147,8 @@ export function CourseMap({ gid, embedded, openDay }) {
             ${d.exam?.warned > 0 && html`<span class="chip warn">⚠ ${d.exam.warned} вайронкунӣ</span>`}</div>
           <span class="chev"><${Icon} name="chevron" /></span>
         </div>
-      </button>`)}</div>
-    </section>`)}</div>
+      </button>`)}</div>`}
+    </section>`; })}</div>
     ${open && html`<${DayPanel} d=${all.find(x => x.id === open.id) || open} role=${role} group=${group} onClose=${() => setOpen(null)} onChanged=${() => reload(true)} />`}
   </div>`;
 }
@@ -175,8 +178,12 @@ function DayPanel({ d, role, group, onClose, onChanged }) {
           <p class="eg-lead">Имтиҳон соати <b>${fTime(error.data.exam_start)}</b> оғоз мешавад ва соати <b>${fTime(error.data.exam_end)}</b> тамом мешавад.</p>
           <${Countdown} to=${error.data.exam_start} label="То оғози имтиҳон монд" size="mid" onEnd=${() => reload()} /></div>`
       : error ? html`<${ErrorBox} error=${error} retry=${reload} />` : html`<div class="col" style="margin-top:14px">
-      ${role === 'teacher' && html`<div class="row"><a class="btn" href=${'#/live/' + d.id}>Дарси зинда</a><a class="btn" href=${'#/report/' + d.id}>Ҳисобот</a><button class="btn" onClick=${() => setEdit(true)}>Маҷмӯаҳоро таҳрир кун</button>
-        ${d.state !== 'live' && html`<button class="btn" title="Масъалаҳои ин рӯзро аз нақшаи курс аз нав мегузорад" onClick=${replan}>↺ Аз нақшаи курс</button>`}</div>`}
+      ${role === 'teacher' && html`<div class="row" style="gap:10px">
+        ${d.state === 'live' ? html`<a class="btn p lg" href=${'#/live/' + d.id}>▶ Ба дарси зинда</a>` : html`<button class="btn p lg" onClick=${async () => { try { await api(`/api/lessons/${d.id}/start`, { method: 'POST' }); location.hash = '#/live/' + d.id; } catch (e) { toast(e.message); } }}>▶ Дарсро оғоз кун</button>`}
+        <a class="btn lg" href=${'#/report/' + d.id}>📊 Ҳисобот</a></div>
+        <details class="moreopts"><summary>⚙️ Бештар (иваз кардани масъалаҳо)</summary><div class="row" style="margin-top:10px">
+          <button class="btn" onClick=${() => setEdit(true)}>Маҷмӯаҳоро таҳрир кун</button>
+          ${d.state !== 'live' && html`<button class="btn" title="Масъалаҳои ин рӯзро аз нақшаи курс аз нав мегузорад" onClick=${replan}>↺ Аз нақшаи курс</button>`}</div></details>`}
       ${role === 'student' && data.exam?.finished && (() => { const all = ['class', 'home', 'extra'].flatMap(k => data.sets[k]); const sv = all.filter(p => p.solved).length; const p = pct(sv, all.length);
         return all.length ? html`<div class="dayscore" style=${`--c:${pctColor(p)}`}><b>${p}%</b><div><div>Натиҷаи имтиҳон: <b>${sv * 10} / ${all.length * 10}</b> хол</div><div class="small muted">Ҳал шуд ${sv} аз ${all.length} масъала · ҳар масъала 10 хол</div></div></div>` : ''; })()}
       ${data.exam && !data.exam.finished && html`<div class="notice warn"><b>Имтиҳон.</b> Нусхабардорӣ (copy/paste) ва рафтан ба равзанаи дигар манъ аст. Пас аз 3 вайронкунӣ шумо блок мешавед. Ҳозир: ${data.exam.count}/3.</div>`}

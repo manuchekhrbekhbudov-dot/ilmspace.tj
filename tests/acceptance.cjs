@@ -102,7 +102,7 @@ async function main() {
   await A.page.goto(U(P) + '/#/');
   await A.page.waitForSelector('text=Пешрафт аз рӯи мавзӯъ');
   await T.page.goto(U(P) + '/#/');
-  await T.page.click('.tmpl-details summary');
+  await T.page.click('.tmpl-details:has-text("Дарсҳои омода") summary');
   await T.page.click('text=Ба гурӯҳ деҳ');
   await T.page.waitForURL(/#\/live\/\d+/);
   const LID = Number(T.page.url().match(/live\/(\d+)/)[1]);

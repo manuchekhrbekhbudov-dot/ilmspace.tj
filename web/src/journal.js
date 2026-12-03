@@ -16,6 +16,7 @@ export function Journal({ gid }) {
   const [cm, setCm] = useState(null);      // шарҳ: { student, day }
   const [info, setInfo] = useState(null);  // маълумоти шогирд
   const [note, setNote] = useState(null);  // паём ба волидон
+  const [full, setFull] = useState(false); // ҷадвали пурраи ҳафта
   useEvents(ev => { if (ev.type === 'journal' || ev.type === 'exam') reload(true); }, [gid]);
   if (loading) return html`<${Loading} />`;
   if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
@@ -28,6 +29,8 @@ export function Journal({ gid }) {
   const isOpen = w => open[w.week] ?? w.week === lastGraded?.week;
   return html`<div class=${gid ? '' : 'page'}>
     ${!gid && html`<h1 style="margin:0 0 14px">Журнал · ${data.group.name}</h1>`}
+    ${T && !full ? html`<${TodayJournal} data=${data} act=${act} onComment=${(st, d) => setCm({ s: st, d })} onNote=${setNote} onFull=${() => setFull(true)} />` : html`
+    ${T && html`<div class="row" style="margin-bottom:12px"><button class="btn" onClick=${() => setFull(false)}>← Журнали рӯз (содда)</button></div>`}
     <div class="jtools">${T ? html`
       <a class="jtool jt-xl" href=${`/api/groups/${gid}/journal.xlsx`} download><span>📊</span><b>Ба Excel</b><small>Ҷадвал барои чоп ё директор</small></a>
       <a class="jtool jt-cert" href=${`#/cert/${gid}`}><span>🎓</span><b>Шаҳодатномаҳо</b><small>PDF барои ҳамаи шогирдон</small></a>
@@ -43,7 +46,7 @@ export function Journal({ gid }) {
         ${weekAvg(data, w) != null && html`<span class="jweek-avg">миёнаи гурӯҳ <${Pct} v=${weekAvg(data, w)} /></span>`}
         <span class="caret">${isOpen(w) ? '▴' : '▾'}</span></button>
       ${isOpen(w) && html`<${WeekTable} w=${w} data=${data} T=${T} act=${act} onComment=${(s, d) => setCm({ s, d })} onInfo=${setInfo} onNote=${setNote} gid=${gid} />`}
-    </section>`)}
+    </section>`)}`}
     ${cm && html`<${Comments} s=${cm.s} d=${cm.d} onClose=${() => { setCm(null); reload(true); }} />`}
     ${info && html`<${InfoCard} s=${info} data=${data} gid=${gid} onNote=${() => { setNote(info); setInfo(null); }} onClose=${() => { setInfo(null); reload(true); }} />`}
     ${note && html`<${ParentNote} gid=${gid} s=${note} onClose=${() => setNote(null)} />`}
@@ -174,4 +177,37 @@ export function TeacherJournals() {
       <b>${g.name}</b><small>${g.students} шогирд</small></button>`)}</div>
     <${Journal} key=${cur.id} gid=${cur.id} />
   </div>`;
+}
+
+// Журнали рӯз (содда): ҳар шогирд — «Ҳозир / Ғоиб» ва хол 0–5 бо тугмаҳои калон
+function TodayJournal({ data, act, onComment, onNote, onFull }) {
+  const days = data.weeks.flatMap((w, wi) => w.days.map((d, di) => ({ ...d, wi, di, week: w.week })));
+  const idx0 = (() => { const t = days.findIndex(d => d.date === data.today); if (t >= 0) return t; const past = days.filter(d => d.date < data.today); return past.length ? days.indexOf(past.at(-1)) : 0; })();
+  const [i, setI] = useState(idx0);
+  const d = days[Math.max(0, Math.min(days.length - 1, i))];
+  if (!d) return null;
+  const cell = st => st.weeks[d.wi].days[d.di];
+  const present = data.students.filter(st => ['present', 'late'].includes(cell(st).att)).length;
+  const scored = data.students.filter(st => cell(st).score != null).length;
+  const setAtt = (st, v) => act(() => api(`/api/lessons/${d.id}/attendance`, { method: 'PUT', body: { user_id: st.id, status: v } }));
+  const setScore = (st, v) => act(() => api(`/api/lessons/${d.id}/score`, { method: 'PUT', body: { user_id: st.id, score: v } }), v == null ? null : `Холи ${v} барои ${st.name}`);
+  return html`<section class="tj">
+    <div class="tj-head">
+      <button class="btn" disabled=${i <= 0} onClick=${() => setI(i - 1)} aria-label="Рӯзи пешина">‹</button>
+      <div class="tj-day"><b>${d.date === data.today ? 'Имрӯз' : ddmm(d.date)}</b><span>Ҳафтаи ${d.week} · ${d.kind === 'exam' ? 'Имтиҳон' : 'Рӯзи ' + d.day} · ${d.title}</span></div>
+      <button class="btn" disabled=${i >= days.length - 1} onClick=${() => setI(i + 1)} aria-label="Рӯзи навбатӣ">›</button>
+      <div class="spacer"></div>
+      <span class="chip">Ҳозир: <b>${present}/${data.students.length}</b></span><span class="chip">Хол: <b>${scored}/${data.students.length}</b></span>
+      <button class="btn p" onClick=${() => act(() => api(`/api/lessons/${d.id}/attendance/all`, { method: 'POST', body: { status: 'present' } }), 'Ҳама ҳозир')}>✓ Ҳама ҳозиранд</button>
+    </div>
+    <div class="tj-list">${data.students.map((st, k) => { const c = cell(st); return html`<div class=${'tj-row' + (c.att === 'absent' ? ' abs' : '')}>
+      <span class="jav" style=${`background:${COLORS[k % COLORS.length]}`}>${st.name.trim().charAt(0).toUpperCase()}</span>
+      <b class="tj-name">${st.name}</b>
+      <div class="tj-att"><button class=${'tj-a' + (['present', 'late'].includes(c.att) ? ' on ok' : '')} onClick=${() => setAtt(st, 'present')}>✓ Ҳозир</button><button class=${'tj-a' + (c.att === 'absent' ? ' on bad' : '')} onClick=${() => setAtt(st, 'absent')}>✗ Ғоиб</button></div>
+      <div class="tj-sc">${[0, 1, 2, 3, 4, 5].map(v => html`<button class=${'tj-s' + (c.score === v ? ' on' : '')} disabled=${c.att === 'absent'} onClick=${() => setScore(st, c.score === v ? null : v)} aria-label=${'Хол ' + v}>${v}</button>`)}</div>
+      <button class=${'tj-ic' + (c.comments ? ' has' : '')} title="Шарҳ" onClick=${() => onComment(st, data.weeks[d.wi].days[d.di])}>💬${c.comments ? html`<small>${c.comments}</small>` : ''}</button>
+      <button class="tj-ic" title="Паём ба волидон" onClick=${() => onNote(st)}>📩</button>
+    </div>`; })}</div>
+    <div class="tj-foot"><button class="btn" onClick=${onFull}>📋 Ҷадвали пурраи ҳафта, график ва Excel</button><span class="small muted">Ҳар тағйир худкор захира мешавад.</span></div>
+  </section>`;
 }

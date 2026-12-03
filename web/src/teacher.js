@@ -45,35 +45,32 @@ export function TodayCard({ g, reload, compact }) {
   const t = g.today_lesson;
   const [busy, setBusy] = useState(false);
   if (!t) return null;
-  const exam = t.kind === 'exam';
-  const open = async () => { setBusy(true); try { await api(`/api/lessons/${t.id}/open`, { method: 'POST', body: { opened: true } }); toast('✓ Рӯз кушода шуд — шогирдон масъалаҳоро мебинанд.'); reload && reload(true); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const exam = t.kind === 'exam', live = t.status === 'live';
+  const start = async () => { setBusy(true); try { await api(`/api/lessons/${t.id}/start`, { method: 'POST' }); location.hash = '#/live/' + t.id; } catch (e) { toast(e.message); } finally { setBusy(false); } };
   const n = g.students;
   const steps = [
-    exam
-      ? { done: !!t.exam_start, ico: '⏰', title: t.exam_start ? `Вақт: ${fTime(t.exam_start)}–${fTime(t.exam_end)}` : 'Вақти имтиҳонро гузор', sub: t.exam_start ? 'Имтиҳон худкор кушода ва баста мешавад' : 'Оғоз ва анҷом — шогирдон таймер мебинанд', href: `#/g/${g.id}?tab=course&day=${t.id}` }
-      : { done: t.opened, ico: t.opened ? '🔓' : '🔒', title: t.opened ? 'Рӯз кушода аст' : 'Рӯзро кушо', sub: t.opened ? 'Шогирдон масъалаҳоро мебинанд' : 'То кушодан шогирдон масъаларо намебинанд', onClick: t.opened ? null : open },
-    { done: t.status === 'live' || t.submissions > 0, ico: exam ? '🛡️' : '▶', title: exam ? 'Назорати имтиҳон' : t.status === 'live' ? 'Дарси зинда (меравад)' : 'Дарси зинда', sub: exam ? 'Кӣ ворид шуд, кӣ блок шуд' : 'Кӣ ҳал кард, кӣ ёрӣ мехоҳад', href: exam ? `#/g/${g.id}?tab=course&day=${t.id}` : `#/live/${t.id}` },
-    { done: n > 0 && t.attendance >= n, ico: '📒', title: 'Ҳозирӣ ва хол', sub: n ? `Ҳозирӣ: ${t.attendance}/${n} · хол: ${t.scored}/${n}` : 'Дар журнал қайд кунед', href: `#/g/${g.id}?tab=journal` },
-    { done: t.status === 'finished', ico: '📊', title: 'Ҳисобот', sub: 'Кадом масъала мушкил буд, кӣ қафо монд', href: `#/report/${t.id}` },
+    exam ? { done: !!t.exam_start || live, ico: '🛡️', title: 'Имтиҳон', sub: t.exam_start ? `Вақт: ${fTime(t.exam_start)}–${fTime(t.exam_end)} · назорат` : 'Вақтро гузоред ва назорат кунед', href: `#/g/${g.id}?tab=course&day=${t.id}` }
+      : live ? { done: true, ico: '▶', title: 'Ба дарси зинда', sub: 'Кӣ ҳал кард, кӣ ёрӣ мехоҳад', href: `#/live/${t.id}` }
+      : { done: false, ico: '▶', title: 'Дарсро оғоз кун', sub: 'Рӯз барои шогирдон кушода мешавад', onClick: start },
+    { done: n > 0 && t.attendance >= n, ico: '📒', title: 'Журнали имрӯз', sub: n ? `Ҳозирӣ ${t.attendance}/${n} · хол ${t.scored}/${n}` : 'Ҳозирӣ ва хол', href: `#/g/${g.id}?tab=journal` },
+    { done: t.status === 'finished', ico: '📊', title: 'Ҳисобот', sub: 'Баъди дарс', href: `#/report/${t.id}` },
   ];
-  return html`<section class=${'todaycard' + (compact ? ' compact' : '')} aria-label=${'Имрӯз: ' + g.name}>
+  return html`<section class=${'todaycard simple' + (compact ? ' compact' : '')} aria-label=${'Имрӯз: ' + g.name}>
     <div class="tc-head">
-      <div class="tc-when">${t.status === 'live' ? html`<span class="tc-live">● Дарс ҳозир меравад</span>` : html`Имрӯз · ${fTime(t.scheduled_at)}`}</div>
+      <div class="tc-when">${live ? html`<span class="tc-live">● Дарс ҳозир меравад</span>` : html`Имрӯз · ${fTime(t.scheduled_at)}`}</div>
       ${!compact && html`<h2 class="tc-group">${g.name}</h2>`}
-      <div class="tc-lesson">${exam ? '🛡️ Имтиҳон' : `Дарси ${t.number}`}: <b>${t.title}</b></div>
-      ${g.helpOpen > 0 && html`<a class="chip warn tc-help" href=${'#/live/' + t.id}>✋ ${g.helpOpen} шогирд ёрӣ мехоҳад</a>`}
-      ${t.feedback?.n > 0 && html`<a class="tc-fb" href=${'#/report/' + t.id} title="Фикри шогирдон дар бораи дарс">💬 Фикри шогирдон: 😀 ${t.feedback.good || 0} · 😐 ${t.feedback.ok || 0} · 😟 ${t.feedback.bad || 0}</a>`}
+      <div class="tc-lesson">${exam ? '🛡️ Имтиҳон' : `Дарси ${t.number}`}: <b>${t.title}</b>
+        ${g.helpOpen > 0 ? html` · <a class="tc-inl warn" href=${'#/live/' + t.id}>✋ ${g.helpOpen} ёрӣ мехоҳад</a>` : ''}</div>
     </div>
     <ol class="tc-steps">${steps.map((s, i) => {
-      const inner = html`<span class="tc-n">${s.done ? '✓' : i + 1}</span><span class="tc-ico" aria-hidden="true">${s.ico}</span><span class="tc-t"><b>${s.title}</b><small>${s.sub}</small></span><span class="tc-go" aria-hidden="true">›</span>`;
-      return html`<li class=${'tc-step' + (s.done ? ' done' : '')}>${s.href ? html`<a href=${s.href}>${inner}</a>` : s.onClick ? html`<button disabled=${busy} onClick=${s.onClick}>${inner}</button>` : html`<div class="tc-static">${inner}</div>`}</li>`;
+      const inner = html`<span class="tc-n">${s.done ? '✓' : i + 1}</span><span class="tc-t"><b>${s.ico} ${s.title}</b><small>${s.sub}</small></span>`;
+      return html`<li class=${'tc-step' + (s.done ? ' done' : '') + (i === 0 && !s.done ? ' main' : '')}>${s.href ? html`<a href=${s.href}>${inner}</a>` : html`<button disabled=${busy} onClick=${s.onClick}>${inner}</button>`}</li>`;
     })}</ol>
   </section>`;
 }
 
 const HELP_STEPS = [
-  ['🔓', 'Рӯзро кушо', 'Дар «Имрӯз» тугмаи 1-ро пахш кунед. Шогирдон масъалаҳои рӯзро мебинанд.'],
-  ['▶', 'Дарси зинда', 'Мебинед, ки кӣ ҳал кард (✓) ва кӣ хато кард (✗). «Навбати ёрӣ» — кӣ савол дорад.'],
+  ['▶', 'Дарсро оғоз кун', 'Дар «Имрӯз» тугмаи 1-ро пахш кунед. Рӯз кушода мешавад ва шумо мебинед, ки кӣ ҳал кард (✓) ва кӣ хато кард (✗).'],
   ['📒', 'Ҳозирӣ ва хол', 'Дар журнал ☑ — ҳозир, хол аз 0 то 5. Худкор захира мешавад.'],
   ['📊', 'Ҳисобот', 'Баъди дарс: кадом масъала мушкил буд ва кӣ ёрӣ мехоҳад.'],
   ['⏰', 'Рӯзи имтиҳон', 'Вақти оғоз ва анҷомро гузоред — имтиҳон худаш кушода ва баста мешавад.'],
@@ -100,7 +97,7 @@ export function TeacherHome() {
     <div class="thero">
       <div><div class="th-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div>
         <h1>${todayG.length ? `Имрӯз ${todayG.length} гурӯҳ дарс дорад` : 'Имрӯз дарс нест'}</h1>
-        <div class="muted">${todayG.length ? 'Қадамҳоро бо тартиб иҷро кунед: 1 → 2 → 3 → 4.' : 'Дарси навбатӣ дар рӯйхати гурӯҳҳо нишон дода шудааст.'}</div></div>
+        <div class="muted">${todayG.length ? 'Қадамҳоро бо тартиб иҷро кунед: 1 → 2 → 3.' : 'Дарси навбатӣ дар рӯйхати гурӯҳҳо нишон дода шудааст.'}</div></div>
       <button class="btn helpbtn" onClick=${() => setHelp(true)}>❓ Чӣ кор кунам?</button>
     </div>
     <${CopyPanel} />
@@ -113,7 +110,7 @@ export function TeacherHome() {
       <div class="gc-next muted small">${g.today_lesson ? html`<b class="acc">Имрӯз</b> · ${fTime(g.today_lesson.scheduled_at)}` : n ? `Навбатӣ: ${fWeekday(n.scheduled_at)}, ${fDate(n.scheduled_at)}` : 'Курс тамом шуд'}</div>
       <div class="gc-chips">${g.pendingCount > 0 && html`<span class="chip acc">${g.pendingCount} шогирди нав</span>`}${g.blocked > 0 && html`<span class="chip bad">⛔ ${g.blocked} блок</span>`}</div>
       <span class="gc-open">Кушо ›</span></a>`; })}</div>
-    <div style="margin-top:26px"><${RiskPanel} /></div>
+    <details class="tmpl-details"><summary>⚠ Кӣ қафо мондааст</summary><div style="margin-top:12px"><${RiskPanel} /></div></details>
     <details class="tmpl-details"><summary>📦 Дарсҳои омода (${templates.length}) — барои дарси махсус</summary>
       <div class="grid3" style="margin-top:12px">${templates.map(t => html`<${TemplateCard} t=${t} groups=${groups} onChange=${reload} />`)}</div></details>
     ${creating && html`<${GroupForm} onClose=${() => setCreating(false)} onDone=${id => { setCreating(false); location.hash = '#/g/' + id; }} />`}
@@ -188,12 +185,11 @@ function QuickStudents({ g, reload, openTab }) {
 }
 
 const GTABS = [
-  ['course', '📅', 'Нақшаи курс', 'Рӯзҳо: кушодан, дарси зинда, имтиҳон'],
-  ['journal', '📒', 'Журнал', 'Ҳозирӣ, хол, фоизи ҳафта'],
-  ['students', '👥', 'Шогирдон', 'Рӯйхат, парол, пешрафт'],
-  ['homework', '🏠', 'Вазифаи хонагӣ', 'Масъала бо муҳлат'],
-  ['lessons', '🗓️', 'Ҷадвал', 'Сана ва соати дарсҳо'],
+  ['course', '📅', 'Курс'],
+  ['journal', '📒', 'Журнал'],
+  ['students', '👥', 'Шогирдон'],
 ];
+const GMORE = [['homework', '🏠 Вазифаи хонагӣ'], ['lessons', '🗓️ Ҷадвали дарсҳо']];
 export function GroupPage({ id, tab: tab0, day }) {
   const [{ data, loading, error }, reload] = useLoad(() => Promise.all([api(`/api/groups/${id}`), api('/api/templates'), api('/api/problems'), api('/api/groups')]), [id]);
   const [tab, setTab] = useState(tab0 || 'course');
@@ -207,7 +203,6 @@ export function GroupPage({ id, tab: tab0, day }) {
   const active = g.members.filter(m => m.status === 'active');
   const gl = groups.find(x => x.id === Number(id));
   const count = { students: active.length, homework: g.assignments.length, lessons: g.lessons.length };
-  const cur = GTABS.find(t => t[0] === tab) || GTABS[0];
   return html`<div class="page">
     <a href="#/" class="small">← Асосӣ</a>
     <div class="ghead">
@@ -218,10 +213,9 @@ export function GroupPage({ id, tab: tab0, day }) {
     ${pending.length > 0 && html`<div class="notice warn pendbox" style="margin-bottom:14px"><b>🆕 ${pending.length} шогирди нав мехоҳад ба гурӯҳ ҳамроҳ шавад:</b>
       ${pending.map(m => html`<div class="row" style="margin-top:8px"><b>${m.name}</b><span class="mono small muted">${m.login}</span>
         <button class="btn sm p" onClick=${async () => { try { await api(`/api/groups/${g.group.id}/members`, { method: 'POST', body: { user_id: m.id } }); toast('✓ Қабул шуд.'); reload(true); } catch (x) { toast(x.message); } }}>Қабул кун</button></div>`)}</div>`}
-    ${gl?.today_lesson && tab !== 'journal' && html`<${TodayCard} g=${gl} reload=${reload} compact />`}
-    <nav class="gtabs" role="tablist">${GTABS.map(([k, ico, t]) => html`<button role="tab" aria-selected=${tab === k} class=${'gtab' + (tab === k ? ' on' : '')} onClick=${() => setTab(k)}>
+    <div class="gtabs2"><nav class="gtabs" role="tablist">${GTABS.map(([k, ico, t]) => html`<button role="tab" aria-selected=${tab === k} class=${'gtab' + (tab === k ? ' on' : '')} onClick=${() => setTab(k)}>
       <span class="gt-ico" aria-hidden="true">${ico}</span><span class="gt-t">${t}${count[k] != null ? html` <small>${count[k]}</small>` : ''}</span></button>`)}</nav>
-    <div class="gtab-hint">${cur[1]} <b>${cur[2]}:</b> ${cur[3]}</div>
+      <div class="gmore">${GMORE.map(([k, t]) => html`<button class=${'gm' + (tab === k ? ' on' : '')} onClick=${() => setTab(k)}>${t}</button>`)}</div></div>
     ${tab === 'course' && html`<${CourseMap} gid=${Number(id)} embedded openDay=${day ? Number(day) : null} />`}
     ${tab === 'lessons' && html`<${LessonsTab} g=${g} templates=${templates} reload=${reload} />`}
     ${tab === 'students' && html`<${StudentsTab} g=${g} reload=${reload} />`}
