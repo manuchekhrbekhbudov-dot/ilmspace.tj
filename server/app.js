@@ -941,7 +941,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         let sc = scores.get(m.id)?.get(l.id); let auto = false;
         if (sc == null && l.kind === 'exam' && w.held && w.examIds.length) {
           const e = examRow(l.id, m.id);
-          if (!(isOpen(l) && !e.finished_at && !e.blocked && !examEnded(l))) { sc = Math.round((5 * w.examIds.filter(id => solved.has(id)).length) / w.examIds.length); auto = true; }
+          if (!(isOpen(l) && !e.finished_at && !e.blocked && !examEnded(l))) { sc = Math.round(((l.max_score || 5) * w.examIds.filter(id => solved.has(id)).length) / w.examIds.length); auto = true; }
         }
         return { id: l.id, att: att.get(m.id)?.get(l.id) || null, score: sc ?? null, auto, comments: teacher ? comm.get(m.id)?.get(l.id) || 0 : undefined };
       }))];
@@ -953,7 +953,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         const days = cells.get(m.id)[wi];
         const n = graded[wi].filter(Boolean).length, b = bonus.get(m.id)?.get(w.week) || 0;
         const sum = days.reduce((a, d, di) => a + (graded[wi][di] ? d.score || 0 : 0), 0);
-        return { week: w.week, days, bonus: b, percent: n ? Math.max(0, Math.min(100, Math.round((100 * (sum + b)) / (5 * n)))) : null };
+        const max = w.days.reduce((a, l, di) => a + (graded[wi][di] ? l.max_score || 5 : 0), 0);
+        return { week: w.week, days, bonus: b, percent: n ? Math.max(0, Math.min(100, Math.round((100 * (sum + b)) / max))) : null };
       });
       const counted = ws.filter(x => x.percent != null);
       return { id: m.id, name: m.name, login: m.login, ...(teacher ? { info: infoOf(m.id) } : {}), weeks: ws,
@@ -961,7 +962,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     });
     return { today: dushanbeDate(), students,
       weeks: weeks.map((w, wi) => ({ week: w.week, graded: graded[wi].filter(Boolean).length,
-        days: w.days.map(l => ({ id: l.id, day: l.day, kind: l.kind, title: l.title, date: dushanbeDate(l.scheduled_at) })) })) };
+        days: w.days.map(l => ({ id: l.id, day: l.day, kind: l.kind, title: l.title, max: l.max_score || 5, date: dushanbeDate(l.scheduled_at) })) })) };
   }
   R('GET', '/api/groups/:id/journal', ({ user, params }) => {
     need(user, 'teacher'); const gid = Number(params.id); if (!ownsGroup(user, gid)) throw forbidden();
@@ -1167,12 +1168,21 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     journalEvent(l.group_id); return { ok: true, marked: n };
   });
   // Холи рӯз 0–5 (null — тоза)
+  // Холи ҳадди аксари рӯз (масалан, имтиҳон аз 15)
+  R('PUT', '/api/lessons/:id/max-score', ({ user, params, body }) => {
+    need(user, 'teacher'); const l = lessonFor(user, Number(params.id));
+    const mx = Number(body.max); if (!Number.isInteger(mx) || mx < 1 || mx > 100) throw bad('Холи ҳадди аксар бояд аз 1 то 100 бошад.');
+    const over = Q.get('SELECT MAX(score) m FROM day_scores WHERE lesson_id=?', l.id).m;
+    if (over != null && over > mx) throw bad(`Аллакай холи ${over} гузошта шудааст — ҳадди аксар аз ${over} кам буда наметавонад.`);
+    Q.run('UPDATE lessons SET max_score=? WHERE id=?', mx === 5 ? null : mx, l.id);
+    journalEvent(l.group_id); return { ok: true, max: mx };
+  });
   R('PUT', '/api/lessons/:id/score', ({ user, params, body }) => {
     need(user, 'teacher'); const l = lessonFor(user, Number(params.id));
     const uid = Number(body.user_id); if (!isMember(uid, l.group_id)) throw bad('Ин шогирд дар гурӯҳ нест.');
     if (body.score == null || body.score === '') Q.run('DELETE FROM day_scores WHERE lesson_id=? AND user_id=?', l.id, uid);
     else {
-      const sc = Number(body.score); if (!Number.isInteger(sc) || sc < 0 || sc > 5) throw bad('Хол бояд аз 0 то 5 бошад.');
+      const mx = l.max_score || 5; const sc = Number(body.score); if (!Number.isInteger(sc) || sc < 0 || sc > mx) throw bad(`Хол бояд аз 0 то ${mx} бошад.`);
       Q.run('INSERT INTO day_scores (lesson_id, user_id, score) VALUES (?,?,?) ON CONFLICT(lesson_id, user_id) DO UPDATE SET score=excluded.score', l.id, uid, sc);
       // Шогирде, ки хол гирифт, дар дарс буд — агар ҳозирӣ ҳанӯз қайд нашуда бошад, «омад» мегузорем
       Q.run("INSERT OR IGNORE INTO attendance (lesson_id, user_id, status) VALUES (?,?,'present')", l.id, uid);

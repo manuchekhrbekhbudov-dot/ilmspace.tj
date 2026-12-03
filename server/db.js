@@ -247,7 +247,7 @@ CREATE TABLE IF NOT EXISTS attendance (
 CREATE TABLE IF NOT EXISTS day_scores (
   lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 5),
+  score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 1000),
   PRIMARY KEY (lesson_id, user_id)
 );
 CREATE TABLE IF NOT EXISTS week_bonus (
@@ -316,6 +316,13 @@ export function openDb(file) {
   // Вақти имтиҳон: устод оғоз ва анҷомро мегузорад (UTC ISO)
   const tcols = db.prepare('PRAGMA table_info(teacher_settings)').all().map(c => c.name);
   if (tcols.length && !tcols.includes('tg_chat')) { db.exec('ALTER TABLE teacher_settings ADD COLUMN tg_chat TEXT'); db.exec('ALTER TABLE teacher_settings ADD COLUMN tg_code TEXT'); }
+  // Холи ҳадди аксари рӯз (имтиҳон: масалан 15 ё 20; пешфарз 5)
+  if (!cols.includes('max_score')) db.exec('ALTER TABLE lessons ADD COLUMN max_score INTEGER');
+  const dsql = db.prepare("SELECT sql FROM sqlite_master WHERE name='day_scores'").get()?.sql || '';
+  if (/BETWEEN 0 AND 5\)/.test(dsql)) db.exec(`BEGIN;
+    CREATE TABLE day_scores_new (lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 1000), PRIMARY KEY (lesson_id, user_id));
+    INSERT INTO day_scores_new SELECT lesson_id, user_id, score FROM day_scores; DROP TABLE day_scores; ALTER TABLE day_scores_new RENAME TO day_scores; COMMIT;`);
   if (!cols.includes('exam_start')) db.exec('ALTER TABLE lessons ADD COLUMN exam_start TEXT');
   if (!cols.includes('exam_end')) db.exec('ALTER TABLE lessons ADD COLUMN exam_end TEXT');
   if (!cols.includes('opened_at')) {

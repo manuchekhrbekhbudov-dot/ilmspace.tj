@@ -1417,3 +1417,7 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .tj-s.on{background:var(--grad);border:0;color:#fff}.tj-s:disabled{opacity:.35;cursor:default}
 .tj-ic{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 9px;cursor:pointer;font-size:16px;color:var(--text)}.tj-ic.has{border-color:var(--acc)}.tj-ic small{margin-left:3px;font-weight:700}
 .tj-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.jmax{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-top:2px}
+.jmax input{width:46px;height:26px;border-radius:8px;border:1px solid var(--acc);background:var(--panel2);color:var(--text);text-align:center;font-weight:800}
+.jnum{width:58px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);text-align:center;font:800 15px Inter,sans-serif}
+.jnum.auto{border-style:dashed;color:var(--muted)}.jscv small{color:var(--muted);font-weight:500}

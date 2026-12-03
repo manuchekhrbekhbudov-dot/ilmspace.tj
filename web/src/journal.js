@@ -38,7 +38,7 @@ export function Journal({ gid }) {
       : html`<a class="jtool jt-cert" href="#/cert/me"><span>🎓</span><b>Шаҳодатномаи ман</b><small>Чоп ё PDF</small></a>`}</div>
     <${Podium} data=${data} />
     <${Chart} data=${data} />
-    <div class="jhelp small muted">Холи ҳар рӯз аз 0 то 5. <b>Фоизи ҳафта</b> = (ҷамъи холҳо + бонус) ÷ (5 × рӯзҳои холгузошта) × 100.
+    <div class="jhelp small muted">Холи ҳар рӯз аз 0 то 5; холи имтиҳонро устод худаш муайян мекунад (масалан, аз 15). <b>Фоизи ҳафта</b> = (ҷамъи холҳо + бонус) ÷ (ҷамъи холҳои ҳадди аксар) × 100.
       <b>Миёна</b> = ҷамъи фоизи ҳафтаҳо ÷ шумораи ҳафтаҳо (масалан, 100% ва 40% → 70%). Рӯзи имтиҳон хол худкор аз натиҷаи имтиҳон гузошта мешавад.</div>
     ${[...data.weeks].reverse().map(w => html`<section class="jweek">
       <button class="jweek-h" aria-expanded=${isOpen(w) ? 'true' : 'false'} onClick=${() => setOpen({ ...open, [w.week]: !isOpen(w) })}>
@@ -59,24 +59,24 @@ function WeekTable({ w, data, T, act, onComment, onInfo, onNote, gid }) {
   return html`<div class="jwrap"><table class="jt">
     <thead>
       <tr><th rowspan="2" class="jname">Донишҷӯён</th>
-        ${w.days.map(d => html`<th colspan="2" class=${'jdate' + (d.date === data.today ? ' today' : '')}>${ddmm(d.date)}<div class="small muted">${d.kind === 'exam' ? 'Имтиҳон' : `Рӯзи ${d.day}`}</div></th>`)}
+        ${w.days.map(d => html`<th colspan="2" class=${'jdate' + (d.date === data.today ? ' today' : '')}>${ddmm(d.date)}<div class="small muted">${d.kind === 'exam' ? 'Имтиҳон' : `Рӯзи ${d.day}`}</div>${T && d.kind === 'exam' ? html`<${MaxEdit} d=${d} act=${act} />` : d.max > 5 ? html`<div class="small muted">аз ${d.max}</div>` : ''}</th>`)}
         <th rowspan="2">Бонус</th><th rowspan="2">Ҳафта</th><th rowspan="2">Миёна</th></tr>
       <tr>${w.days.map(d => html`<th class="jsub">${T ? html`<label class="jall" title="Ҳамаро «омад» қайд кун"><input type="checkbox" checked=${allPresent(d)}
           onChange=${e => act(() => api(`/api/lessons/${d.id}/attendance/all`, { method: 'POST', body: { status: e.target.checked ? 'present' : null } }))} /> Ҳоз.</label>` : 'Ҳоз.'}</th><th class="jsub">Хол</th>`)}</tr>
     </thead>
     <tbody>${data.students.map((s, i) => { const sw = s.weeks[wi]; return html`<tr class=${!T && s.id === data.me ? 'me' : ''}>
       <td class="jname"><span class="jav" style=${`background:${COLORS[i % COLORS.length]}`}>${s.name.trim().charAt(0).toUpperCase()}</span>${T ? html`<button class="jnamebtn" onClick=${() => onInfo(s)}>${i + 1}. ${s.name}</button><button class="jnote" title="Паём ба волидон" aria-label=${'Паём ба волидон: ' + s.name} onClick=${() => onNote(s)}>📩</button>` : html`${i + 1}. ${s.name}`}</td>
-      ${sw.days.map(c => html`<td class="jatt">
+      ${sw.days.map((c, ci) => html`<td class="jatt">
           ${T && html`<button class=${'jc' + (c.comments ? ' has' : '')} title="Шарҳ" aria-label=${'Шарҳ: ' + s.name} onClick=${() => onComment(s, w.days.find(d => d.id === c.id))}><${Bubble} on=${c.comments > 0} /></button>`}
           <input type="checkbox" aria-label=${'Ҳозирӣ: ' + s.name} checked=${c.att === 'present' || c.att === 'late'} disabled=${!T}
             class=${c.att === 'late' ? 'late' : c.att === 'absent' ? 'absent' : ''}
             onChange=${e => act(() => api(`/api/lessons/${c.id}/attendance`, { method: 'PUT', body: { user_id: s.id, status: e.target.checked ? 'present' : 'absent' } }))} />
         </td>
         <td class="jsc">${T
-          ? html`<select class=${'jsel' + (c.auto ? ' auto' : '')} aria-label=${'Хол: ' + s.name} value=${c.score ?? ''} title=${c.auto ? 'Аз натиҷаи имтиҳон' : ''}
+          ? (w.days[ci].max > 5 ? html`<${ScoreInput} c=${c} max=${w.days[ci].max} s=${s} act=${act} />` : html`<select class=${'jsel' + (c.auto ? ' auto' : '')} aria-label=${'Хол: ' + s.name} value=${c.score ?? ''} title=${c.auto ? 'Аз натиҷаи имтиҳон' : ''}
               onChange=${e => act(() => api(`/api/lessons/${c.id}/score`, { method: 'PUT', body: { user_id: s.id, score: e.target.value === '' ? null : Number(e.target.value) } }), e.target.value === '' ? 'Хол тоза шуд —' : `Холи ${e.target.value} барои ${s.name}`)}>
-              <option value="">–</option>${[0, 1, 2, 3, 4, 5].map(n => html`<option value=${n}>${n}</option>`)}</select>`
-          : html`<span class="jscv">${c.score ?? '–'}</span>`}</td>`)}
+              <option value="">–</option>${[0, 1, 2, 3, 4, 5].map(n => html`<option value=${n}>${n}</option>`)}</select>`)
+          : html`<span class="jscv">${c.score ?? '–'}${w.days[ci].max > 5 && c.score != null ? html`<small>/${w.days[ci].max}</small>` : ''}</span>`}</td>`)}
       <td class="jsc">${T ? html`<input class="jbonus" type="number" min="-30" max="30" value=${sw.bonus || ''} placeholder="0" aria-label=${'Бонус: ' + s.name}
           onChange=${e => act(() => api(`/api/groups/${gid}/bonus`, { method: 'PUT', body: { user_id: s.id, week: w.week, bonus: Number(e.target.value) || 0 } }))} />` : (sw.bonus || '–')}</td>
       <td class="jpct"><${Pct} v=${sw.percent} /></td>
@@ -187,6 +187,7 @@ function TodayJournal({ data, act, onComment, onNote, onFull }) {
   const d = days[Math.max(0, Math.min(days.length - 1, i))];
   if (!d) return null;
   const cell = st => st.weeks[d.wi].days[d.di];
+  const dd = data.weeks[d.wi].days[d.di];
   const present = data.students.filter(st => ['present', 'late'].includes(cell(st).att)).length;
   const scored = data.students.filter(st => cell(st).score != null).length;
   const setAtt = (st, v) => act(() => api(`/api/lessons/${d.id}/attendance`, { method: 'PUT', body: { user_id: st.id, status: v } }));
@@ -198,16 +199,31 @@ function TodayJournal({ data, act, onComment, onNote, onFull }) {
       <button class="btn" disabled=${i >= days.length - 1} onClick=${() => setI(i + 1)} aria-label="Рӯзи навбатӣ">›</button>
       <div class="spacer"></div>
       <span class="chip">Ҳозир: <b>${present}/${data.students.length}</b></span><span class="chip">Хол: <b>${scored}/${data.students.length}</b></span>
+      ${d.kind === 'exam' && html`<span class="chip">Холи имтиҳон <${MaxEdit} d=${dd} act=${act} /></span>`}
       <button class="btn p" onClick=${() => act(() => api(`/api/lessons/${d.id}/attendance/all`, { method: 'POST', body: { status: 'present' } }), 'Ҳама ҳозир')}>✓ Ҳама ҳозиранд</button>
     </div>
     <div class="tj-list">${data.students.map((st, k) => { const c = cell(st); return html`<div class=${'tj-row' + (c.att === 'absent' ? ' abs' : '')}>
       <span class="jav" style=${`background:${COLORS[k % COLORS.length]}`}>${st.name.trim().charAt(0).toUpperCase()}</span>
       <b class="tj-name">${st.name}</b>
       <div class="tj-att"><button class=${'tj-a' + (['present', 'late'].includes(c.att) ? ' on ok' : '')} onClick=${() => setAtt(st, 'present')}>✓ Ҳозир</button><button class=${'tj-a' + (c.att === 'absent' ? ' on bad' : '')} onClick=${() => setAtt(st, 'absent')}>✗ Ғоиб</button></div>
-      <div class="tj-sc">${[0, 1, 2, 3, 4, 5].map(v => html`<button class=${'tj-s' + (c.score === v ? ' on' : '')} disabled=${c.att === 'absent'} onClick=${() => setScore(st, c.score === v ? null : v)} aria-label=${'Хол ' + v}>${v}</button>`)}</div>
+      <div class="tj-sc">${dd.max > 5 ? html`<${ScoreInput} c=${c} max=${dd.max} s=${st} act=${act} /><span class="muted">/ ${dd.max}</span>` : [0, 1, 2, 3, 4, 5].map(v => html`<button class=${'tj-s' + (c.score === v ? ' on' : '')} disabled=${c.att === 'absent'} onClick=${() => setScore(st, c.score === v ? null : v)} aria-label=${'Хол ' + v}>${v}</button>`)}</div>
       <button class=${'tj-ic' + (c.comments ? ' has' : '')} title="Шарҳ" onClick=${() => onComment(st, data.weeks[d.wi].days[d.di])}>💬${c.comments ? html`<small>${c.comments}</small>` : ''}</button>
       <button class="tj-ic" title="Паём ба волидон" onClick=${() => onNote(st)}>📩</button>
     </div>`; })}</div>
     <div class="tj-foot"><button class="btn" onClick=${onFull}>📋 Ҷадвали пурраи ҳафта, график ва Excel</button><span class="small muted">Ҳар тағйир худкор захира мешавад.</span></div>
   </section>`;
+}
+
+// Холи ҳадди аксари имтиҳон (масалан, 15) — устод худаш мегузорад
+function MaxEdit({ d, act }) {
+  const save = v => { const n = Number(v); if (!Number.isInteger(n) || n < 1 || n > 100 || n === d.max) return; act(() => api(`/api/lessons/${d.id}/max-score`, { method: 'PUT', body: { max: n } }), `Холи ҳадди аксари имтиҳон: ${n}`); };
+  return html`<label class="jmax" title="Холи ҳадди аксари имтиҳон">аз <input type="number" min="1" max="100" value=${d.max} onChange=${e => save(e.target.value)} onKeyDown=${e => e.key === 'Enter' && e.currentTarget.blur()} /></label>`;
+}
+// Хол бо рақам (вақте ҳадди аксар аз 5 зиёд аст)
+function ScoreInput({ c, max, s, act }) {
+  const save = v => { if (v === '' ) { if (c.score != null) act(() => api(`/api/lessons/${c.id}/score`, { method: 'PUT', body: { user_id: s.id, score: null } }), 'Хол тоза шуд —'); return; }
+    const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > max) { toast(`Хол бояд аз 0 то ${max} бошад.`); return; }
+    if (n !== c.score) act(() => api(`/api/lessons/${c.id}/score`, { method: 'PUT', body: { user_id: s.id, score: n } }), `Холи ${n} барои ${s.name}`); };
+  return html`<input class=${'jnum' + (c.auto ? ' auto' : '')} type="number" min="0" max=${max} value=${c.score ?? ''} placeholder="–" aria-label=${'Хол: ' + s.name} title=${c.auto ? 'Аз натиҷаи имтиҳон (худкор)' : ''}
+    onChange=${e => save(e.target.value)} onKeyDown=${e => e.key === 'Enter' && e.currentTarget.blur()} />`;
 }
