@@ -200,6 +200,9 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   function checkCopies(s) {
     const me = fingerprint(s.code);
     if (me.n < 45) return;                                    // коди хеле кӯтоҳ (масалан, «Салом») — ҳама якхела менависанд
+    // Агар код ба ҳалли «стандартӣ»-и масъала баробар бошад — бисёр шогирдон худашон ҳамин тавр менависанд, нусха нест
+    const ref = fingerprint(versionData(s.problem_id, s.problem_version).data?.solution || '');
+    if (ref.exact === me.exact || ref.ren === me.ren) return;
     const exam = studentAccess(s.user_id).exam.get(s.problem_id) || (s.lesson_id && Q.get("SELECT id FROM lessons WHERE id=? AND kind='exam'", s.lesson_id)?.id) || null;
     for (const { t: teacher, gid } of teachersOf(s.user_id)) {
       const others = Q.all(`SELECT s.id, s.user_id, s.code, s.created_at FROM submissions s JOIN group_members m ON m.user_id=s.user_id AND m.group_id=? AND m.status='active'
