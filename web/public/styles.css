@@ -1445,3 +1445,37 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .pa-cred span{display:block;color:var(--muted);font-size:13px}.pa-cred b{font-size:22px}
 @media (max-width:700px){.gtabs2{flex-direction:column;align-items:stretch}.gtabs2 .gtabs{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.gtabs2 .gtab{padding:10px 6px;flex-direction:column;gap:2px}.gtabs2 .gtab .gt-t{font-size:14px}.gmore{margin-left:0;flex-wrap:wrap}}
 .ghead h1{overflow-wrap:anywhere}.gh-meta{min-width:0}
+
+/* ═══════════ Стили «Кабуди шабона» (торик) + «Сафеди тоза» (равшан) ═══════════ */
+:root[data-theme="dark"],:root[data-theme="dark"]{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--panel3:#1D2A47;--line:#22304F;--line2:#22304F;--text:#E7ECF5;--muted:#93A2BE;--acc:#3B82F6;--acc2:#22D3EE;--acc-soft:color-mix(in srgb,#3B82F6 13%,transparent);--grad:linear-gradient(90deg,#3B82F6,#22D3EE);--grad-d:linear-gradient(135deg,#3B82F6,#22D3EE);--brand:#0E1729;--soft:rgba(255,255,255,.04);--glow:radial-gradient(900px 500px at 100% -10%,rgba(59,130,246,.18),transparent 60%);--tile:#16213A;--ink:#E7ECF5;color-scheme:dark}
+:root[data-theme="dark"] body{background:#0B1220!important;background-image:radial-gradient(900px 500px at 100% -10%,rgba(59,130,246,.18),transparent 60%)!important}
+:root[data-theme="dark"] .top{background:#0E1729!important;color:#E7ECF5!important}
+:root[data-theme="dark"] .top .logo,:root[data-theme="dark"] .top .logo .lw,:root[data-theme="dark"] .top .logo .lw b{color:#E7ECF5!important;-webkit-text-fill-color:#E7ECF5!important}
+:root[data-theme="dark"] .top .nav a{color:#93A2BE!important}:root[data-theme="dark"] .top .nav a.on{color:#E7ECF5!important;background:var(--acc-soft)!important}
+:root[data-theme="dark"] .top .btn,:root[data-theme="dark"] .top .userpill{background:var(--panel2)!important;border-color:#22304F!important}
+:root[data-theme="dark"] .top .userpill *{color:#E7ECF5!important}
+:root[data-theme="dark"] .langsw{background:#16213A!important}:root[data-theme="dark"] .langsw .lang{color:#93A2BE!important}:root[data-theme="dark"] .langsw .lang.on{background:#3B82F6!important;color:#fff!important}
+:root[data-theme="dark"] .tc-when,:root[data-theme="dark"] .ts-head .kicker,:root[data-theme="dark"] .th-date,:root[data-theme="dark"] .gc-stats b,:root[data-theme="dark"] .tc-go,:root[data-theme="dark"] .tst-go,:root[data-theme="dark"] .kicker{color:#3B82F6!important}
+:root[data-theme="dark"] .chip.acc,:root[data-theme="dark"] .examchip{color:#3B82F6!important}
+:root[data-theme="dark"] .todaycard,:root[data-theme="dark"] .tsteps-card,:root[data-theme="dark"] .podium{background:linear-gradient(135deg,color-mix(in srgb,#3B82F6 14%,transparent),color-mix(in srgb,#22D3EE 8%,transparent)),#111A2E!important;border-color:color-mix(in srgb,#3B82F6 30%,transparent)!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .daycard,:root[data-theme="dark"] .setside,:root[data-theme="dark"] .wsx,:root[data-theme="dark"] .gcard,:root[data-theme="dark"] .gtab,:root[data-theme="dark"] .tj,:root[data-theme="dark"] .pchild{box-shadow:none!important}
+
+
+:root[data-theme="light"],:root[data-theme="light"]{--bg:#F7F8FA;--panel:#FFFFFF;--panel2:#F2F4F7;--panel3:#E9ECF1;--line:#E4E7EC;--line2:#E4E7EC;--text:#101828;--muted:#667085;--acc:#2563EB;--acc2:#2563EB;--acc-soft:color-mix(in srgb,#2563EB 13%,transparent);--grad:linear-gradient(90deg,#2563EB,#2563EB);--grad-d:linear-gradient(135deg,#2563EB,#2563EB);--brand:#FFFFFF;--soft:#FFFFFF;--glow:none;--tile:#F2F4F7;--ink:#101828;color-scheme:light}
+:root[data-theme="light"] body{background:#F7F8FA!important;background-image:none!important}
+:root[data-theme="light"] .top{background:#FFFFFF!important;color:#101828!important}
+:root[data-theme="light"] .top .logo,:root[data-theme="light"] .top .logo .lw,:root[data-theme="light"] .top .logo .lw b{color:#101828!important;-webkit-text-fill-color:#101828!important}
+:root[data-theme="light"] .top .nav a{color:#667085!important}:root[data-theme="light"] .top .nav a.on{color:#101828!important;background:var(--acc-soft)!important}
+:root[data-theme="light"] .top .btn,:root[data-theme="light"] .top .userpill{background:var(--panel2)!important;border-color:#E4E7EC!important}
+:root[data-theme="light"] .top .userpill *{color:#101828!important}
+:root[data-theme="light"] .langsw{background:#F2F4F7!important}:root[data-theme="light"] .langsw .lang{color:#667085!important}:root[data-theme="light"] .langsw .lang.on{background:#2563EB!important;color:#fff!important}
+:root[data-theme="light"] .tc-when,:root[data-theme="light"] .ts-head .kicker,:root[data-theme="light"] .th-date,:root[data-theme="light"] .gc-stats b,:root[data-theme="light"] .tc-go,:root[data-theme="light"] .tst-go,:root[data-theme="light"] .kicker{color:#2563EB!important}
+:root[data-theme="light"] .chip.acc,:root[data-theme="light"] .examchip{color:#2563EB!important}
+:root[data-theme="light"] .todaycard,:root[data-theme="light"] .tsteps-card,:root[data-theme="light"] .podium{background:linear-gradient(135deg,color-mix(in srgb,#2563EB 14%,transparent),color-mix(in srgb,#2563EB 8%,transparent)),#FFFFFF!important;border-color:color-mix(in srgb,#2563EB 30%,transparent)!important}
+:root[data-theme="light"] .card,:root[data-theme="light"] .daycard,:root[data-theme="light"] .setside,:root[data-theme="light"] .wsx,:root[data-theme="light"] .gcard,:root[data-theme="light"] .gtab,:root[data-theme="light"] .tj,:root[data-theme="light"] .pchild{box-shadow:0 1px 3px rgba(16,24,40,.06)!important}
+
+:root[data-theme="dark"] .auth-l{background:radial-gradient(700px 500px at 0% 0%,rgba(59,130,246,.30),transparent 60%),radial-gradient(600px 500px at 60% 110%,rgba(34,211,238,.18),transparent 60%),#0A1222!important}
+:root[data-theme="dark"] .auth-logo i{border-color:#0A1222}
+:root[data-theme="dark"] .th-table td.mono,:root[data-theme="dark"] .examtime .et-range b,:root[data-theme="dark"] .examtime .et-len{color:#60A5FA!important}
+:root[data-theme="dark"] .cdown:not(.warn):not(.danger){--cd:#60A5FA}
+:root[data-theme="dark"] .chip.acc,:root[data-theme="dark"] .examchip{color:#93C5FD!important}
