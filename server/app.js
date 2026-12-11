@@ -38,6 +38,19 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   { const n = migrateIntSolutions(Q); if (n) console.log(`Ҳалли намунавӣ: ${n} масъала ба int гузашт.`); }
   const t = ensureTeacher(Q);
   if (t) console.log(`Ҳисоби устод омода аст: ${t.login}${t.fromDemo ? ' (гурӯҳҳо ва дарси омода ба он гузаштанд)' : ''}${t.reset ? ' — пароли TEACHER_PASSWORD гузошта шуд' : ' — парол бетағйир (TEACHER_PASSWORD иваз нашудааст)'}`);
+  // Як бора: пароли муваққати устоди асосӣ (устод логин/паролро фаромӯш кард). Пас аз воридшавӣ паролро дар Профил иваз кунед.
+  let rescue = null;
+  if (!Q.get("SELECT 1 FROM meta WHERE key='teacher_rescue_v1'")) {
+    const envLogin = String(process.env.TEACHER_LOGIN || '').trim().toLowerCase();
+    const main = (envLogin && Q.get("SELECT id, login FROM users WHERE login=? AND role='teacher'", envLogin))
+      || Q.get("SELECT u.id, u.login FROM users u WHERE u.role='teacher' ORDER BY (SELECT COUNT(*) FROM groups g WHERE g.teacher_id=u.id) DESC, u.id LIMIT 1");
+    if (main && (process.env.RENDER || process.env.RESCUE_TEST)) {
+      Q.run('UPDATE users SET pass_hash=? WHERE id=?', '4e1a1afdca4ce05bdb4c98050ae95e96:5a80314d932540fb5c793ef7c3828fe6225cc2ab2f76f6ef9aa6bf6eaecc75f0', main.id);
+      Q.run("INSERT INTO meta (key, value) VALUES ('teacher_rescue_v1', ?)", main.login);
+      console.log('Пароли муваққати устод гузошта шуд.');
+    }
+  }
+  { const r = Q.get("SELECT value FROM meta WHERE key='teacher_rescue_v1'")?.value; if (r) rescue = crypto.createHash('sha256').update(r).digest('hex').slice(0, 12); }
   // Ҳисобҳое, ки ҳанӯз пароли намоишии оммавӣ доранд (устодҳо ва ҳисобҳои намоишӣ)
   for (const u of Q.all(`SELECT id, pass_hash, weak_pw FROM users WHERE role='teacher' OR login IN (${DEMO_LOGINS.map(() => '?').join(',')})`, ...DEMO_LOGINS)) {
     const weak = [...PUBLIC_DEMO_PASSWORDS].some(pw => checkPassword(pw, u.pass_hash)) ? 1 : 0;
@@ -518,7 +531,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   const storage = () => { const p = persistStatus(); return { ...p, ephemeral: p.mode !== 'postgres' && (p.mode === 'invalid' || (!!process.env.RENDER && !onMountedDisk())) }; };
 
   R('GET', '/api/me', ({ user }) => ({ user: pubUser(user) || null, judge: judgeStatus(), storage: user?.role === 'teacher' ? storage() : undefined }));
-  R('GET', '/api/health', () => ({ ok: true, startedAt: STARTED_AT, build: buildId(), storage: storage(), judge: judgeStatus().ok }));
+  R('GET', '/api/health', () => ({ ok: true, startedAt: STARTED_AT, build: buildId(), storage: storage(), judge: judgeStatus().ok, rescue }));
   // Профил: ном, логин ва паролро худи корбар иваз мекунад (пароли ҷорӣ лозим аст)
   R('PUT', '/api/me', ({ user, body, sid }) => {
     need(user);
