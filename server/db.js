@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
   login TEXT UNIQUE NOT NULL,
   name TEXT NOT NULL,
   pass_hash TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('teacher','student')),
+  role TEXT NOT NULL CHECK (role IN ('teacher','student','parent')),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
@@ -336,6 +336,19 @@ export function openDb(file) {
   if (!ecols.includes('finished_at')) db.exec('ALTER TABLE exam_violations ADD COLUMN finished_at TEXT');
   const ucols = db.prepare('PRAGMA table_info(users)').all().map(c => c.name);
   if (!ucols.includes('weak_pw')) db.exec('ALTER TABLE users ADD COLUMN weak_pw INTEGER NOT NULL DEFAULT 0');
+  // Нақши «волидон»: CHECK-и кӯҳнаро бо ҷадвали нав иваз мекунем (маълумот ва пайвандҳо нигоҳ дошта мешаванд)
+  const usql = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get()?.sql || '';
+  if (!usql.includes("'parent'")) {
+    const newSql = usql.replace(/CHECK\s*\(\s*role IN \('teacher',\s*'student'\)\s*\)/, "CHECK (role IN ('teacher','student','parent'))").replace(/^CREATE TABLE\s+"?users"?/, 'CREATE TABLE users_new');
+    const colsU = db.prepare('PRAGMA table_info(users)').all().map(c => c.name).join(', ');
+    db.exec('PRAGMA foreign_keys=OFF');
+    db.exec(`BEGIN; ${newSql}; INSERT INTO users_new (${colsU}) SELECT ${colsU} FROM users; DROP TABLE users; ALTER TABLE users_new RENAME TO users; COMMIT;`);
+    db.exec('PRAGMA foreign_keys=ON');
+  }
+  db.exec(`CREATE TABLE IF NOT EXISTS parent_links (
+    parent_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    PRIMARY KEY (parent_id, student_id))`);
   return db;
 }
 

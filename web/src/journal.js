@@ -2,6 +2,7 @@
 // Устод менависад; шогирд ҳамин ҷадвалро мебинад (бе шарҳҳо ва бе маълумоти падару модар).
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Modal, toast, fDateTime, store } from './lib.js';
 import { ParentNote, Podium } from './extras.js';
+import { ParentAccount } from './parent.js';
 
 // Рангҳои ҷавоҳирӣ (тилло, зумуррад, ёқут, сапфир…)
 const COLORS = ['#e0bd6e', '#5fbf9a', '#d9776f', '#6f9fd8', '#b58ad6', '#e39a5c', '#4fb3b8', '#c9a0a8', '#9fc26a', '#8c8fe0', '#d6b48a', '#6cc4e0', '#e07fa3', '#a3a3a3', '#78c98d', '#c78f4f'];
@@ -145,6 +146,7 @@ function Comments({ s, d, onClose }) {
 }
 
 function InfoCard({ s, data, gid, onNote, onClose }) {
+  const [pa, setPa] = useState(false);
   const [f, setF] = useState({ ...s.info });
   const [busy, setBusy] = useState(false);
   const save = async () => { setBusy(true); try { await api(`/api/students/${s.id}/info`, { method: 'PUT', body: f }); toast('Захира шуд.'); onClose(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
@@ -158,7 +160,8 @@ function InfoCard({ s, data, gid, onNote, onClose }) {
     </div>
     <label class="f" style="margin-top:10px">Қайдҳо<textarea class="i" rows="3" value=${f.notes} onInput=${e => setF({ ...f, notes: e.target.value })}></textarea></label>
     <div class="small muted" style="margin:8px 0">Ин маълумотро танҳо устод мебинад — шогирд намебинад.</div>
-    <div class="row"><button class="btn p" disabled=${busy} onClick=${save}>Захира кун</button><button class="btn" onClick=${onNote}>📩 Паём ба волидон</button><a class="btn" href=${`#/cert/${gid}/${s.id}`}>🎓 Шаҳодатнома</a><button class="btn ghost" onClick=${onClose}>Бекор</button></div>
+    <div class="row"><button class="btn p" disabled=${busy} onClick=${save}>Захира кун</button><button class="btn" onClick=${onNote}>📩 Паём ба волидон</button><button class="btn" onClick=${() => setPa(true)}>👨‍👩‍👦 Ҳисоби волидон</button><a class="btn" href=${`#/cert/${gid}/${s.id}`}>🎓 Шаҳодатнома</a><button class="btn ghost" onClick=${onClose}>Бекор</button></div>
+    ${pa && html`<${ParentAccount} s=${s} onClose=${() => setPa(false)} />`}
   <//>`;
 }
 
