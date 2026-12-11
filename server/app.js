@@ -1346,12 +1346,14 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (!lid) {
       const gid = Number(body.group_id); if (!ownsGroup(user, gid)) throw forbidden();
       const today = dushanbeDate();
-      const ls = Q.all("SELECT * FROM lessons WHERE group_id=? AND status!='finished' ORDER BY scheduled_at", gid);
+      // Дарси тайёр ба рӯзи имтиҳон гузошта намешавад — рӯзи дарсии навбатиро мегирем
+      const ls = Q.all("SELECT * FROM lessons WHERE group_id=? AND status!='finished' AND kind!='exam' ORDER BY scheduled_at", gid);
       const l = ls.find(x => x.status === 'live') || ls.find(x => dushanbeDate(x.scheduled_at) >= today) || ls[0];
       if (!l) throw bad('Дар гурӯҳ дарси банақшагирифта нест.');
       lid = l.id;
     }
     const l = lessonFor(user, lid);
+    if (l.kind === 'exam') throw bad('Ин рӯзи имтиҳон аст — дарси тайёрро ба рӯзи дигар гузоред.');
     Q.tx(() => applyTemplate(Q, l.id, { title: t.title, topic: t.topic, steps: J(t.steps) }));
     Q.run('DELETE FROM predict_outputs WHERE step_id NOT IN (SELECT id FROM lesson_steps)');
     lessonEvent(l); return { lesson_id: l.id };

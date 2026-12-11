@@ -1421,3 +1421,5 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .jmax input{width:46px;height:26px;border-radius:8px;border:1px solid var(--acc);background:var(--panel2);color:var(--text);text-align:center;font-weight:800}
 .jnum{width:58px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);text-align:center;font:800 15px Inter,sans-serif}
 .jnum.auto{border-style:dashed;color:var(--muted)}.jscv small{color:var(--muted);font-weight:500}
+@media (max-width:700px){.gtabs2{flex-direction:column;align-items:stretch}.gtabs2 .gtabs{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.gtabs2 .gtab{padding:10px 6px;flex-direction:column;gap:2px}.gtabs2 .gtab .gt-t{font-size:14px}.gmore{margin-left:0;flex-wrap:wrap}}
+.ghead h1{overflow-wrap:anywhere}.gh-meta{min-width:0}
