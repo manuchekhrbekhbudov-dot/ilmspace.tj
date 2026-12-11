@@ -8,6 +8,7 @@ import { CourseMap, SetPage, VIOL } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
 import { LANGS, getLang, setLang, startI18n } from './i18n.js';
 import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
+import { ParentHome } from './parent.js';
 
 function useHash() {
   const [h, setH] = useState(location.hash || '#/');
@@ -60,7 +61,7 @@ const LogoMark = () => html`<svg viewBox="0 0 64 64" aria-hidden="true"><path d=
   <path d="M27 33 h3.5 v12.5 h5.5 v3.5 h-9 z" fill="#fff"/><path d="M37.5 33 h3.5 l2.2 5 l2.2 -5 h3.5 v16 h-3.5 v-9 l-2.2 5 l-2.2 -5 v9 h-3.5 z" fill="#fff"/></svg>`;
 function Header({ user, hash, onLogout, judge, storage }) {
   const online = useOnline();
-  const nav = user.role === 'teacher'
+  const nav = user.role === 'parent' ? [['#/', '🏠 Асосӣ']] : user.role === 'teacher'
     ? [['#/', '🏠 Асосӣ'], ['#/journal', '📒 Журнал'], ['#/problems', '📚 Масъалаҳо']]
     : [['#/', 'Асосӣ'], ['#/course', 'Нақшаи курс'], ['#/journal', 'Журнал'], ['#/problems', 'Масъалаҳо']];
   const route = hash.split('?')[0];
@@ -77,7 +78,7 @@ function Header({ user, hash, onLogout, judge, storage }) {
     <${InstallButton} />
     <${LangSwitch} />
     <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <a class="userpill" href="#/profile" title="Ҳисоби ман: ном, логин ва парол"><span class="avatar" aria-hidden="true">${(user.name || '?').trim().charAt(0).toUpperCase()}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : 'шогирд'} · ${user.login}</small></span></a>
+    <a class="userpill" href="#/profile" title="Ҳисоби ман: ном, логин ва парол"><span class="avatar" aria-hidden="true">${(user.name || '?').trim().charAt(0).toUpperCase()}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></span></a>
     <button class="btn ghost sm" onClick=${onLogout}>Баромад</button>
   </header>`;
 }
@@ -216,7 +217,8 @@ function App() {
   if (seg[0] === 'projector' && me.role === 'teacher') return html`<${ProjectorScreen} id=${seg[1]} />`;
   let page;
   const T = me.role === 'teacher';
-  if (!seg.length) page = T ? html`<${TeacherHome} />` : html`<${StudentHome} user=${me} />`;
+  if (me.role === 'parent') page = seg[0] === 'profile' ? html`<${Profile} me=${me} onSaved=${u => setMe(u)} />` : html`<${ParentHome} user=${me} />`;
+  else if (!seg.length) page = T ? html`<${TeacherHome} />` : html`<${StudentHome} user=${me} />`;
   else if (seg[0] === 'course') page = html`<${CourseMap} key=${seg[1] || 'mine'} gid=${seg[1] ? Number(seg[1]) : null} />`;
   else if (seg[0] === 'set') page = html`<${SetPage} key=${seg[1]} user=${me} lid=${seg[1]} kind=${seg[2]} idx=${seg[3]} />`;
   else if (seg[0] === 'journal') page = T ? html`<${TeacherJournals} />` : html`<${Journal} />`;

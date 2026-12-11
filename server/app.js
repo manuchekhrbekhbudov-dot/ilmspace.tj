@@ -635,6 +635,55 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     Q.run('DELETE FROM sessions WHERE user_id=?', uid);
     return { password: pw, login: Q.get('SELECT login FROM users WHERE id=?', uid).login };
   });
+  // ───────── Ҳисоби волидон ─────────
+  const randPw = () => { const A = 'abcdefghkmnpqrstuvwxyz23456789'; let pw = ''; for (let i = 0; i < 8; i++) pw += A[crypto.randomInt(A.length)]; return pw; };
+  const parentOf = sid => Q.get("SELECT u.id, u.login, u.name FROM parent_links l JOIN users u ON u.id=l.parent_id WHERE l.student_id=? AND u.role='parent'", sid);
+  R('GET', '/api/students/:uid/parent', ({ user, params }) => {
+    need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
+    const p = parentOf(uid); return { exists: !!p, login: p?.login || null, name: p?.name || null };
+  });
+  // Сохтан ё аз нав додани пароли волидон (паролро танҳо дар ҳамин лаҳза мебинед)
+  R('POST', '/api/students/:uid/parent', ({ user, params, body }) => {
+    need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
+    const st = Q.get('SELECT id, login, name FROM users WHERE id=?', uid);
+    const pw = randPw(); let p = parentOf(uid);
+    const nm = String(body.name || '').trim().slice(0, 80) || `Волидони ${st.name}`;
+    if (p) { Q.run('UPDATE users SET pass_hash=?, name=?, weak_pw=0 WHERE id=?', hashPassword(pw), nm, p.id); Q.run('DELETE FROM sessions WHERE user_id=?', p.id); }
+    else {
+      let login = `p-${st.login}`.toLowerCase().slice(0, 32); let k = 2;
+      while (Q.get('SELECT 1 FROM users WHERE login=?', login)) login = `p${k++}-${st.login}`.toLowerCase().slice(0, 32);
+      const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'parent')", login, nm, hashPassword(pw));
+      Q.run('INSERT INTO parent_links (parent_id, student_id) VALUES (?,?)', Number(r.lastInsertRowid), uid);
+      p = { login };
+    }
+    return { login: p.login, password: pw, name: nm, student: st.name };
+  });
+  R('DELETE', '/api/students/:uid/parent', ({ user, params }) => {
+    need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
+    const p = parentOf(uid); if (p) Q.run('DELETE FROM users WHERE id=?', p.id);
+    return { ok: true };
+  });
+  // Волидон: танҳо фарзанди худ — ҳозирӣ, хол, фоиз, вазифаи хонагӣ
+  R('GET', '/api/parent/home', ({ user }) => {
+    need(user, 'parent');
+    const kids = Q.all('SELECT u.id, u.name, u.login FROM parent_links l JOIN users u ON u.id=l.student_id WHERE l.parent_id=?', user.id);
+    const today = dushanbeDate();
+    return { now: new Date().toISOString(), children: kids.map(k => {
+      const g = Q.get("SELECT g.id, g.name, t.name teacher FROM group_members m JOIN groups g ON g.id=m.group_id JOIN users t ON t.id=g.teacher_id WHERE m.user_id=? AND m.status='active' ORDER BY m.created_at LIMIT 1", k.id);
+      if (!g) return { id: k.id, name: k.name, group: null };
+      const j = journalData(g.id, false); const me = j.students.find(x => x.id === k.id);
+      const flat = j.weeks.flatMap((w, wi) => w.days.map((d, di) => ({ ...d, week: w.week, att: me?.weeks[wi].days[di].att || null, score: me?.weeks[wi].days[di].score ?? null })));
+      const past = flat.filter(d => d.date <= today);
+      const solved = solvedSet(k.id);
+      const opened = Q.all('SELECT * FROM lessons WHERE group_id=? ORDER BY scheduled_at', g.id).filter(l => isOpen(l) && l.kind !== 'exam');
+      const homework = opened.slice(-6).reverse().map(l => { const ids = lessonSets(l).home; return { date: dushanbeDate(l.scheduled_at), title: tx(l.title), solved: ids.filter(id => solved.has(id)).length, total: ids.length }; });
+      const last = Q.get('SELECT MAX(created_at) t FROM submissions WHERE user_id=?', k.id)?.t || null;
+      return { id: k.id, name: k.name, group: { name: g.name, teacher: g.teacher }, overall: me?.overall ?? null,
+        weeks: (me?.weeks || []).map((w, wi) => ({ week: w.week, percent: w.percent, bonus: w.bonus, days: flat.filter(d => d.week === w.week) })),
+        attendance: { present: past.filter(d => d.att === 'present').length, late: past.filter(d => d.att === 'late').length, absent: past.filter(d => d.att === 'absent').length, days: past.filter(d => d.att).length },
+        homework, solvedTotal: solved.size, lastActive: last };
+    }) };
+  });
   // Пешрафти пурраи як шогирд
   R('GET', '/api/groups/:id/students/:uid', ({ user, params }) => {
     need(user, 'teacher'); const gid = Number(params.id), uid = Number(params.uid);
@@ -1624,6 +1673,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       const m = url.pathname.match(route.rx);
       const params = Object.fromEntries(route.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
       const lang = ['ru', 'en'].includes(req.headers['x-lang']) ? req.headers['x-lang'] : 'tg';
+      if (user?.role === 'parent' && !/^\/api\/(parent\/|me$|logout$|health$|events$|login$)/.test(url.pathname)) throw forbidden('Ин саҳифа барои волидон нест.');
       const out = await langStore.run(lang, () => route.handler({ req, res, body, user, sid, params, query: Object.fromEntries(url.searchParams) }));
       if (route.raw) return;
       if (out && 'cookie' in out) {

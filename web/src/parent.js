@@ -1,0 +1,71 @@
+// Ҳисоби волидон: саҳифаи волидон ва тугмаи устод барои сохтани ҳисоб
+import { html, useState, api, useLoad, Loading, ErrorBox, Modal, toast, fDate } from './lib.js';
+
+const ATT = { present: ['✓', 'ok', 'Ҳозир'], late: ['⏰', 'warn', 'Дер омад'], absent: ['✗', 'bad', 'Ғоиб'] };
+const pctClass = v => v == null ? '' : v >= 75 ? 'hi' : v >= 50 ? 'mid' : 'lo';
+const ddmm = d => d.split('-').reverse().slice(0, 2).join('.');
+
+export function ParentHome({ user }) {
+  const [{ data, loading, error }, reload] = useLoad(() => api('/api/parent/home'));
+  if (loading) return html`<${Loading} />`;
+  if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
+  return html`<div class="page parentpage">
+    <div class="shero"><div class="sh-txt"><h1>Ассалому алейкум! 👋</h1><div class="sh-sub">Дар ин ҷо мебинед, ки фарзанди шумо чӣ тавр мехонад: ҳозирӣ, холҳо ва вазифаи хонагӣ.</div></div></div>
+    ${!data.children.length && html`<div class="card">Ҳанӯз ягон шогирд ба ин ҳисоб пайваст нашудааст. Ба устод муроҷиат кунед.</div>`}
+    ${data.children.map(k => html`<${ChildCard} k=${k} />`)}
+  </div>`;
+}
+
+function ChildCard({ k }) {
+  if (!k.group) return html`<div class="card"><h2>${k.name}</h2><div class="muted">Ҳанӯз дар гурӯҳ нест.</div></div>`;
+  const cur = [...k.weeks].reverse().find(w => w.percent != null) || k.weeks[0];
+  const [wk, setWk] = useState(cur?.week || 1);
+  const w = k.weeks.find(x => x.week === wk) || cur;
+  const a = k.attendance;
+  return html`<section class="pchild">
+    <div class="pc-head"><span class="pc-av">${k.name.trim().charAt(0).toUpperCase()}</span>
+      <div style="flex:1"><h2>${k.name}</h2><div class="muted">👥 ${k.group.name} · Устод: ${k.group.teacher}</div></div></div>
+    <div class="pc-stats">
+      <div class=${'pc-stat ' + pctClass(k.overall)}><b>${k.overall == null ? '–' : k.overall + '%'}</b><span>Натиҷаи умумӣ</span></div>
+      <div class="pc-stat"><b>${a.present + a.late}<small> / ${a.days}</small></b><span>Ба дарс омад</span></div>
+      <div class=${'pc-stat' + (a.absent ? ' lo' : '')}><b>${a.absent}</b><span>Ғоибӣ</span></div>
+      <div class="pc-stat"><b>${k.solvedTotal}</b><span>Масъала ҳал кард</span></div>
+    </div>
+    ${k.lastActive && html`<div class="small muted" style="margin:-4px 0 12px">Охирин бор масъала фиристод: <b>${fDate(k.lastActive)}</b></div>`}
+    <div class="pc-sec"><div class="row" style="align-items:center;gap:8px"><h3 style="margin:0;flex:1">📒 Журнал</h3>
+      <div class="seg">${k.weeks.map(x => html`<button class=${x.week === wk ? 'on' : ''} onClick=${() => setWk(x.week)}>Ҳафтаи ${x.week}</button>`)}</div></div>
+      <div class="pc-days">${w.days.map(d => { const t = ATT[d.att]; return html`<div class=${'pc-day' + (d.kind === 'exam' ? ' exam' : '')}>
+        <div class="pc-dd">${ddmm(d.date)}</div><div class="pc-dt">${d.kind === 'exam' ? '🛡️ Имтиҳон' : d.title}</div>
+        <div class=${'pc-att ' + (t ? t[1] : '')}>${t ? `${t[0]} ${t[2]}` : '—'}</div>
+        <div class="pc-sc">${d.score == null ? '–' : html`<b>${d.score}</b><small>/${d.max}</small>`}</div></div>`; })}</div>
+      <div class="pc-wk">Натиҷаи ҳафтаи ${w.week}: <b class=${'pct ' + pctClass(w.percent)}>${w.percent == null ? '–' : w.percent + '%'}</b>${w.bonus ? html` · бонус +${w.bonus}` : ''}</div></div>
+    <div class="pc-sec"><h3>🏠 Вазифаи хонагӣ</h3>
+      ${!k.homework.length ? html`<div class="muted">Ҳанӯз вазифа нест.</div>` : k.homework.map(h => { const p = h.total ? Math.round((100 * h.solved) / h.total) : 0; return html`<div class="pc-hw">
+        <span class="pc-dd">${ddmm(h.date)}</span><span class="pc-dt">${h.title}</span><div class="tst-bar" style="flex:1;max-width:220px"><i style=${`width:${p}%`}></i></div><b>${h.solved}/${h.total}</b></div>`; })}</div>
+  </section>`;
+}
+
+// Устод: сохтани ҳисоби волидон ва фиристодани логин/парол
+export function ParentAccount({ s, onClose }) {
+  const [{ data, loading }] = useLoad(() => api(`/api/students/${s.id}/parent`), [s.id]);
+  const [res, setRes] = useState(null); const [busy, setBusy] = useState(false);
+  const make = async () => { setBusy(true); try { setRes(await api(`/api/students/${s.id}/parent`, { method: 'POST', body: {} })); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const msg = res && `Ассалому алейкум!\nБарои дидани натиҷаҳои ${res.student} дар ILMSPACE CodeLab:\n🌐 ${location.origin}\n👤 Логин: ${res.login}\n🔑 Парол: ${res.password}\n\nДар сайт ҳозирӣ, холҳо ва вазифаи хонагии фарзандатонро мебинед.`;
+  const phone = s.info?.father_phone || s.info?.mother_phone || '';
+  const wa = (() => { let d = String(phone).replace(/\D/g, ''); if (d.length === 9) d = '992' + d; return d.length >= 10 ? d : ''; })();
+  return html`<${Modal} title=${'👨‍👩‍👦 Ҳисоби волидон — ' + s.name} onClose=${onClose}>
+    ${loading ? html`<${Loading} />` : res ? html`<div class="col" style="gap:10px">
+      <div class="notice warn">Паролро ҳозир нусха кунед ё фиристед — баъд он дигар нишон дода намешавад.</div>
+      <div class="pa-cred"><div><span>Логин</span><b class="mono">${res.login}</b></div><div><span>Парол</span><b class="mono">${res.password}</b></div></div>
+      <div class="row" style="gap:8px">
+        <button class="btn p" onClick=${async () => { try { await navigator.clipboard.writeText(msg); toast('✓ Нусха шуд.'); } catch { toast('Нусха нашуд.'); } }}>📋 Нусха бардор</button>
+        <a class=${'btn wa' + (wa ? '' : ' disabled')} href=${wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : undefined} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn tg" href=${`https://t.me/share/url?url=${encodeURIComponent(location.origin)}&text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener">Telegram</a></div>
+      ${!wa && html`<div class="small muted">Барои WhatsApp рақами падар ё модарро дар «Маълумоти шогирд» нависед.</div>`}
+    </div>` : html`<div class="col" style="gap:12px">
+      <p style="margin:0">Волидон бо ин ҳисоб медароянд ва <b>танҳо фарзанди худро</b> мебинанд: ҳозирӣ, холҳо, фоизи ҳафта ва вазифаи хонагӣ. Шогирдони дигар, код ва шарҳҳои шумо нишон дода намешаванд.</p>
+      ${data?.exists ? html`<div class="notice">Ҳисоб аллакай ҳаст: <b class="mono">${data.login}</b>. Агар волидон паролро гум карда бошанд — пароли нав диҳед.</div>` : ''}
+      <div><button class="btn p lg" disabled=${busy} onClick=${make}>${data?.exists ? '🔑 Пароли нав деҳ' : '➕ Ҳисоби волидон соз'}</button></div>
+    </div>`}
+  <//>`;
+}

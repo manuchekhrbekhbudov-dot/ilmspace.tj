@@ -1421,5 +1421,27 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .jmax input{width:46px;height:26px;border-radius:8px;border:1px solid var(--acc);background:var(--panel2);color:var(--text);text-align:center;font-weight:800}
 .jnum{width:58px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);text-align:center;font:800 15px Inter,sans-serif}
 .jnum.auto{border-style:dashed;color:var(--muted)}.jscv small{color:var(--muted);font-weight:500}
+
+/* ───── Ҳисоби волидон ───── */
+.parentpage{max-width:980px}
+.pchild{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.pc-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}.pc-head h2{margin:0 0 2px;font-size:26px}
+.pc-av{width:56px;height:56px;border-radius:16px;background:var(--grad-d);color:#fff;font:900 26px Inter,sans-serif;display:grid;place-items:center}
+.pc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}@media(max-width:640px){.pc-stats{grid-template-columns:repeat(2,1fr)}}
+.pc-stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.pc-stat b{font:900 30px/1 Inter,sans-serif}.pc-stat b small{font-size:16px;color:var(--muted);font-weight:600}.pc-stat span{color:var(--muted);font-size:14px}
+.pc-stat.hi b{color:var(--ok)}.pc-stat.mid b{color:var(--warn)}.pc-stat.lo b{color:var(--bad)}
+.pc-sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.pc-sec h3{margin:0 0 10px;font-size:19px}
+.pc-days{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pc-day{display:grid;grid-template-columns:64px 1fr 120px 70px;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel2)}
+.pc-day.exam{border:1px solid rgba(139,92,246,.4)}
+@media(max-width:560px){.pc-day{grid-template-columns:52px 1fr 90px 52px;font-size:14px}}
+.pc-dd{font-weight:800;color:var(--muted)}.pc-dt{font-weight:600}
+.pc-att{font-weight:700}.pc-att.ok{color:var(--ok)}.pc-att.warn{color:var(--warn)}.pc-att.bad{color:var(--bad)}
+.pc-sc{text-align:right}.pc-sc b{font:900 20px Inter,sans-serif}.pc-sc small{color:var(--muted)}
+.pc-wk{margin-top:10px;font-size:16px}
+.pc-hw{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--panel2);margin-bottom:6px}.pc-hw .pc-dt{flex:1}
+.pa-cred{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pa-cred>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pa-cred span{display:block;color:var(--muted);font-size:13px}.pa-cred b{font-size:22px}
 @media (max-width:700px){.gtabs2{flex-direction:column;align-items:stretch}.gtabs2 .gtabs{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.gtabs2 .gtab{padding:10px 6px;flex-direction:column;gap:2px}.gtabs2 .gtab .gt-t{font-size:14px}.gmore{margin-left:0;flex-wrap:wrap}}
 .ghead h1{overflow-wrap:anywhere}.gh-meta{min-width:0}

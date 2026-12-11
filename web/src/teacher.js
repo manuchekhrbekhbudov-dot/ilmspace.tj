@@ -4,6 +4,7 @@ import { AsgState } from './student.js';
 import { CourseMap } from './course.js';
 import { Journal } from './journal.js';
 import { FeedbackSummary, CopyPanel } from './extras.js';
+import { ParentAccount } from './parent.js';
 
 // Шогирдони блокшуда дар ҳамаи гурӯҳҳо — бо тугмаи «Блокро бардор»
 function BlockedPanel() {
@@ -242,7 +243,7 @@ function LessonsTab({ g, templates, reload }) {
 }
 
 function StudentsTab({ g, reload }) {
-  const [login, setLogin] = useState(''); const [err, setErr] = useState(null); const [pw, setPw] = useState(null);
+  const [login, setLogin] = useState(''); const [err, setErr] = useState(null); const [pw, setPw] = useState(null); const [parent, setParent] = useState(null);
   const resetPw = async m => { if (!confirm(`Барои ${m.name} пароли нав созем? Пароли кӯҳна дигар кор намекунад.`)) return; try { const r = await api(`/api/groups/${g.group.id}/members/${m.id}/password`, { method: 'POST' }); setPw({ ...r, name: m.name }); } catch (e) { setErr(e.message); } };
   const act = async (fn, msg) => { setErr(null); try { await fn(); msg && toast(msg); reload(true); } catch (e) { setErr(e.message); } };
   const pending = g.members.filter(m => m.status === 'pending'), active = g.members.filter(m => m.status === 'active');
@@ -251,7 +252,8 @@ function StudentsTab({ g, reload }) {
       ${active.some(m => m.exam_blocked?.length) && html`<div class="notice bad" style="margin-bottom:10px" role="alert"><b>⛔ Дар имтиҳон блок шудаанд:</b>
         ${active.filter(m => m.exam_blocked?.length).flatMap(m => m.exam_blocked.map(b => html`<div class="row" style="margin-top:6px"><b>${m.name}</b><span class="small">${b.title}</span><div class="spacer"></div>
           <button class="btn sm p" onClick=${() => act(() => api(`/api/lessons/${b.lesson_id}/unblock`, { method: 'POST', body: { user_id: m.id } }), `Блоки ${m.name} бардошта шуд.`)}>Блокро бардор</button></div>`))}</div>`}
-      ${!active.length ? html`<div class="muted">Ҳанӯз шогирд нест.</div>` : html`<table class="t"><tbody>${active.map(m => html`<tr><td><b>${m.name}</b> <span class="muted mono small">${m.login}</span>${(m.exams || []).map(e => html` <span class=${'v ' + (e.blocked ? 'v-bad' : 'v-warn')} title=${e.title}>${e.blocked ? '⛔ Блок' : `⚠ ${e.count}/3`} · ${e.title}</span>`)}</td><td style="text-align:right;white-space:nowrap"><a class="btn sm" href=${`#/g/${g.group.id}/s/${m.id}`}>Пешрафт</a> <button class="btn sm" onClick=${() => resetPw(m)}>Пароли нав</button> <button class="btn sm danger" onClick=${() => confirm(`${m.name}-ро аз гурӯҳ хориҷ кунем?`) && act(() => api(`/api/groups/${g.group.id}/members/${m.id}`, { method: 'DELETE' }))}>Хориҷ кун</button></td></tr>`)}</tbody></table>`}
+      ${!active.length ? html`<div class="muted">Ҳанӯз шогирд нест.</div>` : html`<table class="t"><tbody>${active.map(m => html`<tr><td><b>${m.name}</b> <span class="muted mono small">${m.login}</span>${(m.exams || []).map(e => html` <span class=${'v ' + (e.blocked ? 'v-bad' : 'v-warn')} title=${e.title}>${e.blocked ? '⛔ Блок' : `⚠ ${e.count}/3`} · ${e.title}</span>`)}</td><td style="text-align:right;white-space:nowrap"><a class="btn sm" href=${`#/g/${g.group.id}/s/${m.id}`}>Пешрафт</a> <button class="btn sm" onClick=${() => resetPw(m)}>Пароли нав</button> <button class="btn sm" onClick=${() => setParent(m)}>👨‍👩‍👦 Волидон</button> <button class="btn sm danger" onClick=${() => confirm(`${m.name}-ро аз гурӯҳ хориҷ кунем?`) && act(() => api(`/api/groups/${g.group.id}/members/${m.id}`, { method: 'DELETE' }))}>Хориҷ кун</button></td></tr>`)}</tbody></table>`}
+      ${parent && html`<${ParentAccount} s=${parent} onClose=${() => setParent(null)} />`}
       ${pw && html`<${Modal} title=${'Пароли нав: ' + pw.name} onClose=${() => setPw(null)}>
         <div class="pwcard" role="status" data-testid="newpw">
           <div class="pwrow"><span>Логин</span><b class="mono">${pw.login}</b></div>
