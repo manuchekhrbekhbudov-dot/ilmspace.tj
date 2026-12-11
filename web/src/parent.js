@@ -11,8 +11,21 @@ export function ParentHome({ user }) {
   if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
   return html`<div class="page parentpage">
     <div class="shero"><div class="sh-txt"><h1>Ассалому алейкум! 👋</h1><div class="sh-sub">Дар ин ҷо мебинед, ки фарзанди шумо чӣ тавр мехонад: ҳозирӣ, холҳо ва вазифаи хонагӣ.</div></div></div>
+    <${ParentTelegram} />
     ${!data.children.length && html`<div class="card">Ҳанӯз ягон шогирд ба ин ҳисоб пайваст нашудааст. Ба устод муроҷиат кунед.</div>`}
     ${data.children.map(k => html`<${ChildCard} k=${k} />`)}
+  </div>`;
+}
+
+function ParentTelegram() {
+  const [{ data }, reload] = useLoad(() => api('/api/parent/telegram'));
+  if (!data?.on) return null;
+  return html`<div class="card ptg">
+    <div class="ptg-ic">📲</div>
+    <div style="flex:1"><b>Хабар дар Telegram</b>
+      <div class="small muted">${data.linked ? 'Пайваст аст. Вақте устод ҳозирӣ ё хол мегузорад, ба Telegram-и шумо хабар меояд.' : 'Пахш кунед → дар Telegram «Start»-ро пахш кунед. Баъд ҳозирӣ ва холи фарзандатон ба Telegram меояд.'}</div></div>
+    ${data.linked ? html`<span class="badge ok">✓ Пайваст</span>`
+      : html`<a class="btn p" href=${data.url} target="_blank" rel="noopener" onClick=${() => setTimeout(reload, 15000)}>Пайваст кун</a>`}
   </div>`;
 }
 
@@ -50,7 +63,7 @@ export function ParentAccount({ s, onClose }) {
   const [{ data, loading }] = useLoad(() => api(`/api/students/${s.id}/parent`), [s.id]);
   const [res, setRes] = useState(null); const [busy, setBusy] = useState(false);
   const make = async () => { setBusy(true); try { setRes(await api(`/api/students/${s.id}/parent`, { method: 'POST', body: {} })); } catch (e) { toast(e.message); } finally { setBusy(false); } };
-  const msg = res && `Ассалому алейкум!\nБарои дидани натиҷаҳои ${res.student} дар ILMSPACE CodeLab:\n🌐 ${location.origin}\n👤 Логин: ${res.login}\n🔑 Парол: ${res.password}\n\nДар сайт ҳозирӣ, холҳо ва вазифаи хонагии фарзандатонро мебинед.`;
+  const msg = res && `Ассалому алейкум!\nБарои дидани натиҷаҳои ${res.student} дар ILMSPACE CodeLab:\n🌐 ${location.origin}\n👤 Логин: ${res.login}\n🔑 Парол: ${res.password}\n\nДар сайт ҳозирӣ, холҳо ва вазифаи хонагии фарзандатонро мебинед.${res.tg ? `\n\n📲 Барои гирифтани хабар дар Telegram (ҳозирӣ ва хол) ин силкаро пахш кунед ва «Start»-ро пахш кунед:\n${res.tg}` : ''}`;
   const phone = s.info?.father_phone || s.info?.mother_phone || '';
   const wa = (() => { let d = String(phone).replace(/\D/g, ''); if (d.length === 9) d = '992' + d; return d.length >= 10 ? d : ''; })();
   return html`<${Modal} title=${'👨‍👩‍👦 Ҳисоби волидон — ' + s.name} onClose=${onClose}>

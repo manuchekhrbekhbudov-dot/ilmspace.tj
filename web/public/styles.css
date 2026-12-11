@@ -1484,3 +1484,6 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 .ta-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .ta-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line,#24304a);border-radius:12px}
 @media (max-width:640px){.ta-form{grid-template-columns:1fr}}
+.ptg{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ptg-ic{font-size:28px}
+@media (max-width:640px){.ptg{flex-wrap:wrap}.ptg .btn{width:100%}}

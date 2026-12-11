@@ -210,6 +210,35 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   }
   const tgChat = tid => Q.get('SELECT tg_chat FROM teacher_settings WHERE user_id=?', tid)?.tg_chat;
   const siteUrl = () => process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || '';
+  // ───────── Хабар ба волидон дар Telegram (ҳозирӣ ва холи рӯз) ─────────
+  // Устод ҳозирӣ ё холро мегузорад → пас аз 2 дақиқа (агар боз иваз накунад) волидон як паём мегиранд.
+  const parentTimers = new Map(), parentSent = new Map();
+  const ATT_TG = { present: '✅ Ба дарс омад', late: '⏰ Ба дарс дер омад', absent: '❌ Ба дарс наомад (ғоиб)', excused: '📝 Бо сабаби узрнок наомад' };
+  function notifyParents(lid, uid) {
+    if (!telegramOn()) return;
+    const k = `${lid}:${uid}`; clearTimeout(parentTimers.get(k));
+    parentTimers.set(k, setTimeout(async () => {
+      parentTimers.delete(k);
+      try {
+        const chats = Q.all('SELECT t.tg_chat FROM parent_links l JOIN parent_tg t ON t.user_id=l.parent_id WHERE l.student_id=? AND t.tg_chat IS NOT NULL', uid).map(r => r.tg_chat);
+        if (!chats.length) return;
+        const l = Q.get('SELECT l.id, l.title, l.kind, l.scheduled_at, l.max_score, g.name gname FROM lessons l JOIN groups g ON g.id=l.group_id WHERE l.id=?', lid); if (!l) return;
+        const st = Q.get('SELECT name FROM users WHERE id=?', uid)?.name || '';
+        const att = Q.get('SELECT status FROM attendance WHERE lesson_id=? AND user_id=?', lid, uid)?.status;
+        const sc = Q.get('SELECT score FROM day_scores WHERE lesson_id=? AND user_id=?', lid, uid)?.score;
+        if (!att && sc == null) return;
+        const d = String(l.scheduled_at || '').slice(0, 10).split('-').reverse().join('.');
+        const tgEsc = x => String(x).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]);
+        const lines = [`👦 <b>${tgEsc(st)}</b>`, `📅 ${d} · ${l.kind === 'exam' ? '🛡️ Имтиҳон' : tgEsc(tx(l.title) || 'Дарс')}`];
+        if (att) lines.push(ATT_TG[att] || att);
+        if (sc != null) lines.push(`⭐ Хол: <b>${sc}</b> аз ${l.max_score || 5}`);
+        const text = lines.join('\n') + (siteUrl() ? `\n\n🌐 ${siteUrl()}` : '');
+        if (parentSent.get(k) === text) return; parentSent.set(k, text);
+        for (const c of chats) await sendTelegram(c, text);
+      } catch (e) { console.error('parent notify', e.message); }
+    }, Number(process.env.PARENT_TG_DELAY_MS || 120000)));
+  }
+  const parentTgCode = pid => { const c = 'p' + token(6); Q.run('INSERT INTO parent_tg (user_id, tg_code) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET tg_code=excluded.tg_code', pid, c); return c; };
   function checkCopies(s) {
     const me = fingerprint(s.code);
     if (me.n < 45) return;                                    // коди хеле кӯтоҳ (масалан, «Салом») — ҳама якхела менависанд
@@ -656,7 +685,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const p = parentOf(uid); return { exists: !!p, login: p?.login || null, name: p?.name || null };
   });
   // Сохтан ё аз нав додани пароли волидон (паролро танҳо дар ҳамин лаҳза мебинед)
-  R('POST', '/api/students/:uid/parent', ({ user, params, body }) => {
+  R('POST', '/api/students/:uid/parent', async ({ user, params, body }) => {
     need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
     const st = Q.get('SELECT id, login, name FROM users WHERE id=?', uid);
     const pw = randPw(); let p = parentOf(uid);
@@ -669,7 +698,9 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       Q.run('INSERT INTO parent_links (parent_id, student_id) VALUES (?,?)', Number(r.lastInsertRowid), uid);
       p = { login };
     }
-    return { login: p.login, password: pw, name: nm, student: st.name };
+    const pid = Q.get('SELECT id FROM users WHERE login=?', p.login).id;
+    const bot = telegramOn() ? await botUsername() : null;
+    return { login: p.login, password: pw, name: nm, student: st.name, tg: bot ? `https://t.me/${bot}?start=${parentTgCode(pid)}` : null };
   });
   R('DELETE', '/api/students/:uid/parent', ({ user, params }) => {
     need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
@@ -703,6 +734,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     Q.run('DELETE FROM users WHERE id=?', t.id); return { ok: true };
   });
   // Волидон: танҳо фарзанди худ — ҳозирӣ, хол, фоиз, вазифаи хонагӣ
+  R('GET', '/api/parent/telegram', async ({ user }) => {
+    need(user, 'parent'); const r = Q.get('SELECT tg_chat FROM parent_tg WHERE user_id=?', user.id);
+    const bot = await botUsername();
+    return { on: telegramOn() && !!bot, linked: !!r?.tg_chat, url: bot && !r?.tg_chat ? `https://t.me/${bot}?start=${parentTgCode(user.id)}` : null };
+  });
+  R('DELETE', '/api/parent/telegram', ({ user }) => { need(user, 'parent'); Q.run('UPDATE parent_tg SET tg_chat=NULL, tg_code=NULL WHERE user_id=?', user.id); return { ok: true }; });
   R('GET', '/api/parent/home', ({ user }) => {
     need(user, 'parent');
     const kids = Q.all('SELECT u.id, u.name, u.login FROM parent_links l JOIN users u ON u.id=l.student_id WHERE l.parent_id=?', user.id);
@@ -1176,6 +1213,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   });
   R('DELETE', '/api/teacher/telegram', ({ user }) => { need(user, 'teacher'); Q.run('UPDATE teacher_settings SET tg_chat=NULL, tg_code=NULL WHERE user_id=?', user.id); return { ok: true }; });
   startTelegramPolling((code, chatId) => {
+    const pr = Q.get('SELECT user_id FROM parent_tg WHERE tg_code=?', code);
+    if (pr) { Q.run('UPDATE parent_tg SET tg_chat=?, tg_code=NULL WHERE user_id=?', chatId, pr.user_id); publish([pr.user_id], { type: 'telegram', linked: true }); return true; }
     const r = Q.get('SELECT user_id FROM teacher_settings WHERE tg_code=?', code); if (!r) return false;
     Q.run('UPDATE teacher_settings SET tg_chat=?, tg_code=NULL WHERE user_id=?', chatId, r.user_id);
     publish([r.user_id], { type: 'telegram', linked: true });
@@ -1244,6 +1283,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (st) Q.run(`INSERT INTO attendance (lesson_id, user_id, status) VALUES (?,?,?)
       ON CONFLICT(lesson_id, user_id) DO UPDATE SET status=excluded.status, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')`, l.id, uid, st);
     else Q.run('DELETE FROM attendance WHERE lesson_id=? AND user_id=?', l.id, uid);
+    notifyParents(l.id, uid);
     journalEvent(l.group_id); return { ok: true, status: st };
   });
   // Ҳамаро «омад» қайд кардан (status: null — ҳамаро тоза кардан)
@@ -1252,7 +1292,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (body.status === null) { Q.run('DELETE FROM attendance WHERE lesson_id=?', l.id); journalEvent(l.group_id); return { ok: true }; }
     const st = ATT.includes(body.status) ? body.status : 'present';
     let n = 0;
-    Q.tx(() => { for (const m of members(l.group_id)) n += Number(Q.run('INSERT OR IGNORE INTO attendance (lesson_id, user_id, status) VALUES (?,?,?)', l.id, m.id, st).changes); });
+    Q.tx(() => { for (const m of members(l.group_id)) { const c = Number(Q.run('INSERT OR IGNORE INTO attendance (lesson_id, user_id, status) VALUES (?,?,?)', l.id, m.id, st).changes); n += c; if (c) notifyParents(l.id, m.id); } });
     journalEvent(l.group_id); return { ok: true, marked: n };
   });
   // Холи рӯз 0–5 (null — тоза)
@@ -1274,6 +1314,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       Q.run('INSERT INTO day_scores (lesson_id, user_id, score) VALUES (?,?,?) ON CONFLICT(lesson_id, user_id) DO UPDATE SET score=excluded.score', l.id, uid, sc);
       // Шогирде, ки хол гирифт, дар дарс буд — агар ҳозирӣ ҳанӯз қайд нашуда бошад, «омад» мегузорем
       Q.run("INSERT OR IGNORE INTO attendance (lesson_id, user_id, status) VALUES (?,?,'present')", l.id, uid);
+      notifyParents(l.id, uid);
     }
     journalEvent(l.group_id); return { ok: true };
   });
@@ -1302,6 +1343,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     Q.run('INSERT INTO journal_comments (lesson_id, user_id, author_id, kind, text, late_min) VALUES (?,?,?,?,?,?)', l.id, uid, user.id, kind, text, late);
     if (late != null && late > 0) Q.run(`INSERT INTO attendance (lesson_id, user_id, status) VALUES (?,?,'late') ON CONFLICT(lesson_id, user_id) DO UPDATE SET status='late'`, l.id, uid);
     if (kind === 'absent') Q.run(`INSERT INTO attendance (lesson_id, user_id, status) VALUES (?,?,'absent') ON CONFLICT(lesson_id, user_id) DO UPDATE SET status='absent'`, l.id, uid);
+    if ((late != null && late > 0) || kind === 'absent') notifyParents(l.id, uid);
     journalEvent(l.group_id); return { ok: true };
   });
   R('DELETE', '/api/jcomments/:id', ({ user, params }) => {

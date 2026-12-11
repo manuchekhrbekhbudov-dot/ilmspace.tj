@@ -349,6 +349,9 @@ export function openDb(file) {
     parent_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     PRIMARY KEY (parent_id, student_id))`);
+  db.exec(`CREATE TABLE IF NOT EXISTS parent_tg (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    tg_chat TEXT, tg_code TEXT)`);
   db.exec(`CREATE TABLE IF NOT EXISTS teacher_links (
     teacher_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE)`);
