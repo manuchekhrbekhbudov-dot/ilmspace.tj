@@ -69,3 +69,33 @@ export function ParentAccount({ s, onClose }) {
     </div>`}
   <//>`;
 }
+
+// Ҳисоби устоди нав (барои ҳамкор) — дар профили устод
+export function TeacherAccounts() {
+  const [{ data, loading }, reload] = useLoad(() => api('/api/teachers'), []);
+  const [f, setF] = useState({ name: '', login: '' }); const [res, setRes] = useState(null); const [busy, setBusy] = useState(false);
+  const run = async (fn) => { setBusy(true); try { setRes(await fn()); reload(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const make = () => run(async () => { const r = await api('/api/teachers', { method: 'POST', body: f }); setF({ name: '', login: '' }); return r; });
+  const msg = res && `Ассалому алейкум, ${res.name}!\nҲисоби устод дар ILMSPACE CodeLab:\n🌐 ${location.origin}\n👤 Логин: ${res.login}\n🔑 Парол: ${res.password}`;
+  return html`<div class="card ta-card">
+    <h3 style="margin:0 0 6px">👩‍🏫 Устоди нав илова кун</h3>
+    <p class="small muted" style="margin:0 0 12px">Барои ҳамкоратон ҳисоби устод созед. Ӯ гурӯҳҳои худро месозад ва шогирдони шуморо намебинад.</p>
+    ${res && html`<div class="col" style="gap:10px;margin-bottom:14px">
+      <div class="notice warn">Паролро ҳозир нусха кунед — баъд он дигар нишон дода намешавад.</div>
+      <div class="pa-cred"><div><span>Логин</span><b class="mono">${res.login}</b></div><div><span>Парол</span><b class="mono">${res.password}</b></div></div>
+      <div class="row" style="gap:8px">
+        <button class="btn p" onClick=${async () => { try { await navigator.clipboard.writeText(msg); toast('✓ Нусха шуд.'); } catch { toast('Нусха нашуд.'); } }}>📋 Нусха бардор</button>
+        <a class="btn tg" href=${`https://t.me/share/url?url=${encodeURIComponent(location.origin)}&text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener">Telegram</a>
+        <button class="btn" onClick=${() => setRes(null)}>Пӯшидан</button></div>
+    </div>`}
+    <div class="ta-form">
+      <label class="f">Ном ва насаб<input class="i" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Ном ва насаби устод" /></label>
+      <label class="f">Логин<input class="i mono" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder="масалан: ustod2" /></label>
+      <button class="btn p" disabled=${busy || f.name.trim().length < 2 || f.login.trim().length < 3} onClick=${make}>➕ Соз</button>
+    </div>
+    ${loading ? html`<${Loading} />` : data?.length ? html`<div class="ta-list">
+      ${data.map(t => html`<div class="ta-row" key=${t.id}><div><b>${t.name}</b> <span class="mono muted">${t.login}</span></div>
+        <button class="btn sm" disabled=${busy} onClick=${() => run(() => api(`/api/teachers/${t.id}/password`, { method: 'POST', body: {} }))}>🔑 Пароли нав</button></div>`)}
+    </div>` : ''}
+  </div>`;
+}

@@ -663,6 +663,32 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const p = parentOf(uid); if (p) Q.run('DELETE FROM users WHERE id=?', p.id);
     return { ok: true };
   });
+  // ───────── Устодони дигар (ҳамкорон) ─────────
+  // Устод метавонад ба ҳамкор ҳисоби устод созад. Паролро танҳо ҳамон лаҳза мебинад.
+  const myTeachers = uid => Q.all("SELECT u.id, u.login, u.name, (SELECT COUNT(*) FROM groups g WHERE g.teacher_id=u.id) groups FROM teacher_links l JOIN users u ON u.id=l.teacher_id WHERE l.created_by=? AND u.role='teacher' ORDER BY u.id", uid);
+  R('GET', '/api/teachers', ({ user }) => { need(user, 'teacher'); return myTeachers(user.id); });
+  R('POST', '/api/teachers', ({ user, body }) => {
+    need(user, 'teacher');
+    const name = String(body.name || '').trim().slice(0, 80), login = String(body.login || '').trim().toLowerCase();
+    if (name.length < 2) throw bad('Ном ва насабро нависед.');
+    if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад.');
+    if (Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    if (myTeachers(user.id).length >= 20) throw bad('Ҳадди ниҳоӣ — 20 устод.');
+    const pw = randPw();
+    const id = Q.tx(() => { const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'teacher')", login, name, hashPassword(pw)); const tid = Number(r.lastInsertRowid); Q.run('INSERT INTO teacher_links (teacher_id, created_by) VALUES (?,?)', tid, user.id); return tid; });
+    return { id, login, name, password: pw };
+  });
+  const ownTeacher = (user, id) => { const t = myTeachers(user.id).find(x => x.id === id); if (!t) throw notFound(); return t; };
+  R('POST', '/api/teachers/:id/password', ({ user, params }) => {
+    need(user, 'teacher'); const t = ownTeacher(user, Number(params.id)); const pw = randPw();
+    Q.run('UPDATE users SET pass_hash=?, weak_pw=0 WHERE id=?', hashPassword(pw), t.id); Q.run('DELETE FROM sessions WHERE user_id=?', t.id);
+    return { id: t.id, login: t.login, name: t.name, password: pw };
+  });
+  R('DELETE', '/api/teachers/:id', ({ user, params }) => {
+    need(user, 'teacher'); const t = ownTeacher(user, Number(params.id));
+    if (t.groups) throw bad('Ин устод гурӯҳ дорад — аввал гурӯҳҳоро нест кунед.');
+    Q.run('DELETE FROM users WHERE id=?', t.id); return { ok: true };
+  });
   // Волидон: танҳо фарзанди худ — ҳозирӣ, хол, фоиз, вазифаи хонагӣ
   R('GET', '/api/parent/home', ({ user }) => {
     need(user, 'parent');

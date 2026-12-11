@@ -8,7 +8,7 @@ import { CourseMap, SetPage, VIOL } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
 import { LANGS, getLang, setLang, startI18n } from './i18n.js';
 import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
-import { ParentHome } from './parent.js';
+import { ParentHome, TeacherAccounts } from './parent.js';
 
 function useHash() {
   const [h, setH] = useState(location.hash || '#/');
@@ -154,7 +154,7 @@ function Profile({ me, onSaved }) {
       ${msg && html`<div class="notice ok" role="status">${msg}</div>`}
       <div><button class="btn p lg" disabled=${busy}>Захира кун</button></div>
     </form>
-    ${me.role === 'teacher' && html`<div style="margin-top:16px"><${TelegramCard} /></div>`}
+    ${me.role === 'teacher' && html`<div style="margin-top:16px"><${TelegramCard} /></div><div style="margin-top:16px"><${TeacherAccounts} /></div>`}
   </div>`;
 }
 

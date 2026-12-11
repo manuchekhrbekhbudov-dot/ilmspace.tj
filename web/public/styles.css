@@ -1479,3 +1479,8 @@ table.t td, .jt td { border-color:var(--line)!important; color:var(--text); }
 :root[data-theme="dark"] .th-table td.mono,:root[data-theme="dark"] .examtime .et-range b,:root[data-theme="dark"] .examtime .et-len{color:#60A5FA!important}
 :root[data-theme="dark"] .cdown:not(.warn):not(.danger){--cd:#60A5FA}
 :root[data-theme="dark"] .chip.acc,:root[data-theme="dark"] .examchip{color:#93C5FD!important}
+/* Устоди нав */
+.ta-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.ta-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ta-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line,#24304a);border-radius:12px}
+@media (max-width:640px){.ta-form{grid-template-columns:1fr}}
