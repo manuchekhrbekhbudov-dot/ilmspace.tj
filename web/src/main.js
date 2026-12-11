@@ -117,7 +117,7 @@ function Auth({ onAuth }) {
         </div>
         <form class="col" onSubmit=${submit} noValidate>
           ${mode === 'register' && html`<label class="f">Ном ва насаб<span class="inico"><i aria-hidden="true">👤</i><input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Ном ва насаби худ" /></span></label>`}
-          <label class="f">Логин<span class="inico"><i aria-hidden="true">@</i><input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode === 'register' ? 'масалан: madina2012' : 'логини шумо'} /></span></label>
+          <label class="f">Логин<span class="inico"><i aria-hidden="true">@</i><input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode === 'register' ? 'масалан: манучер' : 'логини шумо'} /></span></label>
           <label class="f">Парол<span class="inico"><i aria-hidden="true">🔒</i><input class="i" type=${showPw ? 'text' : 'password'} autocomplete=${mode === 'login' ? 'current-password' : 'new-password'} value=${f.password} onInput=${e => setF({ ...f, password: e.target.value })} placeholder=${mode === 'register' ? 'Парол нависед' : ''} /><button type="button" class="eye" onClick=${() => setShowPw(v => !v)} aria-label="Паролро нишон деҳ">${showPw ? '🙈' : '👁'}</button></span></label>
           ${mode === 'register' && html`<div class="small muted">Парол — на кам аз 8 ҳарф.</div>`}
           ${err && html`<div class="err" role="alert">${err}</div>`}
