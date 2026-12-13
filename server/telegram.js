@@ -3,7 +3,11 @@
 // Пайвастшавӣ: устод дар профил «Telegram-ро пайваст кун»-ро пахш мекунад → t.me/<бот>?start=<рамз>;
 // бот /start <рамз>-ро мегирад ва chat_id-ро ба ҳамон устод мепайвандад.
 const API = process.env.TELEGRAM_API || 'https://api.telegram.org';
-const token = () => process.env.TELEGRAM_BOT_TOKEN || '';
+let dbToken = '';
+const token = () => process.env.TELEGRAM_BOT_TOKEN || dbToken;
+// Токени бот, ки устод дар профили сайт гузоштааст (агар дар Render набошад)
+export function setDbToken(t) { dbToken = String(t || ''); botName = null; }
+export const tokenFromEnv = () => !!process.env.TELEGRAM_BOT_TOKEN;
 export const telegramOn = () => !!token();
 let botName = null, offset = 0, polling = false;
 

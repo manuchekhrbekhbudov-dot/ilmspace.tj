@@ -320,6 +320,17 @@ function CopyCompare({ id, onClose }) {
 }
 
 // ───── Telegram-и устод ─────
+function TgTokenForm({ done }) {
+  const [v, setV] = useState(''); const [busy, setBusy] = useState(false);
+  const save = async () => { setBusy(true); try { const r = await api('/api/teacher/telegram/token', { method: 'PUT', body: { token: v } }); toast(`✅ Бот @${r.bot} кор мекунад.`); done(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  return html`<div class="tg-setup">
+    <div class="tg-st"><b>1.</b> Токенеро, ки @BotFather дод, нусха кунед.</div>
+    <div class="tg-st"><b>2.</b> Ба ин қуттӣ гузоред ва «Захира кун»-ро пахш кунед.</div>
+    <input class="i mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234567890:AAE..." value=${v} onInput=${e => setV(e.target.value)} />
+    <button class="btn p lg" disabled=${busy || v.trim().length < 30} onClick=${save}>💾 Захира кун</button>
+  </div>`;
+}
+
 export function TelegramCard() {
   const [{ data }, reload] = useLoad(() => api('/api/teacher/telegram'));
   const [busy, setBusy] = useState(false);
@@ -331,7 +342,7 @@ export function TelegramCard() {
   return html`<div class="card tgcard">
     <div class="row" style="align-items:center;gap:12px"><span class="tg-ico">✈️</span><div style="flex:1"><b style="font-size:17px">Хабарҳо ба Telegram</b>
       <div class="small muted">Дар имтиҳон агар шогирдон кодро нусха кунанд — хабар фавран ба Telegram-и шумо меояд.</div></div></div>
-    <div style="margin-top:12px">${!data.on ? html`<div class="notice">Telegram ҳанӯз дар сервер танзим нашудааст. Маъмур бояд дар Render тағйирёбандаи <b class="mono">TELEGRAM_BOT_TOKEN</b>-ро гузорад (боти нав аз @BotFather).</div>`
+    <div style="margin-top:12px">${!data.on && data.canSetup ? html`<${TgTokenForm} done=${() => reload(true)} />` : !data.on ? html`<div class="notice">Telegram ҳанӯз дар сервер танзим нашудааст. Маъмур бояд дар Render тағйирёбандаи <b class="mono">TELEGRAM_BOT_TOKEN</b>-ро гузорад (боти нав аз @BotFather).</div>`
       : data.linked ? html`<div class="row" style="gap:8px"><span class="chip ok">✓ Пайваст аст${data.bot ? ` · @${data.bot}` : ''}</span><button class="btn" onClick=${test}>Паёми санҷишӣ</button><button class="btn ghost" onClick=${off}>Ҷудо кун</button></div>`
       : html`<button class="btn p lg" disabled=${busy} onClick=${link}>✈️ Telegram-ро пайваст кун</button><div class="small muted" style="margin-top:6px">Telegram кушода мешавад — дар он «Start»-ро пахш кунед. Тамом.</div>`}</div>
   </div>`;

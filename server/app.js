@@ -8,7 +8,7 @@ import { openDb, q } from './db.js';
 import { judgeAll, runOnce, judgeStatus, normalizeOutput, queueDepth } from './judge.js';
 import { persistStatus } from './persist.js';
 import { buildXlsx, pctStyle } from './xlsx.js';
-import { telegramOn, botUsername, sendTelegram, startTelegramPolling } from './telegram.js';
+import { telegramOn, botUsername, sendTelegram, startTelegramPolling, setDbToken, tokenFromEnv } from './telegram.js';
 import { explainCompile, explainRuntime } from './explain.js';
 import { seedDemo, createGroup, applyTemplate, problemData, ensureTeacher, migrateCourse, migrateIntSolutions, coursePlan, fillLesson, COURSE } from './seed.js';
 import { TOPICS, DEFAULT_STARTER } from './seed/problems.js';
@@ -1196,7 +1196,21 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('GET', '/api/teacher/telegram', async ({ user }) => {
     need(user, 'teacher');
     const r = Q.get('SELECT tg_chat FROM teacher_settings WHERE user_id=?', user.id);
-    return { on: telegramOn(), bot: await botUsername(), linked: !!r?.tg_chat };
+    return { on: telegramOn(), bot: await botUsername(), linked: !!r?.tg_chat, canSetup: isMainTeacher(user) && !tokenFromEnv() };
+  });
+  // Устоди асосӣ (на ҳамкоре, ки дар сайт сохта шудааст) токени ботро дар профил мегузорад
+  const isMainTeacher = u => u.role === 'teacher' && !Q.get('SELECT 1 FROM teacher_links WHERE teacher_id=?', u.id);
+  { const t = Q.get("SELECT value FROM meta WHERE key='tg_token'")?.value; if (t) setDbToken(t); }
+  R('PUT', '/api/teacher/telegram/token', async ({ user, body }) => {
+    need(user, 'teacher'); if (!isMainTeacher(user) || tokenFromEnv()) throw forbidden();
+    const t = String(body.token || '').trim();
+    if (!/^\d{5,}:[\w-]{30,}$/.test(t)) throw bad('Токен нодуруст аст. Онро аз @BotFather пурра нусха кунед (рақамҳо, «:» ва ҳарфҳо).');
+    const prev = Q.get("SELECT value FROM meta WHERE key='tg_token'")?.value || '';
+    setDbToken(t); const name = await botUsername();
+    if (!name) { setDbToken(prev); throw bad('Telegram ин токенро қабул накард. Аз @BotFather аз нав нусха кунед.'); }
+    Q.run("INSERT INTO meta (key, value) VALUES ('tg_token', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", t);
+    startTelegramPolling(onTgLink);
+    return { ok: true, bot: name };
   });
   R('POST', '/api/teacher/telegram/link', async ({ user }) => {
     need(user, 'teacher');
@@ -1212,14 +1226,15 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return { ok: true };
   });
   R('DELETE', '/api/teacher/telegram', ({ user }) => { need(user, 'teacher'); Q.run('UPDATE teacher_settings SET tg_chat=NULL, tg_code=NULL WHERE user_id=?', user.id); return { ok: true }; });
-  startTelegramPolling((code, chatId) => {
+  const onTgLink = (code, chatId) => {
     const pr = Q.get('SELECT user_id FROM parent_tg WHERE tg_code=?', code);
     if (pr) { Q.run('UPDATE parent_tg SET tg_chat=?, tg_code=NULL WHERE user_id=?', chatId, pr.user_id); publish([pr.user_id], { type: 'telegram', linked: true }); return true; }
     const r = Q.get('SELECT user_id FROM teacher_settings WHERE tg_code=?', code); if (!r) return false;
     Q.run('UPDATE teacher_settings SET tg_chat=?, tg_code=NULL WHERE user_id=?', chatId, r.user_id);
     publish([r.user_id], { type: 'telegram', linked: true });
     return true;
-  });
+  };
+  startTelegramPolling(onTgLink);
   // Фикри шогирд дар бораи дарс: 1 😟, 2 😐, 3 😀
   R('POST', '/api/lessons/:id/feedback', ({ user, params, body }) => {
     need(user, 'student'); const l = lessonFor(user, Number(params.id));
