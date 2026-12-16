@@ -99,13 +99,18 @@ function Auth({ onAuth }) {
   const [f, setF] = useState({ name: '', login: '', password: '' });
   const [err, setErr] = useState(null); const [busy, setBusy] = useState(false);
   const [showPw, setShowPw] = useState(false);
+  const [sent, setSent] = useState(null);
+  const go = m => { setMode(m); setErr(null); setSent(null); };
   const submit = async e => {
     e.preventDefault(); setErr(null);
-    if (mode === 'register' && f.name.trim().length < 2) return setErr('Ном ва насабро нависед.');
+    const reg = mode !== 'login';
+    if (reg && f.name.trim().length < 2) return setErr('Ном ва насабро нависед.');
     if (!f.login.trim()) return setErr('Логинро нависед.');
     if (!f.password) return setErr('Паролро нависед.');
     setBusy(true);
-    try { const r = await api(mode === 'login' ? '/api/login' : '/api/register', { method: 'POST', body: f }); onAuth(r.user); }
+    try {
+      if (mode === 'teacher') { await api('/api/register-teacher', { method: 'POST', body: f }); setSent(f.name.trim()); setF({ name: '', login: '', password: '' }); return; }
+      const r = await api(mode === 'login' ? '/api/login' : '/api/register', { method: 'POST', body: f }); onAuth(r.user); }
     catch (x) { setErr(x.message); } finally { setBusy(false); }
   };
   const FEAT = [['📚', '745 масъала аз осон то душвор'], ['⚡', 'Санҷиши худкор — натиҷа дар чанд сония'], ['📊', 'Журнал, баҳо ва пешрафт дар як ҷо']];
@@ -120,21 +125,23 @@ function Auth({ onAuth }) {
     <main class="auth-r">
       <div class="auth-top"><div class="auth-brand mob"><span class="auth-logo"><${LogoMark} /><i></i></span><b>ILMSPACE</b> <span>CodeLab</span></div><${LangSwitch} /></div>
       <div class="auth-box">
-        <h2>${mode === 'login' ? 'Хуш омадед' : 'Сабти ном'}</h2>
-        <p class="muted">${mode === 'login' ? 'Барои идома ба ҳисоби худ ворид шавед' : 'Ҳисоби нави шогирд созед — 1 дақиқа'}</p>
-        <div class="seg auth-seg">
-          <button class=${mode === 'login' ? 'on' : ''} onClick=${() => { setMode('login'); setErr(null); }}>Ворид шав</button>
-          <button class=${mode === 'register' ? 'on' : ''} onClick=${() => { setMode('register'); setErr(null); }}>Сабти ном (шогирд)</button>
+        <h2>${mode === 'login' ? 'Хуш омадед' : mode === 'teacher' ? 'Сабти номи устод' : 'Сабти ном'}</h2>
+        <p class="muted">${mode === 'login' ? 'Барои идома ба ҳисоби худ ворид шавед' : mode === 'teacher' ? 'Пас аз сабти ном устоди асосӣ дархостро тасдиқ мекунад' : 'Ҳисоби нави шогирд созед — 1 дақиқа'}</p>
+        <div class="seg auth-seg auth-seg3">
+          <button class=${mode === 'login' ? 'on' : ''} onClick=${() => go('login')}>Ворид шав</button>
+          <button class=${mode === 'register' ? 'on' : ''} onClick=${() => go('register')}>🧑‍🎓 Шогирд</button>
+          <button class=${mode === 'teacher' ? 'on' : ''} onClick=${() => go('teacher')}>👩‍🏫 Устод</button>
         </div>
+        ${sent && html`<div class="notice ok-n" role="status"><b>✅ Дархост фиристода шуд, ${sent}!</b><br />Устоди асосӣ онро тасдиқ мекунад. Баъд бо ҳамин логин ва парол «Ворид шав»-ро пахш кунед.</div>`}
         <form class="col" onSubmit=${submit} noValidate>
-          ${mode === 'register' && html`<label class="f">Ном ва насаб<span class="inico"><i aria-hidden="true">👤</i><input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Ном ва насаби худ" /></span></label>`}
-          <label class="f">Логин<span class="inico"><i aria-hidden="true">@</i><input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode === 'register' ? 'масалан: манучер' : 'логини шумо'} /></span></label>
-          <label class="f">Парол<span class="inico"><i aria-hidden="true">🔒</i><input class="i" type=${showPw ? 'text' : 'password'} autocomplete=${mode === 'login' ? 'current-password' : 'new-password'} value=${f.password} onInput=${e => setF({ ...f, password: e.target.value })} placeholder=${mode === 'register' ? 'Парол нависед' : ''} /><button type="button" class="eye" onClick=${() => setShowPw(v => !v)} aria-label="Паролро нишон деҳ">${showPw ? '🙈' : '👁'}</button></span></label>
-          ${mode === 'register' && html`<div class="small muted">Парол — на кам аз 8 ҳарф.</div>`}
+          ${mode !== 'login' && html`<label class="f">Ном ва насаб<span class="inico"><i aria-hidden="true">👤</i><input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} placeholder="Ном ва насаби худ" /></span></label>`}
+          <label class="f">Логин<span class="inico"><i aria-hidden="true">@</i><input class="i mono" autocomplete="username" autocapitalize="off" value=${f.login} onInput=${e => setF({ ...f, login: e.target.value })} placeholder=${mode !== 'login' ? 'масалан: манучер' : 'логини шумо'} /></span></label>
+          <label class="f">Парол<span class="inico"><i aria-hidden="true">🔒</i><input class="i" type=${showPw ? 'text' : 'password'} autocomplete=${mode === 'login' ? 'current-password' : 'new-password'} value=${f.password} onInput=${e => setF({ ...f, password: e.target.value })} placeholder=${mode !== 'login' ? 'Парол нависед' : ''} /><button type="button" class="eye" onClick=${() => setShowPw(v => !v)} aria-label="Паролро нишон деҳ">${showPw ? '🙈' : '👁'}</button></span></label>
+          ${mode !== 'login' && html`<div class="small muted">Парол — на кам аз 8 ҳарф.</div>`}
           ${err && html`<div class="err" role="alert">${err}</div>`}
-          <button class="btn p lg auth-go" disabled=${busy}>${busy ? html`<span class="spin"></span>` : ''} ${mode === 'login' ? 'Ворид шудан' : 'Сабти ном кун'}</button>
-          ${mode === 'login' ? html`<div class="auth-alt">Ҳисоб надоред? <a href="#" onClick=${e => { e.preventDefault(); setMode('register'); setErr(null); }}>Сабти ном</a></div>`
-            : html`<div class="small muted" style="text-align:center">Пас аз сабти ном логини худро ба устод гӯед ё рамзи даъвати гурӯҳро ворид кунед.</div>`}
+          <button class="btn p lg auth-go" disabled=${busy}>${busy ? html`<span class="spin"></span>` : ''} ${mode === 'login' ? 'Ворид шудан' : mode === 'teacher' ? 'Дархост фирист' : 'Сабти ном кун'}</button>
+          ${mode === 'login' ? html`<div class="auth-alt">Ҳисоб надоред? <a href="#" onClick=${e => { e.preventDefault(); go('register'); }}>Сабти ном</a></div>`
+            : mode === 'teacher' ? '' : html`<div class="small muted" style="text-align:center">Пас аз сабти ном логини худро ба устод гӯед ё рамзи даъвати гурӯҳро ворид кунед.</div>`}
         </form>
       </div>
     </main>

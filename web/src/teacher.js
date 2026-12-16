@@ -4,7 +4,7 @@ import { AsgState } from './student.js';
 import { CourseMap } from './course.js';
 import { Journal } from './journal.js';
 import { FeedbackSummary, CopyPanel } from './extras.js';
-import { ParentAccount } from './parent.js';
+import { ParentAccount, TeacherRequests } from './parent.js';
 
 // Шогирдони блокшуда дар ҳамаи гурӯҳҳо — бо тугмаи «Блокро бардор»
 function BlockedPanel() {
@@ -133,6 +133,7 @@ export function TeacherHome({ me }) {
         <div class="h2-sub">${todayG.length ? `Имрӯз ${todayG.length} дарс доред` : 'Имрӯз дарс нест'}</div></div>
       <button class="h2-help" onClick=${() => setHelp(true)} aria-label="Чӣ кор кунам?" title="Чӣ кор кунам?">❓</button>
     </div>
+    <${TeacherRequests} banner />
     <${CopyPanel} />
     ${todayG.map((g, i) => html`<${NowCard} g=${g} i=${i} />`)}
     ${!todayG.length && html`<div class="restcard"><span>☕</span><div><b>Имрӯз дарс нест</b><div class="muted">${next ? html`Дарси навбатӣ: <b>${fWeekday(next.n.scheduled_at)}, ${fDate(next.n.scheduled_at)}, ${fTime(next.n.scheduled_at)}</b> · ${next.g.name}` : !groups.length ? 'Аввал гурӯҳ созед: «Гурӯҳҳо» → «+ Гурӯҳи нав».' : 'Курс тамом шуд.'}</div></div></div>`}

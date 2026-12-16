@@ -352,6 +352,9 @@ export function openDb(file) {
   db.exec(`CREATE TABLE IF NOT EXISTS parent_tg (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     tg_chat TEXT, tg_code TEXT)`);
+  db.exec(`CREATE TABLE IF NOT EXISTS teacher_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL UNIQUE, name TEXT NOT NULL, pass_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`);
   db.exec(`CREATE TABLE IF NOT EXISTS teacher_links (
     teacher_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE)`);

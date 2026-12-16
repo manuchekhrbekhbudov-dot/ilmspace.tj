@@ -519,7 +519,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад. Ҳар гуна ҳарф (тоҷикӣ ё лотинӣ), рақам ва аломат мумкин аст.');
     if (pw.length < 8) throw bad('Парол бояд ҳадди ақал 8 аломат бошад (ҳар гуна ҳарф, рақам ё аломат).');
     if (PUBLIC_DEMO_PASSWORDS.has(pw)) throw bad('Ин парол ба ҳама маълум аст. Пароли дигар интихоб кунед.');
-    if (Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
     const id = Number(Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'student')", login, name, hashPassword(pw)).lastInsertRowid);
     const t = token(); Q.run('INSERT INTO sessions (token, user_id) VALUES (?,?)', t, id);
     return { cookie: t, user: { id, login, name, role: 'student' } };
@@ -547,6 +547,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const wait = throttled(keys);
     if (wait) throw new HttpError(429, `Пароли нодуруст бисёр ворид шуд. ${wait} сония сабр кунед ва боз кӯшиш кунед.`, { wait });
     const u = Q.get('SELECT * FROM users WHERE login=?', login);
+    if (!u) { const tr = Q.get('SELECT pass_hash FROM teacher_requests WHERE login=?', login);
+      if (tr && checkPassword(String(body.password || ''), tr.pass_hash)) throw bad('Дархости шумо ҳамчун устод ҳанӯз тасдиқ нашудааст. Устоди асосӣ онро қабул кунад — баъд ворид шуда метавонед.'); }
     if (!u || !checkPassword(String(body.password || ''), u.pass_hash)) { noteFail(keys); throw bad('Логин ё парол нодуруст аст.'); }
     fails.delete('l:' + login);
     const weak = PUBLIC_DEMO_PASSWORDS.has(String(body.password)) ? 1 : 0;
@@ -732,6 +734,38 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user, 'teacher'); const t = ownTeacher(user, Number(params.id));
     if (t.groups) throw bad('Ин устод гурӯҳ дорад — аввал гурӯҳҳоро нест кунед.');
     Q.run('DELETE FROM users WHERE id=?', t.id); return { ok: true };
+  });
+  // ───────── Сабти номи устод (бо тасдиқи устоди асосӣ) ─────────
+  R('POST', '/api/register-teacher', async ({ body, req }) => {
+    const name = String(body.name || '').trim().slice(0, 80), login = String(body.login || '').trim().toLowerCase(), pw = String(body.password || '');
+    const keys = [['rt:' + ipOf(req), 5, 60000]]; const wait = throttled(keys);
+    if (wait) throw new HttpError(429, `Бисёр кӯшиш. ${wait} сония сабр кунед.`, { wait });
+    if (name.length < 2) throw bad('Ном ва насабро нависед.');
+    if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад.');
+    if (pw.length < 8) throw bad('Парол бояд ҳадди ақал 8 аломат бошад.');
+    if (PUBLIC_DEMO_PASSWORDS.has(pw)) throw bad('Ин парол ба ҳама маълум аст. Пароли дигар интихоб кунед.');
+    if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    if (Q.get('SELECT COUNT(*) n FROM teacher_requests').n >= 30) throw bad('Дархостҳо зиёданд. Баъдтар кӯшиш кунед ё ба маъмур муроҷиат кунед.');
+    noteFail(keys);
+    Q.run('INSERT INTO teacher_requests (login, name, pass_hash) VALUES (?,?,?)', login, name, hashPassword(pw));
+    const mains = Q.all("SELECT u.id FROM users u WHERE u.role='teacher' AND NOT EXISTS (SELECT 1 FROM teacher_links l WHERE l.teacher_id=u.id)").map(r => r.id);
+    publish(mains, { type: 'teacher_request' });
+    const tgEsc = x => String(x).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]);
+    for (const id of mains) { const chat = tgChat(id); if (chat) sendTelegram(chat, `👩‍🏫 <b>Устоди нав сабти ном кард</b>\n${tgEsc(name)} (${tgEsc(login)})\n\nБарои қабул: Профил → «Устоди нав илова кун».${siteUrl() ? `\n🌐 ${siteUrl()}/#/profile` : ''}`); }
+    return { ok: true, pending: true };
+  });
+  R('GET', '/api/teachers/requests', ({ user }) => { need(user, 'teacher'); if (!isMainTeacher(user)) return []; return Q.all('SELECT id, login, name, created_at FROM teacher_requests ORDER BY id'); });
+  R('POST', '/api/teachers/requests/:id', ({ user, params, body }) => {
+    need(user, 'teacher'); if (!isMainTeacher(user)) throw forbidden();
+    const r = Q.get('SELECT * FROM teacher_requests WHERE id=?', Number(params.id)); if (!r) throw notFound();
+    if (body.action === 'reject') { Q.run('DELETE FROM teacher_requests WHERE id=?', r.id); return { ok: true, rejected: true }; }
+    if (Q.get('SELECT 1 FROM users WHERE login=?', r.login)) { Q.run('DELETE FROM teacher_requests WHERE id=?', r.id); throw bad('Ин логин аллакай банд аст.'); }
+    Q.tx(() => {
+      const tid = Number(Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'teacher')", r.login, r.name, r.pass_hash).lastInsertRowid);
+      Q.run('INSERT INTO teacher_links (teacher_id, created_by) VALUES (?,?)', tid, user.id);
+      Q.run('DELETE FROM teacher_requests WHERE id=?', r.id);
+    });
+    return { ok: true, approved: true };
   });
   // Волидон: танҳо фарзанди худ — ҳозирӣ, хол, фоиз, вазифаи хонагӣ
   R('GET', '/api/parent/telegram', async ({ user }) => {
