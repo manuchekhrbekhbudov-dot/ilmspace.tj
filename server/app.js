@@ -39,6 +39,15 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   const t = ensureTeacher(Q);
   if (t) console.log(`Ҳисоби устод омода аст: ${t.login}${t.fromDemo ? ' (гурӯҳҳо ва дарси омода ба он гузаштанд)' : ''}${t.reset ? ' — пароли TEACHER_PASSWORD гузошта шуд' : ' — парол бетағйир (TEACHER_PASSWORD иваз нашудааст)'}`);
   // Як бора: пароли муваққати устоди асосӣ (устод логин/паролро фаромӯш кард). Пас аз воридшавӣ паролро дар Профил иваз кунед.
+  // Як бора: ҳисоби устоди дуюм «ustod2» (устоди асосӣ хоҳиш кард). Паролро дар Профил иваз кунед.
+  if (!Q.get("SELECT 1 FROM meta WHERE key='teacher2_v1'") && (process.env.RENDER || process.env.RESCUE_TEST) && !Q.get("SELECT 1 FROM users WHERE login='ustod2'")) {
+    const main = Q.get("SELECT u.id FROM users u WHERE u.role='teacher' ORDER BY (SELECT COUNT(*) FROM groups g WHERE g.teacher_id=u.id) DESC, u.id LIMIT 1");
+    if (main) Q.tx(() => {
+      const tid = Number(Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES ('ustod2', 'Устоди дуюм', ?, 'teacher')", 'd0abc4408ee71f4c7e994b512395a939:e5f6fc9df3d57a0e5ec95c5398b82aa6d4b6c224091ca121d547d5546c855934').lastInsertRowid);
+      Q.run('INSERT INTO teacher_links (teacher_id, created_by) VALUES (?,?)', tid, main.id);
+      Q.run("INSERT INTO meta (key, value) VALUES ('teacher2_v1', '1')");
+    });
+  }
   let rescue = null;
   if (!Q.get("SELECT 1 FROM meta WHERE key='teacher_rescue_v1'")) {
     const envLogin = String(process.env.TEACHER_LOGIN || '').trim().toLowerCase();
