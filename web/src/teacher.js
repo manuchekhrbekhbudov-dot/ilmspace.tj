@@ -274,18 +274,19 @@ export function GroupPage({ id, tab: tab0, day }) {
 
 function LessonsTab({ g, templates, reload }) {
   const today = dushanbeToday();
-  const apply = async (lid, tid) => { if (!tid) return; try { await api(`/api/templates/${tid}/assign`, { method: 'POST', body: { lesson_id: lid } }); toast('Қолаб гузошта шуд.'); reload(true); } catch (e) { toast(e.message); } };
-  return html`<div class="card" style="padding:0;overflow:auto"><table class="t">
-    <thead><tr><th>№</th><th>Сана (Душанбе)</th><th>Мавзӯъ</th><th>Ҳолат</th><th></th></tr></thead>
-    <tbody>${g.lessons.map(l => { const d = dushanbeDateOf(l.scheduled_at); return html`<tr style=${d === today ? 'background:var(--acc-soft)' : ''}>
-      <td>${l.number}</td><td style="white-space:nowrap">${fWeekday(l.scheduled_at)}, ${fDate(l.scheduled_at)} · ${fTime(l.scheduled_at)}${d === today ? html` <span class="chip acc">имрӯз</span>` : ''}</td>
-      <td><b>${l.title}</b><div class="muted small">${l.steps} қадам</div></td>
-      <td>${l.status === 'live' ? html`<span class="v v-info">● Меравад</span>` : l.status === 'finished' ? html`<span class="v v-ok">Гузашт</span>` : html`<span class="v v-none">Ба нақша</span>`}</td>
-      <td><div class="row" style="gap:6px;flex-wrap:nowrap">
+  const apply = async (lid, tid) => { if (!tid) return; try { await api(`/api/templates/${tid}/assign`, { method: 'POST', body: { lesson_id: lid } }); toast('Дарси омода гузошта шуд.'); reload(true); } catch (e) { toast(e.message); } };
+  return html`<div class="lsn-list">${g.lessons.map((l, i) => { const d = dushanbeDateOf(l.scheduled_at); return html`<div class=${'lsn' + (d === today ? ' today' : '')} style=${`--i:${Math.min(i, 12)}`}>
+    <div class="lsn-n">${l.number}</div>
+    <div class="lsn-b">
+      <div class="lsn-d">${fWeekday(l.scheduled_at)}, ${fDate(l.scheduled_at)} · ${fTime(l.scheduled_at)}${d === today ? html` <span class="chip acc">имрӯз</span>` : ''}</div>
+      <div class="lsn-t">${l.title}</div>
+      <div class="lsn-s">${l.status === 'live' ? html`<span class="v v-info">● Меравад</span>` : l.status === 'finished' ? html`<span class="v v-ok">✓ Гузашт</span>` : html`<span class="v v-none">Ба нақша</span>`} <span class="muted small">${l.steps} масъала</span></div>
+      <div class="lsn-a">
         <a class="btn sm p" href=${'#/live/' + l.id}>Кушо</a>
-        ${l.status !== 'planned' && html`<a class="btn sm" href=${'#/report/' + l.id}>Ҳисобот</a>`}
-        <select class="i" style="width:auto;min-height:30px;padding:3px 6px" onChange=${e => { apply(l.id, e.target.value); e.target.value = ''; }} aria-label="Қолаби дарс гузор"><option value="">Қолаб гузор…</option>${templates.map(t => html`<option value=${t.id}>${t.title}</option>`)}</select>
-      </div></td></tr>`; })}</tbody></table></div>`;
+        ${l.status !== 'planned' && html`<a class="btn sm" href=${'#/report/' + l.id}>📊 Ҳисобот</a>`}
+        ${templates.length > 0 && html`<select class="i lsn-sel" onChange=${e => { apply(l.id, e.target.value); e.target.value = ''; }} aria-label="Ба ҷои ин дарс дарси омода гузор"><option value="">📦 Дарси омода гузор…</option>${templates.map(t => html`<option value=${t.id}>${t.title}</option>`)}</select>`}
+      </div>
+    </div></div>`; })}</div>`;
 }
 
 function StudentsTab({ g, reload }) {

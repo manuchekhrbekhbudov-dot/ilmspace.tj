@@ -1595,3 +1595,14 @@ button.userpill { cursor: pointer; font: inherit; }
 .nowcard + .nowcard { padding: 16px 18px; }
 .nowcard + .nowcard .now-title { font-size: 19px; margin-bottom: 12px; }
 .nowcard + .nowcard .now-btn { height: 54px; font-size: 18px; }
+/* Ҷадвали дарсҳо — кортҳо (дар телефон ҳам пурра намоён) */
+.lsn-list { display: flex; flex-direction: column; gap: 10px; }
+.lsn { display: flex; gap: 14px; padding: 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); animation: fadeUp .4s ease-out both; animation-delay: calc(var(--i, 0) * 40ms); }
+.lsn.today { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 12px 30px -14px rgba(59,130,246,.6); }
+.lsn-n { flex: none; width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; background: linear-gradient(135deg, #60a5fa, #2563eb); color: #fff; }
+.lsn-b { flex: 1; min-width: 0; }
+.lsn-d { color: var(--muted); font-size: 14px; }
+.lsn-t { font-weight: 800; font-size: 17px; margin: 3px 0 6px; }
+.lsn-s { margin-bottom: 10px; }
+.lsn-a { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lsn-sel { width: auto; max-width: 100%; min-height: 34px; padding: 4px 8px; }
