@@ -84,28 +84,75 @@ export function HelpModal({ onClose }) {
   <//>`;
 }
 
-export function TeacherHome() {
-  const [{ data, loading, error }, reload] = useLoad(() => Promise.all([api('/api/groups'), api('/api/templates')]));
-  const [creating, setCreating] = useState(false);
+// «Ҳозир»: корти норинҷӣ бо як тугмаи калон
+function NowCard({ g, i }) {
+  const t = g.today_lesson;
+  const [busy, setBusy] = useState(false);
+  const exam = t.kind === 'exam', live = t.status === 'live';
+  const start = async () => { setBusy(true); try { await api(`/api/lessons/${t.id}/start`, { method: 'POST' }); location.hash = '#/live/' + t.id; } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  const main = exam ? html`<a class="now-btn" href=${`#/g/${g.id}?tab=course&day=${t.id}`}>🛡️ Ба имтиҳон</a>`
+    : live ? html`<a class="now-btn" href=${'#/live/' + t.id}>▶ Ба дарси зинда</a>`
+    : html`<button class="now-btn" disabled=${busy} onClick=${start}>▶ Дарсро оғоз кун</button>`;
+  return html`<section class=${'nowcard' + (live ? ' is-live' : '')} style=${`--i:${i}`} aria-label=${'Имрӯз: ' + g.name}>
+    <div class="now-top">${live ? html`<span class="now-dot"></span> ҲОЗИР МЕРАВАД` : `ИМРӮЗ · ${fTime(t.scheduled_at)}`} · ${g.name}</div>
+    <div class="now-title">${exam ? '🛡️ Имтиҳон' : `Дарси ${t.number}`}: ${t.title}</div>
+    ${g.helpOpen > 0 && html`<a class="now-help" href=${'#/live/' + t.id}>✋ ${g.helpOpen} шогирд ёрӣ мехоҳад</a>`}
+    ${main}
+    <div class="now-links">
+      <a href=${`#/g/${g.id}?tab=journal`}>📒 Ҳозирӣ ва хол <small>${g.students ? `${t.attendance}/${g.students}` : ''}</small></a>
+      <a href=${`#/report/${t.id}`}>📊 Ҳисобот</a>
+    </div>
+  </section>`;
+}
+
+const T_TILES = [
+  ['#/groups', '👥', 'Гурӯҳҳо', 'tl-blue'],
+  ['#/journal', '📒', 'Журнал', 'tl-green'],
+  ['#/problems', '📚', 'Масъалаҳо', 'tl-violet'],
+  ['#/profile', '⚙️', 'Танзимот', 'tl-cyan'],
+];
+export const Tiles = ({ items, badges = {} }) => html`<nav class="tiles" aria-label="Бахшҳо">${items.map(([h, ico, t, cls], i) => html`<a class=${'tile ' + cls} href=${h} style=${`--i:${i}`}>
+  <span class="tile-ico" aria-hidden="true">${ico}</span><span class="tile-t">${t}</span>${badges[h] ? html`<span class="tile-badge">${badges[h]}</span>` : ''}<span class="tile-shine" aria-hidden="true"></span></a>`)}</nav>`;
+
+export function TeacherHome({ me }) {
+  const [{ data, loading, error }, reload] = useLoad(() => api('/api/groups'));
   const [help, setHelp] = useState(false);
   useEvents(ev => { if (['members', 'help', 'lesson', 'journal'].includes(ev.type)) reload(true); });
   if (loading) return html`<${Loading} />`;
   if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
-  const [groups, templates] = data;
+  const groups = data;
   const todayG = groups.filter(g => g.today_lesson).sort((a, b) => (b.today_lesson.status === 'live') - (a.today_lesson.status === 'live') || a.today_lesson.scheduled_at.localeCompare(b.today_lesson.scheduled_at));
-  return html`<div class="page">
+  const next = groups.map(g => g.next && { g, n: g.next }).filter(Boolean).sort((a, b) => a.n.scheduled_at.localeCompare(b.n.scheduled_at))[0];
+  const first = (me?.name || '').trim().split(/\s+/)[0] || 'устод';
+  const pending = groups.reduce((a, g) => a + (g.pendingCount || 0), 0);
+  return html`<div class="page home2">
     <${BlockedPanel} />
-    <div class="thero">
-      <div><div class="th-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div>
-        <h1>${todayG.length ? `Имрӯз ${todayG.length} гурӯҳ дарс дорад` : 'Имрӯз дарс нест'}</h1>
-        <div class="muted">${todayG.length ? 'Қадамҳоро бо тартиб иҷро кунед: 1 → 2 → 3.' : 'Дарси навбатӣ дар рӯйхати гурӯҳҳо нишон дода шудааст.'}</div></div>
-      <button class="btn helpbtn" onClick=${() => setHelp(true)}>❓ Чӣ кор кунам?</button>
+    <div class="hero2">
+      <div><div class="h2-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div>
+        <h1 class="h2-hi">Салом, ${first}! 👋</h1>
+        <div class="h2-sub">${todayG.length ? `Имрӯз ${todayG.length} дарс доред` : 'Имрӯз дарс нест'}</div></div>
+      <button class="h2-help" onClick=${() => setHelp(true)} aria-label="Чӣ кор кунам?" title="Чӣ кор кунам?">❓</button>
     </div>
     <${CopyPanel} />
-    ${todayG.length > 0 && html`<div class="col" style="gap:16px;margin-bottom:26px">${todayG.map(g => html`<${TodayCard} g=${g} reload=${reload} />`)}</div>`}
-    <div class="row" style="margin:6px 0 12px"><h2 style="margin:0">👥 Гурӯҳҳои ман</h2><div class="spacer"></div><button class="btn" onClick=${() => setCreating(true)}>+ Гурӯҳи нав</button></div>
+    ${todayG.map((g, i) => html`<${NowCard} g=${g} i=${i} />`)}
+    ${!todayG.length && html`<div class="restcard"><span>☕</span><div><b>Имрӯз дарс нест</b><div class="muted">${next ? html`Дарси навбатӣ: <b>${fWeekday(next.n.scheduled_at)}, ${fDate(next.n.scheduled_at)}, ${fTime(next.n.scheduled_at)}</b> · ${next.g.name}` : !groups.length ? 'Аввал гурӯҳ созед: «Гурӯҳҳо» → «+ Гурӯҳи нав».' : 'Курс тамом шуд.'}</div></div></div>`}
+    <${Tiles} items=${T_TILES} badges=${pending ? { '#/groups': pending } : {}} />
+    ${help && html`<${HelpModal} onClose=${() => setHelp(false)} />`}
+  </div>`;
+}
+
+// Ҳамаи гурӯҳҳо (аз плиткаи «Гурӯҳҳо»)
+export function GroupsPage() {
+  const [{ data, loading, error }, reload] = useLoad(() => Promise.all([api('/api/groups'), api('/api/templates')]));
+  const [creating, setCreating] = useState(false);
+  useEvents(ev => { if (['members', 'lesson'].includes(ev.type)) reload(true); });
+  if (loading) return html`<${Loading} />`;
+  if (error && !data) return html`<div class="page"><${ErrorBox} error=${error} retry=${reload} /></div>`;
+  const [groups, templates] = data;
+  return html`<div class="page home2">
+    <div class="row" style="margin:4px 0 16px;align-items:center"><h1 class="h2-hi" style="margin:0">👥 Гурӯҳҳо</h1><div class="spacer"></div><button class="btn p" onClick=${() => setCreating(true)}>+ Гурӯҳи нав</button></div>
     ${!groups.length && html`<div class="card"><${Empty} title="Ҳанӯз гурӯҳ нест">Гурӯҳи аввалро созед — 24 дарс (ҳафтае 6 бор) худкор ба нақша гирифта мешаванд.<div style="margin-top:12px"><button class="btn p" onClick=${() => setCreating(true)}>Гурӯҳ соз</button></div><//></div>`}
-    <div class="gcards">${groups.map(g => { const n = g.live || g.next; return html`<a class="gcard" href=${'#/g/' + g.id}>
+    <div class="gcards">${groups.map((g, i) => { const n = g.live || g.next; return html`<a class="gcard" href=${'#/g/' + g.id} style=${`--i:${i}`}>
       <div class="gc-name">${g.name}</div>
       <div class="gc-stats"><span><b>${g.students}</b> шогирд</span><span><b>${g.lessonsDone}/${g.lessonsTotal}</b> дарс</span></div>
       <div class="gc-next muted small">${g.today_lesson ? html`<b class="acc">Имрӯз</b> · ${fTime(g.today_lesson.scheduled_at)}` : n ? `Навбатӣ: ${fWeekday(n.scheduled_at)}, ${fDate(n.scheduled_at)}` : 'Курс тамом шуд'}</div>
@@ -115,7 +162,6 @@ export function TeacherHome() {
     <details class="tmpl-details"><summary>📦 Дарсҳои омода (${templates.length}) — барои дарси махсус</summary>
       <div class="grid3" style="margin-top:12px">${templates.map(t => html`<${TemplateCard} t=${t} groups=${groups} onChange=${reload} />`)}</div></details>
     ${creating && html`<${GroupForm} onClose=${() => setCreating(false)} onDone=${id => { setCreating(false); location.hash = '#/g/' + id; }} />`}
-    ${help && html`<${HelpModal} onClose=${() => setHelp(false)} />`}
   </div>`;
 }
 

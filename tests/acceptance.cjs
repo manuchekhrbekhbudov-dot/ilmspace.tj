@@ -101,7 +101,7 @@ async function main() {
   sec('1) Ду сессия: устод дарсро оғоз мекунад, шогирди гурӯҳ мебинад, шогирди гурӯҳи дигар дастрасӣ надорад');
   await A.page.goto(U(P) + '/#/');
   await A.page.waitForSelector('text=Пешрафт аз рӯи мавзӯъ');
-  await T.page.goto(U(P) + '/#/');
+  await T.page.goto(U(P) + '/#/groups');
   await T.page.click('.tmpl-details:has-text("Дарсҳои омода") summary');
   await T.page.click('text=Ба гурӯҳ деҳ');
   await T.page.waitForURL(/#\/live\/\d+/);

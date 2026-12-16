@@ -3,6 +3,8 @@ import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, fTim
 import { CodeView } from './lib.js';
 import { FeedbackCard, StudentGuide } from './extras.js';
 import { store } from './lib.js';
+import { Tiles } from './teacher.js';
+const S_TILES = [['#/course', '📅', 'Нақшаи курс', 'tl-blue'], ['#/journal', '⭐', 'Холҳои ман', 'tl-green'], ['#/problems', '📚', 'Масъалаҳо', 'tl-violet'], ['#/profile', '⚙️', 'Танзимот', 'tl-cyan']];
 
 const STATE = {
   submitted: ['Супорида шуд', 'v-ok'], late: ['Дер супорида шуд', 'v-warn'],
@@ -20,7 +22,7 @@ export function StudentHome({ user }) {
   if (!active.length) return html`<div class="page" style="max-width:640px"><${JoinCard} pending=${pending} onDone=${reload} login=${user.login} /></div>`;
   const L = data.todayLesson, C = data.continue, A = data.nearestAssignment;
   const first = user.name.trim().split(/\s+/)[0];
-  return html`<div class="page">
+  return html`<div class="page home2 shome">
     ${error && html`<${ErrorBox} error=${error} retry=${reload} />`}
     <${StudentHero} first=${first} L=${L} />
     <div class="grid2">
@@ -44,7 +46,7 @@ export function StudentHome({ user }) {
             : html`<a class="btn p lg" href=${`#/set/${L.id}/class/${Math.max(0, (L.currentStep || 1) - 1)}`}>${L.currentStep > 1 ? 'Идома деҳ' : 'Кушо'}</a>`}</div>
         </div>` : html`<div class="card"><div class="kicker">Дарси имрӯз</div><p style="margin-top:6px">Имрӯз дарс нест. Аз ҷои охирин идома деҳ ё машқ кун.</p></div>`}
         ${L && L.opened && L.kind !== 'exam' && (L.isToday || L.status === 'live') && html`<${FeedbackCard} key=${L.id} lesson=${L} />`}
-        <a class="card setcard" href="#/course"><div class="row"><span class="seticon">▦</span><div style="flex:1"><b>Нақшаи курс</b><div class="muted small">Ҳафтаҳо, рӯзҳо ва вазифаҳои синфӣ, хонагӣ ва иловагӣ</div></div><span>→</span></div></a>
+        <${Tiles} items=${S_TILES} />
         ${C && html`<div class="card">
           <div class="kicker">Аз ҷои охирин идома деҳ</div>
           ${C ? html`<div class="row" style="margin-top:6px"><b>${C.title}</b><span class="muted small">${C.topic} · ${C.last ? `кӯшиши №${C.last.number}${C.last.verdict ? ' — ' + (C.last.verdict === 'AC' ? 'дуруст' : 'нодуруст') : ''}` : 'ҳанӯз фиристода нашуд'}</span><div class="spacer"></div><a class="btn" href=${'#/p/' + C.problem_id}>Идома деҳ</a></div>`
@@ -212,7 +214,7 @@ function StudentHero({ first, L }) {
   const [seen, setSeen] = useState(() => store.get('guideSeen', false));
   const open = () => { setGuide(true); setSeen(true); store.set('guideSeen', true); };
   return html`<div class="shero">
-    <div class="sh-txt"><h1>Салом, ${first}! 👋</h1>
+    <div class="sh-txt"><div class="h2-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div><h1 class="h2-hi">Салом, ${first}! 👋</h1>
       <div class="sh-sub">${L && L.opened && L.kind !== 'exam' ? 'Имрӯз 3 қадам: аввал масъалаҳои синфӣ, баъд хонагӣ, баъд иловагӣ.' : 'Дар ин ҷо дарсҳо, вазифаҳо ва натиҷаҳои шумо ҳастанд.'}</div></div>
     <button class="btn helpbtn" onClick=${open}>❓ Чӣ тавр масъала ҳал кунам?</button>
     ${!seen && html`<div class="sh-first"><span>🌟</span><div><b>Бори аввал ин ҷо ҳастед?</b> Дар 1 дақиқа бинед, ки масъала чӣ тавр ҳал мешавад.</div><button class="btn p" onClick=${open}>Нишон деҳ</button><button class="btn ghost sm" onClick=${() => { setSeen(true); store.set('guideSeen', true); }} aria-label="Пӯшидан">✕</button></div>`}

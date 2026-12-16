@@ -1,7 +1,7 @@
 import { html, render, useState, useEffect, api, connectEvents, disconnectEvents, Loading, store, useEvents, toast } from './lib.js';
 import { Workspace } from './workspace.js';
 import { StudentHome, ProblemsList, StudentLesson } from './student.js';
-import { TeacherHome, GroupPage, Report, StudentProgress } from './teacher.js';
+import { TeacherHome, GroupsPage, GroupPage, Report, StudentProgress } from './teacher.js';
 import { LiveLesson, ProjectorScreen } from './live.js';
 import { ProblemEditor, TemplateEditor } from './authoring.js';
 import { CourseMap, SetPage, VIOL } from './course.js';
@@ -61,10 +61,14 @@ const LogoMark = () => html`<svg viewBox="0 0 64 64" aria-hidden="true"><path d=
   <path d="M27 33 h3.5 v12.5 h5.5 v3.5 h-9 z" fill="#fff"/><path d="M37.5 33 h3.5 l2.2 5 l2.2 -5 h3.5 v16 h-3.5 v-9 l-2.2 5 l-2.2 -5 v9 h-3.5 z" fill="#fff"/></svg>`;
 function Header({ user, hash, onLogout, judge, storage }) {
   const online = useOnline();
+  const [menu, setMenu] = useState(false);
   const nav = user.role === 'parent' ? [['#/', '🏠 Асосӣ']] : user.role === 'teacher'
-    ? [['#/', '🏠 Асосӣ'], ['#/journal', '📒 Журнал'], ['#/problems', '📚 Масъалаҳо']]
-    : [['#/', 'Асосӣ'], ['#/course', 'Нақшаи курс'], ['#/journal', 'Журнал'], ['#/problems', 'Масъалаҳо']];
+    ? [['#/', '🏠 Асосӣ'], ['#/groups', '👥 Гурӯҳҳо'], ['#/journal', '📒 Журнал'], ['#/problems', '📚 Масъалаҳо']]
+    : [['#/', '🏠 Асосӣ'], ['#/course', '📅 Курс'], ['#/journal', '⭐ Журнал'], ['#/problems', '📚 Масъалаҳо']];
   const route = hash.split('?')[0];
+  const home = route === '#/' || route === '#';
+  useEffect(() => { setMenu(false); }, [hash]);
+  const initial = (user.name || '?').trim().charAt(0).toUpperCase();
   return html`<header class="top">
     <a class="logo" href="#/" aria-label="ILMSPACE CodeLab"><${LogoMark} /><span class="lw">ILM<b>SPACE</b></span><span class="lsub">CodeLab</span></a>
     <nav class="nav" aria-label="Асосӣ">${nav.map(([h, t]) => html`<a href=${h} class=${route === h ? 'on' : ''}>${t}</a>`)}</nav>
@@ -75,11 +79,18 @@ function Header({ user, hash, onLogout, judge, storage }) {
     ${user.role === 'teacher' && storage?.mode === 'postgres' && storage.lastError && html`<span class="net" title=${storage.lastError}>Нусха ба база нарафт</span>`}
     ${user.role === 'teacher' && judge?.ok && judge.warning && html`<span class="net" title=${judge.warning}>Санҷандаи маҳаллӣ бе ҷудокунӣ</span>`}
     ${user.role === 'teacher' && html`<${BlockedBadge} />`}
-    <${InstallButton} />
-    <${LangSwitch} />
-    <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <a class="userpill" href="#/profile" title="Ҳисоби ман: ном, логин ва парол"><span class="avatar" aria-hidden="true">${(user.name || '?').trim().charAt(0).toUpperCase()}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></span></a>
-    <button class="btn ghost sm" onClick=${onLogout}>Баромад</button>
+    ${!home && html`<a class="homebtn" href="#/" aria-label="Ба саҳифаи асосӣ">🏠</a>`}
+    <span class="hdesk"><${InstallButton} /><${LangSwitch} />
+      <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+    <button class="userpill" onClick=${() => setMenu(!menu)} aria-expanded=${menu ? 'true' : 'false'} title="Ҳисоби ман"><span class="avatar" aria-hidden="true">${initial}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></span><span class="uchev" aria-hidden="true">▾</span></button>
+    ${menu && html`<div class="umenu-bg" onClick=${() => setMenu(false)}></div><div class="umenu" role="menu">
+      <div class="um-head"><span class="avatar big">${initial}</span><div><b>${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></div></div>
+      <a class="um-item" href="#/profile">⚙️ Танзимот ва парол</a>
+      <div class="um-item um-row"><span>🌐 Забон</span><${LangSwitch} /></div>
+      <button class="um-item" onClick=${toggleTheme}>🌓 Торик / равшан</button>
+      <div class="um-inst"><${InstallButton} /></div>
+      <button class="um-item um-out" onClick=${onLogout}>🚪 Баромад</button>
+    </div>`}
   </header>`;
 }
 
@@ -218,7 +229,8 @@ function App() {
   let page;
   const T = me.role === 'teacher';
   if (me.role === 'parent') page = seg[0] === 'profile' ? html`<${Profile} me=${me} onSaved=${u => setMe(u)} />` : html`<${ParentHome} user=${me} />`;
-  else if (!seg.length) page = T ? html`<${TeacherHome} />` : html`<${StudentHome} user=${me} />`;
+  else if (!seg.length) page = T ? html`<${TeacherHome} me=${me} />` : html`<${StudentHome} user=${me} />`;
+  else if (seg[0] === 'groups' && T) page = html`<${GroupsPage} />`;
   else if (seg[0] === 'course') page = html`<${CourseMap} key=${seg[1] || 'mine'} gid=${seg[1] ? Number(seg[1]) : null} />`;
   else if (seg[0] === 'set') page = html`<${SetPage} key=${seg[1]} user=${me} lid=${seg[1]} kind=${seg[2]} idx=${seg[3]} />`;
   else if (seg[0] === 'journal') page = T ? html`<${TeacherJournals} />` : html`<${Journal} />`;
