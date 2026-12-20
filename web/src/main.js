@@ -23,7 +23,7 @@ function useOnline() {
 function toggleTheme() {
   const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next; try { localStorage.setItem('theme2', next); } catch {}
+  document.documentElement.dataset.theme = next; try { localStorage.setItem('theme3', next); } catch {}
 }
 
 // Устод: шумораи шогирдони блокшуда дар ҳама саҳифаҳо (ба саҳифаи асосӣ мебарад)

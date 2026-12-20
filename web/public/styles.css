@@ -1606,3 +1606,71 @@ button.userpill { cursor: pointer; font: inherit; }
 .lsn-s { margin-bottom: 10px; }
 .lsn-a { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .lsn-sel { width: auto; max-width: 100%; min-height: 34px; padding: 4px 8px; }
+
+/* ═════════ ТАРЗИ А — сафеди тоза (равшан) ва торики ором ═════════ */
+html[data-theme="light"] body::before, html[data-theme="light"] body::after { display:none !important; }
+html[data-theme="light"] body .tile-shine, html[data-theme="light"] body .tile::before, html[data-theme="light"] body .nowcard::after { display:none !important; }
+html[data-theme="light"] body .tile-ico { animation:none !important; }
+html[data-theme="light"] body .now-btn, html[data-theme="light"] body .tile-badge { animation:none !important; }
+html:root[data-theme="light"][data-theme] { --bg:#f3f5f9; --panel:#ffffff; --panel2:#f1f4f8; --panel3:#e6ebf2; --line:#e3e8ef; --text:#0f172a; --muted:#64748b;
+  --acc:#2563eb; --acc-ink:#fff; --acc-soft:#e8f0fe; --grad:#2563eb; --ok:#16a34a; --ok-bg:#e8f7ee; --info:#2563eb; --info-bg:#e8f0fe; --bad:#dc2626; --bad-bg:#fdecec; --warn:#b45309; --warn-bg:#fdf3e1; color-scheme:light; }
+html[data-theme="light"] body  { background:#f3f5f9 !important; color:#0f172a; }
+html[data-theme="light"] body header.top { background:rgba(255,255,255,.92) !important; border:0 !important; border-bottom:1px solid #e3e8ef !important; border-radius:0 !important; margin:0 !important; box-shadow:none !important; }
+html[data-theme="light"] body .logo, html[data-theme="light"] body .logo * { color:#0f172a !important; }
+html[data-theme="light"] body .avatar { background:#2563eb !important; color:#fff !important; border-radius:50% !important; }
+html[data-theme="light"] body header.top .homebtn { background:#f1f4f8 !important; border:0 !important; }
+html[data-theme="light"] body .h2-date { color:#2563eb !important; letter-spacing:0 !important; text-transform:none !important; font-size:15px !important; }
+html[data-theme="light"] body .h2-hi { background:none !important; color:#0f172a !important; -webkit-text-fill-color:#0f172a; animation:none !important; font-weight:800 !important; }
+html[data-theme="light"] body .h2-help { background:#fff !important; border:1px solid #e3e8ef !important; border-radius:50% !important; }
+html[data-theme="light"] body .nowcard { background:#2563eb !important; box-shadow:0 10px 30px -12px rgba(37,99,235,.5) !important; border-radius:20px !important; }
+html[data-theme="light"] body .nowcard.is-live { background:#16a34a !important; }
+html[data-theme="light"] body .now-btn { color:#2563eb !important; border-radius:14px !important; }
+html[data-theme="light"] body .now-links a { background:rgba(255,255,255,.16) !important; }
+html[data-theme="light"] body .tile { background:#fff !important; color:#0f172a !important; box-shadow:0 2px 10px rgba(15,23,42,.06) !important; border:1px solid #e3e8ef; height:128px !important; border-radius:20px !important; }
+html[data-theme="light"] body .tile-ico { width:54px; height:54px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:30px !important; filter:none !important; }
+html[data-theme="light"] body .tl-blue .tile-ico { background:#e8f0fe; }
+html[data-theme="light"] body .tl-green .tile-ico { background:#e8f7ee; }
+html[data-theme="light"] body .tl-violet .tile-ico { background:#f1ebfe; }
+html[data-theme="light"] body .tl-cyan .tile-ico { background:#e3f6fa; }
+html[data-theme="light"] body .tile-t { color:#0f172a; font-size:18px !important; }
+html[data-theme="light"] body .card, html[data-theme="light"] body .gcard, html[data-theme="light"] body .restcard, html[data-theme="light"] body .lsn { background:#fff !important; border:1px solid #e3e8ef !important; box-shadow:0 2px 10px rgba(15,23,42,.05) !important; border-radius:18px !important; }
+html[data-theme="light"] body .lsn.today { border:2px solid #2563eb !important; }
+html[data-theme="light"] body .lsn-n { background:#e8f0fe !important; color:#2563eb !important; border-radius:50% !important; }
+html[data-theme="light"] body .btn.p { background:#2563eb !important; color:#fff !important; box-shadow:none !important; text-shadow:none !important; border-radius:12px !important; }
+html[data-theme="light"] body .btn { border-radius:12px !important; }
+html[data-theme="light"] body .gtab { border-radius:12px !important; }
+html[data-theme="light"] body .gtab.on { background:#2563eb !important; color:#fff !important; }
+
+
+html[data-theme="dark"] body::before, html[data-theme="dark"] body::after { display:none !important; }
+html[data-theme="dark"] body .tile-shine, html[data-theme="dark"] body .tile::before, html[data-theme="dark"] body .nowcard::after { display:none !important; }
+html[data-theme="dark"] body .tile-ico { animation:none !important; }
+html[data-theme="dark"] body .now-btn, html[data-theme="dark"] body .tile-badge { animation:none !important; }
+html:root[data-theme="dark"][data-theme] { --bg:#0e1116; --panel:#161b22; --panel2:#1c232c; --panel3:#262f3a; --line:#2a323d; --text:#e6edf3; --muted:#8b949e;
+  --acc:#2dd4bf; --acc-ink:#04201c; --acc-soft:rgba(45,212,191,.12); --grad:#2dd4bf; color-scheme:dark; }
+html[data-theme="dark"] body  { background:#0e1116 !important; }
+html[data-theme="dark"] body header.top { background:#0e1116 !important; border:0 !important; border-bottom:1px solid #2a323d !important; border-radius:0 !important; margin:0 !important; box-shadow:none !important; backdrop-filter:none !important; }
+html[data-theme="dark"] body .avatar { background:#2dd4bf !important; color:#04201c !important; border-radius:50% !important; text-shadow:none !important; }
+html[data-theme="dark"] body header.top .homebtn { background:#161b22 !important; }
+html[data-theme="dark"] body .h2-date { color:#2dd4bf !important; }
+html[data-theme="dark"] body .h2-hi { background:none !important; color:#e6edf3 !important; -webkit-text-fill-color:#e6edf3; animation:none !important; }
+html[data-theme="dark"] body .nowcard { background:#161b22 !important; border:1px solid #2dd4bf; box-shadow:none !important; color:#e6edf3 !important; border-radius:20px !important; }
+html[data-theme="dark"] body .now-top { color:#2dd4bf; }
+html[data-theme="dark"] body .now-btn { background:#2dd4bf !important; color:#04201c !important; }
+html[data-theme="dark"] body .now-links a { background:#1c232c !important; color:#e6edf3 !important; }
+html[data-theme="dark"] body .tile { background:#161b22 !important; border:1px solid #2a323d; box-shadow:none !important; color:#e6edf3 !important; border-radius:20px !important; }
+html[data-theme="dark"] body .tl-blue { border-top:4px solid #60a5fa !important; }
+html[data-theme="dark"] body .tl-green { border-top:4px solid #4ade80 !important; }
+html[data-theme="dark"] body .tl-violet { border-top:4px solid #a78bfa !important; }
+html[data-theme="dark"] body .tl-cyan { border-top:4px solid #2dd4bf !important; }
+html[data-theme="dark"] body .tile-ico { filter:none !important; }
+html[data-theme="dark"] body .card, html[data-theme="dark"] body .gcard, html[data-theme="dark"] body .restcard, html[data-theme="dark"] body .lsn { background:#161b22 !important; border:1px solid #2a323d !important; box-shadow:none !important; border-radius:16px !important; }
+html[data-theme="dark"] body .lsn.today { border-color:#2dd4bf !important; }
+html[data-theme="dark"] body .lsn-n { background:#1c232c !important; color:#2dd4bf !important; border-radius:50% !important; }
+html[data-theme="dark"] body .btn.p { background:#2dd4bf !important; color:#04201c !important; box-shadow:none !important; text-shadow:none !important; }
+html[data-theme="dark"] body .gtab.on { background:#2dd4bf !important; color:#04201c !important; }
+
+html:root[data-theme="light"][data-theme] { --brand:#2563eb; --brand2:#3b82f6; --acc2:#2563eb; }
+html[data-theme="light"] body .top .langsw .lang.on { background:#2563eb !important; color:#fff !important; }
+html[data-theme="light"] body .top .installbtn { background:#2563eb !important; color:#fff !important; border-color:#2563eb !important; }
+html[data-theme="light"] body .jgroup.on { background:#2563eb !important; color:#fff !important; }
