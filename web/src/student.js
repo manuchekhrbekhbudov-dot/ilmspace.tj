@@ -34,7 +34,7 @@ export function StudentHome({ user }) {
         </div>` : L && L.kind === 'exam' ? html`<div class="card hl" style="padding:22px">
           <div class="kicker">🛡️ Имтиҳон · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>
           <h1 style="margin:6px 0">${L.title}</h1>
-          <div class="muted">${L.exam?.blocked ? 'Шумо аз ин имтиҳон блок шудед — ба устод муроҷиат кунед.' : L.exam?.finished ? 'Шумо имтиҳонро тамом кардед. Натиҷаро бинед.' : `3 қисм: A, B ва мураккаб — ҳамагӣ ${L.sets.class.total + L.sets.home.total + L.sets.extra.total} масъала, ҳар кадом 10 хол.`}</div>
+          <div class="muted">${L.exam?.blocked ? 'Шумо аз ин имтиҳон блок шудед — ба устод муроҷиат кунед.' : L.exam?.finished ? 'Шумо имтиҳонро тамом кардед. Натиҷаро бинед.' : L.exam?.variant ? `Варианти шумо: ${{ class: 'A', home: 'B', extra: 'Мураккаб' }[L.exam.variant]} — ${L.sets[L.exam.variant].total} масъала, ҳар кадом 10 хол.` : `3 вариант: A, B ва Мураккаб. Шумо танҳо якеро интихоб мекунед (ҳар вариант ${L.sets.class.total} масъала, ҳар масъала 10 хол).`}</div>
           <div style="margin-top:16px"><a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.finished ? 'Натиҷа' : L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон'} →</a></div>
         </div>` : L && L.kind !== 'exam' ? html`<${TodaySteps} L=${L} />` : L ? html`<div class="card hl" style="padding:22px">
           <div class="kicker">${L.status === 'live' ? '● Дарс ҳозир меравад' : L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'} · ${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}</div>

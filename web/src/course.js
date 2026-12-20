@@ -226,7 +226,7 @@ function ExamMonitor({ lid, d }) {
     ${ph === 'during' && html`<${Countdown} to=${d.exam_end} size="pill" />`}${ph === 'after' && html`<span class="chip">⏰ тамом шуд</span>`}</div>
     <div class="small muted" style="margin-bottom:6px">Ворид шуданд: <b>${inExam}</b> аз ${data.length} · Блок: <b>${blocked}</b></div>
     ${!data.length ? html`<div class="muted small">Дар гурӯҳ шогирд нест.</div>` : data.map(r => { const [t, c] = st(r); return html`<div class="emrow">
-      <b class="emname">${r.user.name}</b><span class="emscore" style=${`--c:${pctColor(r.percent)}`} title=${`Ҳал шуд ${r.solved} аз ${r.total}`}>${r.points}/${r.max} хол · ${r.percent}%</span><span class=${'v ' + c}>${t}</span>
+      <b class="emname">${r.user.name}</b>${r.variant ? html`<span class="chip emvar">${VNAME[r.variant]}</span>` : ''}<span class="emscore" style=${`--c:${pctColor(r.percent)}`} title=${`Ҳал шуд ${r.solved} аз ${r.total}`}>${r.points}/${r.max} хол · ${r.percent}%</span><span class=${'v ' + c}>${t}</span>
       <span class="small muted">${r.last_type ? VIOL[r.last_type]?.[0] || r.last_type : ''}</span>
       ${r.blocked ? html`<button class="btn sm p" onClick=${() => unblock(r.user.id, 'Блок бардошта шуд — шогирд боз ворид мешавад.')}>Блокро бардор</button>`
         : r.finished_at ? html`<button class="btn sm" onClick=${() => unblock(r.user.id, 'Имтиҳон барои шогирд боз кушода шуд.')}>Боз кушо</button>` : ''}
@@ -294,8 +294,11 @@ function useExamGuard(lid, active, onResult) {
   }, [lid, active]);
 }
 
-function ExamGate({ L, onAccept, busy, err }) {
-  const [ok, setOk] = useState(false);
+const VNAME = { class: 'A', home: 'B', extra: 'Мураккаб' };
+function ExamGate({ L, onAccept, busy, err, choices, accepted }) {
+  const [ok, setOk] = useState(!!accepted);
+  const [v, setV] = useState(null);
+  const opts = ['class', 'home', 'extra'].filter(k => (choices?.[k] || 0) > 0);
   return html`<div class="page"><div class="examgate">
     <div class="eg-ico">🛡️</div>
     <div class="kicker">Имтиҳон</div>
@@ -312,9 +315,13 @@ function ExamGate({ L, onAccept, busy, err }) {
       ${L.exam_end && html`<li>Имтиҳон соати <b>${fTime(L.exam_end)}</b> <b>худкор тамом мешавад</b> — пас аз он масъала фиристодан мумкин нест.</li>`}
     </ol>
     ${L.exam_end && html`<${Countdown} to=${L.exam_end} label="То анҷоми имтиҳон" size="mid" />`}
+    <h2 class="eg-vh">Вариантро интихоб кунед</h2>
+    <div class="eg-vars" role="radiogroup" aria-label="Вариант">${opts.map(k => html`<button type="button" role="radio" aria-checked=${v === k} class=${'eg-var' + (v === k ? ' on' : '') + ' v-' + k} onClick=${() => setV(k)}>
+      <b>${VNAME[k]}</b><span>${choices[k]} масъала</span>${k === 'extra' ? html`<small>душвортар</small>` : ''}</button>`)}</div>
+    <div class="eg-vnote">⚠️ Шумо танҳо <b>як вариант</b>-ро ҳал мекунед. Пас аз ворид шудан вариантро <b>иваз кардан мумкин нест</b>.</div>
     <label class="eg-check"><input type="checkbox" checked=${ok} onChange=${e => setOk(e.target.checked)} /> <span>Ман шартҳоро хондам ва <b>қабул дорам</b></span></label>
     ${err && html`<div class="err" role="alert">${err}</div>`}
-    <div class="eg-btns"><button class="btn p lg" disabled=${!ok || busy} onClick=${onAccept}>${busy ? html`<span class="spin"></span>` : ''} Ба имтиҳон ворид шав</button><a class="btn lg" href="#/course">Ҳоло не</a></div>
+    <div class="eg-btns"><button class="btn p lg" disabled=${!ok || !v || busy} onClick=${() => onAccept(v)}>${busy ? html`<span class="spin"></span>` : ''} ${v ? `Бо варианти ${VNAME[v]} ворид шав` : 'Ба имтиҳон ворид шав'}</button><a class="btn lg" href="#/course">Ҳоло не</a></div>
   </div></div>`;
 }
 
@@ -367,10 +374,11 @@ export function SetPage({ user, lid, kind, idx }) {
     return html`<div class="page"><a class="backbtn" href=${`#/g/${L.group_id}?tab=course&day=${L.id}`}>← Ба рӯзи курс</a><h1 style="margin:8px 0">${setName(L.kind, kind, true)}: ${L.title}</h1>${ps.map((p, j) => html`<div class="row" style="padding:6px 0"><span class="chip">${j + 1}</span><a href=${'#/problem/' + p.id + '/edit'}>${p.title}</a></div>`)}</div>`;
   }
   const all = ['class', 'home', 'extra'].flatMap(k => data.sets[k] || []);
-  if (isExam && !ex.accepted) {
-    const accept = async () => { setBusy(true); setErr(null); goFull(); try { await api(`/api/lessons/${lid}/exam/accept`, { method: 'POST' }); reload(true); } catch (e) { setErr(e.message); leaveFull(); } finally { setBusy(false); } };
-    return html`<${ExamGate} L=${L} onAccept=${accept} busy=${busy} err=${err} />`;
+  if (isExam && !ex.finished && (!ex.accepted || !ex.variant)) {
+    const accept = async variant => { setBusy(true); setErr(null); goFull(); try { const r = await api(`/api/lessons/${lid}/exam/accept`, { method: 'POST', body: { variant } }); location.hash = `#/set/${lid}/${r.variant || variant}/0`; reload(true); } catch (e) { setErr(e.message); if (!ex.accepted) leaveFull(); } finally { setBusy(false); } };
+    return html`<${ExamGate} L=${L} onAccept=${accept} busy=${busy} err=${err} choices=${ex.choices} accepted=${ex.accepted} />`;
   }
+  if (isExam && ex.variant && kind !== ex.variant) kind = ex.variant;   // вариант як бор интихоб шуд — дигарашро дидан мумкин нест
   if (isExam && ex.finished) {
     const rows = ['class', 'home', 'extra'].flatMap(k => (data.sets[k] || []).map(p => ({ ...p, k })));
     const sv = rows.filter(p => p.solved).length;
@@ -396,7 +404,7 @@ export function SetPage({ user, lid, kind, idx }) {
       ${!isExam && html`<a class="small backlink" href="#/course">← Нақшаи курс</a>`}
       <div class="kicker acc">${isExam ? 'Имтиҳон' : setName(L.kind, kind, true)}</div>
       <div class="small muted setlesson">${L.title}</div>
-      <div class="settabs" role="tablist">${['class', 'home', 'extra'].filter(k => (data.sets[k] || []).length).map(k => { const s2 = data.sets[k]; return html`<a role="tab" aria-selected=${k === kind} class=${'settab' + (k === kind ? ' on' : '')} href=${href(k, 0)}>${L.kind === 'exam' ? { class: 'A', home: 'B', extra: 'Мураккаб' }[k] : setName(L.kind, k)}<small>${s2.filter(p => p.solved).length}/${s2.length}</small></a>`; })}</div>
+      ${isExam && ex.variant ? html`<div class="examvar">Варианти <b>${VNAME[ex.variant]}</b></div>` : html`<div class="settabs" role="tablist">${['class', 'home', 'extra'].filter(k => (data.sets[k] || []).length).map(k => { const s2 = data.sets[k]; return html`<a role="tab" aria-selected=${k === kind} class=${'settab' + (k === kind ? ' on' : '')} href=${href(k, 0)}>${L.kind === 'exam' ? { class: 'A', home: 'B', extra: 'Мураккаб' }[k] : setName(L.kind, k)}<small>${s2.filter(p => p.solved).length}/${s2.length}</small></a>`; })}</div>`}
       ${isExam && L.exam_end && html`<${Countdown} to=${L.exam_end} label="То анҷоми имтиҳон" size="side" note=${`Соати ${fTime(L.exam_end)} имтиҳон худкор тамом мешавад`} onEnd=${() => reload(true)} />`}
       ${isExam && html`<div class=${'examguard' + (count ? ' warn' : '')}>🛡️ Вайронкунӣ: <b>${count} аз 3</b><div class="small">Copy, paste, рафтан ба равзанаи дигар, Esc ва «Ақиб» манъ аст.</div></div>`}
       <div class="progcard">

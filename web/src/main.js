@@ -80,13 +80,12 @@ function Header({ user, hash, onLogout, judge, storage }) {
     ${user.role === 'teacher' && judge?.ok && judge.warning && html`<span class="net" title=${judge.warning}>Санҷандаи маҳаллӣ бе ҷудокунӣ</span>`}
     ${user.role === 'teacher' && html`<${BlockedBadge} />`}
     ${!home && html`<a class="homebtn" href="#/" aria-label="Ба саҳифаи асосӣ">🏠</a>`}
-    <span class="hdesk"><${InstallButton} /><${LangSwitch} />
+    <span class="hdesk"><${InstallButton} />
       <button class="btn ghost icon-btn" onClick=${toggleTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
     <button class="userpill" onClick=${() => setMenu(!menu)} aria-expanded=${menu ? 'true' : 'false'} title="Ҳисоби ман"><span class="avatar" aria-hidden="true">${initial}</span><span class="uinfo"><b class="uname">${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></span><span class="uchev" aria-hidden="true">▾</span></button>
     ${menu && html`<div class="umenu-bg" onClick=${() => setMenu(false)}></div><div class="umenu" role="menu">
       <div class="um-head"><span class="avatar big">${initial}</span><div><b>${user.name}</b><small>${user.role === 'teacher' ? 'устод' : user.role === 'parent' ? 'волидон' : 'шогирд'} · ${user.login}</small></div></div>
-      <a class="um-item" href="#/profile">⚙️ Танзимот ва парол</a>
-      <div class="um-item um-row"><span>🌐 Забон</span><${LangSwitch} /></div>
+      <a class="um-item" href="#/profile">⚙️ Танзимот, забон ва парол</a>
       <button class="um-item" onClick=${toggleTheme}>🌓 Торик / равшан</button>
       <div class="um-inst"><${InstallButton} /></div>
       <button class="um-item um-out" onClick=${onLogout}>🚪 Баромад</button>
@@ -161,6 +160,8 @@ function Profile({ me, onSaved }) {
   };
   return html`<div class="page" style="max-width:560px">
     <h1 style="margin-bottom:12px">Ҳисоби ман</h1>
+    <div class="card langcard"><h3>🌐 Забони сайт</h3><p class="muted small">Ҳамаи навиштаҳо ва масъалаҳо бо ҳамин забон нишон дода мешаванд. Дар вақти имтиҳон забонро иваз кардан мумкин нест.</p>
+      <div class="langbig" role="group" aria-label="Забон" data-noi18n>${LANGS.map(([k, short, full]) => html`<button class=${'btn' + (getLang() === k ? ' p' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} onClick=${() => getLang() !== k && setLang(k)}>${full}</button>`)}</div></div>
     ${demo && html`<div class="notice warn" style="margin-bottom:14px">Ин ҳисоби намоишӣ аст ва пароли онро ҳама медонанд. Логин ва паролро ба худатон иваз кунед — гурӯҳҳо ва дарсҳо ҳамроҳи ҳисоб мемонанд.</div>`}
     <form class="col card" onSubmit=${save} noValidate>
       <label class="f">Ном ва насаб<input class="i" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} /></label>

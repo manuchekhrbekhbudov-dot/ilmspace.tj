@@ -334,6 +334,7 @@ export function openDb(file) {
   const ecols = db.prepare('PRAGMA table_info(exam_violations)').all().map(c => c.name);
   if (!ecols.includes('accepted_at')) db.exec('ALTER TABLE exam_violations ADD COLUMN accepted_at TEXT');
   if (!ecols.includes('finished_at')) db.exec('ALTER TABLE exam_violations ADD COLUMN finished_at TEXT');
+  if (!ecols.includes('variant')) db.exec('ALTER TABLE exam_violations ADD COLUMN variant TEXT');
   const ucols = db.prepare('PRAGMA table_info(users)').all().map(c => c.name);
   if (!ucols.includes('weak_pw')) db.exec('ALTER TABLE users ADD COLUMN weak_pw INTEGER NOT NULL DEFAULT 0');
   // Нақши «волидон»: CHECK-и кӯҳнаро бо ҷадвали нав иваз мекунем (маълумот ва пайвандҳо нигоҳ дошта мешаванд)

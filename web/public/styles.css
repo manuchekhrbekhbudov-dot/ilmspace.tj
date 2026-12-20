@@ -1612,6 +1612,24 @@ button.userpill { cursor: pointer; font: inherit; }
 .lsn-a { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .lsn-sel { width: auto; max-width: 100%; min-height: 34px; padding: 4px 8px; }
 
+/* Имтиҳон: интихоби як вариант */
+.eg-vh { margin: 22px 0 10px; font-size: 20px; text-align: center; }
+.eg-vars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.eg-var { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 10px; border-radius: 18px; border: 2px solid var(--line); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
+.eg-var b { font-size: 30px; line-height: 1.1; } .eg-var b + span { color: var(--muted); font-weight: 600; } .eg-var small { color: var(--muted); }
+.eg-var:hover { border-color: var(--acc); transform: translateY(-2px); }
+.eg-var.on { border-color: var(--acc); background: var(--acc-soft); box-shadow: 0 0 0 3px var(--acc-soft); }
+.eg-var.on b { color: var(--acc); }
+.eg-vnote { margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px; background: var(--warn-bg); color: var(--text); font-size: 15px; }
+@media (max-width: 480px) { .eg-var { padding: 14px 6px; } .eg-var b { font-size: 24px; } }
+.examvar { margin: 8px 0 10px; padding: 10px 14px; border-radius: 14px; background: var(--acc-soft); color: var(--text); font-size: 16px; text-align: center; }
+.examvar b { color: var(--acc); font-size: 20px; }
+.emvar { margin-left: 6px; font-weight: 800; }
+/* Забон — танҳо дар «Танзимот»; дар имтиҳон пинҳон */
+.langcard { margin-bottom: 16px; } .langcard h3 { margin-bottom: 4px; }
+.langbig { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; } .langbig .btn { flex: 1; min-width: 110px; min-height: 48px; font-size: 16px; }
+body.exam-on .langsw, body.exam-on .langcard { display: none !important; }
+
 /* ═════════ ТАРЗИ А — сафеди тоза (равшан) ва торики ором ═════════ */
 html[data-theme="light"] body::before, html[data-theme="light"] body::after { display:none !important; }
 html[data-theme="light"] body .tile-shine, html[data-theme="light"] body .tile::before, html[data-theme="light"] body .nowcard::after { display:none !important; }

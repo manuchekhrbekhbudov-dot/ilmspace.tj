@@ -414,7 +414,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         todayLesson = { ...l, opened: isOpen(l), isToday: dushanbeDate(l.scheduled_at) === today,
           steps: steps.map((s, i) => ({ id: s.id, title: s.problem?.title || s.title, kind: s.kind, done: done[i] })), currentStep: cur < 0 ? null : cur + 1,
           sets: { class: cnt(ls.class), home: cnt(ls.home), extra: cnt(ls.extra) },
-          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked } : undefined,
+          exam: ex ? { accepted: !!ex.accepted_at, finished: !!ex.finished_at || examEnded(l), blocked: !!ex.blocked, variant: ex.variant || null } : undefined,
           feedback: Q.get('SELECT mood, text FROM lesson_feedback WHERE lesson_id=? AND user_id=?', l.id, u.id) || null };
       }
     }
@@ -981,7 +981,10 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     }
     return { open, exam, plan };
   }
-  const examRow = (lid, uid) => Q.get('SELECT count, blocked, last_type, accepted_at, finished_at FROM exam_violations WHERE lesson_id=? AND user_id=?', lid, uid) || { count: 0, blocked: 0, accepted_at: null, finished_at: null };
+  const examRow = (lid, uid) => Q.get('SELECT count, blocked, last_type, accepted_at, finished_at, variant FROM exam_violations WHERE lesson_id=? AND user_id=?', lid, uid) || { count: 0, blocked: 0, accepted_at: null, finished_at: null, variant: null };
+  const VARIANTS = ['class', 'home', 'extra'];
+  // Масъалаҳои имтиҳон барои шогирд: агар вариант интихоб шуда бошад — танҳо ҳамон, вагарна ҳама (сабтҳои кӯҳна)
+  const examIdsFor = (sets, e) => e && VARIANTS.includes(e.variant) && sets[e.variant]?.length ? sets[e.variant] : [...sets.class, ...sets.home, ...sets.extra];
   function assertProblemAccess(u, pid) {
     if (u.role === 'teacher') return;
     const { open, exam } = studentAccess(u.id);
@@ -994,6 +997,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед (3 вайронкунӣ). Ба устод муроҷиат кунед.', { blocked: true });
       if (!e.accepted_at) throw new HttpError(403, 'Аввал шартҳои имтиҳонро хонед ва қабул кунед.', { needAccept: true, lesson_id: lid });
       if (e.finished_at) throw new HttpError(403, 'Шумо ин имтиҳонро тамом кардед.', { finished: true, lesson_id: lid });
+      if (xl && !e.variant) throw new HttpError(403, 'Аввал вариантро интихоб кунед (A, B ё Мураккаб).', { needVariant: true, lesson_id: lid });
+      if (xl && !(lessonSets(xl)[e.variant] || []).includes(pid)) throw new HttpError(403, 'Ин масъала аз варианти дигар аст. Шумо танҳо варианти интихобкардаатонро ҳал мекунед.', { otherVariant: true, lesson_id: lid });
     }
   }
   function lessonSets(l) {
@@ -1013,7 +1018,10 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     let w = 0, d = 0;
     const days = ls.map(l => {
       if (d === 0 || d === 6) { w++; d = 0; } d++;
-      const sets = lessonSets(l);
+      let sets = lessonSets(l);
+      const myEx = u.role === 'student' && l.kind === 'exam' ? examRow(l.id, u.id) : null;
+      const choices = myEx ? { class: sets.class.length, home: sets.home.length, extra: sets.extra.length } : undefined;
+      if (myEx?.variant && sets[myEx.variant]?.length) sets = { class: [], home: [], extra: [], [myEx.variant]: sets[myEx.variant] };
       const count = ids => u.role === 'student'
         ? { total: ids.length, solved: ids.filter(id => solved.has(id)).length }
         : { total: ids.length, complete: uids.filter(id => ids.length && ids.every(p => solvedBy.get(id).has(p))).length, students: uids.length };
@@ -1027,7 +1035,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         ? Q.get('SELECT SUM(blocked) blocked, SUM(CASE WHEN count>0 AND blocked=0 THEN 1 ELSE 0 END) warned, SUM(CASE WHEN accepted_at IS NOT NULL THEN 1 ELSE 0 END) entered FROM exam_violations WHERE lesson_id=?', l.id) : null;
       return { id: l.id, number: l.number, week: w, day: d, kind: l.kind, title: l.title, topic: l.topic, scheduled_at: l.scheduled_at, status: l.status, state, locked, opened: isOpen(l), ...examWin(l),
         exam: examStat ? { blocked: examStat.blocked || 0, warned: examStat.warned || 0, entered: examStat.entered || 0 } : undefined,
-        my: u.role === 'student' && l.kind === 'exam' ? (e => ({ finished: !!e.finished_at || examEnded(l), blocked: !!e.blocked }))(examRow(l.id, u.id)) : undefined,
+        my: myEx ? { finished: !!myEx.finished_at || examEnded(l), blocked: !!myEx.blocked, variant: myEx.variant || null, choices } : undefined,
         sets: { class: count(sets.class), home: count(sets.home), extra: count(sets.extra) } };
     });
     const weeks = [];
@@ -1049,9 +1057,14 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (l.kind === 'exam' && user.role === 'student') {
       const e = examRow(l.id, user.id);
       if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед (3 вайронкунӣ). Танҳо устод метавонад шуморо боз кунад.', { blocked: true });
-      exam = { count: e.count, max: 3, accepted: !!e.accepted_at, finished: !!e.finished_at || examEnded(l), timeUp: examEnded(l) };
+      exam = { count: e.count, max: 3, accepted: !!e.accepted_at, finished: !!e.finished_at || examEnded(l), timeUp: examEnded(l), variant: e.variant || null };
     }
-    const sets = lessonSets(l);
+    let sets = lessonSets(l);
+    if (exam) {
+      exam.choices = { class: sets.class.length, home: sets.home.length, extra: sets.extra.length };
+      if (exam.variant && sets[exam.variant]?.length) sets = { class: [], home: [], extra: [], [exam.variant]: sets[exam.variant] };
+      else if (!exam.finished) sets = { class: [], home: [], extra: [] };   // то интихоби вариант масъалаҳо пинҳон
+    }
     const solved = user.role === 'student' ? solvedSet(user.id) : new Set();
     const mk = ids => ids.map(pid => ({ id: pid, title: titleOf(pid), solved: solved.has(pid) }));
     return { now: new Date().toISOString(), lesson: { id: l.id, number: l.number, title: l.title, kind: l.kind, status: l.status, group_id: l.group_id, scheduled_at: l.scheduled_at, opened: isOpen(l), ...examWin(l) },
@@ -1091,7 +1104,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return weeks.filter(Boolean).map(x => {
       const exam = x.days.find(l => l.kind === 'exam') || null;
       const held = !!exam && (!!exam.opened_at || !!Q.get('SELECT 1 FROM exam_violations WHERE lesson_id=? AND accepted_at IS NOT NULL', exam.id));
-      return { ...x, exam, held, examIds: exam ? (s => [...s.class, ...s.home, ...s.extra])(lessonSets(exam)) : [] };
+      const examSets = exam ? lessonSets(exam) : null;
+      return { ...x, exam, held, examSets, examIds: examSets ? [...examSets.class, ...examSets.home, ...examSets.extra] : [] };
     });
   }
   function journalData(gid, teacher) {
@@ -1112,7 +1126,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         let sc = scores.get(m.id)?.get(l.id); let auto = false;
         if (sc == null && l.kind === 'exam' && w.held && w.examIds.length) {
           const e = examRow(l.id, m.id);
-          if (!(isOpen(l) && !e.finished_at && !e.blocked && !examEnded(l))) { sc = Math.round(((l.max_score || 5) * w.examIds.filter(id => solved.has(id)).length) / w.examIds.length); auto = true; }
+          if (!(isOpen(l) && !e.finished_at && !e.blocked && !examEnded(l))) { const ids = examIdsFor(w.examSets, e); sc = Math.round(((l.max_score || 5) * ids.filter(id => solved.has(id)).length) / ids.length); auto = true; }
         }
         return { id: l.id, att: att.get(m.id)?.get(l.id) || null, score: sc ?? null, auto, comments: teacher ? comm.get(m.id)?.get(l.id) || 0 : undefined };
       }))];
@@ -1438,7 +1452,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return { count: r.count, blocked };
   });
   // Шогирд шартҳои имтиҳонро хонд ва қабул кард — баъд масъалаҳо кушода мешаванд
-  R('POST', '/api/lessons/:id/exam/accept', ({ user, params }) => {
+  R('POST', '/api/lessons/:id/exam/accept', ({ user, params, body }) => {
     need(user, 'student'); const l = lessonFor(user, Number(params.id));
     if (l.kind !== 'exam') throw bad('Ин имтиҳон нест.');
     if (examBefore(l)) throw forbidden('Имтиҳон ҳанӯз оғоз нашудааст.');
@@ -1446,10 +1460,16 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (isLocked(user, l)) throw forbidden('Ин рӯз ҳанӯз кушода нашудааст — устод онро мекушояд.');
     const e = examRow(l.id, user.id);
     if (e.blocked) throw new HttpError(403, 'Шумо аз ин имтиҳон блок шудед. Танҳо устод метавонад шуморо боз кунад.', { blocked: true });
-    Q.run(`INSERT INTO exam_violations (lesson_id, user_id, count, accepted_at) VALUES (?,?,0,strftime('%Y-%m-%dT%H:%M:%fZ','now'))
-      ON CONFLICT(lesson_id, user_id) DO UPDATE SET accepted_at=COALESCE(accepted_at, excluded.accepted_at)`, l.id, user.id);
-    publish([Q.get('SELECT teacher_id FROM groups WHERE id=?', l.group_id).teacher_id], { type: 'exam', lesson_id: l.id, group_id: l.group_id, user_id: user.id, name: user.name, accepted: true });
-    return { ok: true };
+    if (e.finished_at) throw forbidden('Шумо ин имтиҳонро тамом кардед.');
+    // Вариант (A, B ё Мураккаб) — як бор интихоб мешавад ва дигар иваз намешавад
+    const sets = lessonSets(l);
+    const want = VARIANTS.includes(body?.variant) && sets[body.variant].length ? body.variant : null;
+    if (!want && !e.variant) throw bad('Вариантро интихоб кунед: A, B ё Мураккаб.');
+    Q.run(`INSERT INTO exam_violations (lesson_id, user_id, count, accepted_at, variant) VALUES (?,?,0,strftime('%Y-%m-%dT%H:%M:%fZ','now'),?)
+      ON CONFLICT(lesson_id, user_id) DO UPDATE SET accepted_at=COALESCE(accepted_at, excluded.accepted_at), variant=COALESCE(variant, excluded.variant)`, l.id, user.id, want);
+    const variant = examRow(l.id, user.id).variant;
+    publish([Q.get('SELECT teacher_id FROM groups WHERE id=?', l.group_id).teacher_id], { type: 'exam', lesson_id: l.id, group_id: l.group_id, user_id: user.id, name: user.name, accepted: true, variant });
+    return { ok: true, variant };
   });
   // Шогирд имтиҳонро худаш тамом кард — баъд аз ин назорат қатъ мешавад ва масъалаҳо баста мешаванд
   R('POST', '/api/lessons/:id/exam/finish', ({ user, params }) => {
@@ -1458,17 +1478,17 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const e = examRow(l.id, user.id);
     if (!e.accepted_at) throw bad('Шумо ҳанӯз ба имтиҳон ворид нашудаед.');
     Q.run("UPDATE exam_violations SET finished_at=COALESCE(finished_at, strftime('%Y-%m-%dT%H:%M:%fZ','now')) WHERE lesson_id=? AND user_id=?", l.id, user.id);
-    const s = lessonSets(l); const ids = [...s.class, ...s.home, ...s.extra]; const sv = solvedSet(user.id); const solved = ids.filter(id => sv.has(id)).length;
+    const ids = examIdsFor(lessonSets(l), e); const sv = solvedSet(user.id); const solved = ids.filter(id => sv.has(id)).length;
     publish([Q.get('SELECT teacher_id FROM groups WHERE id=?', l.group_id).teacher_id], { type: 'exam', lesson_id: l.id, group_id: l.group_id, user_id: user.id, name: user.name, finished: true,
       points: solved * 10, max: ids.length * 10, percent: ids.length ? Math.round((100 * solved) / ids.length) : 0 });
     return { ok: true };
   });
   R('GET', '/api/lessons/:id/exam', ({ user, params }) => {
     need(user, 'teacher'); const l = lessonFor(user, Number(params.id));
-    const s = lessonSets(l); const ids = [...s.class, ...s.home, ...s.extra];
+    const s = lessonSets(l);
     return members(l.group_id).map(m => {
-      const e = examRow(l.id, m.id); const sv = solvedSet(m.id); const solved = ids.filter(id => sv.has(id)).length;
-      return { user: m, count: e.count, blocked: !!e.blocked, last_type: e.last_type || null, accepted_at: e.accepted_at || null, finished_at: e.finished_at || null,
+      const e = examRow(l.id, m.id); const ids = examIdsFor(s, e); const sv = solvedSet(m.id); const solved = ids.filter(id => sv.has(id)).length;
+      return { user: m, variant: e.variant || null, count: e.count, blocked: !!e.blocked, last_type: e.last_type || null, accepted_at: e.accepted_at || null, finished_at: e.finished_at || null,
         solved, total: ids.length, points: solved * 10, max: ids.length * 10, percent: ids.length ? Math.round((100 * solved) / ids.length) : 0 };
     });
   });

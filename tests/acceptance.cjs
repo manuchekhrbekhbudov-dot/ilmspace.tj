@@ -441,18 +441,29 @@ async function main() {
     check('Пас аз «Рӯзро кушо»: 30 масъала (10 синфӣ + 10 хонагӣ + 10 иловагӣ)', setsAfter.status === 200 && cnt === 30, `status=${setsAfter.status}, ${cnt}`);
     await api(T.page, 'POST', `/api/lessons/${examDay.id}/open`, { opened: true });
     const exSets0 = (await api(S2.page, 'GET', `/api/lessons/${examDay.id}/sets`)).data;
-    check('Имтиҳон: A 10 + B 10 + мураккаб 10', exSets0.sets.class.length === 10 && exSets0.sets.home.length === 10 && exSets0.sets.extra.length === 10,
-      `${exSets0.sets.class.length}+${exSets0.sets.home.length}+${exSets0.sets.extra.length}`);
-    const exPid = exSets0.sets.class[0].id;
+    const ch = exSets0.exam?.choices || {};
+    check('Имтиҳон: 3 вариант — A 10, B 10, мураккаб 10 (то интихоб масъалаҳо пинҳон)', ch.class === 10 && ch.home === 10 && ch.extra === 10 && exSets0.sets.class.length === 0,
+      `${ch.class}+${ch.home}+${ch.extra}`);
+    const tSets = (await api(T.page, 'GET', `/api/lessons/${examDay.id}/sets`)).data.sets;
+    const exPid = tSets.class[0].id, otherPid = tSets.home[0].id;
     const before = await api(S2.page, 'GET', `/api/problems/${exPid}`);
     check('Имтиҳон: то қабули шартҳо масъала кушода намешавад', before.status === 403 && before.data?.needAccept === true, String(before.status));
     await S2.page.goto(U(P) + `/#/set/${examDay.id}/class/0`); await S2.page.waitForSelector('.examgate');
     const gateTxt = await S2.page.textContent('.examgate');
     check('Саҳифаи шартҳо: экрани пурра, copy/paste, 3 вайронкунӣ → блок', /экрани пурра/.test(gateTxt) && /paste/.test(gateTxt) && /3 вайронкунӣ/.test(gateTxt));
     const disabled = await S2.page.locator('.eg-btns .btn.p').isDisabled();
-    await S2.page.check('.eg-check input'); await S2.page.click('.eg-btns .btn.p');
+    await S2.page.check('.eg-check input');
+    const noVariant = await S2.page.locator('.eg-btns .btn.p').isDisabled();
+    await S2.page.click('.eg-var.v-class'); await S2.page.click('.eg-btns .btn.p');
     await S2.page.waitForFunction(() => !!window.__editor, { timeout: 15000 });
-    check('«Ба имтиҳон ворид шав» танҳо баъди қабул; имтиҳон дар экрани пурра', disabled && await S2.page.evaluate(() => !!document.fullscreenElement));
+    check('«Ба имтиҳон ворид шав» танҳо баъди қабул ва интихоби вариант; имтиҳон дар экрани пурра', disabled && noVariant && await S2.page.evaluate(() => !!document.fullscreenElement));
+    const varSets = (await api(S2.page, 'GET', `/api/lessons/${examDay.id}/sets`)).data;
+    const otherV = await api(S2.page, 'GET', `/api/problems/${otherPid}`);
+    const switchV = (await api(S2.page, 'POST', `/api/lessons/${examDay.id}/exam/accept`, { variant: 'home' })).data;
+    check('Вариант A интихоб шуд → танҳо A дида мешавад, B ва мураккаб баста, иваз намешавад',
+      varSets.exam?.variant === 'class' && varSets.sets.class.length === 10 && varSets.sets.home.length === 0 && varSets.sets.extra.length === 0 && otherV.status === 403 && switchV.variant === 'class',
+      `${varSets.exam?.variant} ${varSets.sets.class.length}/${varSets.sets.home.length}/${varSets.sets.extra.length} other=${otherV.status} switch=${switchV.variant}`);
+    check('Дар имтиҳон интихоби забон нишон дода намешавад', await S2.page.evaluate(() => [...document.querySelectorAll('.langsw')].every(e => !e.offsetParent)));
     await S2.page.evaluate(() => document.dispatchEvent(new Event('copy', { bubbles: true, cancelable: true })));
     const w1 = await S2.page.waitForSelector('.examwarn h2:has-text("1 аз 3")', { timeout: 6000 }).then(() => true).catch(() => false);
     check('Copy дар имтиҳон → огоҳии калон «Вайронкунӣ 1 аз 3»', w1);
