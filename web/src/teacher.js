@@ -1,7 +1,7 @@
 // Саҳифаҳои устод: гурӯҳҳо, қолабҳо, ҳисобот, вазифаҳо
 import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, fTime, fDate, fDateTime, fWeekday, dushanbeToday, dushanbeDateOf, TOPIC, TOPIC_KEYS, Verdict, toast, CodeView, since } from './lib.js';
 import { AsgState } from './student.js';
-import { CourseMap } from './course.js';
+import { CourseMap, ExamReasons } from './course.js';
 import { Journal } from './journal.js';
 import { FeedbackSummary, CopyPanel } from './extras.js';
 import { ParentAccount, TeacherRequests } from './parent.js';
@@ -298,8 +298,9 @@ function StudentsTab({ g, reload }) {
   return html`<div class="grid2">
     <div class="card"><h3>Шогирдони гурӯҳ</h3>
       ${active.some(m => m.exam_blocked?.length) && html`<div class="notice bad" style="margin-bottom:10px" role="alert"><b>⛔ Дар имтиҳон блок шудаанд:</b>
-        ${active.filter(m => m.exam_blocked?.length).flatMap(m => m.exam_blocked.map(b => html`<div class="row" style="margin-top:6px"><b>${m.name}</b><span class="small">${b.title}</span><div class="spacer"></div>
-          <button class="btn sm p" onClick=${() => act(() => api(`/api/lessons/${b.lesson_id}/unblock`, { method: 'POST', body: { user_id: m.id } }), `Блоки ${m.name} бардошта шуд.`)}>Блокро бардор</button></div>`))}</div>`}
+        ${active.filter(m => m.exam_blocked?.length).flatMap(m => m.exam_blocked.map(b => html`<div class="blkrow"><div class="row"><b>${m.name}</b><span class="small">${b.title}</span><div class="spacer"></div>
+          <button class="btn sm p" onClick=${() => act(() => api(`/api/lessons/${b.lesson_id}/unblock`, { method: 'POST', body: { user_id: m.id } }), `Блоки ${m.name} бардошта шуд.`)}>Блокро бардор</button></div>
+          ${b.reasons?.length ? html`<div class="small blkwhy">Сабаби блок:</div><${ExamReasons} reasons=${b.reasons} />` : ''}</div>`))}</div>`}
       ${!active.length ? html`<div class="muted">Ҳанӯз шогирд нест.</div>` : html`<table class="t"><tbody>${active.map(m => html`<tr><td><b>${m.name}</b> <span class="muted mono small">${m.login}</span>${(m.exams || []).map(e => html` <span class=${'v ' + (e.blocked ? 'v-bad' : 'v-warn')} title=${e.title}>${e.blocked ? '⛔ Блок' : `⚠ ${e.count}/3`} · ${e.title}</span>`)}</td><td style="text-align:right;white-space:nowrap"><a class="btn sm" href=${`#/g/${g.group.id}/s/${m.id}`}>Пешрафт</a> <button class="btn sm" onClick=${() => resetPw(m)}>Пароли нав</button> <button class="btn sm" onClick=${() => setParent(m)}>👨‍👩‍👦 Волидон</button> <button class="btn sm danger" onClick=${() => confirm(`${m.name}-ро аз гурӯҳ хориҷ кунем?`) && act(() => api(`/api/groups/${g.group.id}/members/${m.id}`, { method: 'DELETE' }))}>Хориҷ кун</button></td></tr>`)}</tbody></table>`}
       ${parent && html`<${ParentAccount} s=${parent} onClose=${() => setParent(null)} />`}
       ${pw && html`<${Modal} title=${'Пароли нав: ' + pw.name} onClose=${() => setPw(null)}>

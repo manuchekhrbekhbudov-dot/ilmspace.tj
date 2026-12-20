@@ -214,6 +214,12 @@ export const VIOL = {
   print: ['скриншот', 'Скриншот (PrintScreen) манъ аст.'],
 };
 
+/** Сабаби огоҳӣ ё блок: кадом амал ва кай */
+export function ExamReasons({ reasons }) {
+  if (!reasons?.length) return null;
+  return html`<ol class="exreasons">${reasons.map(r => html`<li><span class="exr-t">${fTime(r.created_at)}</span> ${VIOL[r.type]?.[0] || r.type}</li>`)}</ol>`;
+}
+
 function ExamMonitor({ lid, d }) {
   const [{ data }, reload] = useLoad(() => api(`/api/lessons/${lid}/exam`), [lid]);
   useEvents(ev => { if (ev.type === 'exam' && Number(ev.lesson_id) === Number(lid)) reload(true); }, [lid]);
@@ -227,7 +233,7 @@ function ExamMonitor({ lid, d }) {
     <div class="small muted" style="margin-bottom:6px">Ворид шуданд: <b>${inExam}</b> аз ${data.length} · Блок: <b>${blocked}</b></div>
     ${!data.length ? html`<div class="muted small">Дар гурӯҳ шогирд нест.</div>` : data.map(r => { const [t, c] = st(r); return html`<div class="emrow">
       <b class="emname">${r.user.name}</b>${r.variant ? html`<span class="chip emvar">${VNAME[r.variant]}</span>` : ''}<span class="emscore" style=${`--c:${pctColor(r.percent)}`} title=${`Ҳал шуд ${r.solved} аз ${r.total}`}>${r.points}/${r.max} хол · ${r.percent}%</span><span class=${'v ' + c}>${t}</span>
-      <span class="small muted">${r.last_type ? VIOL[r.last_type]?.[0] || r.last_type : ''}</span>
+      ${r.reasons?.length ? html`<div class="emwhy"><span class="small muted">Сабаб:</span><${ExamReasons} reasons=${r.reasons} /></div>` : ''}
       ${r.blocked ? html`<button class="btn sm p" onClick=${() => unblock(r.user.id, 'Блок бардошта шуд — шогирд боз ворид мешавад.')}>Блокро бардор</button>`
         : r.finished_at ? html`<button class="btn sm" onClick=${() => unblock(r.user.id, 'Имтиҳон барои шогирд боз кушода шуд.')}>Боз кушо</button>` : ''}
     </div>`; })}

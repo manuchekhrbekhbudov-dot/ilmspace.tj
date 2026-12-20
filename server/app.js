@@ -650,6 +650,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const mem = Q.all('SELECT u.id, u.name, u.login, m.status, m.created_at FROM group_members m JOIN users u ON u.id=m.user_id WHERE m.group_id=?', gid)
       .sort((a, b) => a.status.localeCompare(b.status) || byName(a, b)).map(m => {
         const exams = Q.all('SELECT v.lesson_id, l.title, v.count, v.blocked, v.finished_at FROM exam_violations v JOIN lessons l ON l.id=v.lesson_id WHERE v.user_id=? AND l.group_id=? AND (v.blocked=1 OR v.count>0) ORDER BY l.scheduled_at', m.id, gid);
+        for (const e of exams) e.reasons = examReasons(e.lesson_id, m.id, e.count);
         return { ...m, exams, exam_blocked: exams.filter(e => e.blocked) };
       });
     const lessons = Q.all('SELECT * FROM lessons WHERE group_id=? ORDER BY scheduled_at', gid).map(l => ({ ...l, steps: Q.get('SELECT COUNT(*) c FROM lesson_steps WHERE lesson_id=?', l.id).c, homework_problem_ids: J(l.homework_problem_ids) }));
@@ -983,6 +984,8 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   }
   const examRow = (lid, uid) => Q.get('SELECT count, blocked, last_type, accepted_at, finished_at, variant FROM exam_violations WHERE lesson_id=? AND user_id=?', lid, uid) || { count: 0, blocked: 0, accepted_at: null, finished_at: null, variant: null };
   const VARIANTS = ['class', 'home', 'extra'];
+  // Сабаби огоҳӣ/блок: вайронкуниҳои охир (пас аз «Блокро бардор» шумора аз 0 сар мешавад)
+  const examReasons = (lid, uid, count) => count > 0 ? Q.all('SELECT type, created_at FROM exam_events WHERE lesson_id=? AND user_id=? ORDER BY id DESC LIMIT ?', lid, uid, Math.min(count, 10)).reverse() : [];
   // Масъалаҳои имтиҳон барои шогирд: агар вариант интихоб шуда бошад — танҳо ҳамон, вагарна ҳама (сабтҳои кӯҳна)
   const examIdsFor = (sets, e) => e && VARIANTS.includes(e.variant) && sets[e.variant]?.length ? sets[e.variant] : [...sets.class, ...sets.home, ...sets.extra];
   function assertProblemAccess(u, pid) {
@@ -1488,7 +1491,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const s = lessonSets(l);
     return members(l.group_id).map(m => {
       const e = examRow(l.id, m.id); const ids = examIdsFor(s, e); const sv = solvedSet(m.id); const solved = ids.filter(id => sv.has(id)).length;
-      return { user: m, variant: e.variant || null, count: e.count, blocked: !!e.blocked, last_type: e.last_type || null, accepted_at: e.accepted_at || null, finished_at: e.finished_at || null,
+      return { user: m, variant: e.variant || null, reasons: examReasons(l.id, m.id, e.count), count: e.count, blocked: !!e.blocked, last_type: e.last_type || null, accepted_at: e.accepted_at || null, finished_at: e.finished_at || null,
         solved, total: ids.length, points: solved * 10, max: ids.length * 10, percent: ids.length ? Math.round((100 * solved) / ids.length) : 0 };
     });
   });
