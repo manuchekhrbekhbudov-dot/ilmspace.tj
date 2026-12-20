@@ -166,7 +166,7 @@ async function main() {
   sec('3) Як шогирд чанд ҷавоби нодуруст — дар ҳисобот як нафар');
   const C = await session(null);
   await C.page.goto(U(P) + '/');
-  await C.page.click('text=Сабти ном (шогирд)');
+  await C.page.click('.auth-seg button:has-text("Шогирд")');
   await C.page.fill('input[autocomplete=name]', 'Сино Каримов');
   await C.page.fill('input[autocomplete=username]', 'sino');
   await C.page.fill('input[type=password]', 'parol123');

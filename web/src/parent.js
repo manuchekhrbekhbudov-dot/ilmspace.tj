@@ -1,5 +1,5 @@
 // Ҳисоби волидон: саҳифаи волидон ва тугмаи устод барои сохтани ҳисоб
-import { html, useState, api, useLoad, Loading, ErrorBox, Modal, toast, fDate } from './lib.js';
+import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Modal, toast, fDate } from './lib.js';
 
 const ATT = { present: ['✓', 'ok', 'Ҳозир'], late: ['⏰', 'warn', 'Дер омад'], absent: ['✗', 'bad', 'Ғоиб'] };
 const pctClass = v => v == null ? '' : v >= 75 ? 'hi' : v >= 50 ? 'mid' : 'lo';
@@ -91,6 +91,7 @@ export function TeacherAccounts() {
   const make = () => run(async () => { const r = await api('/api/teachers', { method: 'POST', body: f }); setF({ name: '', login: '' }); return r; });
   const msg = res && `Ассалому алейкум, ${res.name}!\nҲисоби устод дар ILMSPACE CodeLab:\n🌐 ${location.origin}\n👤 Логин: ${res.login}\n🔑 Парол: ${res.password}`;
   return html`<div class="card ta-card">
+    <${TeacherRequests} onDone=${reload} />
     <h3 style="margin:0 0 6px">👩‍🏫 Устоди нав илова кун</h3>
     <p class="small muted" style="margin:0 0 12px">Барои ҳамкоратон ҳисоби устод созед. Ӯ гурӯҳҳои худро месозад ва шогирдони шуморо намебинад.</p>
     ${res && html`<div class="col" style="gap:10px;margin-bottom:14px">
@@ -110,5 +111,20 @@ export function TeacherAccounts() {
       ${data.map(t => html`<div class="ta-row" key=${t.id}><div><b>${t.name}</b> <span class="mono muted">${t.login}</span></div>
         <button class="btn sm" disabled=${busy} onClick=${() => run(() => api(`/api/teachers/${t.id}/password`, { method: 'POST', body: {} }))}>🔑 Пароли нав</button></div>`)}
     </div>` : ''}
+  </div>`;
+}
+
+// Дархостҳои устодони нав (аз саҳифаи «Сабти ном → Устод»)
+export function TeacherRequests({ onDone, banner }) {
+  const [{ data }, reload] = useLoad(() => api('/api/teachers/requests'));
+  const [busy, setBusy] = useState(false);
+  useEvents(ev => { if (ev.type === 'teacher_request') reload(true); });
+  if (!data?.length) return null;
+  if (banner) return html`<a class="treq-banner" href="#/profile">👩‍🏫 <b>${data.length}</b> устоди нав интизори тасдиқ — пахш кунед</a>`;
+  const act = async (r, action) => { setBusy(true); try { await api(`/api/teachers/requests/${r.id}`, { method: 'POST', body: { action } }); toast(action === 'reject' ? 'Дархост рад шуд.' : `✅ ${r.name} акнун устод аст.`); reload(true); onDone?.(); } catch (e) { toast(e.message); } finally { setBusy(false); } };
+  return html`<div class="treq">
+    <h3 style="margin:0 0 8px">🔔 Дархостҳои устодон: ${data.length}</h3>
+    ${data.map(r => html`<div class="ta-row" key=${r.id}><div><b>${r.name}</b> <span class="mono muted">${r.login}</span><div class="small muted">${fDate(r.created_at)}</div></div>
+      <div class="row" style="gap:6px"><button class="btn p sm" disabled=${busy} onClick=${() => act(r, 'approve')}>✓ Қабул</button><button class="btn sm" disabled=${busy} onClick=${() => act(r, 'reject')}>✕ Рад</button></div></div>`)}
   </div>`;
 }

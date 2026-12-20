@@ -1556,7 +1556,7 @@ button.userpill { cursor: pointer; font: inherit; }
 
 /* Плиткаҳо */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 4px 0 20px; }
-@media (min-width: 900px) { .home2 .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .home2 .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
 .tile { position: relative; overflow: hidden; height: 150px; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff !important; text-decoration: none !important;
   animation: fadeUp .55s ease-out both; animation-delay: calc(var(--i, 0) * 80ms + 200ms); transition: transform .25s cubic-bezier(.2,.8,.3,1.4), box-shadow .25s; }
 .tile:hover { transform: translateY(-6px) scale(1.02); } .tile:active { transform: scale(.96); }
@@ -1595,6 +1595,11 @@ button.userpill { cursor: pointer; font: inherit; }
 .nowcard + .nowcard { padding: 16px 18px; }
 .nowcard + .nowcard .now-title { font-size: 19px; margin-bottom: 12px; }
 .nowcard + .nowcard .now-btn { height: 54px; font-size: 18px; }
+.auth-seg3 button { font-size: 15px; padding-left: 6px; padding-right: 6px; }
+.notice.ok-n { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.45); color: var(--text); margin-bottom: 12px; }
+.treq { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.treq .ta-row { margin-bottom: 8px; }
+.treq-banner { display: block; padding: 14px 16px; border-radius: 18px; margin-bottom: 14px; background: linear-gradient(90deg, #f59e0b, #f97316); color: #fff !important; font-weight: 700; text-decoration: none !important; animation: fadeUp .5s ease-out both; }
 /* Ҷадвали дарсҳо — кортҳо (дар телефон ҳам пурра намоён) */
 .lsn-list { display: flex; flex-direction: column; gap: 10px; }
 .lsn { display: flex; gap: 14px; padding: 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); animation: fadeUp .4s ease-out both; animation-delay: calc(var(--i, 0) * 40ms); }
