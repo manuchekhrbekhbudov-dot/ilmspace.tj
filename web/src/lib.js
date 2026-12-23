@@ -153,6 +153,11 @@ export function Empty({ title, children }) {
 }
 export function ErrorBox({ error, retry }) {
   const off = error?.data?.offline;
+  // Рӯз/масъалаи ҳанӯз пӯшида — ин хато нест: карти оддии «🔒» нишон медиҳем
+  if (error?.status === 403 && /пӯшида|кушода нашудааст/.test(error.message || '')) return html`<div class="lockcard" data-testid="locked-day">
+    <div class="lk-ico" aria-hidden="true">🔒</div><h1>Ҳанӯз пӯшида аст</h1>
+    <p class="muted">${error.message}</p>
+    <a class="btn p lg" href="#/course">← Ба нақшаи курс</a></div>`;
   return html`<div class=${'notice ' + (off ? 'warn' : 'bad')} role="alert">
     <b>${off ? 'Интернет нест' : 'Хато'}</b>: ${error?.message || String(error)}
     ${retry && html` <button class="btn sm" onClick=${retry}>Дубора кӯшиш кун</button>`}

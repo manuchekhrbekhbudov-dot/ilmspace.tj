@@ -99,7 +99,7 @@ function StudentPreview({ d, topic }) {
     <p style="white-space:pre-wrap">${d.statement}</p>
     ${d.input && html`<h3>Вуруд</h3><p>${d.input}</p>`}${d.output && html`<h3>Баромад</h3><p>${d.output}</p>`}${d.constraints && html`<h3>Маҳдудиятҳо</h3><p class="mono">${d.constraints}</p>`}
     <h3>Мисолҳо</h3>${d.examples.map((ex, i) => html`<div class="ex"><b>Мисоли ${i + 1}</b><div class="io3" style="grid-template-columns:1fr 1fr;margin-top:6px"><div><div class="kicker">Вуруд</div><pre>${ex.input}</pre></div><div><div class="kicker">Баромад</div><pre>${ex.output}</pre></div></div>${ex.explain && html`<div class="small muted" style="margin-top:6px">${ex.explain}</div>`}</div>`)}
-    <div class="notice info small">Шогирд ${d.tests.filter(t => t.hidden).length} тести пинҳониро намебинад; ҳалли намунавӣ ба шогирд нишон дода намешавад. Ишораҳо як-як кушода мешаванд.</div>
+    <div class="notice info small">Тестҳои пинҳонӣ: ${d.tests.filter(t => t.hidden).length} — шогирд онҳоро намебинад. Ҳалли намунавӣ ба шогирд нишон дода намешавад. Ишораҳо як-як кушода мешаванд.</div>
   </div>`;
 }
 

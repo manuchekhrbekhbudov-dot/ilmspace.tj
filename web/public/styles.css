@@ -1708,3 +1708,39 @@ html[data-theme="dark"] body header.top .umenu .um-item.um-out { color: #f87171 
 .blkrow:first-of-type { border-top: 0; }
 .blkwhy { margin-top: 4px; font-weight: 700; }
 .emwhy { flex-basis: 100%; padding-left: 2px; }
+
+/* ═════════ Ислоҳҳои санҷиши пурра: контраст ва ҷойгиршавӣ ═════════ */
+html:root[data-theme="light"][data-theme] { --ok:#15803d; }
+/* «Оғоз ›» дар қадами имрӯза (кабуд рӯи кабуд буд) */
+html[data-theme="light"] body .tst-go { color:#2563eb !important; }
+html[data-theme="light"] body .tstep.now .tst-go { background:#2563eb !important; color:#fff !important; }
+html[data-theme="dark"] body .tst-go { color:#2dd4bf !important; }
+html[data-theme="dark"] body .tstep.now .tst-go { background:#2dd4bf !important; color:#04201c !important; }
+/* Рақами «0/10» дар тугмаи интихобшуда */
+html[data-theme] body .settab.on small { color:inherit !important; opacity:.85; }
+/* Торик: навиштаи торик рӯи фирӯзаӣ (сафед хонда намешуд) */
+html[data-theme="dark"] body .tabs button.on, html[data-theme="dark"] body .settab.on, html[data-theme="dark"] body .seg button.on,
+html[data-theme="dark"] body .langsw .lang.on, html[data-theme="dark"] body .tc-live, html[data-theme="dark"] body .tj-s.on,
+html[data-theme="dark"] body .cr-box.grade, html[data-theme="dark"] body .gc-open, html[data-theme="dark"] body .ss-help,
+html[data-theme="dark"] body .todaycard.simple .tc-step.main>button, html[data-theme="dark"] body .todaycard.simple .tc-step.main>a,
+html[data-theme="dark"] body .langbig.on { color:#04201c !important; text-shadow:none !important; }
+/* Нишонаҳои «C++», «6 рӯз», «ҳафтаи ҳозира» */
+html[data-theme="light"] body .pill-acc, html[data-theme="light"] body .chip.acc { color:#1d4ed8 !important; background:#e8f0fe !important; border-color:#bcd0fb !important; }
+html[data-theme="dark"] body .pill-acc, html[data-theme="dark"] body .chip.acc { color:#5eead4 !important; background:rgba(45,212,191,.12) !important; border-color:rgba(45,212,191,.35) !important; }
+/* Менюи равшан: «📲 Насб кун» */
+html[data-theme="light"] body header.top .umenu .installbtn { background:#2563eb !important; color:#fff !important; border-color:#2563eb !important; }
+html[data-theme="dark"] body header.top .umenu .installbtn { background:#2dd4bf !important; color:#04201c !important; border-color:#2dd4bf !important; }
+/* Логотип: «CodeLab» */
+html[data-theme="light"] body header.top .logo .lsub { -webkit-text-fill-color:#2563eb !important; color:#2563eb !important; background:none !important; }
+html[data-theme="dark"] body header.top .logo .lsub { -webkit-text-fill-color:#2dd4bf !important; color:#2dd4bf !important; background:none !important; }
+/* Вақти имтиҳон */
+html[data-theme="light"] body .examtime .et-len, html[data-theme="light"] body .examtime .et-range b { color:#2563eb !important; }
+/* Имтиҳон: «Мураккаб» ба қуттӣ ҷо шавад */
+.eg-vars > * { min-width:0; } .eg-var b { max-width:100%; overflow-wrap:anywhere; }
+@media (max-width: 480px) { .eg-var.v-extra b { font-size:17px; line-height:1.6; } }
+/* Волидон: сатрҳои журнал дар телефон */
+@media (max-width: 560px) {
+  .pc-day { grid-template-columns:44px minmax(0,1fr) auto auto !important; gap:8px !important; padding:10px !important; }
+  .pc-sec .row { flex-wrap:wrap; } .pc-sec .seg { max-width:100%; overflow-x:auto; }
+  .tj-head .tj-day { flex:1 1 0; min-width:0; } .tj-head .spacer { flex-basis:100%; height:0; }
+}
