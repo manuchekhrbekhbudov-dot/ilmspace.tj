@@ -153,10 +153,11 @@ function StepsDrawer({ l, steps, onClose, reload }) {
 // Идоракунии проектор бо пешнамоиш
 function ProjectorControl({ l, steps, init, onClose }) {
   const probs = steps.filter(s => s.problem);
-  const [b, setB] = useState(init.kind ? init : { kind: 'example', problem_id: probs[0]?.problem.id, index: 0 });
+  const [b, setB] = useState(init.kind ? init : probs.length ? { kind: 'example', problem_id: probs[0].problem.id, index: 0 } : { kind: 'clear' });
+  const voteSteps = steps.filter(s => s.kind !== 'problem');
   const [pv, setPv] = useState(null); const [err, setErr] = useState(null);
   const [exCount, setExCount] = useState(3);
-  useEffect(() => { if (b.kind === 'example' && b.problem_id) api(`/api/problems/${b.problem_id}`).then(p => setExCount((p.published || p.public)?.examples?.length || 1)); }, [b.problem_id, b.kind]);
+  useEffect(() => { if (b.kind === 'example' && b.problem_id) api(`/api/problems/${b.problem_id}`).then(p => setExCount((p.published || p.public)?.examples?.length || 1)).catch(() => {}); }, [b.problem_id, b.kind]);
   useEffect(() => { setErr(null); api(`/api/lessons/${l.id}/projector/preview`, { method: 'POST', body: b }).then(setPv).catch(e => { setPv(null); setErr(e.message); }); }, [JSON.stringify(b)]);
   const show = async () => { try { await api(`/api/lessons/${l.id}/projector`, { method: 'POST', body: b }); toast('Ба экрани проектор бароварда шуд.'); } catch (e) { toast(e.message); } };
   const openScreen = () => window.open(`#/projector/${l.id}`, 'ilmspace-projector', 'width=1280,height=800');
@@ -164,7 +165,7 @@ function ProjectorControl({ l, steps, init, onClose }) {
     <div class="grid2" style="grid-template-columns:320px 1fr">
       <div class="col">
         <label class="f">Чӣ нишон диҳем?<select class="i" value=${b.kind} onChange=${e => setB({ kind: e.target.value, problem_id: probs[0]?.problem.id, index: 0, step_id: steps.find(s => s.kind !== 'problem')?.id })}>
-          <option value="example">Мисоли кушодаи масъала</option><option value="votes">Натиҷаи умумии овоздиҳӣ</option><option value="code" disabled=${b.kind !== 'code'}>Порчаи код (аз кӯшиш интихоб кунед)</option><option value="clear">Экрани холӣ</option></select></label>
+          <option value="example" disabled=${!probs.length}>Мисоли кушодаи масъала</option><option value="votes" disabled=${!voteSteps.length}>${voteSteps.length ? 'Натиҷаи умумии овоздиҳӣ' : 'Овоздиҳӣ (дар ин дарс савол нест)'}</option><option value="code" disabled=${b.kind !== 'code'}>Порчаи код (аз кӯшиш интихоб кунед)</option><option value="clear">Экрани холӣ</option></select></label>
         ${b.kind === 'example' && html`<label class="f">Масъала<select class="i" value=${b.problem_id} onChange=${e => setB({ ...b, problem_id: Number(e.target.value), index: 0 })}>${probs.map(s => html`<option value=${s.problem.id}>${s.problem.title}</option>`)}</select></label>
           <label class="f">Мисол<select class="i" value=${b.index} onChange=${e => setB({ ...b, index: Number(e.target.value) })}>${Array.from({ length: exCount }, (_, i) => html`<option value=${i}>Мисоли ${i + 1}</option>`)}</select></label>`}
         ${b.kind === 'votes' && html`<label class="f">Қадам<select class="i" value=${b.step_id} onChange=${e => setB({ ...b, step_id: Number(e.target.value) })}>${steps.filter(s => s.kind !== 'problem').map(s => html`<option value=${s.id}>${s.title}</option>`)}</select></label>`}

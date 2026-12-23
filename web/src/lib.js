@@ -19,7 +19,24 @@ export function newVersion(b) {
   setTimeout(() => location.reload(), 400 + Math.random() * 3000); // на ҳама дар як лаҳза
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-export async function api(path, opts = {}) {
+// Тугма дар интернети суст ду бор пахш шавад — дархости дуюм фиристода намешавад (вагарна, масалан, ду гурӯҳи якхела сохта мешавад)
+const sending = new Map();
+export function api(path, opts = {}) {
+  if (!opts.method || opts.method === 'GET') return request(path, opts);
+  const key = `${opts.method} ${path} ${opts.body === undefined ? '' : JSON.stringify(opts.body)}`;
+  if (!sending.has(key)) sending.set(key, request(path, opts).finally(() => sending.delete(key)));
+  return sending.get(key);
+}
+// Хатое, ки ягон тугма онро худаш нишон надод: паём бароварда мешавад — тугма ҳеҷ гоҳ «хомӯш» намемонад
+let lastSilent = '', lastSilentAt = 0;
+addEventListener('unhandledrejection', e => {
+  if (!(e.reason instanceof ApiError)) return;
+  e.preventDefault();
+  if (e.reason.message === lastSilent && Date.now() - lastSilentAt < 8000) return;
+  lastSilent = e.reason.message; lastSilentAt = Date.now();
+  toast(lastSilent);
+});
+async function request(path, opts) {
   const { method = 'GET', body } = opts;
   const get = method === 'GET';
   // GET: агар сервер 20 сония ҷавоб надиҳад ё дар ҳоли навсозӣ бошад (502/503/504), то 2 бор такрор мекунем
@@ -118,7 +135,7 @@ export function toast(msg, opts = {}) {
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); el.onclick = () => { el.style.display = 'none'; }; }
   el.className = 'toast' + (opts.big ? ' big' : '');
   el.textContent = msg; el.style.display = 'block';
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, opts.big ? 10000 : 3600);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, opts.big ? 10000 : Math.max(3600, String(msg).length * 75)); // матни дароз дертар меистад
 }
 
 // Фарқи сатрҳо (LCS) барои муқоисаи ду кӯшиш
@@ -158,6 +175,11 @@ export function ErrorBox({ error, retry }) {
     <div class="lk-ico" aria-hidden="true">🔒</div><h1>Ҳанӯз пӯшида аст</h1>
     <p class="muted">${error.message}</p>
     <a class="btn p lg" href="#/course">← Ба нақшаи курс</a></div>`;
+  // Шогирди нав, ки ҳанӯз дар гурӯҳ нест — ин ҳам хато нест, балки қадами навбатӣ
+  if (error?.status === 404 && /ҳанӯз дар гурӯҳ нестед/.test(error.message || '')) return html`<div class="lockcard" data-testid="no-group">
+    <div class="lk-ico" aria-hidden="true">👥</div><h1>Аввал ба гурӯҳ ҳамроҳ шавед</h1>
+    <p class="muted">Рамзи даъватро аз устод гиред ва дар саҳифаи асосӣ нависед. Агар аллакай навишта бошед — тасдиқи устодро интизор шавед.</p>
+    <a class="btn p lg" href="#/">🏠 Ба саҳифаи асосӣ</a></div>`;
   return html`<div class=${'notice ' + (off ? 'warn' : 'bad')} role="alert">
     <b>${off ? 'Интернет нест' : 'Хато'}</b>: ${error?.message || String(error)}
     ${retry && html` <button class="btn sm" onClick=${retry}>Дубора кӯшиш кун</button>`}

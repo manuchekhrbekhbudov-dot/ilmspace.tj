@@ -219,7 +219,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const user = Q.get('SELECT id, name, login FROM users WHERE id=?', s.user_id);
     return { id: s.id, number: s.number, problem_id: s.problem_id, problem_title: tx(pd.title), problem_version: s.problem_version,
       version_is_old: cur && cur.current_version !== s.problem_version, lesson_id: s.lesson_id, assignment_id: s.assignment_id,
-      code: s.code, status: s.status, created_at: s.created_at, grading: gradingView(g, forTeacher, pd), comments, user: forTeacher || viewer.id === s.user_id ? user : undefined };
+      code: s.code, status: s.status, queue: s.status === 'queued' ? pending.indexOf(s.id) + 1 || undefined : undefined, created_at: s.created_at, grading: gradingView(g, forTeacher, pd), comments, user: forTeacher || viewer.id === s.user_id ? user : undefined };
   }
   function canSeeSub(u, s) { return s.user_id === u.id || teacherSeesUser(u, s.user_id); }
 
@@ -229,13 +229,22 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   function pump() {
     while (pumping < 4 && pending.length) { pumping++; const id = pending.shift(); grade(id).catch(e => console.error('grade', e)).finally(() => { pumping--; pump(); }); }
   }
+  // Танҳо фосилаи аввал/охири сатрҳо ва сатрҳои холӣ ба назар гирифта намешаванд (маънои барнома иваз намешавад)
+  const verdicts = new Map();
+  const sameCode = code => crypto.createHash('sha256').update(/R"|\\\r?\n/.test(code) ? code : code.split('\n').map(l => l.trim()).filter(Boolean).join('\n')).digest('hex');
   async function grade(id) {
     const s = Q.get('SELECT * FROM submissions WHERE id=?', id);
     if (!s || s.status === 'done') return;
     Q.run("UPDATE submissions SET status='running' WHERE id=?", id);
     notifySub(s, 'running');
     const { data } = versionData(s.problem_id, s.problem_version);
-    const r = await judgeAll(s.code, data.tests, { timeMs: data.timeMs, memoryMb: data.memoryMb });
+    // Дар синф бисёриҳо айнан як ҳалли содаро менависанд: коди якхела барои ҳамон масъала дубора санҷида намешавад
+    const key = `${s.problem_id}:${s.problem_version}:${sameCode(s.code)}`;
+    let r = verdicts.get(key);
+    if (!r) {
+      r = await judgeAll(s.code, data.tests, { timeMs: data.timeMs, memoryMb: data.memoryMb });
+      if ((r.verdict === 'AC' || r.verdict === 'WA') && (r.tests || []).reduce((n, t) => n + (t.actual || '').length, 0) < 20000) { if (verdicts.size >= 400) verdicts.delete(verdicts.keys().next().value); verdicts.set(key, r); }
+    }
     for (const t of r.tests || []) t.explain = explainRuntime({ status: t.status, signal: t.signal, exitCode: t.exitCode });
     const failedTags = r.verdict === 'SE' ? [] : [...new Set((r.tests || []).filter(t => t.status !== 'AC').flatMap(t => t.tags || []))];
     const details = slimDetails({ tests: r.tests, compile: r.compile, compileExplain: explainCompile(r.compile), detail: r.detail, notConfigured: r.notConfigured, steps: r.steps });
@@ -1906,9 +1915,10 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     res.writeHead(200, head);
     res.end(req.method === 'HEAD' ? undefined : body);
   }
-  // Навбати одилона: ҳангоми серодамӣ сервер дар як давр танҳо ~10 мс кор мекунад ва ба пайвастҳои нав, хабарҳои зинда
+  // Навбати одилона: ҳангоми серодамӣ сервер дар як давр танҳо ~6 мс кор мекунад ва ба пайвастҳои нав, хабарҳои зинда
   // ва санҷиши саломатии Render ҳам навбат медиҳад (вагарна сайт «мемонад» ва Render онро аз нав оғоз мекунад).
-  let jobs = [], head = 0, draining = false; const GONE = Symbol('gone');
+  // Дар байни қисмҳо чанд даври холӣ: дар ҳар давр Node танҳо як пайвасти навро қабул мекунад.
+  let jobs = [], head = 0, draining = false, rest = 0; const GONE = Symbol('gone');
   function inTurn(fn) {
     return new Promise((ok, no) => {
       jobs.push(() => { try { ok(fn()); } catch (e) { no(e); } });
@@ -1916,10 +1926,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     });
   }
   function drain() {
+    if (rest > 0) { rest--; return void setImmediate(drain); }
     const t = performance.now();
-    while (head < jobs.length && performance.now() - t < 10) { const j = jobs[head]; jobs[head++] = null; j(); }
+    while (head < jobs.length && performance.now() - t < 6) { const j = jobs[head]; jobs[head++] = null; j(); }
     if (head >= jobs.length) { jobs = []; head = 0; draining = false; return; }
     if (head > 1000) { jobs = jobs.slice(head); head = 0; }
+    rest = 5;
     setImmediate(drain);
   }
   const URGENT = new Set(['/api/health', '/api/judge/status', '/api/events', '/api/logout']);

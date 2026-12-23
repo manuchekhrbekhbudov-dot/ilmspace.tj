@@ -74,7 +74,7 @@ export function SubmissionResult({ s, onLine, currentCode }) {
       <span class="muted small">${fDateTime(s.created_at)} · версияи ${s.problem_version}${s.version_is_old ? ' (масъала баъдтар таҳрир шуд)' : ''}</span>
     </div>
     ${stale && html`<div class="small muted">Ин натиҷа ба коди кӯшиши №${s.number} тааллуқ дорад. Коди ҳозираи муҳаррир аз он фарқ мекунад.</div>`}
-    ${!g && html`<div class="notice info"><span class="spin"></span> Санҷиш идома дорад. Шумо метавонед навиштанро идома диҳед — натиҷа ба ҳамин кӯшиш часпонда мешавад.</div>`}
+    ${!g && html`<div class="notice info"><span class="spin"></span> Санҷиш идома дорад. Шумо метавонед навиштанро идома диҳед — натиҷа ба ҳамин кӯшиш часпонда мешавад.${s.queue > 3 ? html` <b data-testid="queue-pos">${`Рақами шумо дар навбат: ${s.queue}`}</b>` : ''}</div>`}
     ${g?.verdict === 'SE' && (g.notConfigured ? html`<${NotConfigured} detail=${g.detail} steps=${g.steps} />`
       : html`<div class="notice warn"><b>Хидмати санҷиш ҷавоб надод.</b> ${g.detail || ''} Ин кӯшиш ба пешрафт ва баҳо таъсир намерасонад — дубора фиристед.</div>`)}
     ${g?.verdict === 'CE' && html`<${CompileError} compile=${g.compile} explain=${g.compileExplain} onLine=${onLine} />`}

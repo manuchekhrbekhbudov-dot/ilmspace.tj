@@ -6,7 +6,7 @@ import { LiveLesson, ProjectorScreen } from './live.js';
 import { ProblemEditor, TemplateEditor } from './authoring.js';
 import { CourseMap, SetPage, VIOL } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
-import { LANGS, getLang, setLang, startI18n } from './i18n.js';
+import { LANGS, getLang, setLang, startI18n, tr } from './i18n.js';
 import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
 import { ParentHome, TeacherAccounts } from './parent.js';
 
@@ -33,7 +33,7 @@ function BlockedBadge() {
   useEffect(() => { load(); }, []);
   useEvents(ev => { if (ev.type === 'exam') load(); });
   if (!n) return null;
-  return html`<a class="alertpill" href="#/" title="Шогирдони блокшуда — пахш кунед">⛔ ${n} блок</a>`;
+  return html`<a class="alertpill" href="#/" title="Шогирдони блокшуда — пахш кунед" onClick=${() => setTimeout(() => document.querySelector('.blockpanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)}>⛔ ${n} блок</a>`;
 }
 
 // Нишони ILMSPACE: бом, чорчӯба ва «iLM» бо нуқтаи норинҷӣ
@@ -70,7 +70,7 @@ function Header({ user, hash, onLogout, judge, storage }) {
   useEffect(() => { setMenu(false); }, [hash]);
   const initial = (user.name || '?').trim().charAt(0).toUpperCase();
   return html`<header class="top">
-    <a class="logo" href="#/" aria-label="ILMSPACE CodeLab"><${LogoMark} /><span class="lw">ILM<b>SPACE</b></span><span class="lsub">CodeLab</span></a>
+    <a class="logo" href="#/" aria-label="ILMSPACE CodeLab" onClick=${() => scrollTo({ top: 0, behavior: 'smooth' })}><${LogoMark} /><span class="lw">ILM<b>SPACE</b></span><span class="lsub">CodeLab</span></a>
     <nav class="nav" aria-label="Асосӣ">${nav.map(([h, t]) => html`<a href=${h} class=${route === h ? 'on' : ''}>${t}</a>`)}</nav>
     <div class="spacer"></div>
     ${!online && html`<span class="net" role="status"><span class="long">Интернет нест — код дар дастгоҳ нигоҳ дошта мешавад</span><span class="short">Офлайн</span></span>`}
@@ -259,5 +259,12 @@ function App() {
 }
 
 startI18n();
+// Паёми браузер дар бораи майдони холӣ ё нодуруст — ба забони сайт (вагарна «Please fill out this field»)
+addEventListener('invalid', e => {
+  const el = e.target; if (!el.setCustomValidity) return;
+  el.setCustomValidity('');
+  if (!el.validity.valid) el.setCustomValidity(tr(el.validity.valueMissing ? 'Ин майдонро пур кунед.' : 'Қимати дуруст нависед.'));
+}, true);
+addEventListener('input', e => e.target.setCustomValidity?.(''), true);
 render(html`<${App} />`, document.getElementById('app'));
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

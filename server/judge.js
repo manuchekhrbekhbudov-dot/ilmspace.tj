@@ -197,7 +197,7 @@ async function compileOnce(code, hash) {
   const I = isolation();
   if (I.setpriv) { try { fs.chownSync(dir, 65534, 65534); } catch {} }
   const pre = compilePrefix();
-  const args = [...COMPILE_FLAGS, ...(pchReady || ioReady ? ['-I', PCH_DIR] : []), ...(I.static ? ['-static'] : []), '-o', EXE, 'main.cpp'];
+  const args = [...COMPILE_FLAGS, ...(pchReady || ioReady ? ['-I', PCH_DIR] : []), ...(I.static ? ['-static'] : []), ...(I.gold ? ['-fuse-ld=gold'] : []), '-o', EXE, 'main.cpp'];
   const full = [...pre, 'g++', ...args];
   const r = await sh(full[0], full.slice(1), { cwd: dir, timeoutMs: COMPILE_WALL_MS, maxOut: 1 << 20, killAs: I.setpriv ? NOBODY : null });
   let res;
@@ -211,6 +211,16 @@ async function compileOnce(code, hash) {
   return res;
 }
 
+// ld.gold барномаро ~25% тезтар мепайвандад (агар дар сервер бошад)
+function goldWorks() {
+  try {
+    const dir = fs.mkdtempSync(path.join(WORK, 'probe-')), out = path.join(dir, 'p');
+    const c = spawnSync('g++', ['-std=c++17', '-static', '-fuse-ld=gold', '-x', 'c++', '-', '-o', out], { input: '#include <iostream>\n#include <string>\nint main(){std::string s;std::cin>>s;std::cout<<s;}', timeout: 60000 });
+    const ok = c.status === 0 && spawnSync(out, [], { input: 'ok7', timeout: 5000 }).stdout?.toString() === 'ok7';
+    fs.rmSync(dir, { recursive: true, force: true });
+    return ok;
+  } catch { return false; }
+}
 // Кадом воситаҳои ҷудокунӣ дар ин сервер кор мекунанд (як бор санҷида мешавад)
 let iso;
 // Оё g++ барномаи статикӣ месозад? (он гоҳ барнома ҳангоми оғоз китобхона намекушояд)
@@ -235,6 +245,7 @@ export function isolation() {
   };
   // Бе дескрипторҳои нав (RLIMIT_NOFILE=3): барнома файл ва пайвасти шабака кушода наметавонад
   iso.noFiles = iso.static && iso.prlimit;
+  iso.gold = iso.static && process.platform === 'linux' && goldWorks();
   return iso;
 }
 async function localRun(dir, stdin, lim) {
