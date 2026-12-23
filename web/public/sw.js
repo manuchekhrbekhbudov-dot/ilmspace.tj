@@ -1,7 +1,16 @@
 // Кэши оддии қолаби барнома: саҳифа бе интернет ҳам кушода мешавад (API кэш намешавад).
 // Аввал шабака, баъд кэш. Файлҳои версиядор (app.js?v=…) — нусхаи кӯҳна аз кэш тоза мешавад.
-const CACHE = 'codelab-v2';
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './app.js', './styles.css', './fonts.css']))); self.skipWaiting(); });
+const CACHE = 'codelab-v3';
+// Ҳангоми насб маҳз ҳамон файлҳои версиядор гирифта мешаванд, ки саҳифа аллакай бор кардааст (аз кэши браузер, бе боркунии дубора)
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(['./', './fonts.css']);
+    const page = await (await c.match('./')).text();
+    await c.addAll([...page.matchAll(/\.\/(?:app\.js|styles\.css)(?:\?v=[\w-]+)?(?=")/g)].map(m => m[0]));
+  })());
+  self.skipWaiting();
+});
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 async function remember(req, res) {
   const cc = await caches.open(CACHE);
@@ -16,5 +25,5 @@ self.addEventListener('fetch', e => {
     .then(r => { if (r.ok) remember(e.request, r.clone()).catch(() => {}); return r; })
     .catch(() => caches.match(e.request)
       .then(r => r || caches.match(e.request, { ignoreSearch: true }))
-      .then(r => r || caches.match('./index.html'))));
+      .then(r => r || caches.match('./'))));
 });

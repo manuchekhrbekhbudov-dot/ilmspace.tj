@@ -16,7 +16,7 @@ export const BUILD = (typeof document !== 'undefined' && document.querySelector(
 export function newVersion(b) {
   if (!BUILD || BUILD === 'dev' || !b || b === 'dev' || b === BUILD || window.__codelabReloading) return;
   window.__codelabReloading = true; // посбони имтиҳон инро вайронкунӣ ҳисоб намекунад
-  setTimeout(() => location.reload(), 400);
+  setTimeout(() => location.reload(), 400 + Math.random() * 3000); // на ҳама дар як лаҳза
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 export async function api(path, opts = {}) {
@@ -174,11 +174,17 @@ export function Modal({ title, onClose, wide, children }) {
 // Боркунии маълумот бо ҳолатҳои боршавӣ/хато
 export function useLoad(fn, deps = []) {
   const [state, set] = useState({ loading: true, data: null, error: null });
+  const r = useRef({ seq: 0, busy: 0, again: false, alive: true, fn }).current; r.fn = fn;
+  // Хабарҳои зинда паёпай меоянд (40 шогирд якбора мефиристад): дархостҳо якҷоя мешаванд ва ҷавоби кӯҳна навро иваз намекунад
   const reload = useCallback(async (silent) => {
+    if (silent && r.busy) { r.again = true; return; }
+    const my = ++r.seq; r.busy++;
     if (!silent) set(s => ({ ...s, loading: !s.data }));
-    try { const data = await fn(); set({ loading: false, data, error: null }); }
-    catch (error) { set(s => ({ loading: false, data: s.data, error })); }
-  }, deps);
+    try { const data = await r.fn(); if (my === r.seq && r.alive) set({ loading: false, data, error: null }); }
+    catch (error) { if (my === r.seq && r.alive) set(s => ({ loading: false, data: s.data, error })); }
+    finally { r.busy--; if (!r.busy && r.again) { r.again = false; setTimeout(() => { if (r.alive) reload(true); }, 400); } }
+  }, []);
+  useEffect(() => { r.alive = true; return () => { r.alive = false; }; }, []);
   useEffect(() => { reload(); }, deps);
   return [state, reload];
 }

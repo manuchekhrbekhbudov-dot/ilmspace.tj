@@ -27,6 +27,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   const outRef = useRef(null);
   const [cmp, setCmp] = useState([]);
   const view = useRef(null);
+  const waits = useRef(0);
   const key = `draft:${user.id}:${pid}`;
   const st = useRef({ code: '', stdin: '', baseRev: 0, dirty: false, timer: null, token: null });
 
@@ -114,8 +115,10 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   }
   useEvents(ev => { if ((ev.type === 'submission' || ev.type === 'comment') && Number(ev.problem_id) === Number(pid)) loadAttempts(); }, [pid]);
   useEffect(() => {
-    if (!attempts.some(a => a.status !== 'done')) return;
-    const t = setInterval(loadAttempts, 2000); return () => clearInterval(t);
+    if (!attempts.some(a => a.status !== 'done')) { waits.current = 0; return; }
+    // Натиҷа одатан худаш меояд (хабари зинда). Ин танҳо эҳтиёт аст: 2 с → 10 с, то сервер беҳуда пурсида нашавад
+    const n = waits.current = Math.min(waits.current + 1, 5);
+    const t = setTimeout(loadAttempts, n * 2000); return () => clearTimeout(t);
   }, [attempts]);
 
   async function doRun(input = stdin, exp = null) {
@@ -128,6 +131,8 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   async function doSubmit() {
     if (submitting) return;
     setSubmitting(true);
+    // Рамзи якхела танҳо барои ҳамон код (такрори фиристодан ҳангоми интернети суст). Код иваз шуд — кӯшиши нав
+    if (st.current.tokenCode !== st.current.code) { st.current.token = null; st.current.tokenCode = st.current.code; }
     const tok = st.current.token || (st.current.token = uuid());
     try {
       const s = await api('/api/submissions', { method: 'POST', body: { problem_id: pid, code: st.current.code, client_token: tok, lesson_id: lessonId || undefined } });

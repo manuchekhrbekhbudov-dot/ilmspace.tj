@@ -16,6 +16,10 @@ const { createApp } = await import('./app.js');
 const { restore, startSync, persistStatus } = await import('./persist.js');
 const { judgeStatus, ensurePch } = await import('./judge.js');
 
+// Як хатои ногаҳонӣ набояд дарси ҳамаро қатъ кунад: сабт мекунем ва сервер кор карданро идома медиҳад
+process.on('uncaughtException', e => console.error('Хатои ногаҳонӣ:', e));
+process.on('unhandledRejection', e => console.error('Хатои ногаҳонӣ (promise):', e));
+
 const port = Number(process.env.PORT || 3000);
 const dbFile = process.env.DB_FILE || path.join(root, 'data', 'codelab.db');
 await restore(dbFile);
@@ -25,6 +29,7 @@ const { server, db } = createApp({
 });
 startSync(db, dbFile);
 ensurePch();  // дар пасманзар
+server.on('error', e => { console.error('Сервер оғоз нашуд:', e.message); process.exit(1); });
 server.listen(port, () => {
   const j = judgeStatus();
   console.log(`ILMSPACE CodeLab: http://localhost:${port}`);

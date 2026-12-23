@@ -179,8 +179,14 @@ export function ensurePch() {
   })();
 }
 
-async function localCompile(code) {
+// Ду шогирд якбора як кодро фиристанд — як бор компилятсия мешавад (вагарна яке файли дигареро вайрон мекунад)
+const compiling = new Map();
+function localCompile(code) {
   const hash = crypto.createHash('sha256').update(code).digest('hex').slice(0, 24);
+  if (!compiling.has(hash)) compiling.set(hash, compileOnce(code, hash).finally(() => compiling.delete(hash)));
+  return compiling.get(hash);
+}
+async function compileOnce(code, hash) {
   if (compiled.has(hash)) {
     const c = compiled.get(hash);
     if (!c.ok || fs.existsSync(path.join(c.dir, EXE))) return c;

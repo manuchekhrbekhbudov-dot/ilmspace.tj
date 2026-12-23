@@ -6,6 +6,8 @@ import path from 'node:path';
 const SCHEMA = `
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
+PRAGMA synchronous = NORMAL;   -- бо WAL бехатар ва чанд маротиба тезтар
+PRAGMA busy_timeout = 5000;
 
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,
@@ -298,6 +300,22 @@ CREATE INDEX IF NOT EXISTS idx_sub_user_problem ON submissions(user_id, problem_
 CREATE INDEX IF NOT EXISTS idx_sub_lesson ON submissions(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_help_group ON help_requests(group_id, status);
 CREATE INDEX IF NOT EXISTS idx_exam_ev ON exam_events(lesson_id, user_id, id);
+-- Барои ҳазорҳо шогирд: бе инҳо ҳар саҳифа тамоми ҷадвалро мехонд
+CREATE INDEX IF NOT EXISTS idx_member_user ON group_members(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_lessons_group ON lessons(group_id, scheduled_at);
+CREATE INDEX IF NOT EXISTS idx_steps_lesson ON lesson_steps(lesson_id, position);
+CREATE INDEX IF NOT EXISTS idx_groups_teacher ON groups(teacher_id);
+CREATE INDEX IF NOT EXISTS idx_sub_problem ON submissions(problem_id, user_id);
+CREATE INDEX IF NOT EXISTS idx_sub_status ON submissions(status) WHERE status != 'done';
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_comments_sub ON comments(submission_id);
+CREATE INDEX IF NOT EXISTS idx_help_user ON help_requests(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_assign_group ON assignments(group_id, due_at);
+CREATE INDEX IF NOT EXISTS idx_exam_user ON exam_violations(user_id);
+CREATE INDEX IF NOT EXISTS idx_att_user ON attendance(user_id);
+CREATE INDEX IF NOT EXISTS idx_copy_teacher ON copy_flags(teacher_id, status);
+CREATE INDEX IF NOT EXISTS idx_conflicts_user ON draft_conflicts(user_id, problem_id);
+CREATE INDEX IF NOT EXISTS idx_jcomm_lesson ON journal_comments(lesson_id, user_id);
 `;
 
 export function openDb(file) {
@@ -350,6 +368,7 @@ export function openDb(file) {
     parent_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     PRIMARY KEY (parent_id, student_id))`);
+  db.exec('CREATE INDEX IF NOT EXISTS idx_plinks_student ON parent_links(student_id)');
   db.exec(`CREATE TABLE IF NOT EXISTS parent_tg (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     tg_chat TEXT, tg_code TEXT)`);
@@ -364,10 +383,17 @@ export function openDb(file) {
 
 // Ёрирасонҳои хурд
 export function q(db) {
+  // Дархостҳои тайёршуда дар хотира мемонанд — SQL ҳар дафъа аз нав таҳлил намешавад
+  const cache = new Map();
+  const prep = sql => {
+    let s = cache.get(sql);
+    if (!s) { s = db.prepare(sql); if (cache.size >= 400) cache.delete(cache.keys().next().value); cache.set(sql, s); }
+    return s;
+  };
   return {
-    get: (sql, ...p) => db.prepare(sql).get(...p),
-    all: (sql, ...p) => db.prepare(sql).all(...p),
-    run: (sql, ...p) => db.prepare(sql).run(...p),
+    get: (sql, ...p) => prep(sql).get(...p),
+    all: (sql, ...p) => prep(sql).all(...p),
+    run: (sql, ...p) => prep(sql).run(...p),
     tx(fn) {
       db.exec('BEGIN');
       try { const r = fn(); db.exec('COMMIT'); return r; }

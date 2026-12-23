@@ -8,9 +8,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { promisify } from 'node:util';
+import { Worker } from 'node:worker_threads';
 
-const gzip = promisify(zlib.gzip);  // фишурдан дар пасманзар — сервер дар ин муддат бозмонда намешавад
+// Нусхабардорӣ ва фишурдан дар риштаи алоҳида (snapshot-worker.js) — сервер дар ин муддат бозмонда намешавад
+let worker = null;
+function snapshot(dbFile, tmp) {
+  return new Promise((resolve, reject) => {
+    if (!worker) { worker = new Worker(new URL('./snapshot-worker.js', import.meta.url)); worker.unref(); }
+    const w = worker;
+    const done = (err, m) => { w.off('message', onMsg); w.off('error', onErr); w.off('exit', onExit); if (err) { if (worker === w) worker = null; reject(err); } else resolve(m); };
+    const onMsg = m => done(m.error ? new Error(m.error) : null, m), onErr = e => done(e), onExit = c => done(new Error('snapshot worker: ' + c));
+    w.on('message', onMsg); w.on('error', onErr); w.on('exit', onExit);
+    w.postMessage({ dbFile, tmp });
+  });
+}
 
 const INTERVAL = Number(process.env.SNAPSHOT_SECONDS || 10) * 1000;
 let client = null;
@@ -185,11 +196,10 @@ function beginSync() {
         }
         return;
       }
-      fs.rmSync(tmp, { force: true });
       const t0 = Date.now();
-      db.exec(`VACUUM INTO '${tmp.replace(/'/g, "''")}'`);   // ягона қисми ҳамзамон (сервер дар ин муддат интизор аст)
-      state.lastMs = Date.now() - t0;
-      const data = await gzip(fs.readFileSync(tmp), { level: 6 });
+      const snap = await snapshot(dbFile, tmp);
+      const data = Buffer.from(snap.data.buffer, snap.data.byteOffset, snap.data.byteLength);
+      state.lastMs = Date.now() - t0; state.dbBytes = snap.size;
       if (!client) client = await connect();
       await client.query('INSERT INTO codelab.snapshot (id, data, updated_at) VALUES (1, $1, now()) ON CONFLICT (id) DO UPDATE SET data=EXCLUDED.data, updated_at=now()', [data]);
       lastChanges = n; lastTouch = Date.now(); state.lastSaved = new Date().toISOString(); state.bytes = data.length; state.lastError = null; state.mode = 'postgres';
@@ -197,7 +207,7 @@ function beginSync() {
       state.lastError = friendly(e); console.error('Postgres: нусха фиристода нашуд —', e.message);
       try { await client?.end(); } catch {}
       client = null; // дар навбати оянда аз нав пайваст мешавад
-    } finally { fs.rmSync(tmp, { force: true }); }
+    }
   }
   // Ҳамаи нигоҳдориҳо пай дар пай (ду нусха ҳамзамон навишта намешаванд)
   let chain = Promise.resolve();
@@ -206,7 +216,7 @@ function beginSync() {
   // Фосила мувофиқи андозаи база: агар нусхабардорӣ дароз шавад (базаи калон), камтар такрор мекунем,
   // то сервер барои шогирдон суст нашавад (ҳадди аксар 1 дақиқа).
   const tick = () => {
-    const next = Math.min(60000, Math.max(INTERVAL, state.lastMs * 40));
+    const next = Math.min(60000, Math.max(INTERVAL, state.lastMs * 8));
     state.interval = Math.round(next / 1000);
     setTimeout(() => { save().finally(tick); }, next).unref();
   };

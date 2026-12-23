@@ -6,3 +6,5 @@ web/public/app.js.map
 web/public/fonts/
 web/public/fonts.css
 __pycache__/
+web/public/*.br
+web/public/*.gz

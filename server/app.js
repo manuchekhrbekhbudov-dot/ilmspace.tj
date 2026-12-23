@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { promisify } from 'node:util';
 import { openDb, q } from './db.js';
 import { judgeAll, runOnce, judgeStatus, normalizeOutput, queueDepth } from './judge.js';
 import { persistStatus } from './persist.js';
@@ -12,7 +14,7 @@ import { telegramOn, botUsername, sendTelegram, startTelegramPolling, setDbToken
 import { explainCompile, explainRuntime } from './explain.js';
 import { seedDemo, createGroup, applyTemplate, problemData, ensureTeacher, migrateCourse, migrateIntSolutions, coursePlan, fillLesson, COURSE } from './seed.js';
 import { TOPICS, DEFAULT_STARTER } from './seed/problems.js';
-import { HttpError, bad, forbidden, notFound, J, token, hashPassword, checkPassword, inviteCode, dushanbeDate, localToUtcIso } from './util.js';
+import { HttpError, bad, forbidden, notFound, J, token, hashPasswordAsync, checkPasswordAsync, inviteCode, dushanbeDate, localToUtcIso } from './util.js';
 
 // Тарҷумаи масъалаҳои курс (русӣ, англисӣ). Забонро браузер дар сарлавҳаи X-Lang мефиристад.
 // Калид — матни тоҷикии аслӣ; агар устод масъаларо таҳрир кунад, матни нав тоҷикӣ мемонад.
@@ -61,10 +63,16 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   }
   { const r = Q.get("SELECT value FROM meta WHERE key='teacher_rescue_v1'")?.value; if (r) rescue = crypto.createHash('sha256').update(r).digest('hex').slice(0, 12); }
   // Ҳисобҳое, ки ҳанӯз пароли намоишии оммавӣ доранд (устодҳо ва ҳисобҳои намоишӣ)
-  for (const u of Q.all(`SELECT id, pass_hash, weak_pw FROM users WHERE role='teacher' OR login IN (${DEMO_LOGINS.map(() => '?').join(',')})`, ...DEMO_LOGINS)) {
-    const weak = [...PUBLIC_DEMO_PASSWORDS].some(pw => checkPassword(pw, u.pass_hash)) ? 1 : 0;
-    if (weak !== u.weak_pw) Q.run('UPDATE users SET weak_pw=? WHERE id=?', weak, u.id);
-  }
+  // (дар пасманзар — сайт интизори ин намешавад)
+  (async () => {
+    for (const u of Q.all(`SELECT id, pass_hash, weak_pw FROM users WHERE role='teacher' OR login IN (${DEMO_LOGINS.map(() => '?').join(',')})`, ...DEMO_LOGINS)) {
+      let weak = 0;
+      for (const pw of PUBLIC_DEMO_PASSWORDS) if (await checkPasswordAsync(pw, u.pass_hash)) weak = 1;
+      if (weak !== u.weak_pw) Q.run('UPDATE users SET weak_pw=? WHERE id=? AND pass_hash=?', weak, u.id, u.pass_hash);
+    }
+  })().catch(e => console.error('weak_pw', e.message));
+  // Воридшавӣ 60 рӯз эътибор дорад (мисли cookie) — сабтҳои кӯҳна тоза мешаванд, то база бе сабаб калон нашавад
+  Q.run("DELETE FROM sessions WHERE created_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-61 days')");
 
   // Версияи барнома: хэши app.js ва styles.css. Браузер нусхаи кӯҳнаро нигоҳ намедорад ва пас аз навсозӣ худаш аз нав бор мешавад.
   let build = { at: 0, key: '', id: 'dev' };
@@ -84,7 +92,10 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   const streams = new Map(); // userId -> Set(res)
   function publish(userIds, ev) {
     const data = `data: ${JSON.stringify(ev)}\n\n`;
-    for (const u of new Set(userIds)) for (const res of streams.get(u) || []) res.write(data);
+    for (const u of new Set(userIds)) for (const res of streams.get(u) || []) {
+      if (res.writableLength > 262144) res.destroy();   // дастгоҳи «хобида» — хотираи серверро пур намекунад, баъд худаш аз нав пайваст мешавад
+      else res.write(data);
+    }
   }
   const groupAudience = gid => {
     const g = Q.get('SELECT teacher_id FROM groups WHERE id=?', gid);
@@ -136,6 +147,22 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   }
   // Версияҳои нашршудаи масъала тағйир намеёбанд — маълумоти таҳлилшударо дар хотира нигоҳ медорем
   // (рӯйхати 700+ масъала ва ҷадвалҳо ҳар дафъа JSON-и калонро аз нав намехонанд). Натиҷаро тағйир надиҳед.
+  // Рӯйхати масъалаҳо ва масъалаҳои ҳар рӯз қариб тағйир намеёбанд, вале дар ҳар саҳифа лозиманд — дар хотира мемонанд.
+  // Ҳар навиштан ба ин ҷадвалҳо (аз куҷое набошад) нусхаи хотираро фавран бекор мекунад.
+  let probCache = null; const stepIds = new Map();
+  {
+    const { run, tx: tx0 } = Q;
+    const forget = () => { probCache = null; stepIds.clear(); };
+    Q.run = (sql, ...p) => { if (/\b(problems|problem_versions)\b/.test(sql)) probCache = null; if (/\blesson_steps\b|DELETE FROM (lessons|groups|users)\b/.test(sql)) stepIds.clear(); return run(sql, ...p); };
+    Q.tx = fn => { try { return tx0(fn); } catch (e) { forget(); throw e; } };
+  }
+  function problemsAll() {
+    if (probCache) return probCache;
+    const list = Q.all('SELECT * FROM problems ORDER BY position, id').map(p => ({ ...p, tags: J(p.practice_tags) || [] }));
+    return (probCache = { list, live: list.filter(p => p.current_version > 0), byId: new Map(list.map(p => [p.id, p])) });
+  }
+  const problemRow = pid => problemsAll().byId.get(Number(pid));
+  const PV = new Map();   // версияи нашршуда тағйир намеёбад
   const VC = new Map();
   function pvData(pid, v) {
     const k = pid + ':' + v;
@@ -146,10 +173,11 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return d;
   }
   function versionData(pid, v) {
-    const p = Q.get('SELECT * FROM problems WHERE id=?', pid);
+    const p = problemRow(pid);
     if (!p) throw notFound('Масъала ёфт нашуд.');
-    const ver = v || p.current_version;
-    const row = Q.get('SELECT version, published_at FROM problem_versions WHERE problem_id=? AND version=?', pid, ver);
+    const ver = v || p.current_version, k = p.id + ':' + ver;
+    let row = PV.get(k);
+    if (!row) { row = Q.get('SELECT version, published_at FROM problem_versions WHERE problem_id=? AND version=?', p.id, ver); if (row) PV.set(k, row); }
     return { p, row, data: row ? pvData(pid, ver) : null };
   }
   function publicProblem(pid, v) {
@@ -159,7 +187,17 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return { id: p.id, slug: p.slug, topic: p.topic, version: row.version, currentVersion: p.current_version, published_at: row.published_at, ...txProblem(rest),
       testCount: tests.length, hiddenCount: tests.filter(t => t.hidden).length };
   }
-  const solvedSet = uid => new Set(Q.all("SELECT DISTINCT s.problem_id pid FROM submissions s JOIN gradings g ON g.submission_id=s.id WHERE s.user_id=? AND g.verdict='AC'", uid).map(r => r.pid));
+  // Масъалаҳои ҳалшудаи шогирд — дар хотира; пас аз ҳар санҷиши ӯ аз нав ҳисоб мешавад (ниг. grade)
+  const solvedCache = new Map();
+  const solvedSet = uid => {
+    let s = solvedCache.get(uid);
+    if (!s) {
+      s = new Set(Q.all("SELECT DISTINCT s.problem_id pid FROM submissions s JOIN gradings g ON g.submission_id=s.id WHERE s.user_id=? AND g.verdict='AC'", uid).map(r => r.pid));
+      if (solvedCache.size >= 20000) solvedCache.delete(solvedCache.keys().next().value);
+      solvedCache.set(uid, s);
+    }
+    return s;
+  };
 
   function gradingView(g, forTeacher, pd) {
     if (!g) return null;
@@ -176,7 +214,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const forTeacher = viewer.role === 'teacher';
     const g = Q.get('SELECT * FROM gradings WHERE submission_id=?', s.id);
     const pd = pvData(s.problem_id, s.problem_version) || {};
-    const cur = Q.get('SELECT current_version FROM problems WHERE id=?', s.problem_id);
+    const cur = problemRow(s.problem_id);
     const comments = Q.all('SELECT c.id, c.line, c.text, c.created_at, u.name author FROM comments c JOIN users u ON u.id=c.author_id WHERE submission_id=? ORDER BY c.id', s.id);
     const user = Q.get('SELECT id, name, login FROM users WHERE id=?', s.user_id);
     return { id: s.id, number: s.number, problem_id: s.problem_id, problem_title: tx(pd.title), problem_version: s.problem_version,
@@ -206,6 +244,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         id, r.verdict, r.passed || 0, r.total || 0, JSON.stringify(failedTags), JSON.stringify(details), r.driver || null);
       Q.run("UPDATE submissions SET status='done' WHERE id=?", id);
     });
+    solvedCache.delete(s.user_id);
     notifySub(s, 'done');
     try { checkCopies(s); } catch (e) { console.error('copy check', e); }
   }
@@ -282,7 +321,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   }
   function notifySub(s, state) {
     publish([s.user_id], { type: 'submission', id: s.id, problem_id: s.problem_id, state });
-    for (const t of teachersOf(s.user_id)) publish([t.t], { type: 'activity', group_id: t.gid, user_id: s.user_id, lesson_id: s.lesson_id });
+    if (state !== 'running') for (const t of teachersOf(s.user_id)) publish([t.t], { type: 'activity', group_id: t.gid, user_id: s.user_id, lesson_id: s.lesson_id });
   }
   for (const r of Q.all("SELECT id FROM submissions WHERE status!='done' ORDER BY id")) enqueue(r.id);
 
@@ -320,7 +359,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return Q.all('SELECT * FROM lesson_steps WHERE lesson_id=? ORDER BY position', lid).map(s => {
       const payload = J(s.payload) || {};
       let problem = null;
-      if (s.problem_id) { const pr = Q.get('SELECT current_version v FROM problems WHERE id=? AND current_version>0', s.problem_id); const d = pr && pvData(s.problem_id, pr.v); if (d) problem = { id: s.problem_id, title: tx(d.title), version: pr.v }; }
+      if (s.problem_id) { const v = problemRow(s.problem_id)?.current_version; const d = v && pvData(s.problem_id, v); if (d) problem = { id: s.problem_id, title: tx(d.title), version: v }; }
       return { id: s.id, position: s.position, kind: s.kind, title: s.title, payload, problem, skipped: !!s.skipped };
     });
   }
@@ -383,7 +422,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const topTag = summ.tags[0] || null;
     let repeat = null;
     if (topTag) {
-      const practice = Q.all('SELECT id, practice_tags, current_version FROM problems WHERE current_version>0').filter(p => (J(p.practice_tags) || []).includes(topTag.tag))
+      const practice = problemsAll().live.filter(p => p.tags.includes(topTag.tag))
         .map(p => ({ id: p.id, title: tx(pvData(p.id, p.current_version).title) }));
       const topic = TOPICS.find(t => t.key === l.topic)?.title || l.topic;
       repeat = { topic, tag: topTag.tag, count: topTag.count, subIds: topTag.subIds, practice };
@@ -431,7 +470,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const nearest = assignments.find(a => a.due_at >= new Date().toISOString() && a.problems.some(p => p.state !== 'submitted' && p.state !== 'late'))
       || assignments.find(a => a.due_at >= new Date().toISOString()) || null;
     const acc = studentAccess(u.id);
-    const all = Q.all('SELECT id, topic FROM problems WHERE current_version>0 ORDER BY position');
+    const all = problemsAll().live;
     const inPlan = all.filter(p => acc.plan.has(p.id) && !acc.exam.has(p.id));
     const openList = inPlan.filter(p => acc.open.has(p.id));
     // Пешрафт танҳо аз рӯи масъалаҳои кушодашуда (рӯзҳои пӯшида ҳисоб намешаванд)
@@ -455,9 +494,9 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const failed = Q.all(`SELECT g.failed_tags, s.problem_id FROM submissions s JOIN gradings g ON g.submission_id=s.id
       WHERE s.user_id=? AND g.verdict NOT IN ('AC','SE','CE') ORDER BY s.id DESC LIMIT 50`, uid);
     const allowed = new Set(all.map(p => p.id));
-    const practice = Q.all('SELECT id, practice_tags, current_version FROM problems WHERE current_version>0').filter(p => allowed.has(p.id));
+    const practice = problemsAll().live.filter(p => allowed.has(p.id));
     for (const f of failed) for (const tag of J(f.failed_tags) || []) {
-      const p = practice.find(p => (J(p.practice_tags) || []).includes(tag) && !solved.has(p.id) && p.id !== f.problem_id);
+      const p = practice.find(p => p.tags.includes(tag) && !solved.has(p.id) && p.id !== f.problem_id);
       if (p) {
         const src = publicProblem(f.problem_id).title;
         return { problem_id: p.id, title: publicProblem(p.id).title, reason: `Барои такрори ҳолати «${tag}» ин масъаларо ҳал кун — дар «${src}» тести «${tag}» нагузашт.` };
@@ -522,18 +561,19 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   const need = (u, role) => { if (!u) throw new HttpError(401, 'Аввал ворид шавед.'); if (role && u.role !== role) throw forbidden(); return u; };
 
   // Воридшавӣ
-  R('POST', '/api/register', ({ body }) => {
+  R('POST', '/api/register', async ({ body }) => {
     const name = String(body.name || '').trim(), login = String(body.login || '').trim().toLowerCase(), pw = String(body.password || '');
     if (name.length < 2) throw bad('Ном ва насабро нависед.');
     if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад. Ҳар гуна ҳарф (тоҷикӣ ё лотинӣ), рақам ва аломат мумкин аст.');
     if (pw.length < 8) throw bad('Парол бояд ҳадди ақал 8 аломат бошад (ҳар гуна ҳарф, рақам ё аломат).');
     if (PUBLIC_DEMO_PASSWORDS.has(pw)) throw bad('Ин парол ба ҳама маълум аст. Пароли дигар интихоб кунед.');
-    if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
-    const id = Number(Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'student')", login, name, hashPassword(pw)).lastInsertRowid);
+    const taken = () => { if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.'); };
+    taken(); const hash = await hashPasswordAsync(pw); taken();   // дар байн каси дигар ҳамин логинро гирифта метавонад
+    const id = Number(Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'student')", login, name, hash).lastInsertRowid);
     const t = token(); Q.run('INSERT INTO sessions (token, user_id) VALUES (?,?)', t, id);
     return { cookie: t, user: { id, login, name, role: 'student' } };
   });
-  // Ҳимоя аз тахмини парол: пас аз 8 хатои паёпай барои як логин (ё 40 аз як суроға) — 30/10 сония интизорӣ
+  // Ҳимоя аз тахмини парол: пас аз 8 хатои паёпай барои як логин (ё 200 аз як суроға — тамоми мактаб як Wi-Fi дорад) — 30/10 сония интизорӣ
   // байни кӯшишҳо. Қулф намешавад: корбари ҳақиқӣ ҳадди аксар 30 сония сабр мекунад.
   const fails = new Map();
   const ipOf = req => String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || '';
@@ -550,15 +590,15 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     for (const [k] of keys) { const f = fails.get(k); if (!f || now - f.first >= 15 * 60000) fails.set(k, { n: 1, first: now, last: now }); else { f.n++; f.last = now; } }
     if (fails.size > 10000) for (const [k, f] of fails) if (now - f.first >= 15 * 60000) fails.delete(k);
   }
-  R('POST', '/api/login', ({ body, req }) => {
+  R('POST', '/api/login', async ({ body, req }) => {
     const login = String(body.login || '').trim().toLowerCase();
-    const keys = [['l:' + login, 8, 30000], ['i:' + ipOf(req), 40, 10000]];
+    const keys = [['l:' + login, 8, 30000], ['i:' + ipOf(req), 200, 5000]];
     const wait = throttled(keys);
     if (wait) throw new HttpError(429, `Пароли нодуруст бисёр ворид шуд. ${wait} сония сабр кунед ва боз кӯшиш кунед.`, { wait });
     const u = Q.get('SELECT * FROM users WHERE login=?', login);
     if (!u) { const tr = Q.get('SELECT pass_hash FROM teacher_requests WHERE login=?', login);
-      if (tr && checkPassword(String(body.password || ''), tr.pass_hash)) throw bad('Дархости шумо ҳамчун устод ҳанӯз тасдиқ нашудааст. Устоди асосӣ онро қабул кунад — баъд ворид шуда метавонед.'); }
-    if (!u || !checkPassword(String(body.password || ''), u.pass_hash)) { noteFail(keys); throw bad('Логин ё парол нодуруст аст.'); }
+      if (tr && await checkPasswordAsync(String(body.password || ''), tr.pass_hash)) throw bad('Дархости шумо ҳамчун устод ҳанӯз тасдиқ нашудааст. Устоди асосӣ онро қабул кунад — баъд ворид шуда метавонед.'); }
+    if (!u || !await checkPasswordAsync(String(body.password || ''), u.pass_hash)) { noteFail(keys); throw bad('Логин ё парол нодуруст аст.'); }
     fails.delete('l:' + login);
     const weak = PUBLIC_DEMO_PASSWORDS.has(String(body.password)) ? 1 : 0;
     if (weak !== u.weak_pw) Q.run('UPDATE users SET weak_pw=? WHERE id=?', weak, u.id);
@@ -573,20 +613,22 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('GET', '/api/me', ({ user }) => ({ user: pubUser(user) || null, judge: judgeStatus(), storage: user?.role === 'teacher' ? storage() : undefined }));
   R('GET', '/api/health', () => ({ ok: true, startedAt: STARTED_AT, build: buildId(), storage: storage(), judge: judgeStatus().ok, rescue }));
   // Профил: ном, логин ва паролро худи корбар иваз мекунад (пароли ҷорӣ лозим аст)
-  R('PUT', '/api/me', ({ user, body, sid }) => {
+  R('PUT', '/api/me', async ({ user, body, sid }) => {
     need(user);
     const row = Q.get('SELECT * FROM users WHERE id=?', user.id);
-    if (!checkPassword(String(body.current_password || ''), row.pass_hash)) throw bad('Пароли ҷорӣ нодуруст аст.');
+    if (!await checkPasswordAsync(String(body.current_password || ''), row.pass_hash)) throw bad('Пароли ҷорӣ нодуруст аст.');
     const name = String(body.name ?? row.name).trim();
     const login = String(body.login ?? row.login).trim().toLowerCase();
     const pw = String(body.new_password || '');
     if (name.length < 2) throw bad('Ном ва насабро нависед.');
     if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад.');
-    if (login !== row.login && Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    const free = () => { if (login !== row.login && Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.'); };
+    free();
     if (pw && pw.length < 8) throw bad('Пароли нав бояд ҳадди ақал 8 аломат бошад.');
     if (pw && PUBLIC_DEMO_PASSWORDS.has(pw)) throw bad('Ин парол ба ҳама маълум аст. Пароли дигар интихоб кунед.');
     const weak = pw ? 0 : row.weak_pw;
-    Q.run('UPDATE users SET name=?, login=?, pass_hash=?, weak_pw=? WHERE id=?', name, login, pw ? hashPassword(pw) : row.pass_hash, weak, row.id);
+    const hash = pw ? await hashPasswordAsync(pw) : row.pass_hash; free();
+    Q.run('UPDATE users SET name=?, login=?, pass_hash=?, weak_pw=? WHERE id=?', name, login, hash, weak, row.id);
     if (pw) Q.run('DELETE FROM sessions WHERE user_id=? AND token!=?', row.id, sid || '');
     return { user: pubUser({ id: row.id, login, name, role: row.role, weak_pw: weak }) };
   });
@@ -681,11 +723,11 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     return { ok: true };
   });
   // Пароли муваққатӣ барои шогирде, ки паролашро фаромӯш кард
-  R('POST', '/api/groups/:id/members/:uid/password', ({ user, params }) => {
+  R('POST', '/api/groups/:id/members/:uid/password', async ({ user, params }) => {
     need(user, 'teacher'); const gid = Number(params.id), uid = Number(params.uid);
     if (!ownsGroup(user, gid) || !Q.get('SELECT 1 FROM group_members WHERE group_id=? AND user_id=?', gid, uid)) throw forbidden();
-    const A = 'abcdefghkmnpqrstuvwxyz23456789'; let pw = ''; for (let i = 0; i < 8; i++) pw += A[Math.floor(Math.random() * A.length)];
-    Q.run('UPDATE users SET pass_hash=?, weak_pw=0 WHERE id=?', hashPassword(pw), uid);
+    const pw = randPw();
+    Q.run('UPDATE users SET pass_hash=?, weak_pw=0 WHERE id=?', await hashPasswordAsync(pw), uid);
     Q.run('DELETE FROM sessions WHERE user_id=?', uid);
     return { password: pw, login: Q.get('SELECT login FROM users WHERE id=?', uid).login };
   });
@@ -700,13 +742,13 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('POST', '/api/students/:uid/parent', async ({ user, params, body }) => {
     need(user, 'teacher'); const uid = Number(params.uid); if (!teacherSeesUser(user, uid)) throw forbidden();
     const st = Q.get('SELECT id, login, name FROM users WHERE id=?', uid);
-    const pw = randPw(); let p = parentOf(uid);
+    const pw = randPw(), hash = await hashPasswordAsync(pw); let p = parentOf(uid);
     const nm = String(body.name || '').trim().slice(0, 80) || `Волидони ${st.name}`;
-    if (p) { Q.run('UPDATE users SET pass_hash=?, name=?, weak_pw=0 WHERE id=?', hashPassword(pw), nm, p.id); Q.run('DELETE FROM sessions WHERE user_id=?', p.id); }
+    if (p) { Q.run('UPDATE users SET pass_hash=?, name=?, weak_pw=0 WHERE id=?', hash, nm, p.id); Q.run('DELETE FROM sessions WHERE user_id=?', p.id); }
     else {
       let login = `p-${st.login}`.toLowerCase().slice(0, 32); let k = 2;
       while (Q.get('SELECT 1 FROM users WHERE login=?', login)) login = `p${k++}-${st.login}`.toLowerCase().slice(0, 32);
-      const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'parent')", login, nm, hashPassword(pw));
+      const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'parent')", login, nm, hash);
       Q.run('INSERT INTO parent_links (parent_id, student_id) VALUES (?,?)', Number(r.lastInsertRowid), uid);
       p = { login };
     }
@@ -723,27 +765,35 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   // Устод метавонад ба ҳамкор ҳисоби устод созад. Паролро танҳо ҳамон лаҳза мебинад.
   const myTeachers = uid => Q.all("SELECT u.id, u.login, u.name, (SELECT COUNT(*) FROM groups g WHERE g.teacher_id=u.id) groups FROM teacher_links l JOIN users u ON u.id=l.teacher_id WHERE l.created_by=? AND u.role='teacher' ORDER BY u.id", uid);
   R('GET', '/api/teachers', ({ user }) => { need(user, 'teacher'); return myTeachers(user.id); });
-  R('POST', '/api/teachers', ({ user, body }) => {
+  R('POST', '/api/teachers', async ({ user, body }) => {
     need(user, 'teacher');
     const name = String(body.name || '').trim().slice(0, 80), login = String(body.login || '').trim().toLowerCase();
     if (name.length < 2) throw bad('Ном ва насабро нависед.');
     if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад.');
     if (Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
     if (myTeachers(user.id).length >= 20) throw bad('Ҳадди ниҳоӣ — 20 устод.');
-    const pw = randPw();
-    const id = Q.tx(() => { const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'teacher')", login, name, hashPassword(pw)); const tid = Number(r.lastInsertRowid); Q.run('INSERT INTO teacher_links (teacher_id, created_by) VALUES (?,?)', tid, user.id); return tid; });
+    const pw = randPw(), hash = await hashPasswordAsync(pw);
+    if (Q.get('SELECT 1 FROM users WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    const id = Q.tx(() => { const r = Q.run("INSERT INTO users (login, name, pass_hash, role) VALUES (?,?,?,'teacher')", login, name, hash); const tid = Number(r.lastInsertRowid); Q.run('INSERT INTO teacher_links (teacher_id, created_by) VALUES (?,?)', tid, user.id); return tid; });
     return { id, login, name, password: pw };
   });
   const ownTeacher = (user, id) => { const t = myTeachers(user.id).find(x => x.id === id); if (!t) throw notFound(); return t; };
-  R('POST', '/api/teachers/:id/password', ({ user, params }) => {
+  R('POST', '/api/teachers/:id/password', async ({ user, params }) => {
     need(user, 'teacher'); const t = ownTeacher(user, Number(params.id)); const pw = randPw();
-    Q.run('UPDATE users SET pass_hash=?, weak_pw=0 WHERE id=?', hashPassword(pw), t.id); Q.run('DELETE FROM sessions WHERE user_id=?', t.id);
+    Q.run('UPDATE users SET pass_hash=?, weak_pw=0 WHERE id=?', await hashPasswordAsync(pw), t.id); Q.run('DELETE FROM sessions WHERE user_id=?', t.id);
     return { id: t.id, login: t.login, name: t.name, password: pw };
   });
   R('DELETE', '/api/teachers/:id', ({ user, params }) => {
     need(user, 'teacher'); const t = ownTeacher(user, Number(params.id));
     if (t.groups) throw bad('Ин устод гурӯҳ дорад — аввал гурӯҳҳоро нест кунед.');
-    Q.run('DELETE FROM users WHERE id=?', t.id); return { ok: true };
+    Q.tx(() => {   // шарҳҳо ва масъалаҳои ӯ гум намешаванд — ба устоди асосӣ мегузаранд
+      Q.run('UPDATE comments SET author_id=? WHERE author_id=?', user.id, t.id);
+      Q.run('UPDATE journal_comments SET author_id=? WHERE author_id=?', user.id, t.id);
+      Q.run('UPDATE problems SET owner_id=? WHERE owner_id=?', user.id, t.id);
+      Q.run('UPDATE help_requests SET taken_by=NULL WHERE taken_by=?', t.id);
+      Q.run('DELETE FROM users WHERE id=?', t.id);
+    });
+    return { ok: true };
   });
   // ───────── Сабти номи устод (бо тасдиқи устоди асосӣ) ─────────
   R('POST', '/api/register-teacher', async ({ body, req }) => {
@@ -754,10 +804,12 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (login.length < 3 || login.length > 32 || /\s/.test(login)) throw bad('Логин бояд аз 3 то 32 аломат бошад ва фосила надошта бошад.');
     if (pw.length < 8) throw bad('Парол бояд ҳадди ақал 8 аломат бошад.');
     if (PUBLIC_DEMO_PASSWORDS.has(pw)) throw bad('Ин парол ба ҳама маълум аст. Пароли дигар интихоб кунед.');
-    if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.');
+    const taken = () => { if (Q.get('SELECT 1 FROM users WHERE login=?', login) || Q.get('SELECT 1 FROM teacher_requests WHERE login=?', login)) throw bad('Ин логин аллакай банд аст.'); };
+    taken();
     if (Q.get('SELECT COUNT(*) n FROM teacher_requests').n >= 30) throw bad('Дархостҳо зиёданд. Баъдтар кӯшиш кунед ё ба маъмур муроҷиат кунед.');
     noteFail(keys);
-    Q.run('INSERT INTO teacher_requests (login, name, pass_hash) VALUES (?,?,?)', login, name, hashPassword(pw));
+    const hash = await hashPasswordAsync(pw); taken();
+    Q.run('INSERT INTO teacher_requests (login, name, pass_hash) VALUES (?,?,?)', login, name, hash);
     const mains = Q.all("SELECT u.id FROM users u WHERE u.role='teacher' AND NOT EXISTS (SELECT 1 FROM teacher_links l WHERE l.teacher_id=u.id)").map(r => r.id);
     publish(mains, { type: 'teacher_request' });
     const tgEsc = x => String(x).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]);
@@ -839,7 +891,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('GET', '/api/groups/:id/export.csv', ({ user, params, res }) => {
     need(user, 'teacher'); const gid = Number(params.id); if (!ownsGroup(user, gid)) throw forbidden();
     const g = Q.get('SELECT name FROM groups WHERE id=?', gid);
-    const ps = Q.all('SELECT id, topic, current_version v FROM problems WHERE current_version>0 ORDER BY position, id').filter(p => !pvData(p.id, p.v).lessonOnly);
+    const ps = problemsAll().live.filter(p => !pvData(p.id, p.current_version).lessonOnly);
     const esc = v => { const t = String(v ?? ''); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const head = ['Шогирд', 'Логин', 'Ҳал шуд (ҳамагӣ)', ...TOPICS.map(t => t.title), 'Кӯшишҳо', ...ps.map(p => publicProblem(p.id).title)];
     const lines = [head.map(esc).join(';')];
@@ -910,6 +962,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const l = lessonFor(user, st.lesson_id);
     Q.run('UPDATE lesson_steps SET skipped=? WHERE id=?', body.skipped ? 1 : 0, st.id); lessonEvent(l); return { ok: true };
   });
+  const predictRuns = new Map();
   R('POST', '/api/steps/:id/respond', async ({ user, params, body }) => {
     need(user, 'student'); const st = Q.get('SELECT * FROM lesson_steps WHERE id=?', Number(params.id)); if (!st) throw notFound();
     const l = lessonFor(user, st.lesson_id); const p = J(st.payload) || {};
@@ -921,7 +974,9 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (st.kind === 'predict') {
       let o = Q.get('SELECT * FROM predict_outputs WHERE step_id=?', st.id);
       if (!o) {
-        const r = await runOnce(p.code, p.input || '');
+        // Тамоми синф якбора ҷавоб медиҳад — код танҳо як бор иҷро мешавад, дигарон ҳамон натиҷаро мегиранд
+        if (!predictRuns.has(st.id)) predictRuns.set(st.id, runOnce(p.code, p.input || '').finally(() => predictRuns.delete(st.id)));
+        const r = await predictRuns.get(st.id);
         if (r.status === 'SE') throw new HttpError(503, 'Санҷанда ҳоло ҷавоб намедиҳад, бинобар ин натиҷаи воқеиро гирифта натавонистем. Ҷавоби шумо сабт нашуд — баъдтар дубора фиристед.', { notConfigured: r.notConfigured, steps: r.steps });
         Q.run('INSERT OR REPLACE INTO predict_outputs (step_id, status, stdout, detail) VALUES (?,?,?,?)', st.id, r.status, r.stdout ?? '', r.compile || r.detail || null);
         o = Q.get('SELECT * FROM predict_outputs WHERE step_id=?', st.id);
@@ -930,7 +985,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
       correct = norm(answer) === norm(o.stdout) ? 1 : 0;
       reveal = { status: o.status, stdout: o.stdout };
     }
-    Q.run('INSERT INTO step_responses (step_id, user_id, answer, correct) VALUES (?,?,?,?)', st.id, user.id, answer, correct);
+    if (!Q.run('INSERT OR IGNORE INTO step_responses (step_id, user_id, answer, correct) VALUES (?,?,?,?)', st.id, user.id, answer, correct).changes) throw bad('Шумо аллакай ҷавоб додаед.');
     publish([Q.get('SELECT teacher_id FROM groups WHERE id=?', l.group_id).teacher_id], { type: 'activity', group_id: l.group_id, lesson_id: l.id });
     return { answer, correct, reveal };
   });
@@ -1005,8 +1060,9 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     }
   }
   function lessonSets(l) {
-    const cls = Q.all("SELECT problem_id FROM lesson_steps WHERE lesson_id=? AND kind='problem' AND skipped=0 AND problem_id IS NOT NULL ORDER BY position", l.id).map(r => r.problem_id);
-    return { class: [...new Set(cls)], home: J(l.homework_problem_ids) || [], extra: J(l.extra_problem_ids) || [] };
+    let cls = stepIds.get(l.id);
+    if (!cls) stepIds.set(l.id, cls = [...new Set(Q.all("SELECT problem_id FROM lesson_steps WHERE lesson_id=? AND kind='problem' AND skipped=0 AND problem_id IS NOT NULL ORDER BY position", l.id).map(r => r.problem_id))]);
+    return { class: [...cls], home: J(l.homework_problem_ids) || [], extra: J(l.extra_problem_ids) || [] };
   }
   const titleOf = pid => { try { return publicProblem(pid).title; } catch { return '—'; } };
   function courseFor(u, gid) {
@@ -1586,11 +1642,11 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     need(user);
     const solved = user.role === 'student' ? solvedSet(user.id) : new Set();
     const acc = user.role === 'student' ? studentAccess(user.id) : null;
-    return Q.all('SELECT * FROM problems ORDER BY position, id').map(p => {
+    return problemsAll().list.map(p => {
       if (acc && (!acc.open.has(p.id) || acc.exam.has(p.id))) return null;
       const v = p.current_version ? pvData(p.id, p.current_version) : (J(p.draft) || {});
       if (user.role === 'student' && !p.current_version) return null;
-      return { id: p.id, slug: p.slug, topic: p.topic, title: tx(v.title) || 'Масъалаи нав', level: v.level, version: p.current_version, hasDraft: !!p.draft, lessonOnly: !!v.lessonOnly, solved: solved.has(p.id), practice_tags: J(p.practice_tags) };
+      return { id: p.id, slug: p.slug, topic: p.topic, title: tx(v.title) || 'Масъалаи нав', level: v.level, version: p.current_version, hasDraft: !!p.draft, lessonOnly: !!v.lessonOnly, solved: solved.has(p.id), practice_tags: p.tags };
     }).filter(Boolean);
   });
   R('GET', '/api/problems/:id', ({ user, params, query }) => {
@@ -1598,7 +1654,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     if (user.role === 'teacher') {
       const p = Q.get('SELECT * FROM problems WHERE id=?', pid); if (!p) throw notFound();
       const versions = Q.all('SELECT version, published_at FROM problem_versions WHERE problem_id=? ORDER BY version', pid);
-      const cur = p.current_version ? J(Q.get('SELECT data FROM problem_versions WHERE problem_id=? AND version=?', pid, Number(query.v) || p.current_version).data) : null;
+      const cur = p.current_version ? J(Q.get('SELECT data FROM problem_versions WHERE problem_id=? AND version=?', pid, Number(query.v) || p.current_version)?.data) : null;
       return { id: p.id, slug: p.slug, topic: p.topic, current_version: p.current_version, practice_tags: J(p.practice_tags), versions, published: cur, draft: J(p.draft), public: p.current_version ? publicProblem(pid, Number(query.v) || undefined) : null };
     }
     assertProblemAccess(user, pid);
@@ -1690,6 +1746,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
   R('POST', '/api/run', async ({ user, body }) => {
     need(user);
     if (running.has(user.id)) throw new HttpError(429, 'Иҷрои қаблӣ ҳанӯз тамом нашудааст.');
+    if (queueDepth() >= 60) throw new HttpError(503, 'Ҳоло бисёр шогирдон якбора кор мекунанд. Як дақиқа сабр карда, боз «Иҷро кун»-ро пахш кунед. Коди шумо нигоҳ дошта шудааст.');
     running.add(user.id);
     try {
       let lim = {};
@@ -1704,6 +1761,7 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     const tok = String(body.client_token || '').slice(0, 80); if (tok.length < 8) throw bad('client_token лозим аст.');
     const ex = Q.get('SELECT * FROM submissions WHERE user_id=? AND client_token=?', user.id, tok);
     if (ex) return submissionView(ex, user);
+    if (Q.get("SELECT COUNT(*) c FROM submissions WHERE user_id=? AND status!='done'", user.id).c >= 5) throw new HttpError(429, 'Кӯшишҳои пештараи шумо ҳанӯз санҷида мешаванд. Натиҷаи онҳоро интизор шавед.');
     let lessonId = Number(body.lesson_id) || null;
     if (lessonId) { const l = Q.get('SELECT group_id FROM lessons WHERE id=?', lessonId); if (!l || !isMember(user.id, l.group_id)) lessonId = null; }
     const code = String(body.code ?? '').slice(0, 100000); if (!code.trim()) throw bad('Код холӣ аст.');
@@ -1791,34 +1849,95 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     res.write(`data: ${JSON.stringify({ type: 'hello', build: buildId() })}\n\n`);
     if (!streams.has(user.id)) streams.set(user.id, new Set());
     streams.get(user.id).add(res);
-    res.on('close', () => streams.get(user.id)?.delete(res));
+    res.on('close', () => { const s = streams.get(user.id); if (s) { s.delete(res); if (!s.size) streams.delete(user.id); } });
     return undefined;
   }, { raw: true });
 
   // ───────── HTTP ─────────
   const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+  // Файлҳо аз хотира ва фишурда (br/gzip) дода мешаванд: 1,2 МБ → ~0,25 МБ. Нусхаҳои фишурдаро scripts/build.js месозад.
+  const files = new Map();
+  const gz = promisify(zlib.gzip);
+  const PACK = new Set(['.js', '.css', '.html', '.svg', '.json', '.webmanifest']);
+  function fileOf(f) {
+    const st = fs.statSync(f, { throwIfNoEntry: false });
+    if (!st || !st.isFile()) { files.delete(f); return null; }
+    const key = `${st.mtimeMs}:${st.size}`; let e = files.get(f);
+    if (e && e.key === key) return e;
+    const raw = fs.readFileSync(f);
+    e = { key, raw, etag: `"${crypto.createHash('sha1').update(raw).digest('base64url').slice(0, 16)}"`, at: Date.now() };
+    if (PACK.has(path.extname(f))) {
+      for (const [k, ext] of [['br', '.br'], ['gzip', '.gz']]) {
+        const z = fs.statSync(f + ext, { throwIfNoEntry: false });
+        if (z && z.mtimeMs >= st.mtimeMs) e[k] = fs.readFileSync(f + ext);
+      }
+      if (!e.gzip && raw.length > 1024) gz(raw, { level: 6 }).then(b => { e.gzip = b; }, () => {});
+    }
+    files.set(f, e);
+    return e;
+  }
   function serveStatic(req, res, url) {
-    let p = decodeURIComponent(url.pathname);
+    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
+    let p;
+    try { p = decodeURIComponent(url.pathname); } catch { p = null; }
+    if (p === null || p.includes('\0')) { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Суроға нодуруст аст.'); }
     if (p === '/' || !path.extname(p)) p = '/index.html';
     const f = path.join(staticDir, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
-    if (!f.startsWith(staticDir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
+    const e = f.startsWith(staticDir + path.sep) ? fileOf(f) : null;
+    if (!e) { res.writeHead(404); return res.end('Not found'); }
+    const ext = path.extname(f);
+    const head = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    let body = e.raw;
     if (p === '/index.html') {
       // Ба app.js ва styles.css версия илова мешавад (?v=…): пас аз навсозӣ браузер ҳатман нусхаи навро мегирад
       const b = buildId();
-      const page = fs.readFileSync(f, 'utf8').replace(/\.\/(app\.js|styles\.css)"/g, `./$1?v=${b}"`).replace('<head>', `<head>\n<meta name="build" content="${b}">`);
-      res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' });
-      return res.end(page);
+      if (e.build !== b) { e.build = b; e.page = Buffer.from(e.raw.toString('utf8').replace(/\.\/(app\.js|styles\.css)"/g, `./$1?v=${b}"`).replace('<head>', `<head>\n<meta name="build" content="${b}">`)); }
+      body = e.page; head['Cache-Control'] = 'no-cache';
+    } else {
+      head['Cache-Control'] = p !== '/sw.js' && (url.searchParams.has('v') || p.startsWith('/fonts/')) ? 'public, max-age=31536000, immutable' : 'no-cache';
+      head.ETag = e.etag;
+      if (req.headers['if-none-match'] === e.etag || req.headers['if-none-match'] === 'W/' + e.etag) { res.writeHead(304, head); return res.end(); }
+      const ae = String(req.headers['accept-encoding'] || '');
+      const enc = e.br && /\bbr\b/.test(ae) ? 'br' : e.gzip && /\bgzip\b/.test(ae) ? 'gzip' : null;
+      if (e.br || e.gzip) head.Vary = 'Accept-Encoding';
+      if (enc) { body = e[enc]; head['Content-Encoding'] = enc; }
     }
-    const cache = p === '/sw.js' ? 'no-cache'
-      : url.searchParams.has('v') || p.startsWith('/fonts/') ? 'public, max-age=31536000, immutable'
-      : 'no-cache';
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': cache });
-    fs.createReadStream(f).pipe(res);
+    head['Content-Length'] = body.length;
+    res.writeHead(200, head);
+    res.end(req.method === 'HEAD' ? undefined : body);
   }
+  // Навбати одилона: ҳангоми серодамӣ сервер дар як давр танҳо ~10 мс кор мекунад ва ба пайвастҳои нав, хабарҳои зинда
+  // ва санҷиши саломатии Render ҳам навбат медиҳад (вагарна сайт «мемонад» ва Render онро аз нав оғоз мекунад).
+  let jobs = [], head = 0, draining = false; const GONE = Symbol('gone');
+  function inTurn(fn) {
+    return new Promise((ok, no) => {
+      jobs.push(() => { try { ok(fn()); } catch (e) { no(e); } });
+      if (!draining) { draining = true; setImmediate(drain); }
+    });
+  }
+  function drain() {
+    const t = performance.now();
+    while (head < jobs.length && performance.now() - t < 10) { const j = jobs[head]; jobs[head++] = null; j(); }
+    if (head >= jobs.length) { jobs = []; head = 0; draining = false; return; }
+    if (head > 1000) { jobs = jobs.slice(head); head = 0; }
+    setImmediate(drain);
+  }
+  const URGENT = new Set(['/api/health', '/api/judge/status', '/api/events', '/api/logout']);
   const cookieOf = req => Object.fromEntries((req.headers.cookie || '').split(';').map(c => c.trim().split('=')).filter(x => x[0]));
 
-  const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://x');
+  // Ҳар хато (суроғаи шикаста, файли нодида…) танҳо ҳамон як дархостро рад мекунад — сервер ҳеҷ гоҳ намеафтад
+  const server = http.createServer((req, res) => {
+    handle(req, res).catch(e => {
+      console.error(e);
+      try { if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' }); res.end('{"error":"Хатои дохилии сервер."}'); } catch {}
+    });
+  });
+  // Пайвастҳои кушода аз прокси-и Render тез баста намешаванд (вагарна гоҳ-гоҳ хатои 502 мебарояд)
+  server.keepAliveTimeout = 120000; server.headersTimeout = 125000;
+  server.on('clientError', (e, sock) => { if (sock.writable) sock.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'); });
+  async function handle(req, res) {
+    let url;
+    try { url = new URL(req.url, 'http://x'); } catch { try { url = new URL('http://x/' + req.url.replace(/^\/+/, '')); } catch { res.writeHead(400); return res.end(); } }
     if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url);
     const route = routes.find(r => r.method === req.method && r.rx.test(url.pathname));
     const send = (status, obj, headers = {}) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Build': buildId(), ...headers }); res.end(JSON.stringify(obj)); };
@@ -1829,15 +1948,20 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
         const chunks = []; let size = 0;
         for await (const c of req) { size += c.length; if (size > 2_000_000) throw bad('Дархост хеле калон аст.'); chunks.push(c); }
         if (chunks.length) body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+        if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
       }
       const sid = cookieOf(req).sid;
-      const user = userBy(sid);
       const m = url.pathname.match(route.rx);
       const params = Object.fromEntries(route.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
       const lang = ['ru', 'en'].includes(req.headers['x-lang']) ? req.headers['x-lang'] : 'tg';
-      if (user?.role === 'parent' && !/^\/api\/(parent\/|me$|logout$|health$|events$|login$)/.test(url.pathname)) throw forbidden('Ин саҳифа барои волидон нест.');
-      const out = await langStore.run(lang, () => route.handler({ req, res, body, user, sid, params, query: Object.fromEntries(url.searchParams) }));
-      if (route.raw) return;
+      const work = () => {
+        if (res.destroyed) return GONE;   // корбар рафт (саҳифаро пӯшид ё аз нав бор кард) — кори беҳуда намекунем
+        const user = userBy(sid);
+        if (user?.role === 'parent' && !/^\/api\/(parent\/|me$|logout$|health$|events$|login$)/.test(url.pathname)) throw forbidden('Ин саҳифа барои волидон нест.');
+        return langStore.run(lang, () => route.handler({ req, res, body, user, sid, params, query: Object.fromEntries(url.searchParams) }));
+      };
+      const out = await (URGENT.has(url.pathname) ? work() : inTurn(work));
+      if (route.raw || out === GONE) return;
       if (out && 'cookie' in out) {
         const { cookie, ...rest } = out;
         return send(200, rest, { 'Set-Cookie': `sid=${cookie}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${cookie ? 60 * 60 * 24 * 60 : 0}` });
@@ -1846,8 +1970,11 @@ export function createApp({ dbFile, staticDir, seed = true } = {}) {
     } catch (e) {
       if (e instanceof HttpError) return send(e.status, { error: e.message, ...(e.extra || {}) });
       if (e instanceof SyntaxError) return send(400, { error: 'JSON нодуруст.' });
+      if (e instanceof URIError) return send(400, { error: 'Суроға нодуруст аст.' });
+      if (e?.code === 'ECONNRESET' || res.destroyed) return;   // корбар саҳифаро пӯшид
+      if (res.headersSent) { console.error(e); return res.end(); }
       console.error(e); send(500, { error: 'Хатои дохилии сервер.' });
     }
-  });
+  }
   return { server, db, Q };
 }

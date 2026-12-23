@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { promisify } from 'node:util';
 
 // Вақти Душанбе: UTC+5, бе гузариши тобистона
 export const TZ_OFFSET_MIN = 300;
@@ -33,6 +34,24 @@ export function checkPassword(pw, stored) {
   if (!salt || !h) return false;
   const got = crypto.scryptSync(pw, salt, 32);
   return crypto.timingSafeEqual(got, Buffer.from(h, 'hex'));
+}
+// Ҳамон санҷиш, вале дар пасманзар: вақте садҳо шогирд якбора ворид мешаванд, сайт барои дигарон намемонад.
+// Ҳамзамон на зиёда аз 2 ҳисоб — боқимонда дар навбат (то файлҳо ва дархостҳои дигар низ иҷро шаванд).
+const scrypt = promisify(crypto.scrypt);
+let hashing = 0; const hashQueue = [];
+async function scryptQueued(pw, salt) {
+  if (hashing >= 2) await new Promise(r => hashQueue.push(r)); else hashing++;
+  try { return await scrypt(pw, salt, 32); }
+  finally { const next = hashQueue.shift(); if (next) next(); else hashing--; }
+}
+export async function hashPasswordAsync(pw) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  return `${salt}:${(await scryptQueued(pw, salt)).toString('hex')}`;
+}
+export async function checkPasswordAsync(pw, stored) {
+  const [salt, h] = String(stored).split(':');
+  if (!salt || !h) return false;
+  return crypto.timingSafeEqual(await scryptQueued(pw, salt), Buffer.from(h, 'hex'));
 }
 export const token = (n = 24) => crypto.randomBytes(n).toString('base64url');
 export function inviteCode() {
