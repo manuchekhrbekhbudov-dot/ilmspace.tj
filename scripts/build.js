@@ -25,9 +25,27 @@ fs.writeFileSync(path.join(pub, 'fonts.css'), fonts);
 // ── CSS: web/styles/*.css бо тартиби рақам → як файли фишурда. Префиксҳо барои браузерҳои кӯҳнатар худкор илова мешаванд.
 const styles = path.join(root, 'web', 'styles');
 const watch = process.argv.includes('--watch');
+/** «:hover» танҳо барои дастгоҳҳои муш: дар телефон баъди ламс ранги тугма «часпида» намемонад.
+ *  .a:hover, .b.on { … }  →  @media (hover: hover) { .a:hover { … } }  .b.on { … } */
+function hoverOnly(css) {
+  let out = '', i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i); if (open < 0) return out + css.slice(i);
+    let end = open + 1; for (let depth = 1; depth; end++) if (css[end] === '{') depth++; else if (css[end] === '}') depth--;
+    const head = css.slice(i, open), body = css.slice(open + 1, end - 1), sel = head.trim(); i = end;
+    if (/^@(media|supports)/.test(sel)) out += `${head}{${sel.includes('hover: hover') ? body : hoverOnly(body)}}`;
+    else if (sel[0] === '@' || !sel.includes(':hover')) out += `${head}{${body}}`;
+    else {
+      const parts = sel.split(/,(?![^(]*\))/), hov = parts.filter(s => s.includes(':hover')), rest = parts.filter(s => !s.includes(':hover'));
+      if (rest.length) out += `${rest.join(',')}{${body}}`;
+      out += `@media (hover: hover){${hov.join(',')}{${body}}}`;
+    }
+  }
+  return out;
+}
 async function buildCss() {
-  const src = fs.readdirSync(styles).filter(f => f.endsWith('.css')).sort().map(f => fs.readFileSync(path.join(styles, f), 'utf8')).join('\n');
-  const { code, warnings } = await esbuild.transform(src, { loader: 'css', minify: !watch, target: ['chrome88', 'safari14', 'firefox88'], charset: 'utf8' });
+  const src = fs.readdirSync(styles).filter(f => f.endsWith('.css')).sort().map(f => fs.readFileSync(path.join(styles, f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const { code, warnings } = await esbuild.transform(hoverOnly(src), { loader: 'css', minify: !watch, target: ['chrome88', 'safari14', 'firefox88'], charset: 'utf8' });
   for (const w of warnings) console.warn('CSS:', w.text, w.location?.lineText || '');
   fs.writeFileSync(path.join(pub, 'styles.css'), code);
 }

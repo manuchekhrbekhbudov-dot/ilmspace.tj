@@ -1,5 +1,5 @@
 /* ───── Муҳаррири масъала ва қолаб ───── */
-.peditor .ph { margin-bottom: 20px; } .peditor .ph h1 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); } .peditor .ph .kicker { margin: 12px 0 0; }
+.peditor .ph { margin-bottom: 20px; } .peditor .ph h1 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); } .peditor .ph .kicker { margin: 12px 0 0 -6px; }
 /* Амалҳо ҳамеша дар назар: форма дароз аст */
 .ebar { position: sticky; z-index: 20; top: var(--top-h); display: flex; flex-wrap: wrap; gap: 10px; margin: 0 calc(-1 * var(--gut)) 28px; padding: 12px var(--gut); background: var(--bar); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .peditor > .notice { margin-bottom: 28px; } .peditor > .notice .testd { margin-top: 16px; } .peditor > .notice .io { background: var(--panel); }

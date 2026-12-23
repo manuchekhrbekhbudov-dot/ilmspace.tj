@@ -65,6 +65,7 @@
 
 /* ───── Карти «пӯшида» / «ёфт нашуд» ───── */
 .lockcard { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(48px, 9vw, 128px) var(--gut); flex: 1 0 auto; }
+.page > .lockcard { padding-left: 0; padding-right: 0; }
 .lockcard > .ic { margin-bottom: 24px; }
 .lockcard h1 { max-width: 16ch; margin-bottom: 18px; }
 .lockcard p { max-width: 54ch; margin-bottom: 28px; color: var(--muted); font-size: var(--fs-lg); line-height: 1.5; }

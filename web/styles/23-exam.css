@@ -36,20 +36,28 @@
 .ew-left { color: var(--bad); font-weight: 500; }
 .examwarn .btn { margin-top: 24px; } .examwarn .cdown { margin: 20px 0 0; }
 .examvar { padding: 16px 0 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
-.setside > .cdown { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.exinfo > .cdown { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .examguard { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .examguard .eg-c b { font-weight: 600; } .examguard.warn .eg-c b { color: var(--bad); }
 .finishbtn { width: 100%; margin-top: 18px; }
 .examtimer-pill { display: none; }
 @media (max-width: 1120px) {
-  .setside > .cdown, .examguard p { display: none; }
-  .examvar, .examguard { display: inline-block; padding: 4px 22px 4px 0; border: 0; font-size: var(--fs-sm); }
-  .finishbtn { margin: 6px 0 0; min-height: 44px; }
+  /* Тартиби телефон: вариант ва вайронкунӣ → рақамҳо → масъала ва код → «Имтиҳонро тамом кардам» дар охир */
+  .examlay { display: flex; flex-direction: column; align-items: stretch; }
+  .examlay > .setside { display: contents; }
+  .examlay > .setside > * { margin-left: var(--gut); margin-right: var(--gut); }
+  .examlay .ss-t { margin-top: 12px; } .examlay > .setside > .setlist { margin: 0; }
+  .exinfo { display: flex; gap: 24px; font-size: var(--fs-sm); }
+  .exinfo > .cdown, .examguard p { display: none; }
+  .examvar, .examguard { padding: 6px 0; border: 0; font-size: inherit; }
+  .examlay .setmain { order: 1; } .examlay .wsx-wrap { padding-bottom: 28px; }
+  .examlay .finishbtn { order: 2; width: auto; margin-top: 0; margin-bottom: 40px; }
   .examtimer-pill { position: sticky; z-index: 55; top: var(--top-h); display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin-top: 10px; background: var(--ink); color: var(--ink-text); }
   .examtimer-pill .cd-d > i { color: var(--ink-mute); } .examtimer-pill .warn .cd-u b { color: #F3BE68; } .examtimer-pill .danger .cd-u b { color: #FF938E; }
 }
+@media (max-width: 860px) { .examlay .finishbtn { margin-bottom: calc(104px + var(--safe-b)); } }
 body.exam-on .top .nav, body.exam-on .top .logo, body.exam-on .top .userpill, body.exam-on .top .homebtn { pointer-events: none; opacity: .45; }
-body.exam-on .langsw, body.exam-on .langcard { display: none; }
+body.exam-on .langsw { display: none; }
 /* Натиҷаи имтиҳон */
 .examdone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 88px); align-items: start; }
 .ed-l { display: grid; gap: 24px; justify-items: start; position: sticky; top: calc(var(--top-h) + 32px); }

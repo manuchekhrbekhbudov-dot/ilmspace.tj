@@ -43,6 +43,9 @@ details[open] > summary::after { transform: rotate(180deg); }
 .stepstrip { display: flex; align-items: center; gap: 4px clamp(14px, 2vw, 28px); min-height: 44px; font-size: var(--fs-sm); color: var(--muted); }
 .stepstrip .ss { display: inline-flex; gap: 8px; white-space: nowrap; }
 .stepstrip .ss b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.wsx-l .stepstrip { display: grid; grid-template-columns: repeat(4, auto) minmax(0, 1fr); align-items: start; gap: 4px clamp(12px, 1.6vw, 24px); margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.wsx-l .stepstrip .ss { flex-direction: column; gap: 0; line-height: 1.45; } .wsx-l .ss-help { justify-self: end; margin: 0; }
+@media (max-width: 560px) { .wsx-l .stepstrip { grid-template-columns: repeat(4, auto); justify-content: space-between; font-size: var(--fs-cap); } .wsx-l .ss-help { grid-column: 1 / -1; justify-self: start; } }
 .ss-help { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; }
 .ss-help:hover { text-decoration: underline; text-underline-offset: .22em; }
 
@@ -59,9 +62,9 @@ details[open] > summary::after { transform: rotate(180deg); }
 /* ───── Коди якхела ───── */
 .cp-pair { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; }
 .cp-pair .ic { color: var(--muted); }
-.cplist .rw { min-height: 76px; }
+.cpitem { min-height: 76px; }
 .cp-st { display: flex; gap: 6px 18px; flex-wrap: wrap; justify-content: flex-end; }
-@media (max-width: 760px) { .cplist .rw { flex-wrap: wrap; } .cplist .rw > .grow { flex: 1 1 100%; } .cp-st { flex: 1; justify-content: flex-start; } }
+@media (max-width: 760px) { .cpitem { flex-wrap: wrap; } .cpitem > .grow { flex: 1 1 100%; } .cp-st { flex: 1; justify-content: flex-start; } }
 .cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 20px 0; }
 .cmp2 > div { min-width: 0; }
 .cmp-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 14px; margin-bottom: 8px; }

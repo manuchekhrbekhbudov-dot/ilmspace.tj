@@ -178,12 +178,12 @@ function Profile({ me, onSaved }) {
     catch (x) { setErr(x.message); } finally { setBusy(false); }
   };
   return html`<div class="page profile">
-    <header class="ph"><div><div class="kicker">${ROLE[me.role]} · <span data-noi18n>${me.login}</span></div><h1>Ҳисоби ман</h1></div></header>
+    <header class="ph"><div><div class="kicker"><span>${ROLE[me.role]}</span><span data-noi18n>${me.login}</span></div><h1>Ҳисоби ман</h1></div></header>
     ${demo && html`<div class="notice warn">Ин ҳисоби намоишӣ аст ва пароли онро ҳама медонанд. Логин ва паролро ба худатон иваз кунед — гурӯҳҳо ва дарсҳо ҳамроҳи ҳисоб мемонанд.</div>`}
     <${Setting} title="Забони сайт" note="Ҳамаи навиштаҳо ва масъалаҳо бо ҳамин забон нишон дода мешаванд. Дар вақти имтиҳон забонро иваз кардан мумкин нест.">
-      <div class="langbig choice" role="group" aria-label="Забон" data-noi18n>${LANGS.map(([k, , full]) => html`<button class=${'btn' + (getLang() === k ? ' on' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} onClick=${() => getLang() !== k && setLang(k)}>${full}${getLang() === k ? html`<${Icon} n="check" />` : ''}</button>`)}</div><//>
+      <div class="langbig choice" role="group" aria-label="Забон" data-noi18n>${LANGS.map(([k, , full]) => html`<button class=${'btn' + (getLang() === k ? ' on' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} onClick=${() => getLang() !== k && setLang(k)}>${full}${getLang() === k ? html`<${Icon} n="check" cls="now" />` : ''}</button>`)}</div><//>
     <${Setting} title="Намуди сайт" note="Интихоби шумо дар ҳамин дастгоҳ нигоҳ дошта мешавад.">
-      <div class="choice" role="group" aria-label="Намуди сайт">${[['light', 'sun', 'Равшан'], ['dark', 'moon', 'Торик']].map(([k, ic, t]) => html`<button class=${'btn' + (theme === k ? ' on' : '')} aria-pressed=${theme === k ? 'true' : 'false'} onClick=${() => themeNow() !== k && switchTheme()}><${Icon} n=${ic} />${t}</button>`)}</div><//>
+      <div class="choice" role="group" aria-label="Намуди сайт">${[['light', 'sun', 'Равшан'], ['dark', 'moon', 'Торик']].map(([k, ic, t]) => html`<button class=${'btn' + (theme === k ? ' on' : '')} aria-pressed=${theme === k ? 'true' : 'false'} onClick=${() => themeNow() !== k && switchTheme()}><${Icon} n=${ic} />${t}${theme === k ? html`<${Icon} n="check" cls="now" />` : ''}</button>`)}</div><//>
     <${Setting} title="Ном, логин ва парол" note="Барои сабти ҳар тағйирот пароли ҳозира лозим аст.">
       <form class="form" onSubmit=${save} noValidate>
         <label class="f">Ном ва насаб<input class="i" autocomplete="name" value=${f.name} onInput=${e => setF({ ...f, name: e.target.value })} /></label>
@@ -281,7 +281,7 @@ function App() {
   else if (seg[0] === 'problem' && T) page = html`<${ProblemEditor} key=${seg[1]} id=${seg[1]} />`;
   else if (seg[0] === 'template' && T) page = html`<${TemplateEditor} key=${seg[1]} id=${seg[1]} />`;
   else page = html`<${NotFound} />`;
-  return html`<${Header} user=${me} hash=${hash} onLogout=${logout} judge=${judge} storage=${storage} />${me.weak_pw ? html`<${WeakPassword} me=${me} onSaved=${u => setMe(u)} />` : ''}<div class="routebar go" key=${path} aria-hidden="true"></div>${page}<${Foot} />${dock ? html`<${Dock} role=${me.role} hash=${hash} />` : ''}`;
+  return html`<a class="skip" href="#main" onClick=${e => { e.preventDefault(); document.getElementById('main').focus(); }}>Ба мундариҷа гузар</a><${Header} user=${me} hash=${hash} onLogout=${logout} judge=${judge} storage=${storage} />${me.weak_pw ? html`<${WeakPassword} me=${me} onSaved=${u => setMe(u)} />` : ''}<div class="routebar go" key=${path} aria-hidden="true"></div><main id="main" tabindex="-1">${page}</main><${Foot} />${dock ? html`<${Dock} role=${me.role} hash=${hash} />` : ''}`;
 }
 // Дар клавиатура як тугма намерасад — саҳифа ёфт нашуд
 const NotFound = () => html`<div class="page nf"><div class="nf-t"><div class="fig">404</div><h1>Саҳифа ёфт нашуд</h1><a class="btn p lg" href="#/"><${Icon} n="left" />Ба саҳифаи асосӣ</a></div><div class="nf-p"><${Photo} name="404" eager sizes="(max-width: 860px) 100vw, 60vw" /></div></div>`;

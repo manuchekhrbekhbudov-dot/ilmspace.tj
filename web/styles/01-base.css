@@ -6,6 +6,9 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent;
 }
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+#main { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; outline: none; }
+/* Барои клавиатура: Tab-и аввал аз сарлавҳаи сайт рост ба мундариҷа мебарад */
+.skip { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px 18px; border-radius: var(--r); background: var(--ink); color: var(--ink-text); font-weight: 500; transform: translateY(-80px); } .skip:focus { transform: none; }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 600; color: var(--text); text-wrap: balance; }
 h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.036em; }
@@ -44,16 +47,14 @@ hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
 .spacer { flex: 1 1 0; min-width: 0; }
 .row { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 .col { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
-.sep { height: 1px; background: var(--line); margin: var(--s5) 0; }
 .i18n { font-style: normal; }
 .short { display: none; }
 .num, .tnum { font-variant-numeric: tabular-nums; }
 .err { display: flex; gap: 8px; align-items: baseline; color: var(--bad); font-weight: 500; font-size: var(--fs-sm); }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Сатри хурд болои сарлавҳа */
 .kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 21px; margin-left: -6px; padding-left: 6px; overflow: hidden; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--muted); }
 /* Хати байни қисмҳо; агар қисм ба сатри нав гузарад, хаташ берун мемонад ва дида намешавад */
-.kicker > * + * { position: relative; } .kicker > * + *::before { content: ''; position: absolute; left: -11px; top: 50%; width: 1px; height: .9em; margin-top: -.45em; background: var(--line2); }
+.kicker > svg + span { margin-left: -13px; } .kicker > * + span { position: relative; } .kicker > span + span::before { content: ''; position: absolute; left: -11px; top: 50%; width: 1px; height: .9em; margin-top: -.45em; background: var(--line2); }
 .kicker.live > span:last-child { color: var(--acc); }
 /* Рақами калон */
 .fig { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }

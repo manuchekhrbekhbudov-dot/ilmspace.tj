@@ -1,0 +1,23 @@
+/* ───── Ҳаракат ─────
+   Ҳаракат танҳо нишон медиҳад, ки чӣ тағйир ёфт: саҳифаи нав, қисми нав, мавзӯи нав. Вақтҳо дар 00-tokens.css.
+   Пайдоиши қисмҳо ҳангоми ҳаракати саҳифа — дар web/src/motion.js. */
+
+/* Саҳифаи нав */
+.page { animation: fade var(--t-page) var(--e) backwards; }
+.page > .ph, .page > .lnk.back { animation: enter var(--t-page) var(--e) backwards; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+
+/* Равшан ↔ торик: тамоми саҳифа якҷоя иваз мешавад, на ҳар унсур алоҳида */
+.theming *, .theming *::before, .theming *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+@supports not (view-transition-name: none) {
+  .theming *, .theming *::before, .theming *::after { transition: background-color .35s, color .35s, border-color .35s, fill .35s, stroke .35s !important; }
+}
+
+/* «Ҳаракати камтар» дар танзимоти телефон ё компютер: ҳама чиз фавран, танҳо нишонаи боршавӣ оҳиста мегардад */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .spin { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+  .loading .ld-line::after { width: 100%; animation: none !important; } .sk > i::after { display: none; }
+}

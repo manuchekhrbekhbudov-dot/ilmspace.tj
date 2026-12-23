@@ -1,5 +1,5 @@
 // «Нақшаи курс»: ҳафта → рӯз → маҷмӯаҳо, саҳифаи маҷмӯа ва ҳифзи имтиҳон
-import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, Drawer, fTime, fDate, fWeekday, TOPIC, TOPIC_KEYS, toast, Countdown, serverNow, useTick } from './lib.js';
+import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, Drawer, ask, fTime, fDate, fWeekday, TOPIC, TOPIC_KEYS, toast, Countdown, serverNow, useTick } from './lib.js';
 import { Workspace } from './workspace.js';
 import { Icon, Meter, Num, Photo, weekPhoto } from './ui.js';
 
@@ -37,7 +37,7 @@ function ExamTime({ d, onChanged }) {
   const [edit, setEdit] = useState(!d.exam_start);
   useEffect(() => { setEdit(!d.exam_start); if (d.exam_start) { setStart(dushHM(d.exam_start)); setEnd(dushHM(d.exam_end)); } }, [d.exam_start, d.exam_end]);
   const save = async () => { setBusy(true); try { await api(`/api/lessons/${d.id}/exam-time`, { method: 'PUT', body: { start, end } }); toast(`Вақти имтиҳон: ${start} – ${end}`, { tone: 'ok' }); onChanged(); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
-  const clear = async () => { if (!confirm('Вақти имтиҳонро тоза кунем? Он гоҳ имтиҳонро бо тугмаи «Рӯзро кушо» дастӣ мекушоед.')) return; setBusy(true); try { await api(`/api/lessons/${d.id}/exam-time`, { method: 'PUT', body: { clear: true } }); toast('Вақти имтиҳон тоза шуд.'); onChanged(); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
+  const clear = async () => { if (!await ask({ title: 'Вақти имтиҳонро тоза кунем?', text: 'Он гоҳ имтиҳонро бо тугмаи «Рӯзро кушо» дастӣ мекушоед.', ok: 'Тоза кун' })) return; setBusy(true); try { await api(`/api/lessons/${d.id}/exam-time`, { method: 'PUT', body: { clear: true } }); toast('Вақти имтиҳон тоза шуд.'); onChanged(); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
   const ph = examPhase(d);
   const mins = (() => { const [a, b] = [start, end].map(x => x.split(':').map(Number)); return (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]); })();
   return html`<section class=${'examtime ph-' + ph}>
@@ -133,7 +133,7 @@ function DayPanel({ d, role, group, onClose, onChanged }) {
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState(false);
   const replan = async () => {
-    if (!confirm('Масъалаҳои ин рӯзро аз нақшаи курс аз нав гузорем? (Масалан, агар «Дарси омода» ба ин рӯз гузошта шуда бошад.)')) return;
+    if (!await ask({ title: 'Масъалаҳои ин рӯзро аз нақшаи курс аз нав гузорем?', text: 'Масалан, агар «Дарси омода» ба ин рӯз гузошта шуда бошад.', ok: 'Аз нав гузор' })) return;
     try { await api(`/api/lessons/${d.id}/replan`, { method: 'POST' }); toast('Рӯз аз нақшаи курс аз нав пур шуд.', { tone: 'ok' }); onChanged(); reload(true); } catch (e) { toast(e.message, { tone: 'bad' }); }
   };
   const toggleOpen = async () => { setBusy(true); try { await api(`/api/lessons/${d.id}/open`, { method: 'POST', body: { opened: !d.opened } }); toast(d.opened ? 'Рӯз пӯшида шуд.' : 'Рӯз кушода шуд — шогирдон масъалаҳоро мебинанд.', { icon: d.opened ? 'lock' : 'unlock' }); onChanged(); reload(true); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
@@ -315,7 +315,7 @@ export function SetPage({ user, lid, kind, idx }) {
   const [warn, setWarn] = useState(null);
   const [isFull, setIsFull] = useState(!!document.fullscreenElement);
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(null);
-  const [ask, setAsk] = useState(false);
+  const [ending, setEnding] = useState(false);
   useEvents(ev => { if ((ev.type === 'submission' && ev.state === 'done') || (ev.type === 'lesson' && Number(ev.lesson_id) === Number(lid))) reload(true); }, [lid]);
   useEffect(() => { const f = () => setIsFull(!!document.fullscreenElement); document.addEventListener('fullscreenchange', f); return () => document.removeEventListener('fullscreenchange', f); }, []);
   const isExam = data?.lesson?.kind === 'exam' && user.role === 'student';
@@ -367,31 +367,31 @@ export function SetPage({ user, lid, kind, idx }) {
   const sv = ps.filter(p => p.solved).length;
   const count = ex?.count ?? 0;
   const href = (k, j) => `#/set/${lid}/${k}/${j}`;
-  const finish = async () => { setBusy(true); try { await api(`/api/lessons/${lid}/exam/finish`, { method: 'POST' }); setAsk(false); leaveFull(); reload(true); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
+  const finish = async () => { setBusy(true); try { await api(`/api/lessons/${lid}/exam/finish`, { method: 'POST' }); setEnding(false); leaveFull(); reload(true); } catch (e) { toast(e.message, { tone: 'bad' }); } finally { setBusy(false); } };
   return html`<div class=${'setlay' + (isExam ? ' examlay' : '')}>
     <aside class="setside" aria-label="Масъалаҳои маҷмӯа">
       ${!isExam && html`<a class="lnk back" href="#/course"><${Icon} n="left" /><span>Нақшаи курс</span></a>`}
       <div class="ss-t"><b>${L.title}</b><span class="muted small">${isExam ? 'Имтиҳон' : setName(L.kind, kind, true)}</span></div>
-      ${isExam && ex.variant ? html`<div class="examvar">Варианти <b>${VNAME[ex.variant]}</b></div>` : html`<div class="settabs seg" role="tablist">${['class', 'home', 'extra'].filter(k => (data.sets[k] || []).length).map(k => { const s2 = data.sets[k]; return html`<a role="tab" aria-selected=${k === kind ? 'true' : 'false'} class=${'settab' + (k === kind ? ' on' : '')} href=${href(k, 0)}><span>${L.kind === 'exam' ? VNAME[k] : setName(L.kind, k)}</span><small class="tnum">${s2.filter(p => p.solved).length}/${s2.length}</small></a>`; })}</div>`}
-      ${isExam && L.exam_end && html`<${Countdown} to=${L.exam_end} label="То анҷоми имтиҳон" size="side" note=${`Соати ${fTime(L.exam_end)} имтиҳон худкор тамом мешавад`} onEnd=${() => reload(true)} />`}
-      ${isExam && html`<div class=${'examguard' + (count ? ' warn' : '')}><div class="eg-c"><span>Вайронкунӣ:</span> <b>${`${count} аз 3`}</b></div><p class="small muted">Copy, paste, рафтан ба равзанаи дигар, Esc ва «Ақиб» манъ аст.</p></div>`}
+      ${isExam ? html`<div class="exinfo"><div class="examvar">Варианти <b>${VNAME[ex.variant]}</b></div>
+        ${L.exam_end && html`<${Countdown} to=${L.exam_end} label="То анҷоми имтиҳон" size="side" note=${`Соати ${fTime(L.exam_end)} имтиҳон худкор тамом мешавад`} onEnd=${() => reload(true)} />`}
+        <div class=${'examguard' + (count ? ' warn' : '')}><div class="eg-c"><span>Вайронкунӣ:</span> <b>${`${count} аз 3`}</b></div><p class="small muted">Copy, paste, рафтан ба равзанаи дигар, Esc ва «Ақиб» манъ аст.</p></div></div>` : html`<div class="settabs seg" role="tablist">${['class', 'home', 'extra'].filter(k => (data.sets[k] || []).length).map(k => { const s2 = data.sets[k]; return html`<a role="tab" aria-selected=${k === kind ? 'true' : 'false'} class=${'settab' + (k === kind ? ' on' : '')} href=${href(k, 0)}><span>${L.kind === 'exam' ? VNAME[k] : setName(L.kind, k)}</span><small class="tnum">${s2.filter(p => p.solved).length}/${s2.length}</small></a>`; })}</div>`}
       <div class="progcard"><span class="fig"><${Num} v=${sv} /><small>/${ps.length}</small></span><${Meter} done=${sv} total=${ps.length} label=${`Пешрафт ${sv}/${ps.length}`} />${sv === ps.length ? html`<div class="pdone v v-ok small">Ҳамаи масъалаҳо ҳал шуданд!</div>` : ''}</div>
       <nav class="setlist" aria-label="Масъалаҳои маҷмӯа">${ps.map((p, j) => html`<a href=${href(kind, j)} class=${'setitem' + (j === i ? ' on' : '') + (p.solved ? ' solved' : '')} aria-current=${j === i ? 'page' : undefined}>
         <span class="n tnum">${j + 1}</span><span class="t">${p.title}</span>${p.solved ? html`<${Icon} n="check" s=${16} label="ҳал шуд" cls="ok" />` : ''}</a>`)}</nav>
-      ${isExam && html`<button class="btn finishbtn" onClick=${() => setAsk(true)}><${Icon} n="flag" />Имтиҳонро тамом кардам</button>`}
+      ${isExam && html`<button class="btn finishbtn" onClick=${() => setEnding(true)}><${Icon} n="flag" />Имтиҳонро тамом кардам</button>`}
     </aside>
     ${isExam && L.exam_end && html`<div class="examtimer-pill"><${Icon} n="timer" /><${Countdown} to=${L.exam_end} size="pill" /></div>`}
-    <main class="setmain">
+    <div class="setmain">
       <${Workspace} key=${ps[i].id} user=${user} pid=${ps[i].id} lessonId=${Number(lid)} exam=${isExam} num=${i + 1}
         nav=${{ prev: i > 0 ? href(kind, i - 1) : null, next: i < ps.length - 1 ? href(kind, i + 1) : null }} exitHref=${isExam ? null : '#/course'} />
-    </main>
+    </div>
     ${active && !isFull && canFull() && !warn && html`<div class="examwarn-bg"><div class="examwarn calm"><${Icon} n="max" s=${32} /><h2>Имтиҳон дар экрани пурра мегузарад</h2>
       <p class="ew-why">Барои идома додан тугмаро пахш кунед.</p>${L.exam_end && html`<${Countdown} to=${L.exam_end} label="То анҷоми имтиҳон" size="mid" />`}<button class="btn p lg" onClick=${goFull}>Ба экрани пурра баргард</button></div></div>`}
     ${warn && html`<${ExamWarn} w=${warn} onClose=${() => { setWarn(null); goFull(); }} />`}
-    ${ask && html`<${Modal} title="Имтиҳонро тамом мекунед?" onClose=${() => setAsk(false)}>
+    ${ending && html`<${Modal} title="Имтиҳонро тамом мекунед?" onClose=${() => setEnding(false)}>
       <p>Ҳал шуд: <b>${all.filter(p => p.solved).length}</b> аз ${all.length} масъала — <b>${all.filter(p => p.solved).length * 10} / ${all.length * 10} хол (${pct(all.filter(p => p.solved).length, all.length)}%)</b>.</p>
       <p>Баъд аз тамом кардан шумо ба ин имтиҳон <b>баргашта наметавонед</b> (танҳо устод метавонад боз кушояд).</p>
-      <div class="row m-act"><button class="btn p" disabled=${busy} onClick=${finish}>Ҳа, тамом кардам</button><button class="btn" onClick=${() => setAsk(false)}>Не, идома медиҳам</button></div>
+      <div class="row m-act"><button class="btn p" disabled=${busy} onClick=${finish}>Ҳа, тамом кардам</button><button class="btn" onClick=${() => setEnding(false)}>Не, идома медиҳам</button></div>
     <//>`}
   </div>`;
 }

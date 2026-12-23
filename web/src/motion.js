@@ -20,8 +20,29 @@ export async function switchTheme() {
   else { apply(); setTimeout(done, 420); }
 }
 
+/** Қисме, ки ҳангоми ҳаракати саҳифа аз поён мебарояд, як бор нарм пайдо мешавад. Дар асл он ҳамеша намоён аст
+ *  (чоп, экранхон, браузери кӯҳна) — ҳаракат танҳо дар лаҳзаи ба экран расидан иҷро мешавад. */
+const REVEAL = '.sec, .wk, .ptopic, .epart, .qlinks, .child';
+function startReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const waiting = new WeakSet();   // қисмҳое, ки бори аввал берун аз экран буданд
+  const io = new IntersectionObserver(list => list.forEach(({ target: el, isIntersecting }) => {
+    if (!isIntersecting) return waiting.add(el);
+    io.unobserve(el);
+    if (waiting.has(el) && !calm()) el.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  }), { rootMargin: '0px 0px 16px' });
+  const add = n => { if (n.nodeType !== 1) return; if (n.matches(REVEAL)) io.observe(n); else n.querySelectorAll(REVEAL).forEach(el => el.parentElement.closest(REVEAL) || io.observe(el)); };
+  const app = document.getElementById('app');
+  add(app); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(add))).observe(app, { childList: true, subtree: true });
+}
+
 export function startMotion() {
-  paintBar();
+  paintBar(); startReveal();
+  document.addEventListener('touchstart', () => {}, { passive: true });   // iPhone: бе ин ҳолати «пахш» (:active) дида намешавад
+  // Чоп ҳамеша дар мавзӯи равшан — ранги сиёҳ коғазро пур намекунад
+  let dark = false;
+  addEventListener('beforeprint', () => { dark = themeNow() === 'dark'; if (dark) root.dataset.theme = 'light'; });
+  addEventListener('afterprint', () => { if (dark) root.dataset.theme = 'dark'; });
   const onScroll = () => root.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   // Тугмаи асосӣ каме ба тарафи курсор майл мекунад (ҳадди аксар 3px)

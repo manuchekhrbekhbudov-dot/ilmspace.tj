@@ -1,12 +1,5 @@
 /* ───── Шабака ───── */
 .page { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(24px, 3.2vw, 48px) var(--gut) var(--sec); flex: 1 0 auto; }
-.page.narrow { max-width: calc(760px + 2 * var(--gut)); }
-.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--sec); align-items: start; }
-.g12 > * { grid-column: 1 / -1; min-width: 0; }
-@media (min-width: 1000px) {
-  .g12 > .c4 { grid-column: span 4; } .g12 > .c5 { grid-column: span 5; } .g12 > .c6 { grid-column: span 6; } .g12 > .c7 { grid-column: span 7; } .g12 > .c8 { grid-column: span 8; } .g12 > .c3 { grid-column: span 3; } .g12 > .c9 { grid-column: span 9; }
-  .g12 > .s9 { grid-column: 9 / -1; } .g12 > .s8 { grid-column: 8 / -1; }
-}
 /* Сарлавҳаи саҳифа */
 .ph { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px var(--gap); margin-bottom: clamp(24px, 3vw, 44px); }
 .ph .kicker { margin-bottom: 10px; }
@@ -46,6 +39,7 @@ html.scrolled .top { border-color: var(--line); }
 .uchev { color: var(--muted); transition: transform var(--t-menu) var(--e); }
 .userpill[aria-expanded=true] .uchev { transform: rotate(180deg); }
 .alertpill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: var(--r); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.alertpill .ap-t { margin-left: -3px; }
 .alertpill:hover { background: var(--bad-fill); color: #fff; }
 .homebtn { display: none; }
 .installbtn { min-height: 40px; padding: 0 14px; font-size: var(--fs-sm); }
@@ -77,7 +71,6 @@ html.scrolled .top { border-color: var(--line); }
   .dock a:active .ic { transform: scale(.88); }
   .dock-ind { position: absolute; top: -1px; left: 6px; width: calc((100% - 12px) / var(--n)); height: 2px; transform: translateX(calc(var(--k) * 100%)); transition: transform .4s var(--e); }
   .dock-ind::before { content: ''; display: block; width: 32px; height: 2px; margin: 0 auto; background: var(--btn); }
-  .dock .dk-badge { position: absolute; top: 7px; left: calc(50% + 7px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center; background: var(--bad-fill); color: #fff; font-size: .6875rem; font-weight: 600; box-shadow: 0 0 0 2px var(--bg); }
   html { scrollbar-gutter: auto; }
   .ph { grid-template-columns: minmax(0, 1fr); }
 }

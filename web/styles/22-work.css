@@ -26,7 +26,6 @@
 .hints { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--line); }
 .hintrow { display: grid; grid-template-columns: 24px minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); animation: fade .35s both; }
 .hintrow b { color: var(--muted); font-weight: 500; }
-.wsx-l .stepstrip { flex-wrap: wrap; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
 
 .edhead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 20px; margin-bottom: 12px; }
 .wsx-sec { font-size: var(--fs); font-weight: 600; letter-spacing: -.012em; line-height: 1.5; }
@@ -99,8 +98,7 @@
 @media (max-width: 1120px) {
   .setlay { display: block; padding-left: 0; }
   .setside { position: static; max-height: none; padding: 12px var(--gut) 0; overflow: visible; }
-  .setside > .back, .setside .progcard { display: none; }
-  .setlay .wsx-exit { display: inline-flex; }
+  .setside .progcard { display: none; }
   .setlay .wsx-wrap { padding-top: 14px; }
   .settab { flex: none; flex-direction: row; align-items: center !important; gap: 8px !important; min-height: 48px !important; }
   .settabs { gap: 24px; justify-content: flex-start; margin-top: 4px; }
@@ -128,7 +126,7 @@
   .edwrap { height: clamp(260px, 44vh, 420px); }
   .wsx-actions > .btn { display: none; }
   .wsx-nav { width: 100%; margin: 0; } .wsx-nav .btn { flex: 1; }
-  .mbar { position: fixed; z-index: 56; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; padding: 10px var(--gut) calc(10px + var(--safe-b)); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
+  .mbar { position: fixed; z-index: 56; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; padding: 10px var(--gut) calc(10px + var(--safe-b)); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); } .mbar .btn { padding: 0 12px; white-space: nowrap; }
   .hist th:nth-child(5), .hist td:nth-child(5) { display: none; }
   .hist td, .hist th { padding-right: 10px; }
   .edfull { position: absolute; left: 12px; right: 12px; bottom: calc(12px + var(--safe-b)); z-index: 2; margin: 0; } .edfull .btn { flex: 1; min-height: 48px; }

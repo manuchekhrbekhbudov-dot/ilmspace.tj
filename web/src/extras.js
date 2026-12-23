@@ -1,6 +1,6 @@
 // Иловаҳо: паём ба волидон, шаҳодатнома, беҳтаринҳои ҳафта, фикри шогирд дар бораи дарс
 import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, copyText, fDate, fTime } from './lib.js';
-import { Icon, Sec } from './ui.js';
+import { Icon, Sec, intoView } from './ui.js';
 import { getLang } from './i18n.js';
 // Матни шаҳодатнома бо забони интихобшуда
 const CERT = {
@@ -158,7 +158,7 @@ export function CertificatePage({ gid, uid, me }) {
   const upload = k => async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { await save({ [k]: await shrink(f) }); } catch { toast('Суратро хондан нашуд.'); } };
   const changed = Object.keys(names).length;
   return html`<div class="page certpage">
-    <${CertDefs} />
+    <style>${'@page{size:A4 landscape;margin:0}'}</style><${CertDefs} />
     <div class="noprint">
       <header class="ph"><div><a class="lnk back" href=${T ? `#/g/${gid}?tab=journal` : '#/journal'}><${Icon} n="left" /><span>Ба журнал</span></a><h1>${list.length > 1 ? 'Шаҳодатномаҳо' : 'Шаҳодатнома'}</h1>
         <p class="sub">${`${list.length} шаҳодатнома · барои PDF дар равзанаи чоп «Сохранить как PDF»-ро интихоб кунед`}</p></div>
@@ -288,7 +288,7 @@ export function CopiesPage({ openId }) {
   const c = data.counts;
   return html`<div class="page">
     <header class="ph"><div><h1>Коди якхела</h1><p class="sub lead">Вақте ду шогирд коди якхела мефиристанд, программа рад намекунад — ин ҷо нишон медиҳад. Шумо кодҳоро паҳлуи ҳам мебинед ва як бор қарор медиҳед. Дар имтиҳон хабар фавран меояд (ва ба Telegram, агар пайваст бошад).</p></div></header>
-    <div class="seg">${[['new', `Нав (${c.new})`], ['copied', `Нусхабардорӣ (${c.copied})`], ['ok', `Мустақил (${c.ok})`], ['all', 'Ҳама']].map(([k, t]) => html`<button class=${tab === k ? 'on' : ''} onClick=${() => setTab(k)}>${t}</button>`)}</div>
+    <div class="seg">${[['new', `Нав (${c.new})`], ['copied', `Нусхабардорӣ (${c.copied})`], ['ok', `Мустақил (${c.ok})`], ['all', 'Ҳама']].map(([k, t]) => html`<button ref=${tab === k ? intoView : null} class=${tab === k ? 'on' : ''} onClick=${() => setTab(k)}>${t}</button>`)}</div>
     ${!data.items.length ? html`<${Empty} title="Ҳеҷ чиз нест." icon="check" />` : html`<div class="cplist">${data.items.map(x => html`<div class="rw cpitem">
       <span class="grow"><span class="t1"><${Pair} a=${x.first} b=${x.second} /></span><span class="t2">${x.problem.title} · ${x.group?.name || ''} · ${x.kind === 'renamed' ? 'якхела, танҳо номҳо дигар' : 'айнан якхела'} · ${fDate(x.created_at)}</span></span>
       <span class="cp-st">${x.exam && html`<${ExamTag} />`}<span class=${'v small ' + CSTAT[x.status][1]}><${Icon} n=${CSTAT[x.status][2]} s=${16} />${CSTAT[x.status][0]}</span></span>

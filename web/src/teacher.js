@@ -1,6 +1,6 @@
 // Саҳифаҳои устод: асосӣ, гурӯҳҳо, шогирдон, вазифаҳо, ҳисобот
 import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, ask, fTime, fDate, fDateTime, fWeekday, dushanbeToday, dushanbeDateOf, TOPIC, TOPIC_KEYS, Verdict, toast, copyText, CodeView, since } from './lib.js';
-import { Icon, Stage, Sec, Meter, Num, Links, Menu, PwCard, Photo, weekPhoto } from './ui.js';
+import { Icon, Stage, Sec, Meter, Num, Links, Menu, PwCard, Photo, weekPhoto, intoView, nb } from './ui.js';
 import { STATE } from './student.js';
 import { CourseMap, ExamReasons } from './course.js';
 import { Journal } from './journal.js';
@@ -102,7 +102,7 @@ export function TeacherHome({ me }) {
   <div class="page thome">
     ${t && html`<${TodayFigures} g=${g} />`}
     <div class="atts"><${BlockedPanel} /><${TeacherRequests} banner /><${PendingRows} groups=${data} /><${CopyPanel} /></div>
-    ${others.length > 0 && html`<${Sec} title="Дарсҳои дигари имрӯз"><div class="rows">${others.map(o => html`<div class="rw" key=${o.id}><b class="tnum rw-time">${fTime(o.today_lesson.scheduled_at)}</b><span class="grow"><span class="t1">${o.today_lesson.title}</span><span class="t2">${o.name}</span></span><${LessonAction} g=${o} /></div>`)}</div><//>`}
+    ${others.length > 0 && html`<${Sec} title="Дарсҳои дигари имрӯз"><div class="rows">${others.map(o => html`<div class="rw one" key=${o.id}><b class="tnum rw-time">${fTime(o.today_lesson.scheduled_at)}</b><span class="grow"><span class="t1">${o.today_lesson.title}</span><span class="t2">${o.name}</span></span><${LessonAction} g=${o} /></div>`)}</div><//>`}
     ${data.length > 0 && html`<${Sec} title="Гурӯҳҳо" aside=${html`<a href="#/groups">Ҳамаи гурӯҳҳо</a>`}><div class="rows">${data.slice(0, 6).map(x => html`<a class="rw" href=${'#/g/' + x.id}><span class="grow"><span class="t1">${x.name}</span><span class="t2">${`${x.students} шогирд`}</span></span><${Meter} done=${x.lessonsDone} total=${x.lessonsTotal} label="Дарсҳои гузашта" /><span class="tnum">${`${x.lessonsDone}/${x.lessonsTotal} дарс`}</span><${Icon} n="right" cls="go" /></a>`)}</div><//>`}
     <${Links} items=${T_LINKS} />
     ${help && html`<${HelpModal} onClose=${() => setHelp(false)} />`}
@@ -122,7 +122,7 @@ export function GroupsPage() {
     ${!groups.length && html`<${Empty} title="Ҳанӯз гурӯҳ нест" icon="groups">Гурӯҳи аввалро созед — 24 дарс (ҳафтае 6 бор) худкор ба нақша гирифта мешаванд.<div><button class="btn p" onClick=${() => setCreating(true)}>Гурӯҳ соз</button></div><//>`}
     <div class="glist">${groups.map(g => { const n = g.today_lesson || g.live || g.next; return html`<a class="grow-c" href=${'#/g/' + g.id} key=${g.id}>
       <span class="shot gr-p" aria-hidden="true"><${Photo} name=${photoOf(n)} sizes="(max-width: 860px) 100vw, 30vw" /></span>
-      <span class="gr-t"><b>${g.name}</b>
+      <span class="gr-t"><b>${nb(g.name)}</b>
         <span class="gr-next">${g.today_lesson ? html`<span class="acc">${g.live ? 'Дарс меравад' : 'Имрӯз'}</span><span>${fTime(g.today_lesson.scheduled_at)}</span><span>${g.today_lesson.title}</span>` : n ? html`<span>${`Навбатӣ: ${fWeekday(n.scheduled_at)}, ${fDate(n.scheduled_at)}`}</span><span>${n.title}</span>` : 'Курс тамом шуд'}</span>
         ${(g.pendingCount > 0 || g.blocked > 0) && html`<span class="gr-st">${g.pendingCount > 0 && html`<span class="v v-info"><${Icon} n="userplus" s=${16} />${`${g.pendingCount} шогирди нав`}</span>`}${g.blocked > 0 && html`<span class="v v-bad"><${Icon} n="ban" s=${16} />${`${g.blocked} блок`}</span>`}</span>`}</span>
       <span class="gr-f"><span class="fig">${g.students}</span><small>шогирд</small></span>
@@ -207,11 +207,11 @@ export function GroupPage({ id, tab: tab0, day }) {
   const accept = async m => { try { await memberApi(g.group.id).accept(m.id); toast('Қабул шуд.', OK); reload(true); } catch (x) { toast(x.message, BAD); } };
   return html`<div class="page group">
     <a class="lnk back" href="#/groups"><${Icon} n="left" /><span>Гурӯҳҳо</span></a>
-    <header class="ph"><div><h1>${g.group.name}</h1><div class="kicker"><span>${`${active.length} шогирд`}</span><span>${`ҳар рӯз соати ${g.group.lesson_time}`}</span><span>рамз: <b class="mono">${g.group.invite_code}</b></span></div></div>
+    <header class="ph"><div><h1>${nb(g.group.name)}</h1><div class="kicker"><span>${`${active.length} шогирд`}</span><span>${`ҳар рӯз соати ${g.group.lesson_time}`}</span><span>рамз: <b class="mono">${g.group.invite_code}</b></span></div></div>
       <div class="acts"><button class="btn p" onClick=${() => setAdding(true)}><${Icon} n="userplus" />Шогирд илова кун</button></div></header>
     ${pending.length > 0 && tab !== 'students' && html`<section class="att"><div class="att-h"><h2><${Icon} n="userplus" />${`${pending.length} шогирди нав мехоҳад ба гурӯҳ ҳамроҳ шавад`}</h2></div>
-      <div class="rows">${pending.map(m => html`<div class="rw" key=${m.id}><span class="grow"><span class="t1">${m.name}</span><span class="t2 mono">${m.login}</span></span><button class="btn sm p" onClick=${() => accept(m)}>Қабул кун</button></div>`)}</div></section>`}
-    <nav class="seg gtabs" role="tablist" aria-label="Бахшҳои гурӯҳ">${GTABS.map(([k, t]) => html`<button role="tab" aria-selected=${tab === k ? 'true' : 'false'} class=${tab === k ? 'on' : ''} onClick=${e => { setTab(k); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }}>${t}${count[k] ? html`<small>${count[k]}</small>` : ''}</button>`)}</nav>
+      <div class="rows">${pending.map(m => html`<div class="rw one" key=${m.id}><span class="grow"><span class="t1">${m.name}</span><span class="t2 mono">${m.login}</span></span><button class="btn sm p" onClick=${() => accept(m)}>Қабул кун</button></div>`)}</div></section>`}
+    <nav class="seg gtabs" role="tablist" aria-label="Бахшҳои гурӯҳ">${GTABS.map(([k, t]) => html`<button role="tab" ref=${tab === k ? intoView : null} aria-selected=${tab === k ? 'true' : 'false'} class=${tab === k ? 'on' : ''} onClick=${() => setTab(k)}>${t}${count[k] ? html`<small>${count[k]}</small>` : ''}</button>`)}</nav>
     <div class="gbody" key=${tab}>
       ${tab === 'course' && html`<${CourseMap} gid=${Number(id)} embedded openDay=${day ? Number(day) : null} />`}
       ${tab === 'lessons' && html`<${LessonsTab} g=${g} templates=${templates} reload=${reload} />`}
@@ -303,7 +303,7 @@ function HomeworkTab({ g, problems, reload }) {
   const [open, setOpen] = useState(false);
   const add = html`<button class="btn p" onClick=${() => setOpen(true)}><${Icon} n="plus" />Вазифаи нав</button>`;
   return html`<div>
-    ${!g.assignments.length ? html`<${Empty} title="Вазифа нест" icon="book">Пас аз дарс масъалаҳоро бо муҳлат ба гурӯҳ фиристед.<div>${add}</div><//>` : html`<div class="tab-act">${add}</div>`}
+    ${!g.assignments.length ? html`<${Empty} title="Вазифа нест" icon="book">Пас аз дарс масъалаҳоро бо муҳлат ба гурӯҳ фиристед.<div>${add}</div><//>` : html`<div class="tab-act"><span class="muted">${`${g.assignments.length} вазифа`}</span>${add}</div>`}
     ${g.assignments.map(a => { const ps = a.students[0]?.problems || [], done = a.students.filter(s => s.problems.every(p => p.solved_at || p.state === 'submitted' || p.state === 'late')).length;
       return html`<${Sec} title=${a.title} aside=${html`<span class="v v-warn"><${Icon} n="clock" s=${16} />муҳлат: ${fWeekday(a.due_at)}, ${fDateTime(a.due_at)} (Душанбе)</span>`} key=${a.id}>
         <p class="hw-sum">${`${done} аз ${a.students.length} шогирд пурра супорид`}</p>
@@ -356,7 +356,7 @@ export function Report({ id }) {
           <ul class="q-l">${r.needHelp.map(n => html`<li><${N} ids=${n.subIds} title=${'Кӯшишҳои ' + n.user.name}>${n.user.name}</${N}><small>${n.reasons.join('; ')}</small></li>`)}</ul>`
           : html`<p class="muted">Ҳама масъалаҳои кӯшишкардаро ҳал карданд ва дархости ёрӣ нест.</p>`}</section>
       <section class="card q"><h2>Дарси оянда чиро такрор кунам?</h2>
-        ${R ? html`<div class="q-a">${R.topic}${R.tag ? html` — «${R.tag}»` : ''}</div>
+        ${R ? html`<div class="q-a">${R.topic}${R.tag ? `\u00A0— «${R.tag}»` : ''}</div>
           <p><${N} ids=${R.subIds} title=${`Кӯшишҳое, ки тестҳои «${R.tag || ''}»-ро нагузаштанд`}>${R.count}</${N}> шогирд ${R.tag ? html`аз тестҳои бахши «${R.tag}» нагузаштаанд` : 'масъаларо ҳал накардаанд'}.</p>
           ${R.practice.length > 0 && html`<p class="muted">Машқ барои такрор: ${R.practice.map(p => p.title).join(', ')}</p>`}`
           : html`<p class="muted">Аз натиҷаҳо мушкилии такрорӣ дида намешавад.</p>`}</section>
@@ -401,7 +401,7 @@ export function StudentProgress({ gid, uid }) {
       <div class="sp-f"><span class="fig"><${Num} v=${total ? Math.round((100 * solved) / total) : 0} /><small>%</small></span><span class="small"><b data-testid="sp-total">${`${solved} аз ${total} ҳал шуд`}</b><span class="muted">${`дар ${openDays.length} рӯзи кушода`}</span></span></div></header>
     <div class="grid2">
       <div class="col">
-        ${weeks.filter(Boolean).map(w => html`<${Sec} title=${`Ҳафтаи ${w.week}`} key=${w.week}><div class="rows">${w.days.map(d => { const ps = allOf(d), sv = nSolved(ps), on = isExp(d), ex = d.kind === 'exam';
+        ${weeks.filter(Boolean).map(w => { const body = html`<div class="rows">${w.days.map(d => { const ps = allOf(d), sv = nSolved(ps), on = isExp(d), ex = d.kind === 'exam';
           return html`<div class=${'spday' + (d.opened ? '' : ' closed') + (on ? ' on' : '')} key=${d.id}>
             <button class="rw" aria-expanded=${on ? 'true' : 'false'} onClick=${() => setExp({ ...exp, [d.id]: !on })}>
               <span class="grow"><span class="t1">${d.title}</span><span class="t2">${ex ? 'Имтиҳон' : `Рӯзи ${d.day}`}${d.exam?.finished ? ` · ${sv * 10}/${ps.length * 10} хол` : ''}${d.exam && !d.exam.finished && d.exam.accepted && !d.exam.blocked ? ' · дар имтиҳон' : ''}</span></span>
@@ -409,7 +409,9 @@ export function StudentProgress({ gid, uid }) {
               ${!d.opened ? html`<span class="v v-none small"><${Icon} n="lock" s=${16} />Пӯшида</span>` : html`<span class="sp-m">${SP_SETS.map(([k, n]) => d.sets[k].length ? html`<span class="smt"><span class="smt-n">${ex ? SP_EXAM[k] : n}</span><${Meter} done=${nSolved(d.sets[k])} total=${d.sets[k].length} label=${n} /><span class="smt-c tnum">${`${nSolved(d.sets[k])}/${d.sets[k].length}`}</span></span>` : '')}</span>`}
               <${Icon} n="open" cls="spc" /></button>
             ${on && html`<div class="spday-b">${SP_SETS.map(([k, n]) => d.sets[k].length ? html`<h3>${ex ? `Қисми ${SP_EXAM[k]}` : n} <small class="muted tnum">${`${nSolved(d.sets[k])}/${d.sets[k].length}`}</small></h3><${ProbRows} ps=${d.sets[k]} onOpen=${setOpen} />` : '')}</div>`}
-          </div>`; })}</div><//>`)}
+          </div>`; })}</div>`;
+          return w.days.some(d => d.opened) ? html`<${Sec} title=${`Ҳафтаи ${w.week}`} key=${w.week}>${body}<//>`
+            : html`<details class="wkc" key=${w.week}><summary><h2>${`Ҳафтаи ${w.week}`}</h2><span class="v v-none small"><${Icon} n="lock" s=${16} />Пӯшида</span></summary>${body}</details>`; })}
         ${other.length > 0 && html`<${Sec} title="Масъалаҳои дигар (машқ)"><${ProbRows} ps=${other} onOpen=${setOpen} /><//>`}
       </div>
       <div class="col">

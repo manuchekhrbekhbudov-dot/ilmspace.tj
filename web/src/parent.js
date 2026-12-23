@@ -1,6 +1,6 @@
 // Ҳисоби волидон: саҳифаи волидон ва тугмаи устод барои сохтани ҳисоб
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, copyText, fDate } from './lib.js';
-import { Icon, Stage, Sec, Num, Meter, PwCard, weekPhoto } from './ui.js';
+import { Icon, Stage, Sec, Num, Meter, PwCard, weekPhoto, intoView, nb } from './ui.js';
 
 const ATT = { present: ['Ҳозир', 'v-ok', 'check'], late: ['Дер омад', 'v-warn', 'clock'], absent: ['Ғоиб', 'v-bad', 'x'] };
 const ddmm = d => d.split('-').reverse().slice(0, 2).join('.');
@@ -34,7 +34,7 @@ function ChildCard({ k }) {
   if (!k.group) return html`<section class="child"><h2 class="ch-n">${k.name}</h2><p class="muted">Ҳанӯз дар гурӯҳ нест.</p></section>`;
   const w = k.weeks.find(x => x.week === wk) || cur, a = k.attendance;
   return html`<section class="child">
-    <header class="ch-h"><h2 class="ch-n">${k.name}</h2><div class="kicker"><span>${k.group.name}</span><span>Устод: ${k.group.teacher}</span>${k.lastActive ? html`<span>${`Охирин бор масъала фиристод: ${fDate(k.lastActive)}`}</span>` : ''}</div></header>
+    <header class="ch-h"><h2 class="ch-n">${k.name}</h2><div class="kicker"><span>${nb(k.group.name)}</span><span>Устод: ${k.group.teacher}</span>${k.lastActive ? html`<span>${`Охирин бор масъала фиристод: ${fDate(k.lastActive)}`}</span>` : ''}</div></header>
     <div class="figs four">
       <div><div class="fig">${k.overall == null ? '–' : html`<${Num} v=${k.overall} /><small>%</small>`}</div><div class="lab">Натиҷаи умумӣ</div></div>
       <div><div class="fig"><${Num} v=${a.present + a.late} /><small>/${a.days}</small></div><div class="lab">Ба дарс омад</div></div>
@@ -43,9 +43,9 @@ function ChildCard({ k }) {
     </div>
     <div class="grid2">
       <${Sec} title="Журнал" aside=${html`Натиҷаи ҳафтаи ${w.week}: <b class="ch-wk">${w.percent == null ? '–' : w.percent + '%'}</b>${w.bonus ? ` · бонус +${w.bonus}` : ''}`}>
-        <div class="seg">${k.weeks.map(x => html`<button class=${x.week === wk ? 'on' : ''} onClick=${() => setWk(x.week)}>${`Ҳафтаи ${x.week}`}</button>`)}</div>
+        <div class="seg">${k.weeks.map(x => html`<button ref=${x.week === wk ? intoView : null} class=${x.week === wk ? 'on' : ''} onClick=${() => setWk(x.week)}>${`Ҳафтаи ${x.week}`}</button>`)}</div>
         <ul class="rows ch-days" key=${wk}>${w.days.map(d => { const t = ATT[d.att]; return html`<li class="rw"><span class="ch-d tnum">${ddmm(d.date)}</span><span class="grow t1">${d.kind === 'exam' ? 'Имтиҳон' : d.title}</span>
-          ${t ? html`<span class=${'v small ' + t[1]}><${Icon} n=${t[2]} s=${16} /><span>${t[0]}</span></span>` : html`<span class="muted">—</span>`}
+          ${t ? html`<span class=${'v small ' + t[1]}><${Icon} n=${t[2]} s=${16} /><span>${t[0]}</span></span>` : ''}
           <span class="ch-s tnum">${d.score == null ? html`<span class="muted">–</span>` : html`<b>${d.score}</b><small>/${d.max}</small>`}</span></li>`; })}</ul><//>
       <${Sec} title="Вазифаи хонагӣ">${!k.homework.length ? html`<p class="muted">Ҳанӯз вазифа нест.</p>`
         : html`<ul class="prog">${k.homework.map(h => html`<li><span class="pg-t">${h.title} <span class="muted small tnum">${ddmm(h.date)}</span></span><span class="pg-n tnum">${`${h.solved}/${h.total}`}</span><span class=${'bar' + (h.solved >= h.total ? ' full' : '')}><i style=${`--v:${h.total ? (100 * h.solved) / h.total : 0}%`}></i></span></li>`)}</ul>`}<//>
@@ -107,9 +107,9 @@ export function TeacherRequests({ onDone, banner }) {
   const [busy, setBusy] = useState(false);
   useEvents(ev => { if (ev.type === 'teacher_request') reload(true); });
   if (!data?.length) return null;
-  if (banner) return html`<section class="att"><div class="rows"><a class="rw" href="#/profile"><${Icon} n="userplus" /><span class="grow t1">${`${data.length} устоди нав интизори тасдиқ`}</span><${Icon} n="right" cls="go" /></a></div></section>`;
+  if (banner) return html`<section class="att"><div class="att-h"><h2><${Icon} n="user" />Устоди нав</h2></div><div class="rows"><a class="rw" href="#/profile"><span class="grow t1">${`${data.length} устоди нав интизори тасдиқ`}</span><${Icon} n="right" cls="go" /></a></div></section>`;
   const act = async (r, action) => { setBusy(true); try { await api(`/api/teachers/requests/${r.id}`, { method: 'POST', body: { action } }); toast(action === 'reject' ? 'Дархост рад шуд.' : `${r.name} акнун устод аст.`, { tone: 'ok' }); reload(true); onDone?.(); } catch (e) { toast(e.message, BAD); } finally { setBusy(false); } };
   return html`<section class="att"><div class="att-h"><h2><${Icon} n="userplus" />${`Дархостҳои устодон: ${data.length}`}</h2></div>
-    <div class="rows">${data.map(r => html`<div class="rw" key=${r.id}><span class="grow"><span class="t1">${r.name}</span><span class="t2">${r.login} · ${fDate(r.created_at)}</span></span>
+    <div class="rows">${data.map(r => html`<div class="rw two" key=${r.id}><span class="grow"><span class="t1">${r.name}</span><span class="t2">${r.login} · ${fDate(r.created_at)}</span></span>
       <button class="btn sm ghost" disabled=${busy} onClick=${() => act(r, 'reject')}>Рад</button><button class="btn p sm" disabled=${busy} onClick=${() => act(r, 'approve')}>Қабул</button></div>`)}</div></section>`;
 }

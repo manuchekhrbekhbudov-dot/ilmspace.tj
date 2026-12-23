@@ -13,6 +13,9 @@ a.rw > *, button.rw > * { position: relative; }
 a.rw:active::before { opacity: 1; background: var(--panel3); }
 button.rw { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
 
+/* Сатр бо як (.one) ё ду (.two) тугма: дар телефон тугмаҳо ба сатри худ мегузаранд ва баробар мешаванд */
+@media (max-width: 560px) { .rw.one, .rw.two { flex-wrap: wrap; } .rw.one > .grow, .rw.two > .grow { flex: 1 1 60%; } .rw.two > .grow { flex-basis: 100%; } .rw.one > .btn { flex: 1 1 100%; } .rw.two > .btn { flex: 1 1 0; } .rw.two > .btn.ghost { border-color: var(--field); } }
+
 /* ───── Рақамҳо дар як қатор ───── */
 .figs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--text); }
 .figs > * { padding: 18px var(--gap) 0 0; }
@@ -38,28 +41,26 @@ table { border-collapse: collapse; }
 .meter > i.on { height: 18px; background: var(--text); }
 .meter > i.cur { height: 18px; background: var(--btn); }
 .meter.full > i.on { background: var(--ok-fill); }
+.meter.tight { gap: 2px; }
 .bar { display: block; height: 3px; background: var(--line2); overflow: hidden; }
 .bar > i { display: block; height: 100%; width: var(--v, 0%); background: var(--text); transform-origin: 0 50%; animation: grow .8s var(--e) both; }
 .bar.full > i { background: var(--ok-fill); }
 @keyframes grow { from { transform: scaleX(0); } }
 
 /* ───── Ҳолат: нишона ва матн, бе замина ───── */
-.v { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; line-height: 1.35; }
-.v .ic { align-self: flex-start; margin-top: .06em; }
+/* Нишона бо марказа ҳарфҳои калон баробар; хати поёнии матн — бо матнҳои дигари сатр */
+.v { display: inline-flex; align-items: baseline; gap: 7px; font-weight: 500; line-height: 1.35; }
+.v .ic { align-self: flex-start; margin-top: calc(.675em - 10px); } .v .ic[width="16"] { margin-top: calc(.675em - 8px); }
 .v-ok { color: var(--ok); } .v-bad { color: var(--bad); } .v-warn, .v-se { color: var(--warn); } .v-info { color: var(--acc); } .v-none { color: var(--muted); }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line2); border-radius: var(--r-xs); color: var(--text2); font-size: var(--fs-cap); font-weight: 500; line-height: 1.5; white-space: nowrap; }
-.chip.warn { color: var(--warn); border-color: currentColor; } .chip.bad { color: var(--bad); border-color: currentColor; } .chip.ok { color: var(--ok); border-color: currentColor; } .chip.acc { color: var(--acc); border-color: var(--acc-line); }
 
 /* ───── Корт — танҳо барои гурӯҳи амалҳо ───── */
 .card { position: relative; padding: clamp(20px, 2.2vw, 32px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); }
 .card > h2, .card > h3 { margin-bottom: 14px; }
-.card.hl { border-color: var(--btn); }
-.panel { padding: clamp(20px, 2.2vw, 32px); border-radius: var(--r-lg); background: var(--panel2); }
 
 /* ───── Огоҳӣ ───── */
 .notice { padding: 14px 18px; border-left: 3px solid var(--line2); background: var(--panel2); color: var(--text); line-height: 1.5; }
 .notice.info, .notice.acc { border-color: var(--btn); background: var(--acc-soft); }
-.notice.ok, .notice.ok-n { border-color: var(--ok-fill); background: var(--ok-bg); }
+.notice.ok { border-color: var(--ok-fill); background: var(--ok-bg); }
 .notice.warn { border-color: var(--warn-fill); background: var(--warn-bg); }
 .notice.bad { border-color: var(--bad-fill); background: var(--bad-bg); }
 .notice .btn { margin: 6px 8px 0 0; }
@@ -119,4 +120,4 @@ table { border-collapse: collapse; }
 .photo { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 .shot { position: relative; overflow: hidden; background: var(--panel2); }
 .shot .photo { transition: transform .9s var(--e); }
-@media (hover: hover) { a:hover > .shot .photo, .zoom:hover .photo { transform: scale(1.03); } }
+@media (hover: hover) { a:hover > .shot .photo { transform: scale(1.03); } }

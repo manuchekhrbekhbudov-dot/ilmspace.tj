@@ -37,7 +37,7 @@ export function Meter({ done = 0, total = 0, cur = -1, label }) {
   if (!total) return null;
   const full = done >= total, name = label || `${done} / ${total}`;
   if (total > 24) return html`<span class=${'bar' + (full ? ' full' : '')} role="img" aria-label=${name}><i style=${`--v:${(100 * done) / total}%`}></i></span>`;
-  return html`<span class=${'meter' + (full ? ' full' : '')} role="img" aria-label=${name}>${Array.from({ length: total }, (_, i) => html`<i class=${i < done ? 'on' : i === cur ? 'cur' : ''}></i>`)}</span>`;
+  return html`<span class=${'meter' + (full ? ' full' : '') + (total > 12 ? ' tight' : '')} role="img" aria-label=${name}>${Array.from({ length: total }, (_, i) => html`<i class=${i < done ? 'on' : i === cur ? 'cur' : ''}></i>`)}</span>`;
 }
 /** Рақаме, ки бори аввал нарм ба қимати худ мерасад */
 export function Num({ v }) {
@@ -65,6 +65,11 @@ export const Links = ({ items }) => html`<nav class="qlinks" aria-label="Гуз�
 
 /** Логин ва парол бо ҳарфҳои калон — барои навиштан ё хондан ба касе */
 export const PwCard = ({ login, password, testid }) => html`<dl class="pwcard" role="status" data-testid=${testid}><dt>Логин</dt><dd class="mono">${login}</dd><dt>Парол</dt><dd class="mono">${password}</dd></dl>`;
+/** ref барои таби фаъол: рӯйхати табҳо чунон меғелад, ки ҳамон таб дар миёна дида шавад */
+export const intoView = el => { const box = el?.parentElement; if (!box) return; requestAnimationFrame(() => { if (box.scrollWidth <= box.clientWidth) return; const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: calm() ? 'auto' : 'smooth' }); }); };
+/** «C++ асосӣ — гурӯҳи 1»: тире ҳамеша дар охири сатр мемонад, на дар аввали сатри нав */
+export const nb = s => String(s ?? '').replace(/ — /g, '\u00A0— ');
+
 /** Амалҳои иловагӣ: тугмаи «⋯» ва рӯйхати амалҳо бо матн. Дар телефон — варақа аз поён. items: [нишона, матн, амал | пайванд, 'bad'] */
 export function Menu({ label, text, items }) {
   const [at, setAt] = useState(null);

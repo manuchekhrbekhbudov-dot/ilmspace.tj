@@ -17,7 +17,6 @@
 .st-first { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 12px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line2); font-size: var(--fs-sm); line-height: 1.45; }
 .stage + .page { padding-top: clamp(20px, 3vw, 44px); }
 /* Дар болои саҳна сарлавҳа шаффоф аст; ҳангоми ҳаракат замина мегирад */
-html:not(.scrolled) .top.over { background: transparent; backdrop-filter: none; }
 .joinf { display: flex; gap: 10px; margin: 24px 0 10px; }
 .joinf .i { flex: 1 1 200px; max-width: 280px; text-transform: uppercase; letter-spacing: .06em; }
 .joinf .i::placeholder { text-transform: none; letter-spacing: 0; }

@@ -1,7 +1,7 @@
 // Журнал: ҳозирӣ ва холи ҳар рӯз (0–5), бонуси ҳафта, фоизи ҳафта ва миёна, диаграмма.
 // Устод менависад; шогирд ҳамин ҷадвалро мебинад (бе шарҳҳо ва бе маълумоти падару модар).
 import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, fDateTime, fWeekday, store } from './lib.js';
-import { Icon, Sec } from './ui.js';
+import { Icon, Sec, intoView } from './ui.js';
 import { ParentNote, Podium } from './extras.js';
 import { ParentAccount } from './parent.js';
 
@@ -253,7 +253,7 @@ export function TeacherJournals() {
   const pick = id => { setGid(id); store.set('journalGroup', id); };
   return html`<div class="page jall">
     <header class="ph"><h1>Журнал</h1></header>
-    <nav class="seg jgs" role="tablist" aria-label="Гурӯҳҳо">${data.map(g => html`<button role="tab" aria-selected=${g.id === cur.id ? 'true' : 'false'} class=${g.id === cur.id ? 'on' : ''} onClick=${() => pick(g.id)} key=${g.id}>${g.name}<small>${`${g.students} шогирд`}</small></button>`)}</nav>
+    <nav class="seg jgs" role="tablist" aria-label="Гурӯҳҳо">${data.map(g => html`<button role="tab" ref=${g.id === cur.id ? intoView : null} aria-selected=${g.id === cur.id ? 'true' : 'false'} class=${g.id === cur.id ? 'on' : ''} onClick=${() => pick(g.id)} key=${g.id}>${g.name}<small>${`${g.students} шогирд`}</small></button>`)}</nav>
     <${Journal} key=${cur.id} gid=${cur.id} />
   </div>`;
 }
