@@ -214,7 +214,7 @@ function StudentHero({ first, L }) {
   const [seen, setSeen] = useState(() => store.get('guideSeen', false));
   const open = () => { setGuide(true); setSeen(true); store.set('guideSeen', true); };
   return html`<div class="shero">
-    <div class="sh-txt"><div class="h2-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div><h1 class="h2-hi">Салом, ${first}! 👋</h1>
+    <div class="sh-txt"><div class="h2-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div><h1 class="h2-hi"><span class="hi-t">Салом, ${first}!</span> <span class="wave" aria-hidden="true">👋</span></h1>
       <div class="sh-sub">${L && L.opened && L.kind !== 'exam' ? 'Имрӯз 3 қадам: аввал масъалаҳои синфӣ, баъд хонагӣ, баъд иловагӣ.' : 'Дар ин ҷо дарсҳо, вазифаҳо ва натиҷаҳои шумо ҳастанд.'}</div></div>
     <button class="btn helpbtn" onClick=${open}>❓ Чӣ тавр масъала ҳал кунам?</button>
     ${!seen && html`<div class="sh-first"><span>🌟</span><div><b>Бори аввал ин ҷо ҳастед?</b> Дар 1 дақиқа бинед, ки масъала чӣ тавр ҳал мешавад.</div><button class="btn p" onClick=${open}>Нишон деҳ</button><button class="btn ghost sm" onClick=${() => { setSeen(true); store.set('guideSeen', true); }} aria-label="Пӯшидан">✕</button></div>`}

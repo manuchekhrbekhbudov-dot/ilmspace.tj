@@ -129,7 +129,7 @@ export function TeacherHome({ me }) {
     <${BlockedPanel} />
     <div class="hero2">
       <div><div class="h2-date">${fWeekday(new Date().toISOString())}, ${fDate(new Date().toISOString())}</div>
-        <h1 class="h2-hi">Салом, ${first}! 👋</h1>
+        <h1 class="h2-hi"><span class="hi-t">Салом, ${first}!</span> <span class="wave" aria-hidden="true">👋</span></h1>
         <div class="h2-sub">${todayG.length ? `Имрӯз ${todayG.length} дарс доред` : 'Имрӯз дарс нест'}</div></div>
       <button class="h2-help" onClick=${() => setHelp(true)} aria-label="Чӣ кор кунам?" title="Чӣ кор кунам?">❓</button>
     </div>
