@@ -87,7 +87,7 @@ export function TestList({ tests }) {
   const firstBad = tests.find(t => t.status !== 'AC');
   return html`<div class="col">
     ${firstBad && !firstBad.hidden && html`<${OpenTestDetail} t=${firstBad} first />`}
-    ${firstBad && firstBad.hidden && html`<div class="notice bad">Тести пинҳонии №${firstBad.i} нагузашт${firstBad.tags?.length ? ` (бахш: ${firstBad.tags.join(', ')})` : ''}. Вуруди тестҳои пинҳонӣ нишон дода намешавад.${firstBad.explain ? ' ' + firstBad.explain : ''}</div>`}
+    ${firstBad && firstBad.hidden && html`<div class="notice bad">${`Тести пинҳонии №${firstBad.i} нагузашт${firstBad.tags?.length ? ` (бахш: ${firstBad.tags.join(', ')})` : ''}. Вуруди тестҳои пинҳонӣ нишон дода намешавад.`}${firstBad.explain ? ' ' + firstBad.explain : ''}</div>`}
     <table class="t">
       <thead><tr><th>Тест</th><th>Бахш</th><th>Натиҷа</th></tr></thead>
       <tbody>${tests.map(t => html`<tr><td>${t.i} · <span>${t.hidden ? 'пинҳонӣ' : 'кушода'}</span></td><td class="muted">${(t.tags || []).join(', ')}</td><td><${TestState} s=${t.status} /></td></tr>`)}</tbody>
@@ -106,6 +106,6 @@ function OpenTestDetail({ t, first }) {
       <${Io} t="Интизор"><pre>${t.expected}</pre><//>
       <${Io} t="Барномаи ту" bad><${Shown} text=${t.actual} diffLine=${d?.line} diffCol=${d?.col} /><//>
     </div>
-    ${d && t.status === 'WA' && html`<p>${first ? 'Фарқи аввал' : 'Фарқ'}: сатри ${d.line}, аломати ${d.col} — интизор ${d.expected == null ? html`<i>сатр нест</i>` : html`<code>${d.expected || '(сатри холӣ)'}</code>`}, барномаи ту ${d.actual == null ? html`<i>ин сатрро чоп накард</i>` : html`<code>${d.actual || '(сатри холӣ)'}</code>`}.</p>`}
+    ${d && t.status === 'WA' && html`<p>${`${first ? 'Фарқи аввал' : 'Фарқ'}: сатри ${d.line}, аломати ${d.col} — интизор`} ${d.expected == null ? html`<i>сатр нест</i>` : html`<code>${d.expected || '(сатри холӣ)'}</code>`}, барномаи ту ${d.actual == null ? html`<i>ин сатрро чоп накард</i>` : html`<code>${d.actual || '(сатри холӣ)'}</code>`}.</p>`}
   </div>`;
 }

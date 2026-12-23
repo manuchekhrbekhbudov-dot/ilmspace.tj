@@ -61,19 +61,21 @@ function StudentStage({ first, L, reload }) {
   const when = L ? `${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}` : '';
   const timed = L?.kind === 'exam' && L.exam_start && !L.exam?.finished && !L.exam?.blocked;
   const cur = L?.currentStep, go = cur > 1 ? 'Идома деҳ' : 'Оғоз кун';
+  const sets = L?.opened && L.kind !== 'exam' ? TSTEPS.filter(([k]) => L.sets?.[k]?.total) : [];
+  const next = sets.find(([k]) => L.sets[k].solved < L.sets[k].total), allDone = sets.length > 0 && !next, inClass = !next || next[0] === 'class';
   return html`<${Stage} photo=${weekPhoto(Math.ceil((L?.number || 1) / 6))} kicker=${html`<span class="cap1">${fWeekday(now)}, ${fDate(now)}</span><span>${`Салом, ${first}!`}</span>`} title=${L ? L.title : 'Имрӯз дарс нест'}>
     <div class="st-when">${!L ? 'Аз ҷои охирин идома деҳ ё машқ кун.' : L.kind === 'exam' ? html`<${Icon} n="shield" /><span>Имтиҳон</span><span>${when}</span>`
       : !L.opened ? html`<${Icon} n="lock" /><span>${L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'}</span><span>${when}</span>`
       : L.status === 'live' ? html`<span class="live-dot"></span><span class="acc">Дарс ҳозир меравад</span><span>${fTime(L.scheduled_at)}</span>`
       : html`<${Icon} n="clock" /><span>${L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'}</span><span>${when}</span>`}</div>
-    ${!L ? '' : timed ? html`<${ExamClock} L=${L} reload=${reload} />`
+    ${!L ? html`<p class="lead">Дар ин ҷо дарсҳо, вазифаҳо ва натиҷаҳои шумо ҳастанд.</p>` : timed ? html`<${ExamClock} L=${L} reload=${reload} />`
       : !L.opened ? html`<p class="lead">Ин рӯз ҳанӯз пӯшида аст. Вақте устод онро мекушояд, масъалаҳо пайдо мешаванд.</p>`
       : L.kind === 'exam' ? html`<p class="lead">${L.exam?.blocked ? 'Шумо аз ин имтиҳон блок шудед — ба устод муроҷиат кунед.' : L.exam?.finished ? 'Шумо имтиҳонро тамом кардед. Натиҷаро бинед.' : L.exam?.variant ? `Варианти шумо: ${VAR[L.exam.variant]} — ${L.sets[L.exam.variant].total} масъала, ҳар кадом 10 хол.` : `3 вариант: A, B ва Мураккаб. Шумо танҳо якеро интихоб мекунед (ҳар вариант ${L.sets.class.total} масъала, ҳар масъала 10 хол).`}</p>`
-      : html`<p class="lead">Имрӯз 3 қадам: аввал масъалаҳои синфӣ, баъд хонагӣ, баъд иловагӣ.</p>`}
+      : html`<p class="lead">${allDone ? 'Ҳамаи масъалаҳо ҳал шуданд!' : inClass ? 'Имрӯз 3 қадам: аввал масъалаҳои синфӣ, баъд хонагӣ, баъд иловагӣ.' : 'Ҳамаи масъалаҳои синфӣ ҳал шуданд!'}</p>`}
     <div class="st-act">
       ${!L || timed || !L.opened ? '' : L.kind === 'exam' ? html`<a class="btn p lg" href=${`#/set/${L.id}/class`}>${L.exam?.finished ? 'Натиҷа' : L.exam?.accepted ? 'Идомаи имтиҳон' : 'Ба имтиҳон'}<${Icon} n="right" cls="go" /></a>`
         : L.status === 'live' ? html`<a class="btn p lg" href=${'#/lesson/' + L.id}>${go} — дарс бо устод<${Icon} n="right" cls="go" /></a>`
-        : html`<a class="btn p lg" href=${`#/set/${L.id}/class/${Math.max(0, (cur || 1) - 1)}`}>${go}<${Icon} n="right" cls="go" /></a>`}
+        : html`<a class="btn p lg" href=${`#/set/${L.id}/${inClass ? `class/${Math.max(0, (cur || 1) - 1)}` : next[0] + '/0'}`}>${allDone ? 'Кушо' : inClass ? go : next[1]}<${Icon} n="right" cls="go" /></a>`}
       <button class="lnk helpbtn" onClick=${show}><${Icon} n="help" /><span>Чӣ тавр масъала ҳал кунам?</span></button>
     </div>
     ${!seen && html`<div class="st-first"><div><b>Бори аввал ин ҷо ҳастед?</b> Дар 1 дақиқа бинед, ки масъала чӣ тавр ҳал мешавад.</div><button class="btn sm" onClick=${show}>Нишон деҳ</button><button class="tool" onClick=${hide} aria-label="Пӯшидан"><${Icon} n="x" /></button></div>`}

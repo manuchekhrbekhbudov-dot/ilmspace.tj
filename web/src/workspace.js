@@ -271,7 +271,7 @@ function History({ attempts, cmp, setCmp, open }) {
 
 function ConflictModal({ c, onPick }) {
   return html`<${Modal} title="Ҳамоҳангсозӣ лозим аст" onClose=${() => {}} fixed wide>
-    <p>Ин масъала дар дастгоҳи дигар ${c.server.device ? html`(<b>${c.server.device}</b>)` : ''} ${c.server.updated_at ? `соати ${fTime(c.server.updated_at)}` : ''} тағйир ёфтааст. Кадом нусхаро идома медиҳед? <b>Нусхаи дигар гум намешавад</b> — он дар «Нусхаҳои нигоҳдошта» мемонад.</p>
+    <p>${`Ин масъала дар дастгоҳи дигар${c.server.device ? ` (${c.server.device})` : ''}${c.server.updated_at ? ` соати ${fTime(c.server.updated_at)}` : ''} тағйир ёфтааст.`} <span>Кадом нусхаро идома медиҳед?</span> <b>Нусхаи дигар гум намешавад</b> — он дар «Нусхаҳои нигоҳдошта» мемонад.</p>
     <div class="cmp2">
       <div><h3 class="cmp-t">Нусхаи ин дастгоҳ</h3><${CodeView} code=${c.local.code} /><button class="btn p" onClick=${() => onPick('local')}>Ин нусхаро идома деҳ</button></div>
       <div><h3 class="cmp-t">Нусхаи дастгоҳи дигар</h3><${CodeView} code=${c.server.code} /><button class="btn" onClick=${() => onPick('server')}>Ин нусхаро идома деҳ</button></div>

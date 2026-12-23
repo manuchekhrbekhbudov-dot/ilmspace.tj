@@ -130,7 +130,7 @@
 
 /* ───── Рақам-тугма: кӯшишҳоеро мекушояд, ки рақам аз онҳост ───── */
 button.num { position: relative; padding: 0; border: 0; background: none; color: var(--acc); font-weight: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: var(--acc-line); text-decoration-thickness: max(1px, .045em); text-underline-offset: .18em; transition: text-decoration-color var(--t); }
-button.num::after { content: ''; position: absolute; inset: -10px -9px; }
+button.num::after { content: ''; position: absolute; inset: -12px min(-9px, calc((100% - 44px) / 2)); }
 button.num:hover { text-decoration-color: currentColor; }
 .num0 { font-variant-numeric: tabular-nums; }
 

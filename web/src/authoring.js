@@ -83,7 +83,7 @@ function CheckResult({ c }) {
   if (c.verdict === 'SE') return html`<div class="notice warn">Хидмати санҷиш ҷавоб надод: ${c.detail}</div>`;
   if (c.verdict === 'CE') return html`<div class="notice bad"><b>Ҳалли намунавӣ компилятсия намешавад.</b><${CompileError} compile=${c.compile} explain=${c.compileExplain} /></div>`;
   if (c.verdict === 'AC') return html`<div class="notice ok"><b>Ҳалли намунавӣ аз ҳамаи ${c.total} мисол ва тест гузашт.</b> Масъаларо нашр кардан мумкин.</div>`;
-  return html`<div class="notice bad"><b>Ҳалли намунавӣ аз ${c.mismatches.length} мисол/тест нагузашт</b> (${c.passed}/${c.total} гузашт). Тест ё ҳалро ислоҳ кунед:
+  return html`<div class="notice bad"><b>${`Ҳалли намунавӣ аз ${c.mismatches.length} мисол/тест нагузашт`}</b> <span>${`(${c.passed}/${c.total} гузашт). Тест ё ҳалро ислоҳ кунед:`}</span>
     ${c.mismatches.map(m => html`<div class="testd"><div class="res-h"><b>${m.label}</b><span class="muted small">${m.status}</span></div>
       <div class="ios three"><${Io} t="Вуруд"><pre>${m.input.length > 300 ? m.input.slice(0, 300) + '…' : m.input}</pre><//><${Io} t="Дар тест навишта шуда"><pre>${m.expected}</pre><//><${Io} t="Ҳалли намунавӣ чоп кард" bad><pre>${m.actual || '(ҳеҷ чиз)'}</pre><//></div></div>`)}
   </div>`;
@@ -131,7 +131,7 @@ export function TemplateEditor({ id }) {
         <label class="f">Код (воқеан иҷро мешавад; натиҷа паҳлуи пешгӯӣ нишон дода мешавад)<textarea class="i mono" rows="8" value=${s.payload.code} onInput=${e => setP(i, 'code', e.target.value)} spellcheck=${false}></textarea></label>
         <label class="f">Вуруд<input class="i mono" value=${s.payload.input} onInput=${e => setP(i, 'input', e.target.value)} /></label>`}
       ${s.kind === 'quiz' && html`<label class="f">Савол<input class="i" value=${s.payload.question} onInput=${e => setP(i, 'question', e.target.value)} /></label>
-        <fieldset class="eq"><legend>Ҷавобҳо</legend>${s.payload.options.map((o, j) => html`<div><input type="radio" name=${'c' + i} checked=${s.payload.correct === j} onChange=${() => setP(i, 'correct', j)} aria-label="Ҷавоби дуруст" title="Ҷавоби дуруст" /><input class="i" value=${o} aria-label=${`Ҷавоби ${j + 1}`} onInput=${e => setP(i, 'options', s.payload.options.map((x, k) => k === j ? e.target.value : x))} /><${DelBtn} onClick=${() => setP(i, 'options', s.payload.options.filter((_, k) => k !== j))} /></div>`)}
+        <fieldset class="eq"><legend>Ҷавобҳо</legend>${s.payload.options.map((o, j) => html`<div><label class="rd" title="Ҷавоби дуруст"><input type="radio" name=${'c' + i} checked=${s.payload.correct === j} onChange=${() => setP(i, 'correct', j)} aria-label="Ҷавоби дуруст" /></label><input class="i" value=${o} aria-label=${`Ҷавоби ${j + 1}`} onInput=${e => setP(i, 'options', s.payload.options.map((x, k) => k === j ? e.target.value : x))} /><${DelBtn} onClick=${() => setP(i, 'options', s.payload.options.filter((_, k) => k !== j))} /></div>`)}
           <${AddBtn} t="Ҷавоб" onClick=${() => setP(i, 'options', [...s.payload.options, ''])} /></fieldset>
         <label class="f">Шарҳ пас аз ҷавоб<input class="i" value=${s.payload.explain || ''} onInput=${e => setP(i, 'explain', e.target.value)} /></label>`}<//>`)}
     <${Part} title="Қадами нав"><div class="row">${Object.entries(KINDS).map(([k, v]) => html`<${AddBtn} t=${v} onClick=${() => setT({ ...t, steps: [...t.steps, { kind: k, title: v, payload: blank(k) }] })} />`)}</div>

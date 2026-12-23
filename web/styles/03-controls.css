@@ -74,6 +74,7 @@ input[type=checkbox]:disabled, input[type=radio]:disabled { opacity: .5; cursor:
 .seg { display: flex; gap: clamp(18px, 2.4vw, 32px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .seg::-webkit-scrollbar { display: none; }
 .seg > button, .seg > a { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--t); }
+.seg > button::before, .seg > a::before { content: ''; position: absolute; inset: 0 -9px; }
 .seg > button:hover, .seg > a:hover, .seg > .on { color: var(--text); }
 .seg > button::after, .seg > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--btn); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--e); }
 .seg > .on::after { transform: none; }

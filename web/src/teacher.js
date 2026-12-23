@@ -93,6 +93,7 @@ export function TeacherHome({ me }) {
     <div class="st-when">${!t ? (next ? html`<${Icon} n="clock" /><span>Дарси навбатӣ</span><span>${fWeekday(next.n.scheduled_at)}, ${fDate(next.n.scheduled_at)}, ${fTime(next.n.scheduled_at)}</span><span>${next.g.name}</span>` : !data.length ? 'Аввал гурӯҳ созед.' : 'Курс тамом шуд.')
       : live ? html`<span class="live-dot"></span><span class="acc">Дарс ҳозир меравад</span><span>${fTime(t.scheduled_at)}</span><span>${g.name}</span>`
       : html`<${Icon} n=${t.kind === 'exam' ? 'shield' : 'clock'} /><span>${t.kind === 'exam' ? 'Имтиҳон' : 'Дарси имрӯз'}</span><span>${t.exam_start ? `${fTime(t.exam_start)} – ${fTime(t.exam_end)}` : fTime(t.scheduled_at)}</span><span>${g.name}</span>`}</div>
+    ${t && html`<p class="lead">${live ? 'Кӣ ҳал кард, кӣ ёрӣ мехоҳад' : t.kind === 'exam' ? (t.exam_start ? 'Ягон тугма пахш кардан лозим нест. Пеш аз оғоз шогирдон таймерро мебинанд.' : 'Вақтро гузоред ва назорат кунед') : 'Рӯз барои шогирдон кушода мешавад'}</p>`}
     ${g?.helpOpen > 0 && html`<a class="lnk st-help" href=${'#/live/' + t.id}><${Icon} n="hand" /><span>${`${g.helpOpen} шогирд ёрӣ мехоҳад`}</span></a>`}
     <div class="st-act">
       ${t ? html`<${LessonAction} g=${g} lg />` : next ? html`<a class="btn p lg" href=${'#/g/' + next.g.id}>Ба гурӯҳ<${Icon} n="right" cls="go" /></a>` : html`<a class="btn p lg" href="#/groups">${data.length ? 'Гурӯҳҳо' : 'Гурӯҳ соз'}<${Icon} n="right" cls="go" /></a>`}

@@ -63,7 +63,7 @@
 .grid2 .sec { margin-top: 0; }
 @media (max-width: 999px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .rw .meter { width: 132px; }
-.rw .lnk { min-height: 0; }
+.rw > .lnk { min-height: 0; }
 .prog { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .prog li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: baseline; }
 .prog .pg-t { font-weight: 500; }
@@ -104,7 +104,7 @@
 .cnt { color: var(--muted); font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .pfilter { display: grid; grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr); gap: 16px var(--gap); align-items: start; margin-bottom: clamp(28px, 3.6vw, 56px); }
 .filters { align-items: center; }
-.ck.only { min-height: 40px; padding: 0; margin-left: 8px; align-items: center; font-weight: 500; font-size: var(--fs-sm); }
+.ck.only { min-height: 44px; padding: 0; margin-left: 8px; align-items: center; font-weight: 500; font-size: var(--fs-sm); }
 .ptopic { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px var(--gap); padding: 18px 0 clamp(36px, 4.4vw, 68px); border-top: 1px solid var(--text); }
 .pt-h h2 { font-size: var(--fs-h3); letter-spacing: -.018em; line-height: 1.26; }
 .pt-h { position: sticky; top: calc(var(--top-h) + 20px); align-self: start; }
@@ -132,6 +132,7 @@
 .ls-main h2 { margin-top: -10px; }
 .ls-nav { display: flex; margin-top: clamp(28px, 4vw, 56px); padding-top: 12px; border-top: 1px solid var(--line); }
 .ls-nav .btn:first-child { margin-left: -20px; } .ls-nav .btn:last-child { margin-right: -20px; }
+@media (max-width: 430px) { .ls-nav .btn { min-width: 0; padding-inline: 12px; white-space: normal; text-align: left; } .ls-nav .btn:first-child { margin-left: -12px; } .ls-nav .btn:last-child { margin-right: -12px; } }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 pre.box { margin-top: 8px; padding: 14px 16px; border-radius: var(--r); background: var(--panel2); font-size: .9375rem; line-height: 1.6; }
 .opts { display: grid; gap: 10px; }

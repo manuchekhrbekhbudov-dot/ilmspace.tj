@@ -56,7 +56,7 @@
   .examtimer-pill .cd-d > i { color: var(--ink-mute); } .examtimer-pill .warn .cd-u b { color: #F3BE68; } .examtimer-pill .danger .cd-u b { color: #FF938E; }
 }
 @media (max-width: 860px) { .examlay .finishbtn { margin-bottom: calc(104px + var(--safe-b)); } }
-body.exam-on .top .nav, body.exam-on .top .logo, body.exam-on .top .userpill, body.exam-on .top .homebtn { pointer-events: none; opacity: .45; }
+body.exam-on .top .nav, body.exam-on .top .logo, body.exam-on .top .userpill, body.exam-on .top .homebtn { pointer-events: none; } body.exam-on .top .nav, body.exam-on .top .homebtn { opacity: .45; }
 body.exam-on .langsw { display: none; }
 /* Натиҷаи имтиҳон */
 .examdone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 88px); align-items: start; }
