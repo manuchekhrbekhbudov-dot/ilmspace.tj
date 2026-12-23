@@ -1,79 +1,79 @@
 /* ───── Паём ба волидон ───── */
-.pnote { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px var(--gap); }
-.pn-opts { display: grid; gap: 20px; align-content: start; }
+.pnote { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s24) var(--gap); }
+.pn-opts { display: grid; gap: var(--s24); align-content: start; }
 .pn-opts .f > span { color: var(--text); }
-.pn-opts .seg { gap: 20px; }
+.pn-opts .seg { gap: var(--s16); }
 .pn-opts .seg > button { min-height: 44px; font-size: var(--fs); }
-.pn-phone { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-sm); line-height: 1.45; }
+.pn-phone { display: flex; gap: var(--s12); align-items: flex-start; font-size: var(--fs-sm); line-height: var(--lh-ui); }
 .pn-phone b { font-size: var(--fs); }
 .pn-main textarea { min-height: 300px; }
-.pn-main .hint { margin: 10px 0 16px; }
-.pn-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.pn-main .hint { margin: var(--s8) 0 var(--s16); }
+.pn-btns { display: flex; flex-wrap: wrap; gap: var(--s12); }
 @media (max-width: 760px) { .pnote { grid-template-columns: minmax(0, 1fr); } .pn-btns .btn { flex: 1 1 100%; } }
 
 /* ───── Беҳтаринҳои ҳафта: рақам, ном, фоиз ───── */
-.podium { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px var(--gap); padding: 18px 0 clamp(24px, 3vw, 40px); border-top: 1px solid var(--text); }
-.podium h2 { font-size: var(--fs-h3); letter-spacing: -.018em; line-height: 1.26; margin-bottom: 8px; }
+.podium { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s16) var(--gap); padding: var(--s16) 0 clamp(var(--s24), 3vw, var(--s48)); border-top: 1px solid var(--text); }
+.podium h2 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: var(--lh-tight); margin-bottom: var(--s8); }
 .podium .pd-h p { max-width: 32ch; font-size: var(--fs-sm); }
-.pd-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px var(--gap); }
-.pd-place { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-content: start; }
+.pd-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s16) var(--gap); }
+.pd-place { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s16); align-content: start; }
 .pd-n { grid-row: span 2; font-size: clamp(2.75rem, 1.8rem + 2.6vw, 5rem); font-weight: 600; line-height: .84; letter-spacing: -.06em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pd-place:first-child .pd-n { color: var(--btn); }
-.pd-name { font-weight: 500; line-height: 1.25; }
+.pd-name { font-weight: 500; line-height: var(--lh-tight); }
 .pd-name small { color: var(--muted); }
 .pd-pct { color: var(--muted); }
 @media (max-width: 860px) { .podium { grid-template-columns: minmax(0, 1fr); } .pd-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .pd-place { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; min-height: 60px; border-bottom: 1px solid var(--line); } .pd-n { grid-row: auto; font-size: 2.25rem; } }
 
 /* ───── Роҳнамо ───── */
-.sguide { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
-.sguide li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 18px 0 20px; border-top: 1px solid var(--line2); }
-.sguide h3 { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg); }
+.sguide { list-style: none; margin: 0 0 var(--s24); padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+.sguide li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: var(--s16) 0 var(--s24); border-top: 1px solid var(--line2); }
+.sguide h3 { display: flex; align-items: center; gap: var(--s8); font-size: var(--fs-lg); }
 .sguide h3 .ic { color: var(--acc); }
-.sguide p { margin-top: 8px; color: var(--text2); line-height: 1.55; }
-.sg-n { color: var(--muted); font-size: var(--fs-lg); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sguide p { margin-top: var(--s8); color: var(--text2); line-height: var(--lh); }
+.sg-n { color: var(--muted); font-size: var(--fs-lg); line-height: var(--lh-tight); font-variant-numeric: tabular-nums; }
 .sg-words { border-top: 1px solid var(--line2); }
-details > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-weight: 500; }
+details > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s12); min-height: 52px; font-weight: 500; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: ''; flex: none; width: 18px; height: 18px; background: var(--chev) center/contain no-repeat; transition: transform var(--t-menu) var(--e); }
 details[open] > summary::after { transform: rotate(180deg); }
-.sg-words dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px var(--gap); padding: 4px 0 20px; }
-.sg-words dt { font-weight: 600; } .sg-words dd { color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
-.sg-end { padding-top: 16px; border-top: 1px solid var(--line2); margin-bottom: 18px; }
+.sg-words dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s12) var(--gap); padding: var(--s4) 0 var(--s16); }
+.sg-words dt { font-weight: 600; } .sg-words dd { color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-ui); }
+.sg-end { padding-top: var(--s16); border-top: 1px solid var(--line2); margin-bottom: var(--s16); }
 @media (max-width: 760px) { .sguide { grid-template-columns: minmax(0, 1fr); } }
-.stepstrip { display: flex; align-items: center; gap: 4px clamp(14px, 2vw, 28px); min-height: 44px; font-size: var(--fs-sm); color: var(--muted); }
-.stepstrip .ss { display: inline-flex; gap: 8px; white-space: nowrap; }
+.stepstrip { display: flex; align-items: center; gap: var(--s4) clamp(var(--s12), 2vw, var(--s32)); min-height: 44px; font-size: var(--fs-sm); color: var(--muted); }
+.stepstrip .ss { display: inline-flex; gap: var(--s8); white-space: nowrap; }
 .stepstrip .ss b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
-.wsx-l .stepstrip { display: grid; grid-template-columns: repeat(4, auto) minmax(0, 1fr); align-items: start; gap: 4px clamp(12px, 1.6vw, 24px); margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
-.wsx-l .stepstrip .ss { flex-direction: column; gap: 0; line-height: 1.45; } .wsx-l .ss-help { justify-self: end; margin: 0; }
-@media (max-width: 560px) { .wsx-l .stepstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: var(--fs-cap); } .wsx-l .stepstrip .ss { white-space: normal; } .wsx-l .ss-help { grid-column: 1 / -1; justify-self: start; } }
-.ss-help { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; }
+.wsx-l .stepstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: var(--s4) var(--s16); margin-top: var(--s8); padding-top: var(--s16); border-top: 1px solid var(--line); }
+.wsx-l .stepstrip .ss { flex-direction: column; gap: 0; line-height: var(--lh-ui); white-space: normal; } .wsx-l .ss-help { grid-column: 1 / -1; justify-self: start; margin: 0; }
+@media (max-width: 560px) { .wsx-l .stepstrip { gap: var(--s4) var(--s8); font-size: var(--fs-cap); } }
+.ss-help { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; }
 .ss-help:hover { text-decoration: underline; text-underline-offset: .22em; }
 
 /* ───── Фикри шогирдон ───── */
-.fbs-bars { display: grid; gap: 16px; }
-.fbs-row { display: grid; grid-template-columns: 24px 8.5em minmax(0, 1fr) 2em; align-items: center; gap: 12px; }
+.fbs-bars { display: grid; gap: var(--s16); }
+.fbs-row { display: grid; grid-template-columns: 24px 8.5em minmax(0, 1fr) 2em; align-items: center; gap: var(--s12); }
 .fbs-row b { text-align: right; }
 .bar.ok > i { background: var(--ok-fill); } .bar.warn > i { background: var(--warn-fill); } .bar.bad > i { background: var(--bad-fill); }
-.fbs-com { list-style: none; margin: 26px 0 0; padding: 0; }
-.fbs-com li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.fbs-com { list-style: none; margin: var(--s24) 0 0; padding: 0; }
+.fbs-com li { display: flex; gap: var(--s16); padding: var(--s16) 0; border-top: 1px solid var(--line); }
 .fbs-com .ic { color: var(--muted); margin-top: 2px; }
 .fbs-com p { margin: 2px 0 0; color: var(--text2); }
 
 /* ───── Коди якхела ───── */
-.cp-pair { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; }
+.cp-pair { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px var(--s12); }
 .cp-pair .ic { color: var(--muted); }
 .cpitem { min-height: 76px; }
-.cp-st { display: flex; gap: 6px 18px; flex-wrap: wrap; justify-content: flex-end; }
+.cp-st { display: flex; gap: var(--s8) var(--s16); flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 760px) { .cpitem { flex-wrap: wrap; } .cpitem > .grow { flex: 1 1 100%; } .cp-st { flex: 1; justify-content: flex-start; } }
-.cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 20px 0; }
+.cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: var(--s24) 0; }
 .cmp2 > div { min-width: 0; }
-.cmp-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 14px; margin-bottom: 8px; }
-.cmp-code { max-height: 50vh; overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); font-size: .875rem; line-height: 1.6; white-space: pre; }
-.cmp-act { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-.cmp-act p { flex: 1 1 260px; margin: 0 0 0 10px; }
-@media (max-width: 800px) { .cmp2 { grid-template-columns: minmax(0, 1fr); } .cmp-code { max-height: 34vh; } .cmp-act .btn { flex: 1 1 100%; } .cmp-act p { margin: 6px 0 0; } }
+.cmp-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 var(--s16); margin-bottom: var(--s8); }
+.cmp-code { max-height: 50vh; overflow: auto; padding: var(--s16); border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); font-size: var(--fs-cap); line-height: var(--lh); white-space: pre; }
+.cmp-act { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s12); }
+.cmp-act p { flex: 1 1 260px; margin: 0 0 0 var(--s8); }
+@media (max-width: 800px) { .cmp2 { grid-template-columns: minmax(0, 1fr); } .cmp-code { max-height: 34vh; } .cmp-act .btn { flex: 1 1 100%; } .cmp-act p { margin: var(--s8) 0 0; } }
 
 /* ───── Telegram ───── */
-.tgcard > p { max-width: 52ch; margin: 6px 0 18px; }
-.tgcard .hint { margin: 10px 0 0; }
-.tg-st { display: grid; gap: 6px; }
+.tgcard > p { max-width: 52ch; margin: var(--s8) 0 var(--s16); }
+.tgcard .hint { margin: var(--s8) 0 0; }
+.tg-st { display: grid; gap: var(--s8); }

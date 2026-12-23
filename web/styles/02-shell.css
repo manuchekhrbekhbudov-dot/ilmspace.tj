@@ -1,55 +1,55 @@
 /* ───── Шабака ───── */
-.page { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(24px, 3.2vw, 48px) var(--gut) var(--sec); flex: 1 0 auto; }
+.page { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(var(--s24), 3.2vw, var(--s48)) var(--gut) var(--sec); flex: 1 0 auto; }
 /* Сарлавҳаи саҳифа */
-.ph { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px var(--gap); margin-bottom: clamp(24px, 3vw, 44px); }
-.ph .kicker { margin-bottom: 10px; }
-.ph .acts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ph .sub { margin-top: 12px; color: var(--muted); }
+.ph { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s16) var(--gap); margin-bottom: clamp(var(--s24), 3vw, var(--s48)); }
+.ph .kicker { margin-bottom: var(--s8); }
+.ph .acts { display: flex; align-items: center; gap: var(--s12); flex-wrap: wrap; }
+.ph .sub { margin-top: var(--s12); color: var(--muted); }
 /* Қисм: хати қавӣ, сарлавҳа, амал */
 .sec { margin-top: var(--sec); }
 .sec:first-child { margin-top: 0; }
-.sec-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-top: 16px; margin-bottom: clamp(16px, 1.8vw, 24px); border-top: 1px solid var(--text); }
-.sec-h h2 { font-size: var(--fs-h3); letter-spacing: -.018em; line-height: 1.26; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--s4) var(--s24); padding-top: var(--s16); margin-bottom: clamp(var(--s16), 1.8vw, var(--s24)); border-top: 1px solid var(--text); }
+.sec-h h2 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: var(--lh-tight); }
 .sec-h .aside { color: var(--muted); font-size: var(--fs-sm); }
 .sec-h .aside > a:not(.lnk) { position: relative; } .sec-h .aside > a:not(.lnk)::after { content: ''; position: absolute; inset: -13px -8px; }
 
 /* ───── Сарлавҳаи сайт ───── */
 .top { position: sticky; top: 0; z-index: 60; background: var(--bar); border-bottom: 1px solid transparent; backdrop-filter: blur(14px); transition: border-color var(--t); }
 html.scrolled .top { border-color: var(--line); }
-.top-in { display: flex; align-items: center; gap: 12px; height: var(--top-h); max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
-.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-size: 1.125rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; }
-.logo .mark { width: 34px; height: 34px; padding: 4px; border-radius: var(--r); background: #0665FF; }
+.top-in { display: flex; align-items: center; gap: var(--s12); height: var(--top-h); max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+.logo { display: flex; align-items: center; gap: var(--s8); min-height: 44px; color: var(--text); font-size: 1.125rem; font-weight: 600; letter-spacing: var(--ls-h2); text-decoration: none; }
+.logo .mark { width: 34px; height: 34px; padding: var(--s4); border-radius: var(--r); background: var(--brand); }
 .logo .lsub { font-weight: 400; color: var(--muted); }
-.nav { position: relative; display: flex; align-self: stretch; margin-left: clamp(12px, 3vw, 48px); gap: clamp(16px, 2.1vw, 32px); }
+.nav { position: relative; display: flex; align-self: stretch; margin-left: clamp(var(--s12), 3vw, var(--s48)); gap: clamp(var(--s16), 2.1vw, var(--s32)); }
 .nav a { display: flex; align-items: center; color: var(--muted); font-weight: 500; text-decoration: none; transition: color var(--t); }
 .nav a:hover, .nav a.on { color: var(--text); }
-.nav-ind { position: absolute; left: 0; bottom: -1px; height: 2px; width: 1px; background: var(--btn); transform-origin: 0 50%; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); opacity: 0; transition: transform .45s var(--e), opacity var(--t); }
+.nav-ind { position: absolute; left: 0; bottom: -1px; height: 2px; width: 1px; background: var(--btn); transform-origin: 0 50%; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); opacity: 0; transition: transform var(--t-page) var(--e), opacity var(--t); }
 .nav-ind.on { opacity: 1; }
 .tool { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--text2); transition: background var(--t), color var(--t); }
 .tool:hover { background: var(--panel2); color: var(--text); }
 .tool:active .ic { transform: scale(.9); }
 .tool .ic { transition: transform var(--t-press); }
-.hdesk { display: flex; align-items: center; gap: 4px; }
-.userpill { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px 4px 4px; border: 0; border-radius: var(--r); background: none; text-align: left; transition: background var(--t); }
+.hdesk { display: flex; align-items: center; gap: var(--s4); }
+.userpill { display: flex; align-items: center; gap: var(--s8); min-height: 44px; padding: var(--s4) var(--s8) var(--s4) var(--s4); border: 0; border-radius: var(--r); background: none; text-align: left; transition: background var(--t); }
 .userpill:hover, .userpill[aria-expanded=true] { background: var(--panel2); }
-.avatar { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: var(--r); background: var(--panel3); color: var(--text); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.avatar { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: var(--r); background: var(--panel3); color: var(--text); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; }
 .avatar.big { width: 44px; height: 44px; font-size: 1.125rem; }
-.uinfo { max-width: 180px; line-height: 1.25; }
+.uinfo { max-width: 180px; line-height: var(--lh-tight); }
 .uinfo .uname { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); font-weight: 500; }
 .uinfo small { display: none; }
 .uchev { color: var(--muted); transition: transform var(--t-menu) var(--e); }
 .userpill[aria-expanded=true] .uchev { transform: rotate(180deg); }
-.alertpill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: var(--r); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.alertpill { display: inline-flex; align-items: center; gap: var(--s8); min-height: 40px; padding: 0 var(--s12); border-radius: var(--r); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
 .alertpill .ap-t { margin-left: -3px; }
-.alertpill:hover { background: var(--bad-fill); color: #fff; }
+.alertpill:hover { background: var(--bad-fill); color: var(--btn-ink); }
 .homebtn { display: none; }
-.installbtn { min-height: 40px; padding: 0 14px; font-size: var(--fs-sm); }
+.installbtn { min-height: 40px; padding: 0 var(--s16); font-size: var(--fs-sm); }
 /* Огоҳии система */
-.sysbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; padding: 9px var(--gut); background: var(--warn-bg); color: var(--warn); font-size: var(--fs-sm); font-weight: 500; }
-.net { display: inline-flex; align-items: center; gap: 8px; }
+.sysbar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s4) var(--s24); padding: var(--s8) var(--gut); background: var(--warn-bg); color: var(--warn); font-size: var(--fs-sm); font-weight: 500; }
+.net { display: inline-flex; align-items: center; gap: var(--s8); }
 /* Хати гузариш байни саҳифаҳо */
 .routebar { position: fixed; z-index: 95; inset: 0 0 auto; height: 2px; background: var(--btn); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
-.routebar.go { animation: route .9s var(--e) both; }
+.routebar.go { animation: route var(--t-scene) var(--e) both; }
 @keyframes route { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
 /* ───── Навигатсияи поёни телефон ───── */
@@ -60,26 +60,26 @@ html.scrolled .top { border-color: var(--line); }
   .top .nav, .top .hdesk .installbtn, .top .uinfo, .top .uchev, .has-dock .top .homebtn { display: none; }
   .logo { font-size: 1.0625rem; }
   .logo .mark { width: 32px; height: 32px; }
-  .top-in { gap: 4px; }
+  .top-in { gap: var(--s4); }
   .has-alert .logo .lsub { display: none; }
-  .alertpill { gap: 6px; min-height: 44px; padding: 0 10px; }
-  .userpill { min-width: 44px; justify-content: center; padding: 4px; margin-right: -5px; }
+  .alertpill { gap: var(--s8); min-height: 44px; padding: 0 var(--s8); }
+  .userpill { min-width: 44px; justify-content: center; padding: var(--s4); margin-right: -4px; }
   .no-dock .top .homebtn { display: grid; }
-  .dock { position: fixed; z-index: 58; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: var(--dock-h); padding: 0 6px var(--safe-b); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
-  .dock a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: clamp(.6875rem, 2.95vw, .75rem); font-weight: 500; line-height: 1; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; transition: color var(--t); }
+  .dock { position: fixed; z-index: 58; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: var(--dock-h); padding: 0 var(--s8) var(--safe-b); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
+  .dock a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); color: var(--muted); font-size: clamp(.6875rem, 2.95vw, .75rem); font-weight: 500; line-height: var(--lh-fig); letter-spacing: var(--ls-ui); text-decoration: none; white-space: nowrap; transition: color var(--t); }
   .dock a.on { color: var(--acc); }
   .dock .ic { transition: transform var(--t-press); }
   .dock a:active .ic { transform: scale(.88); }
-  .dock-ind { position: absolute; top: -1px; left: 6px; width: calc((100% - 12px) / var(--n)); height: 2px; transform: translateX(calc(var(--k) * 100%)); transition: transform .4s var(--e); }
+  .dock-ind { position: absolute; top: -1px; left: 6px; width: calc((100% - 12px) / var(--n)); height: 2px; transform: translateX(calc(var(--k) * 100%)); transition: transform var(--t-page) var(--e); }
   .dock-ind::before { content: ''; display: block; width: 32px; height: 2px; margin: 0 auto; background: var(--btn); }
   html { scrollbar-gutter: auto; }
   .ph { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 861px) and (max-width: 1100px) { .uinfo, .uchev { display: none; } .userpill { padding: 4px; } .logo .lsub { display: none; } }
+@media (min-width: 861px) and (max-width: 1100px) { .uinfo, .uchev { display: none; } .userpill { padding: var(--s4); } .logo .lsub { display: none; } }
 
 @media (max-width: 374px) { .alertpill .ap-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .logo .lsub { display: none; } }
 
 /* ───── Поёнсафҳа ───── */
 #main:has(.loading) + .foot { visibility: hidden; }
-.foot { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: auto auto 0; padding: 0 var(--gut) calc(28px + var(--dock-h)); }
-.foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-cap); }
+.foot { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: auto auto 0; padding: 0 var(--gut) calc(var(--s24) + var(--dock-h)); }
+.foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s4) var(--s32); padding-top: var(--s24); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-cap); }

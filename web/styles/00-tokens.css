@@ -16,14 +16,19 @@
   --fs-lg: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
   --fs-h3: clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem);
   --fs-h2: clamp(1.5rem, 1.24rem + 1.05vw, 2.125rem);
+  --fs-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
   --fs-h1: clamp(2rem, 1.42rem + 2.4vw, 3.5rem);
   --fs-hero: clamp(2.25rem, 1.3rem + 4.4vw, 5.75rem);
+  --fs-fig: clamp(2.25rem, 1.7rem + 2vw, 3.75rem);
+  /* Матн ҳар қадар калон — ҳамон қадар зич */
+  --ls-ui: -.012em; --ls-h3: -.018em; --ls-h2: -.03em; --ls-h1: -.036em; --ls-hero: -.046em;
+  --lh-fig: 1; --lh-h: 1.1; --lh-tight: 1.25; --lh-ui: 1.4; --lh: 1.55;
 
-  /* Фосила */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  /* Фосила: танҳо ин нӯҳ андоза, рақам дар ном — пикселҳо */
+  --s4: 4px; --s8: 8px; --s12: 12px; --s16: 16px; --s24: 24px; --s32: 32px; --s48: 48px; --s64: 64px; --s96: 96px;
   --gut: clamp(16px, 3.4vw, 48px);
   --gap: clamp(16px, 2.2vw, 32px);
-  --sec: clamp(44px, 5.2vw, 88px);
+  --sec: clamp(48px, 5.2vw, 96px);
   --maxw: 1320px;
 
   /* Кунҷ: ҳеҷ гоҳ аз 12px зиёд нест */
@@ -31,9 +36,9 @@
 
   /* Ҳаракат */
   --e: cubic-bezier(.22, 1, .36, 1);
-  --t-press: .12s; --t: .2s; --t-menu: .24s; --t-modal: .3s; --t-page: .42s; --t-reveal: .55s;
+  --t-press: .12s; --t: .2s; --t-menu: .24s; --t-modal: .3s; --t-page: .42s; --t-reveal: .55s; --t-scene: .65s;
 
-  --top-h: 68px;
+  --top-h: 64px;
   --dock-h: 0px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
@@ -64,14 +69,18 @@
   --ok: #0A7546; --ok-bg: #EBF7F1; --ok-fill: #0F9D5C;
   --bad: #BE272D; --bad-bg: #FDEFEF; --bad-fill: #D9363D;
   --warn: #864C00; --warn-bg: #FFF5E3; --warn-fill: #C47A0C;
-  --info: var(--acc); --info-bg: var(--acc-soft);
+  --dang: #C92F37; --dang-h: #AE242B;
 
-  --ink: #0B0B0C; --ink-text: #FFFFFF; --ink-mute: #B4B7BE;
+  /* Лавҳаи сиёҳ (хабарнома, вақти имтиҳон) */
+  --ink: #0B0B0C; --ink-text: #FFFFFF; --ink-mute: #B4B7BE; --ink-ok: #53D69A; --ink-warn: #F3BE68; --ink-bad: #FF938E;
+  --btn-sh: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(6, 60, 160, .24);
+  --btn-in: inset 0 2px 4px rgba(4, 30, 90, .35);
+  --ring: rgba(6, 101, 255, .16); --sel: rgba(6, 101, 255, .24);
+  --brand: #0665FF;
   --shadow: 0 1px 2px rgba(11, 11, 12, .05), 0 20px 48px -16px rgba(11, 11, 12, .22);
-  --shadow-sm: 0 1px 2px rgba(11, 11, 12, .06), 0 6px 16px -8px rgba(11, 11, 12, .14);
   --scrim: rgba(11, 11, 12, .44);
   --bar: rgba(255, 255, 255, .88);
-  --logo: #FF7E2C;
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5F66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Торик: графит ва сиёҳи мулоим */
@@ -101,7 +110,7 @@ html[data-theme=dark] {
 
   --ink: #1F2124; --ink-text: #F5F5F6; --ink-mute: #A6A9B1;
   --shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 28px 64px -20px rgba(0, 0, 0, .9);
-  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05), 0 8px 20px -10px rgba(0, 0, 0, .8);
   --scrim: rgba(0, 0, 0, .66);
   --bar: rgba(11, 11, 12, .86);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239DA0A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }

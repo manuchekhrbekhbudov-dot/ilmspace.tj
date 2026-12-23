@@ -1,16 +1,18 @@
 /* ───── Чоп ───── (андозаи варақи шаҳодатнома дар худи саҳифаи он гузошта мешавад: extras.js → CertificatePage) */
 @page { margin: 14mm; }
 @media print {
-  .top, .dock, .foot, .toast, .skip, .routebar, .noprint, .lnk.back, .ph .acts, .qlinks, .ebar, #__capbar { display: none !important; }
+  .top, .dock, .foot, .toast, .skip, .routebar, .noprint, .st-p, .lnk.back, .ph .acts, .qlinks, .ebar, #__capbar { display: none !important; }
   html, body { background: #fff !important; }
   body { font-size: 11pt; }
   #app, #main { display: block; min-height: 0; }
   .page { max-width: none; padding: 0; animation: none; }
+  .stage { display: block; min-height: 0; margin: 0; padding: 0; } .st-t { max-width: none; margin: 0; padding: 0 0 18pt; } .st-t > * { animation: none; } .st-act { display: none; }
   .tscroll, .long { overflow: visible !important; }
   .meter, .bar, .stack, .cx, .t td, .t th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rw, tr, .sec-h { break-inside: avoid; } .sec-h { break-after: avoid; }
   /* Шаҳодатнома: як варақи A4 хобида */
   .cx { width: 297mm; height: 210mm; max-width: none; margin: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
   .cx + .cx { margin: 0; } .cx:last-child { page-break-after: auto; break-after: auto; }
+  .cx-title { background: none; -webkit-text-fill-color: currentColor; }   /* Chrome дар PDF гирди матни градиентӣ хати борик мекашад */
   .cx-name, .cx-tname { box-shadow: none !important; } .cx-tname { background: none !important; }
 }

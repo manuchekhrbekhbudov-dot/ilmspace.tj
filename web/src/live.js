@@ -1,6 +1,6 @@
 // «Дарси зинда» — асбоби устод назди тахта, ва ҳолати проектор
 import { html, useState, useEffect, useRef, api, useLoad, useEvents, useTick, serverNow, Loading, ErrorBox, Empty, Modal, Drawer, ask, fTime, fDate, since, toast, CodeView, VERDICT } from './lib.js';
-import { Icon, LogoMark, Photo } from './ui.js';
+import { Icon, LogoMark, Photo, shy } from './ui.js';
 import { AttemptsModal } from './teacher.js';
 import { SubmissionResult } from './result.js';
 
@@ -37,10 +37,10 @@ function Board({ students, steps, cols, helpBy, onPick }) {
     const r = Math.max(0, Math.min(students.length - 1, at[0] + d[0])), c = Math.max(0, Math.min(steps.length - 1, at[1] + d[1]));
     setAt([r, c]); box.current.querySelector(`[data-at="${r}-${c}"]`)?.focus();
   };
-  return html`<div class=${'tscroll lv-w' + (steps.length > 12 ? ' long' : '')}><table class=${'board' + (steps.length > 5 ? ' dense' : '')} ref=${box} onKeyDown=${key}>
+  return html`<div class=${'tscroll lv-w' + (steps.length > 12 ? ' long' : '')}><table class=${'board' + (steps.length > 5 ? ' dense' : '')} style=${`--n:${steps.length}`} ref=${box} onKeyDown=${key}>
     <thead><tr><th scope="col" class="bn">Шогирд</th>${steps.map((s, i) => { const n = students.filter(u => solvedBy(s, cells[i][u.id])).length; return html`<th scope="col" class=${s.skipped ? 'skip' : ''} key=${s.id}>
       <span class="bh-n tnum"><b>${i + 1}</b><span>${s.skipped ? 'гузаронида шуд' : `${n}/${students.length}`}</span></span>
-      <span class="bh-t">${s.problem && same ? s.problem.title : s.title}${s.problem && !same ? html`<small>${s.problem.title}</small>` : ''}</span>
+      <span class="bh-t">${shy(s.problem && same ? s.problem.title : s.title)}${s.problem && !same ? html`<small>${shy(s.problem.title)}</small>` : ''}</span>
       <i class="bh-b" style=${`--v:${students.length ? (100 * n) / students.length : 0}%`}></i></th>`; })}</tr></thead>
     <tbody>${students.map((u, r) => html`<tr key=${u.id}><th scope="row" class="bn"><span>${u.name}${helpBy.has(u.id) ? html`<${Icon} n="hand" s=${16} label="ёрӣ" />` : ''}</span></th>
       ${steps.map((s, c) => { const [tone, icon, text, brief, tries] = cellState(s, cells[c][u.id]); return html`<td class=${'cell' + (s.skipped ? ' skip' : '')} key=${s.id}><button class=${'bc v-' + tone} data-at=${`${r}-${c}`} tabindex=${at[0] === r && at[1] === c ? 0 : -1} title="Пахш кунед: кӯшиши охир ва код" onFocus=${() => setAt([r, c])} onClick=${() => onPick({ student: u, step: s })}>
@@ -81,31 +81,31 @@ export function LiveLesson({ id }) {
         ${l.status === 'live' ? html`<button class="btn lv-main" onClick=${finish}><${Icon} n="flag" />Дарсро анҷом деҳ</button>`
           : html`<button class="btn p lv-main" onClick=${() => act(`/api/lessons/${l.id}/start`)} data-testid="start-lesson"><${Icon} n="play" />${l.status === 'finished' ? 'Дубора оғоз кун' : 'Дарсро оғоз кун'}</button>`}
       </div>
+    </header>
+    ${l.status === 'planned' && html`<div class="notice info lv-n">Дарс ҳанӯз оғоз нашудааст. Шогирдон қадамҳоро мебинанд, вақте шумо «Дарсро оғоз кун»-ро пахш кунед, дарс дар саҳифаи аввали онҳо ҳамчун «Дарс ҳозир меравад» пайдо мешавад.</div>`}
+    <div class="lv">
       <dl class="lv-f">
         <div><dt>Оғоз</dt><dd class="tnum">${!l.started_at ? html`<span>${`ба нақша: ${fTime(l.scheduled_at)}`}</span>` : old ? `${fDate(l.started_at)}, ${fTime(l.started_at)}` : html`${fTime(l.started_at)} <small>${`${since(l.started_at)} гузашт`}</small>`}</dd></div>
         <div><dt>Шогирдон</dt><dd class="tnum">${students.length}</dd></div>
         <div class=${help.length ? 'hot' : ''}><dt>Дархости ёрӣ</dt><dd class="tnum" data-testid="help-count">${help.length}</dd></div>
       </dl>
-    </header>
-    ${l.status === 'planned' && html`<div class="notice info lv-n">Дарс ҳанӯз оғоз нашудааст. Шогирдон қадамҳоро мебинанд, вақте шумо «Дарсро оғоз кун»-ро пахш кунед, дарс дар саҳифаи аввали онҳо ҳамчун «Дарс ҳозир меравад» пайдо мешавад.</div>`}
-    <div class="lv">
       <div class="lv-b">${!students.length ? html`<${Empty} title="Дар гурӯҳ ҳанӯз шогирд нест" icon="groups"><a class="btn p" href=${'#/g/' + group.id + '?tab=students'}>Шогирдонро илова кунед</a><//>` : html`
         <${Board} students=${students} steps=${st} cols=${cols} helpBy=${helpBy} onPick=${setCell} />
         <div class="legend"><span class="v v-ok"><${Icon} n="check" s=${16} />Ҳал шуд</span><span class="v v-bad"><${Icon} n="x" s=${16} />Нодуруст</span><span class="v v-warn"><${Icon} n="alert" s=${16} />Хатои компилятсия</span><span class="v v-info"><${Icon} n="clock" s=${16} />Дар санҷиш</span></div>
         <p class="hint">Бо пахш ба хона кӯшиши охир, натиҷа, вақт ва код кушода мешавад. Ҷадвал худкор нав мешавад.</p>`}</div>
-      <section class=${'lv-s' + (help.length ? ' first' : '')}><h2>Навбати ёрӣ</h2>
+      <section class=${'lv-s lv-help' + (help.length ? '' : ' none')}><h2>Навбати ёрӣ</h2>
         ${!help.length ? html`<p class="muted small">Дархост нест.</p>` : html`<ul class="lv-q">${help.map(h => html`<li key=${h.id}>
           <div><b>${h.name}</b> <small class="muted"><span class="tnum">${fTime(h.created_at)}</span>${h.status === 'taken' ? html` · <span>гирифта шуд</span>` : ''}</small></div>
           <p>«${h.question}»</p>
           <div class="lv-qb">${h.status === 'open' && html`<button class="btn sm p" onClick=${async () => { if (await act(`/api/help/${h.id}/take`)) setCell(helpCell(h)); }}>Гир</button>`}
             ${h.submission_id && html`<button class="btn sm" onClick=${() => setCell(helpCell(h))}>Кӯшишро бин</button>`}
             <button class="btn sm" onClick=${() => act(`/api/help/${h.id}/done`)}>Анҷом ёфт</button></div></li>`)}</ul>`}</section>
-      <section class="lv-s"><h2>Хулоса аз тестҳо</h2>
+      <div class="lv-x"><section class="lv-s"><h2>Хулоса аз тестҳо</h2>
         ${!summary.tags.length && !summary.compileErrors.count ? html`<p class="muted small">Ҳоло ҳеҷ кас дар тестҳо намеафтад ё кӯшиш нест.</p>` : html`<ul class="lv-l">
           ${summary.tags.map(x => html`<li><button class="num" onClick=${() => setDrill({ ids: x.subIds, title: `Тамға «${x.tag}»: кӯшишҳои охирин` })}>${`${x.count} шогирд`}</button> <span>ҳоло аз тестҳои бахши «${x.tag}» нагузаштаанд.</span><small>${x.problems.join(', ')}</small></li>`)}
           ${summary.compileErrors.count > 0 && html`<li><button class="num" onClick=${() => setDrill({ ids: summary.compileErrors.subIds, title: 'Хатои компилятсия' })}>${`${summary.compileErrors.count} шогирд`}</button> <span>хатои компилятсия доранд.</span></li>`}</ul>
         <p class="hint">Ҳар шогирд як бор ҳисоб мешавад; пас аз ҳал аз рӯйхат мебарояд.</p>`}</section>
-      ${quiz.length > 0 && html`<section class="lv-s"><h2>Ҷавобҳо</h2><ul class="lv-l">${quiz.map(s => { const cs = Object.values(colOf(s.id)); return html`<li class="lv-v"><div>${s.title}<small>${`${cs.length}/${students.length} ҷавоб · ${cs.filter(c => c.correct === 1).length} дуруст`}</small></div><button class="btn sm" onClick=${() => setProj({ kind: 'votes', step_id: s.id })}>Ба проектор</button></li>`; })}</ul></section>`}
+      ${quiz.length > 0 && html`<section class="lv-s"><h2>Ҷавобҳо</h2><ul class="lv-l">${quiz.map(s => { const cs = Object.values(colOf(s.id)); return html`<li class="lv-v"><div>${s.title}<small>${`${cs.length}/${students.length} ҷавоб · ${cs.filter(c => c.correct === 1).length} дуруст`}</small></div><button class="btn sm" onClick=${() => setProj({ kind: 'votes', step_id: s.id })}>Ба проектор</button></li>`; })}</ul></section>`}</div>
     </div>
     ${cell && html`<${CellDrawer} cell=${cell} lessonId=${l.id} onClose=${() => setCell(null)} onProject=${b => setProj(b)} />`}
     ${drill && html`<${AttemptsModal} title=${drill.title} ids=${drill.ids} onClose=${() => setDrill(null)} />`}

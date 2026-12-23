@@ -1,62 +1,60 @@
 /* ───── Тугма: мисли тугмаи клавиатура — ҳангоми пахш 1px мефурояд ───── */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 20px; border: 1px solid var(--field); border-radius: var(--r); background: var(--panel); color: var(--text);
-  font-weight: 500; font-size: var(--fs); line-height: 1.2; letter-spacing: -.012em; text-align: center; text-decoration: none; user-select: none; touch-action: manipulation;
-  transition: background var(--t), border-color var(--t), color var(--t), box-shadow var(--t), transform var(--t-press), translate .25s var(--e);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s8); min-height: 48px; padding: var(--s8) var(--s24); border: 1px solid var(--field); border-radius: var(--r); background: var(--panel); color: var(--text);
+  font-weight: 500; font-size: var(--fs); line-height: var(--lh-tight); letter-spacing: var(--ls-ui); text-align: center; text-decoration: none; user-select: none; touch-action: manipulation;
+  transition: background var(--t), border-color var(--t), color var(--t), box-shadow var(--t), transform var(--t-press), translate var(--t-menu) var(--e);
 }
 .btn:hover { background: var(--panel2); border-color: var(--text); }
 .btn:active { transform: translateY(1px); background: var(--panel3); transition-duration: 0s; }
 .btn .ic { transition: transform var(--t) var(--e); }
 .btn:hover .ic.go { transform: translateX(3px); }
-.btn.p { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(6, 60, 160, .24); }
+.btn.p { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); box-shadow: var(--btn-sh); }
 .btn.p:hover { background: var(--btn-h); border-color: var(--btn-h); }
-.btn.p:active { box-shadow: inset 0 2px 4px rgba(4, 30, 90, .35); }
+.btn.p:active { box-shadow: var(--btn-in); }
 .btn.on { border-color: var(--btn); background: var(--acc-soft); color: var(--acc); }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--text2); }
 .btn.ghost:hover { background: var(--panel2); color: var(--text); }
 .btn.danger { color: var(--bad); }
 .btn.danger:hover { background: var(--bad-bg); border-color: var(--bad); }
-.btn.dang { background: #C92F37; border-color: #C92F37; color: #fff; }
-.btn.dang:hover { background: #AE242B; border-color: #AE242B; }
-.btn.sm { min-height: 44px; padding: 6px 14px; font-size: var(--fs-sm); }
-.btn.lg { min-height: 56px; padding: 10px 26px; font-size: 1.0625rem; }
+.btn.dang { background: var(--dang); border-color: var(--dang); color: var(--btn-ink); }
+.btn.dang:hover { background: var(--dang-h); border-color: var(--dang-h); }
+.btn.sm { min-height: 44px; padding: var(--s8) var(--s16); font-size: var(--fs-sm); }
+.btn.lg { min-height: 56px; padding: var(--s12) var(--s32); font-size: 1.0625rem; }
 .btn.icon-btn { width: 44px; min-width: 44px; min-height: 44px; padding: 0; }
 .btn.full { width: 100%; }
 .btn:disabled, .btn.disabled { opacity: .45; pointer-events: none; box-shadow: none; }
 @media (pointer: fine) { .btn.sm { min-height: 40px; } }
-.linkbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; font-size: var(--fs-sm); text-decoration: none; }
+.linkbtn { display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; font-size: var(--fs-sm); text-decoration: none; }
 .linkbtn:hover { text-decoration: underline; text-underline-offset: .22em; }
 
 /* ───── Майдонҳо ───── */
 .i {
-  width: 100%; min-width: 0; min-height: 52px; padding: 12px 14px; border: 1px solid var(--field); border-radius: var(--r); background: var(--panel); color: var(--text); font-size: max(16px, var(--fs)); line-height: 1.4;
+  width: 100%; min-width: 0; min-height: 52px; padding: var(--s12) var(--s16); border: 1px solid var(--field); border-radius: var(--r); background: var(--panel); color: var(--text); font-size: max(16px, var(--fs)); line-height: var(--lh-ui);
   appearance: none; -webkit-appearance: none; transition: border-color var(--t), box-shadow var(--t), background var(--t);
 }
 .i:hover { border-color: var(--text2); }
-.i:focus { border-color: var(--btn); box-shadow: 0 0 0 1px var(--btn), 0 0 0 5px rgba(6, 101, 255, .16); }
+.i:focus { border-color: var(--btn); box-shadow: 0 0 0 1px var(--btn), 0 0 0 5px var(--ring); }
 .i:disabled { background: var(--panel2); border-color: var(--line2); color: var(--muted); }
 .i::placeholder { color: var(--muted); opacity: 1; }
 .i.mono { font-size: max(16px, 1rem); }
 .i.bad, .i[aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
-textarea.i { min-height: 120px; line-height: 1.55; resize: vertical; }
+textarea.i { min-height: 120px; line-height: var(--lh); resize: vertical; }
 select.i { padding-right: 40px; cursor: pointer; background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; text-overflow: ellipsis; }
 input[type=date].i, input[type=time].i { -webkit-appearance: none; }
-:root, html[data-theme=light] { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5F66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-html[data-theme=dark] { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239DA0A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 option, optgroup { background: var(--panel); color: var(--text); }
 input[type=search]::-webkit-search-cancel-button { display: none; }
 /* Навишта болои майдон */
-.f { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: var(--fs-sm); font-weight: 500; color: var(--text); }
+.f { display: flex; flex-direction: column; gap: var(--s8); min-width: 0; font-size: var(--fs-sm); font-weight: 500; color: var(--text); }
 .f > .i, .f .fld > .i { font-weight: 400; }
-.hint { font-size: var(--fs-sm); font-weight: 400; line-height: 1.45; color: var(--muted); }
+.hint { font-size: var(--fs-sm); font-weight: 400; line-height: var(--lh-ui); color: var(--muted); }
 .fld { position: relative; display: block; }
 .fld > .i { padding-right: 52px; }
 .fld > .eye { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: none; color: var(--muted); }
 .fld > .eye:hover { color: var(--text); background: var(--panel2); }
-.fld.lead-ic > .i { padding: 12px 14px 12px 44px; }
+.fld.lead-ic > .i { padding: var(--s12) var(--s16) var(--s12) 44px; }
 .fld.lead-ic > .ic { position: absolute; left: 14px; top: 50%; margin-top: -10px; color: var(--muted); pointer-events: none; }
-.form { display: flex; flex-direction: column; gap: 20px; }
-.form2 { display: grid; gap: 20px var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.form { display: flex; flex-direction: column; gap: var(--s24); }
+.form2 { display: grid; gap: var(--s24) var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 
 /* Қайд ва интихоб */
 input[type=checkbox], input[type=radio] {
@@ -66,22 +64,22 @@ input[type=checkbox], input[type=radio] {
 input[type=radio] { border-radius: 50%; }
 input[type=checkbox]:hover, input[type=radio]:hover { border-color: var(--text); }
 input[type=checkbox]:checked { border-color: var(--btn); background-color: var(--btn); background-size: 16px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
-input[type=radio]:checked { border: 7px solid var(--btn); background: #fff; }
+input[type=radio]:checked { border: 7px solid var(--btn); background: var(--btn-ink); }
 input[type=checkbox]:disabled, input[type=radio]:disabled { opacity: .5; cursor: not-allowed; }
-.ck { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.ck { display: flex; align-items: flex-start; gap: var(--s12); min-height: 44px; padding: var(--s8) 0; cursor: pointer; }
 
 /* ───── Интихобҳои матнӣ (табҳо) — хати зерини ягона ───── */
-.seg { display: flex; gap: clamp(18px, 2.4vw, 32px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.seg { display: flex; gap: clamp(var(--s16), 2.4vw, var(--s32)); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .seg::-webkit-scrollbar { display: none; }
-.seg > button, .seg > a { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--t); }
+.seg > button, .seg > a { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--s8); min-height: 48px; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--t); }
 .seg > button::before, .seg > a::before { content: ''; position: absolute; inset: 0 -9px; }
 .seg > button:hover, .seg > a:hover, .seg > .on { color: var(--text); }
-.seg > button::after, .seg > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--btn); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--e); }
+.seg > button::after, .seg > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--btn); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--t-modal) var(--e); }
 .seg > .on::after { transform: none; }
 .seg :focus-visible { outline-offset: -3px; }
 /* Филтрҳо */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.fbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: var(--r); background: none; color: var(--text2); font-size: var(--fs-sm); font-weight: 500; cursor: pointer; transition: border-color var(--t), background var(--t), color var(--t); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s8); }
+.fbtn { display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; padding: var(--s8) var(--s16); border: 1px solid var(--line2); border-radius: var(--r); background: none; color: var(--text2); font-size: var(--fs-sm); font-weight: 500; cursor: pointer; transition: border-color var(--t), background var(--t), color var(--t); }
 .fbtn:hover { border-color: var(--text); color: var(--text); }
 .fbtn.on, .fbtn[aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
 @media (pointer: fine) { .fbtn { min-height: 40px; } }

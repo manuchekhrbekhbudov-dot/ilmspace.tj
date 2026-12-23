@@ -1,17 +1,17 @@
 /* ───── Меню ───── */
 .umenu-bg { position: fixed; inset: 0; z-index: 61; }
-.umenu { position: absolute; z-index: 62; right: var(--gut); top: calc(100% + 6px); width: min(320px, calc(100vw - 2 * var(--gut))); padding: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); transform-origin: 100% 0; animation: menu var(--t-menu) var(--e); }
+.umenu { position: absolute; z-index: 62; right: var(--gut); top: calc(100% + 6px); width: min(320px, calc(100vw - 2 * var(--gut))); padding: var(--s8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); transform-origin: 100% 0; animation: menu var(--t-menu) var(--e); }
 @keyframes menu { from { opacity: 0; transform: translateY(-6px) scale(.985); } }
-.um-head { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
-.um-head b { display: block; line-height: 1.3; }
+.um-head { display: flex; align-items: center; gap: var(--s12); padding: var(--s12); margin-bottom: var(--s8); border-bottom: 1px solid var(--line); }
+.um-head b { display: block; line-height: var(--lh-tight); }
 .um-head small { color: var(--muted); font-size: var(--fs-cap); }
-.um-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 0 12px; border: 0; border-radius: var(--r); background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; transition: background var(--t); }
+.um-item { display: flex; align-items: center; gap: var(--s12); width: 100%; min-height: 46px; padding: 0 var(--s12); border: 0; border-radius: var(--r); background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; transition: background var(--t); }
 .um-item .ic { color: var(--muted); transition: color var(--t); }
 .um-item:hover, .um-item:focus-visible { background: var(--panel2); outline: none; }
 .um-item:hover .ic { color: var(--text); }
 .um-out:hover, .um-out:hover .ic { color: var(--bad); }
 .um-inst:empty { display: none; }
-.um-inst .btn { width: calc(100% - 24px); margin: 6px 12px; }
+.um-inst .btn { width: calc(100% - 24px); margin: var(--s8) var(--s12); }
 
 /* Амалҳои иловагӣ («⋯»): дар компютер назди тугма, дар телефон — варақа аз поён */
 .mn-bg { position: fixed; inset: 0; z-index: 89; }
@@ -21,25 +21,25 @@
 .tool.mn-b[aria-expanded=true] { background: var(--panel2); color: var(--text); }
 @media (max-width: 640px) {
   .mn-bg { background: var(--scrim); animation: fade var(--t-modal) both; }
-  .umenu.mn { inset: auto 0 0 !important; width: 100%; padding: 8px 8px calc(10px + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation: sheet .32s var(--e) both; }
-  .mn-h { display: block; margin: 0 0 6px; padding: 12px 12px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .umenu.mn { inset: auto 0 0 !important; width: 100%; padding: var(--s8) var(--s8) calc(var(--s8) + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation: sheet var(--t-modal) var(--e) both; }
+  .mn-h { display: block; margin: 0 0 var(--s8); padding: var(--s12); border-bottom: 1px solid var(--line); font-weight: 600; }
   .mn .um-item { min-height: 54px; }
 }
 
 /* ───── Равзана; дар телефон — варақа аз поён ───── */
-.modal-bg { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: var(--scrim); overflow-y: auto; overscroll-behavior: contain; animation: fade var(--t-modal) both; }
-.modal { position: relative; width: min(560px, 100%); min-width: 0; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); animation: modal var(--t-modal) var(--e) both; outline: none; }
+.modal-bg { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: var(--s24); background: var(--scrim); overflow-y: auto; overscroll-behavior: contain; animation: fade var(--t-modal) both; }
+.modal { position: relative; width: min(560px, 100%); min-width: 0; padding: clamp(var(--s16), 2.4vw, var(--s32)); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); animation: modal var(--t-modal) var(--e) both; outline: none; }
 .modal.wide { width: min(1040px, 100%); }
 @keyframes modal { from { opacity: 0; transform: translateY(14px) scale(.99); } }
-.modal-h { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.modal-h { display: flex; align-items: flex-start; gap: var(--s16); margin-bottom: var(--s16); }
 .modal-h h2 { min-width: 0; font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); }
-.modal-h .icon-btn { margin: -8px -10px -8px 0; }
-.closing.modal-bg { animation: fade .18s ease-in reverse both; pointer-events: none; }
-.closing > .modal { animation: modal-out .18s ease-in both; }
+.modal-h .icon-btn { margin: -8px -12px -8px 0; }
+.closing.modal-bg { animation: fade var(--t) ease-in reverse both; pointer-events: none; }
+.closing > .modal { animation: modal-out var(--t) ease-in both; }
 @keyframes modal-out { to { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 640px) {
   .modal-bg { padding: 0; place-items: end stretch; }
-  .modal, .modal.wide { width: 100%; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 28px var(--gut) calc(24px + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation-name: sheet; animation-duration: .35s; }
+  .modal, .modal.wide { width: 100%; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: var(--s24) var(--gut) calc(var(--s24) + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation-name: sheet; animation-duration: var(--t-modal); }
   .modal::before { content: ''; position: absolute; top: 9px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line2); }
   .closing > .modal { animation-name: sheet-out; }
 }
@@ -47,25 +47,28 @@
 @keyframes sheet-out { to { transform: translateY(100%); } }
 
 /* ───── Панели паҳлуӣ ───── */
-.drawer { position: fixed; z-index: 75; inset: 0 0 0 auto; width: min(720px, 100vw); padding: clamp(20px, 2.4vw, 32px); overflow-y: auto; overscroll-behavior: contain; background: var(--panel); border-left: 1px solid var(--line); box-shadow: var(--shadow); animation: drawer .35s var(--e) both; }
+.drawer-bg { position: fixed; inset: 0; z-index: 74; background: var(--scrim); animation: fade var(--t-modal) both; }
+.drawer { position: fixed; z-index: 75; inset: 0 0 0 auto; width: min(720px, 100vw); padding: clamp(var(--s16), 2.4vw, var(--s32)); overflow-y: auto; overscroll-behavior: contain; outline: none; background: var(--panel); border-left: 1px solid var(--line); box-shadow: var(--shadow); animation: drawer var(--t-modal) var(--e) both; }
 @keyframes drawer { from { transform: translateX(40px); opacity: 0; } }
-@media (max-width: 760px) { .drawer { width: 100%; border: 0; padding: 16px var(--gut) calc(24px + var(--safe-b)); } }
+.drawer-bg.closing { animation: fade var(--t) ease-in reverse both; pointer-events: none; } .drawer.closing { animation: drawer-out var(--t) ease-in both; }
+@keyframes drawer-out { to { transform: translateX(32px); opacity: 0; } }
+@media (max-width: 760px) { .drawer { width: 100%; border: 0; padding: var(--s16) var(--gut) calc(var(--s24) + var(--safe-b)); } }
 
 /* ───── Паём ───── */
 .toast { position: fixed; z-index: 99; right: 24px; bottom: 24px; display: none; max-width: min(460px, calc(100vw - 32px)); border-radius: var(--r); background: var(--ink); color: var(--ink-text); box-shadow: var(--shadow); cursor: pointer; animation: toast var(--t-modal) var(--e) both; }
-.toast .ti-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px 16px 18px; line-height: 1.45; }
+.toast .ti-row { display: flex; align-items: flex-start; gap: var(--s16); padding: var(--s16) var(--s24) var(--s16) var(--s16); line-height: var(--lh-ui); }
 .toast .ic { margin-top: 1px; color: var(--ink-mute); }
-.toast.t-ok .ic { color: #53D69A; } .toast.t-warn .ic { color: #F3BE68; } .toast.t-bad .ic { color: #FF938E; }
+.toast.t-ok .ic { color: var(--ink-ok); } .toast.t-warn .ic { color: var(--ink-warn); } .toast.t-bad .ic { color: var(--ink-bad); }
 .toast.big { max-width: min(560px, calc(100vw - 32px)); }
-.toast.big .ti-row { font-size: var(--fs-lg); font-weight: 500; padding: 22px 26px 22px 22px; }
-.toast.bye { animation: toast-out .18s ease-in both; }
+.toast.big .ti-row { font-size: var(--fs-lg); font-weight: 500; padding: var(--s24); }
+.toast.bye { animation: toast-out var(--t) ease-in both; }
 @keyframes toast { from { opacity: 0; transform: translateY(12px); } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 860px) { .toast, .toast.big { left: 16px; right: 16px; bottom: calc(16px + var(--dock-h)); max-width: none; } }
 
 /* ───── Карти «пӯшида» / «ёфт нашуд» ───── */
-.lockcard { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(48px, 9vw, 128px) var(--gut); flex: 1 0 auto; }
+.lockcard { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(var(--s48), 9vw, var(--s96)) var(--gut); flex: 1 0 auto; }
 .page > .lockcard { padding-left: 0; padding-right: 0; }
-.lockcard > .ic { margin-bottom: 24px; }
-.lockcard h1 { max-width: 16ch; margin-bottom: 18px; }
-.lockcard p { max-width: 54ch; margin-bottom: 28px; color: var(--muted); font-size: var(--fs-lg); line-height: 1.5; }
+.lockcard > .ic { margin-bottom: var(--s24); }
+.lockcard h1 { max-width: 16ch; margin-bottom: var(--s16); }
+.lockcard p { max-width: 54ch; margin-bottom: var(--s32); color: var(--muted); font-size: var(--fs-lg); line-height: var(--lh); }

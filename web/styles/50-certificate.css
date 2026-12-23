@@ -1,11 +1,11 @@
 /* ───── Шаҳодатнома (A4, андозаҳо аз паҳнои варақ: cqw). Тарҳи тасдиқшуда — танҳо дар ҳамин файл. ───── */
-.cx{position:relative;container-type:inline-size;aspect-ratio:297/210;max-width:1120px;margin:0 auto 26px;background:#fff;color:#0A2458;overflow:hidden;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+.cx{position:relative;container-type:inline-size;aspect-ratio:297/210;max-width:1120px;margin:0 auto 26px;background:#fff;color:#0A2458;overflow:hidden;border-radius:6px;box-shadow:0 1px 2px rgba(11,11,12,.1),0 30px 60px -30px rgba(11,11,12,.45);
   background:radial-gradient(60% 60% at 50% 40%,#fff 0,#F4F7FC 100%);border:1.2cqw solid #0A2A6B;outline:.25cqw solid #E0B44C;outline-offset:-1.9cqw;font-family:Inter,Arial,sans-serif}
 .cx-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cx-ribbon{position:absolute;top:-1.2cqw;right:4cqw;width:9cqw;height:15cqw;background:linear-gradient(180deg,#0A2A6B,#0B3A9C);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:grid;place-items:center;box-shadow:0 0 0 .3cqw #E0B44C inset}
-.cx-ribbon b{position:absolute;top:5.2cqw;color:#F2D27C;font:900 1.9cqw ui-monospace,monospace}
-.cx-ribbon svg{position:absolute;top:2.6cqw;width:2.6cqw;height:5.4cqw}.cx-ribbon .cr-l1{left:1.6cqw}.cx-ribbon .cr-l2{right:1.6cqw}
-.cx-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.6cqw 9cqw 2cqw}
+.cx-ribbon b{position:absolute;top:3.4cqw;color:#F2D27C;font:900 2.2cqw ui-monospace,monospace;letter-spacing:-.05em}
+.cx-ribbon svg{position:absolute;top:2cqw;width:2.2cqw;height:4.6cqw}.cx-ribbon .cr-l1{left:.7cqw}.cx-ribbon .cr-l2{right:.7cqw}
+.cx-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.6cqw 10cqw 2cqw}
 .cx-brand{display:flex;align-items:center;gap:1.4cqw}.cx-logo svg{width:5cqw;height:5cqw;display:block}.cx-bar{width:.15cqw;height:4cqw;background:#C9D3E6}
 .cx-bn{font:800 2.9cqw/1 Inter,sans-serif;color:#0B4BD6;text-align:left;letter-spacing:.02em}.cx-bn b{color:#F08A24}.cx-bs{font-size:1.65cqw;color:#5A6782;text-align:left;margin-top:.4cqw}
 .cx-titlerow{display:flex;align-items:center;gap:1.5cqw;margin-top:1.6cqw}.cx-lau{width:4.6cqw;height:9cqw}
@@ -25,18 +25,14 @@
 .cx-grade b{font:900 3.2cqw/1.1 Inter,sans-serif}.cx-grade small{font-size:1.15cqw;letter-spacing:.1em;text-transform:uppercase;opacity:.9}.cx-grade .cg-l{width:2.4cqw;height:5cqw}
 .cx-foot{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between}
 .cx-sig{position:relative;width:26cqw;font-size:1.6cqw;color:#2A3B5E}.cx-sig b{color:#0A1A3F}.cx-sig i{display:block;height:.15cqw;background:linear-gradient(90deg,#E0B44C,#C99A3B);margin:.4cqw 0 .8cqw}
-.cx-sig svg{width:1.8cqw;height:1.8cqw;vertical-align:-.35cqw}
+.cx-sig svg{display:inline-block;width:1.8cqw;height:1.8cqw;vertical-align:-.35cqw}
 .cx-sigtxt{display:block;min-height:4.6cqw;font:italic 3.6cqw/1.3 'Brush Script MT','Segoe Script',cursive;color:#16307A}
 .cx-sigimg{display:block;height:5cqw;max-width:20cqw;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}
 .cx-stamp{position:absolute;left:55%;bottom:1cqw;width:12cqw;height:12cqw;object-fit:contain;transform:rotate(-10deg);mix-blend-mode:multiply;opacity:.92;pointer-events:none}
 .cx-medal{width:13cqw;height:15cqw;margin-bottom:-1.4cqw;filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.25))}
 .cx-box b.sm{font-size:2cqw;white-space:nowrap}
-.cx-in{padding-left:10cqw;padding-right:10cqw}
-.cx-ribbon svg{top:2cqw;width:2.2cqw;height:4.6cqw}.cx-ribbon .cr-l1{left:.7cqw}.cx-ribbon .cr-l2{right:.7cqw}
-.cx-ribbon b{top:3.4cqw;font-size:2.2cqw;letter-spacing:-.05em}
 .cx-tname{outline:none;border-radius:.4cqw;padding:0 .4cqw}
 .cx-tname[contenteditable=true]{cursor:text;box-shadow:0 .12cqw 0 #E0B44C}.cx-tname[contenteditable=true]:hover,.cx-tname[contenteditable=true]:focus{box-shadow:0 0 0 .18cqw #0B4BD6 inset;background:#EEF4FF}
-.cx { box-shadow: 0 1px 2px rgba(11, 11, 12, .1), 0 30px 60px -30px rgba(11, 11, 12, .45); }
 .cx + .cx { margin-top: 40px; }
 /* Асбобҳои устод */
 .cert-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); margin-bottom: clamp(28px, 3.6vw, 52px); border-top: 1px solid var(--text); padding-top: 18px; }

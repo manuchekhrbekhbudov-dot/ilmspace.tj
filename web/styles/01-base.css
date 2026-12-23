@@ -8,12 +8,12 @@ body {
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 #main { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; outline: none; }
 /* Барои клавиатура: Tab-и аввал аз сарлавҳаи сайт рост ба мундариҷа мебарад */
-.skip { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px 18px; border-radius: var(--r); background: var(--ink); color: var(--ink-text); font-weight: 500; transform: translateY(-80px); } .skip:focus { transform: none; }
+.skip { position: fixed; z-index: 100; top: 10px; left: 10px; padding: var(--s12) var(--s16); border-radius: var(--r); background: var(--ink); color: var(--ink-text); font-weight: 500; transform: translateY(-80px); } .skip:focus { transform: none; }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 600; color: var(--text); text-wrap: balance; }
-h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.036em; }
-h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.028em; }
-h3, h4 { font-size: var(--fs-h3); line-height: 1.26; letter-spacing: -.018em; }
+h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: var(--ls-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h); letter-spacing: var(--ls-h2); }
+h3, h4 { font-size: var(--fs-h3); line-height: var(--lh-tight); letter-spacing: var(--ls-h3); }
 p { margin: 0 0 .75em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 b, strong { font-weight: 600; }
@@ -30,8 +30,8 @@ code { background: var(--panel2); border-radius: var(--r-xs); padding: .1em .36e
 ol, ul { margin: 0; padding-left: 1.25em; }
 dl, dd { margin: 0; }
 summary { cursor: pointer; }
-hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
-::selection { background: rgba(6, 101, 255, .22); }
+hr { border: 0; height: 1px; background: var(--line); margin: var(--s24) 0; }
+::selection { background: var(--sel); }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--btn); outline-offset: 3px; border-radius: var(--r-xs); }
 [hidden] { display: none !important; }
@@ -43,26 +43,26 @@ hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
 .mono { font-family: var(--mono); letter-spacing: 0; font-size: .95em; }
 .muted { color: var(--muted); }
 .small { font-size: var(--fs-sm); }
-.lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--text2); max-width: 56ch; }
+.lead { font-size: var(--fs-lg); line-height: var(--lh); color: var(--text2); max-width: 56ch; }
 .spacer { flex: 1 1 0; min-width: 0; }
-.row { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
-.col { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.row { display: flex; align-items: center; gap: var(--s12); flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: var(--s16); min-width: 0; }
 .i18n { font-style: normal; }
 .short { display: none; }
 .num, .tnum { font-variant-numeric: tabular-nums; }
-.err { display: flex; gap: 8px; align-items: baseline; color: var(--bad); font-weight: 500; font-size: var(--fs-sm); }
+.err { display: flex; gap: var(--s8); align-items: baseline; color: var(--bad); font-weight: 500; font-size: var(--fs-sm); }
 /* Сатри хурд болои сарлавҳа */
-.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 21px; margin-left: -6px; padding-left: 6px; overflow: hidden; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--muted); }
+.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s4) 21px; margin-left: -6px; padding-left: 6px; overflow: hidden; font-size: var(--fs-sm); font-weight: 500; line-height: var(--lh-ui); color: var(--muted); }
 /* Хати байни қисмҳо; агар қисм ба сатри нав гузарад, хаташ берун мемонад ва дида намешавад */
 .kicker > svg + span { margin-left: -13px; } .kicker > * + span { position: relative; } .kicker > span + span::before { content: ''; position: absolute; left: -11px; top: 50%; width: 1px; height: .9em; margin-top: -.45em; background: var(--line2); }
 .kicker.live > span:last-child { color: var(--acc); }
 /* Рақами калон */
-.fig { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.fig small { margin-left: .1em; font-size: .42em; font-weight: 500; letter-spacing: -.02em; color: var(--muted); }
+.fig { font-size: var(--fs-fig); font-weight: 600; line-height: var(--lh-fig); letter-spacing: var(--ls-hero); font-variant-numeric: tabular-nums; }
+.fig small { margin-left: .1em; font-size: .42em; font-weight: 500; letter-spacing: var(--ls-h3); color: var(--muted); }
 /* Пайванди матнӣ бо хати зерини ҳаракаткунанда */
-.lnk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; }
-.lnk > span { background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .4s var(--e); }
-.lnk:hover > span { animation: underline .55s var(--e); }
+.lnk { display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; }
+.lnk > span { background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size var(--t-page) var(--e); }
+.lnk:hover > span { animation: underline var(--t-reveal) var(--e); }
 .lnk .ic { transition: transform var(--t) var(--e); }
 .lnk:hover .ic { transform: translateX(3px); }
 @keyframes underline { 0% { background-position: 100% 100%; background-size: 100% 1px; } 45% { background-position: 100% 100%; background-size: 0 1px; } 46% { background-position: 0 100%; background-size: 0 1px; } 100% { background-position: 0 100%; background-size: 100% 1px; } }

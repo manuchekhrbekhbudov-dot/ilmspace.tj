@@ -69,6 +69,15 @@ export const PwCard = ({ login, password, testid }) => html`<dl class="pwcard" r
 export const intoView = el => { const box = el?.parentElement; if (!box) return; requestAnimationFrame(() => { if (box.scrollWidth <= box.clientWidth) return; const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: calm() ? 'auto' : 'smooth' }); }); };
 /** «C++ асосӣ — гурӯҳи 1»: тире ҳамеша дар охири сатр мемонад, на дар аввали сатри нав */
 export const nb = s => String(s ?? '').replace(/ — /g, '\u00A0— ');
+/** Калимаи дароз дар сутуни танг аз рӯи ҳиҷо мешиканад: «про-межутке», «ис-ти-ро-ҳат». Дефис танҳо ҳангоми шикастан дида мешавад */
+export const shy = s => String(s ?? '').replace(/\p{L}{9,}/gu, w => {
+  let out = '', run = 0;
+  for (let i = 0; i < w.length; i++) {
+    out += w[i]; run++;
+    if (run > 1 && w.length - i > 3 && !/[аеёиӣоуӯыэюяьъйaeiouy]/i.test(w[i + 1]) && /[аеёиӣоуӯыэюяaeiouy]/i.test(w[i + 2])) { out += '\u00AD'; run = 0; }
+  }
+  return out;
+});
 
 /** Амалҳои иловагӣ: тугмаи «⋯» ва рӯйхати амалҳо бо матн. Дар телефон — варақа аз поён. items: [нишона, матн, амал | пайванд, 'bad'] */
 export function Menu({ label, text, items }) {

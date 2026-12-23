@@ -1,28 +1,28 @@
 /* ───── Волидон: фарзанд — рақамҳо, рӯзҳо, вазифа ───── */
 .child + .child { margin-top: var(--sec); }
-.ch-h { margin-bottom: clamp(22px, 2.4vw, 34px); }
-.ch-n { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem); letter-spacing: -.034em; line-height: 1.08; }
-.ch-h .kicker { margin-top: 12px; }
-.child > .muted { margin-top: 10px; }
+.ch-h { margin-bottom: clamp(var(--s24), 2.4vw, var(--s32)); }
+.ch-n { font-size: var(--fs-title); letter-spacing: var(--ls-h1); line-height: var(--lh-h); }
+.ch-h .kicker { margin-top: var(--s12); }
+.child > .muted { margin-top: var(--s8); }
 .figs.four .bad .fig { color: var(--bad); }
 .ch-days .rw { min-height: 58px; }
 .ch-d { flex: none; width: 48px; color: var(--muted); white-space: nowrap; }
 .ch-s { flex: none; min-width: 40px; text-align: right; } .ch-s small { color: var(--muted); }
 .ch-wk { color: var(--text); }
-.child .seg { margin-bottom: 4px; }
-.child .sec-h + .seg { margin-top: -10px; }
+.child .seg { margin-bottom: var(--s4); }
+.child .sec-h + .seg { margin-top: -8px; }
 /* Telegram: як амал, як сатр */
-.ptg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; margin-bottom: var(--sec); padding: clamp(18px, 2vw, 26px) clamp(18px, 2.4vw, 32px); border-radius: var(--r-lg); background: var(--panel2); }
-.ptg b { display: block; } .ptg p { margin: 2px 0 0; max-width: 68ch; color: var(--text2); font-size: var(--fs-sm); line-height: 1.5; }
+.ptg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s12) var(--s16); margin-bottom: var(--sec); padding: clamp(var(--s16), 2vw, var(--s24)) clamp(var(--s16), 2.4vw, var(--s32)); border-radius: var(--r-lg); background: var(--panel2); }
+.ptg b { display: block; } .ptg p { margin: 2px 0 0; max-width: 68ch; color: var(--text2); font-size: var(--fs-sm); line-height: var(--lh); }
 @media (max-width: 760px) {
-  .figs.four { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .figs.four > * { padding: 16px 0 20px; } .figs.four > :nth-child(odd) { padding-left: 0; padding-right: 16px; border-left: 0; } .figs.four > :nth-child(even) { padding-left: 16px; } .figs.four > :nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .ch-days .rw { gap: 8px 14px; } .ch-d { width: 44px; }
+  .figs.four { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .figs.four > * { padding: var(--s16) 0; } .figs.four > :nth-child(odd) { padding-left: 0; padding-right: var(--s16); border-left: 0; } .figs.four > :nth-child(even) { padding-left: var(--s16); } .figs.four > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .ch-days .rw { gap: var(--s8) var(--s12); } .ch-d { width: 44px; }
   .ptg { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .ptg > .btn, .ptg > .v { grid-column: 1 / -1; }
 }
 
 /* ───── Ҳисобҳо: волидон ва устодони нав ───── */
-.tacc { display: grid; gap: clamp(28px, 3vw, 44px); max-width: 560px; }
+.tacc { display: grid; gap: clamp(var(--s24), 3vw, var(--s48)); max-width: 560px; }
 .tacc .rw:last-child { border-bottom: 0; }
-.tacc .form { padding-top: 24px; border-top: 1px solid var(--line); }
-.tacc h3 + p { margin-top: 6px; }
+.tacc .form { padding-top: var(--s24); border-top: 1px solid var(--line); }
+.tacc h3 + p { margin-top: var(--s8); }
 .ask-b.wrap { flex-wrap: wrap; justify-content: flex-start; } .ask-b.wrap .btn { flex: 1 1 150px; }
