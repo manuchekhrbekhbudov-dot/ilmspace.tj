@@ -1,5 +1,5 @@
 // Қисмҳои умумии намуд: акс, меъёр, рақам, қисми саҳифа, навигатсияи поён, поёнсафҳа
-import { html, useState, useEffect, useRef } from './lib.js';
+import { html, useState, useEffect, useRef, Portal } from './lib.js';
 import { Icon } from './icons.js';
 import { switchTheme, themeNow, calm } from './motion.js';
 export { Icon };
@@ -13,6 +13,12 @@ export function ThemeButton({ cls = 'tool' }) {
   const t = useTheme();
   return html`<button class=${cls} onClick=${switchTheme} title="Мавзӯи торик/равшан" aria-label="Мавзӯи торик/равшан"><${Icon} n=${t === 'dark' ? 'sun' : 'moon'} /></button>`;
 }
+
+/** Нишони ILMSPACE: бом, чорчӯба ва «iLM» бо нуқтаи норинҷӣ */
+export const LogoMark = () => html`<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 20 L32 8 L50 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="13" y="25" width="38" height="30" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/>
+  <path d="M22.5 33 a3 3 0 0 1 0 6 z" fill="#ff7e2c"/><rect x="21" y="40" width="3.5" height="9" fill="#fff"/>
+  <path d="M27 33 h3.5 v12.5 h5.5 v3.5 h-9 z" fill="#fff"/><path d="M37.5 33 h3.5 l2.2 5 l2.2 -5 h3.5 v16 h-3.5 v-9 l-2.2 5 l-2.2 -5 v9 h-3.5 z" fill="#fff"/></svg>`;
 
 // ───── Аксҳо (web/public/img): ҳар акс барои мавзӯи равшан ва торик алоҳида. Паҳноиҳо: калон, миёна, хурд.
 const PHOTO = { hero: [2400, 1500, [2400, 1600, 1000]], heroP: [1200, 960, [1200, 800]], w1: [1600, 1100, [1600, 900]], w2: [1600, 1100, [1600, 900]], w3: [1600, 1100, [1600, 900]], w4: [1600, 1100, [1600, 900]], 404: [1600, 1100, [1600, 900]] };
@@ -56,6 +62,34 @@ export const Stage = ({ photo, kicker, live, title, sub, children, cls = '' }) =
   <div class="st-t">${kicker ? html`<div class=${'kicker' + (live ? ' live' : '')}>${kicker}</div>` : ''}<h1>${title}</h1>${sub ? html`<p class="lead">${sub}</p>` : ''}${children}</div></section>`;
 /** Гузаришҳо: сатри паст бо чор пайванд */
 export const Links = ({ items }) => html`<nav class="qlinks" aria-label="Гузаришҳо">${items.filter(Boolean).map(([h, ic, t]) => html`<a href=${h}><${Icon} n=${ic} /><span>${t}</span><${Icon} n="right" s=${16} cls="go" /></a>`)}</nav>`;
+
+/** Логин ва парол бо ҳарфҳои калон — барои навиштан ё хондан ба касе */
+export const PwCard = ({ login, password, testid }) => html`<dl class="pwcard" role="status" data-testid=${testid}><dt>Логин</dt><dd class="mono">${login}</dd><dt>Парол</dt><dd class="mono">${password}</dd></dl>`;
+/** Амалҳои иловагӣ: тугмаи «⋯» ва рӯйхати амалҳо бо матн. Дар телефон — варақа аз поён. items: [нишона, матн, амал | пайванд, 'bad'] */
+export function Menu({ label, text, items }) {
+  const [at, setAt] = useState(null);
+  const btn = useRef(null), box = useRef(null);
+  const close = back => { setAt(null); if (back) btn.current?.focus(); };
+  const open = () => { if (at) return close(true); const r = btn.current.getBoundingClientRect(), hgt = 24 + 50 * items.length, up = r.bottom + hgt > innerHeight - 70 && r.top > hgt; setAt({ right: Math.max(8, document.documentElement.clientWidth - r.right), ...(up ? { bottom: innerHeight - r.top + 6, up } : { top: r.bottom + 6 }) }); };
+  useEffect(() => {
+    if (!at) return;
+    const all = () => [...box.current.querySelectorAll('.um-item')];
+    all()[0]?.focus({ preventScroll: true });
+    const key = e => {
+      if (e.key === 'Escape') { e.stopPropagation(); return close(true); }
+      if (e.key === 'Tab') return close();
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault(); const l = all(), i = l.indexOf(document.activeElement); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length]?.focus();
+    };
+    const away = () => close();
+    addEventListener('keydown', key, true); addEventListener('resize', away); addEventListener('scroll', away, { passive: true });
+    return () => { removeEventListener('keydown', key, true); removeEventListener('resize', away); removeEventListener('scroll', away); };
+  }, [at]);
+  return html`<button type="button" ref=${btn} class=${text ? 'btn sm ghost mn-b' : 'tool mn-b'} aria-haspopup="menu" aria-expanded=${at ? 'true' : 'false'} aria-label=${label} title=${label} onClick=${open}>${text ? html`${text}<${Icon} n="open" s=${16} />` : html`<${Icon} n="more" />`}</button>
+    ${at && html`<${Portal}><div class="mn-bg" onClick=${() => close(true)}></div><div class=${'umenu mn' + (at.up ? ' up' : '')} role="menu" aria-label=${label} ref=${box} style=${`right:${at.right}px;${at.up ? `bottom:${at.bottom}px` : `top:${at.top}px`}`}>
+      <div class="mn-h">${label}</div>
+      ${items.filter(Boolean).map(([ic, t, go, tone]) => typeof go === 'string' ? html`<a class="um-item" role="menuitem" href=${go}><${Icon} n=${ic} />${t}</a>` : html`<button type="button" class=${'um-item' + (tone === 'bad' ? ' um-out' : '')} role="menuitem" onClick=${() => { close(true); go(); }}><${Icon} n=${ic} />${t}</button>`)}</div><//>`}`;
+}
 
 // ───── Навигатсия ─────
 export const NAV = {

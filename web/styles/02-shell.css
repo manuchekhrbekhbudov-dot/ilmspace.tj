@@ -66,6 +66,8 @@ html.scrolled .top { border-color: var(--line); }
   .logo { font-size: 1.0625rem; }
   .logo .mark { width: 32px; height: 32px; }
   .top-in { gap: 4px; }
+  .has-alert .logo .lsub { display: none; }
+  .alertpill { gap: 6px; padding: 0 10px; }
   .userpill { padding: 4px; margin-right: -4px; }
   .no-dock .top .homebtn { display: grid; }
   .dock { position: fixed; z-index: 58; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: var(--dock-h); padding: 0 6px var(--safe-b); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
@@ -80,6 +82,8 @@ html.scrolled .top { border-color: var(--line); }
   .ph { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 861px) and (max-width: 1100px) { .uinfo, .uchev { display: none; } .userpill { padding: 4px; } .logo .lsub { display: none; } }
+
+@media (max-width: 374px) { .alertpill .ap-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .logo .lsub { display: none; } }
 
 /* ───── Поёнсафҳа ───── */
 .foot { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: auto auto 0; padding: 0 var(--gut) calc(28px + var(--dock-h)); }

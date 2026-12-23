@@ -3,7 +3,7 @@ import { html, Verdict, Icon, fDateTime } from './lib.js';
 
 export const NoOutput = () => html`<span class="muted">Барнома натиҷа чоп накард</span>`;
 /** Қуттии вуруд/баромад бо сарлавҳа */
-const Io = ({ t, children, bad }) => html`<div class=${'io' + (bad ? ' bad' : '')}><div class="io-t">${t}</div><div class="io-b">${children}</div></div>`;
+export const Io = ({ t, children, bad }) => html`<div class=${'io' + (bad ? ' bad' : '')}><div class="io-t">${t}</div><div class="io-b">${children}</div></div>`;
 
 function Shown({ text, diffLine, diffCol }) {
   if (text == null || text === '') return html`<${NoOutput} />`;

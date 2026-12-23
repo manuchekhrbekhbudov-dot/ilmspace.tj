@@ -1,6 +1,6 @@
 import { h, render } from 'preact';
 import { getLang } from './i18n.js';
-import { useState, useEffect, useRef, useCallback } from 'preact/hooks';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'preact/hooks';
 import htm from 'htm';
 import { Icon } from './icons.js';
 export { Icon };
@@ -149,6 +149,14 @@ function hideToast() {
   clearTimeout(toastTimer); el.classList.add('bye'); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 180);
 }
 
+/** Матнро ба буфер нусха мекунад; агар браузер иҷозат надиҳад — роҳи кӯҳна, баъд паём */
+export async function copyText(text, msg = 'Нусха шуд.') {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); }
+  toast(ok ? msg : 'Нусха нашуд — матнро интихоб карда, худатон нусха кунед.', { tone: ok ? 'ok' : 'warn' });
+}
+
 // Фарқи сатрҳо (LCS) барои муқоисаи ду кӯшиш
 export function lineDiff(a, b) {
   const A = a.split('\n'), B = b.split('\n');
@@ -199,15 +207,23 @@ export function ErrorBox({ error, retry }) {
   </div>`;
 }
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
-/** Равзана: фокус дар дохил мемонад, Escape мепӯшад, баъд фокус ба ҷои пештара бармегардад. Дар телефон — варақа аз поён. */
-export function Modal({ title, onClose, wide, fixed, children }) {
-  const box = useRef(null); const [closing, setClosing] = useState(false);
-  const shut = useRef(); shut.current = () => { if (closing || fixed) return; setClosing(true); setTimeout(onClose, 170); };
+/** Қабати болоӣ: равзана ва меню рост ба <body> меоянд — ҳаракат ва буриши саҳифа ба онҳо таъсир намекунад */
+export function Portal({ children }) {
+  const host = useRef(null);
+  if (!host.current) { host.current = document.createElement('div'); host.current.className = 'layer'; }
+  useLayoutEffect(() => { const el = host.current; document.body.appendChild(el); return () => { render(null, el); el.remove(); }; }, []);
+  useLayoutEffect(() => { render(children, host.current); });
+  return null;
+}
+/** Рафтори умумии равзана ва панел: фокус дар дохил мемонад, Escape мепӯшад (матни навишташуда гум намешавад),
+    саҳифаи зер намелағжад, баъд фокус ба ҷои пештара бармегардад. Танҳо қабати болотарин ба тугмаҳо ҷавоб медиҳад. */
+function useDialog(box, shut) {
   useEffect(() => {
     const was = document.activeElement, el = box.current;
-    (el.querySelector('[autofocus]') || el).focus({ preventScroll: true });
+    (el.querySelector('[data-focus]') || el).focus({ preventScroll: true });
     const key = e => {
-      if (e.key === 'Escape') { e.stopPropagation(); return shut.current(); }
+      if ([...document.querySelectorAll('[data-dialog]')].pop() !== el) return;
+      if (e.key === 'Escape') { if (e.target.tagName === 'TEXTAREA' && e.target.value) return; e.stopPropagation(); return shut.current(); }
       if (e.key !== 'Tab') return;
       const all = [...el.querySelectorAll(FOCUSABLE)].filter(x => x.offsetParent !== null); if (!all.length) return;
       const first = all[0], last = all[all.length - 1], now = document.activeElement;
@@ -217,29 +233,51 @@ export function Modal({ title, onClose, wide, fixed, children }) {
     const o = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     return () => { removeEventListener('keydown', key); document.documentElement.style.overflow = o; was?.focus?.({ preventScroll: true }); };
   }, []);
+}
+/** Равзана. Дар телефон — варақа аз поён. */
+export const Modal = props => html`<${Portal}><${ModalBox} ...${props} /><//>`;
+function ModalBox({ title, onClose, wide, fixed, cls = '', children }) {
+  const box = useRef(null); const [closing, setClosing] = useState(false);
+  const shut = useRef(); shut.current = () => { if (closing || fixed) return; setClosing(true); setTimeout(onClose, 170); };
+  useDialog(box, shut);
   // Дар телефон варақаро ба поён кашида пӯшидан мумкин аст
   const drag = useRef(null);
   const onStart = e => { if (box.current.scrollTop <= 0 && innerWidth <= 640) drag.current = e.touches[0].clientY; };
   const onMove = e => { if (drag.current === null) return; const d = Math.max(0, e.touches[0].clientY - drag.current); if (box.current.scrollTop <= 0) box.current.style.transform = d > 6 ? `translateY(${d}px)` : ''; };
   const onEnd = e => { if (drag.current === null) return; const d = e.changedTouches[0].clientY - drag.current; drag.current = null; box.current.style.transform = ''; if (d > 110 && box.current.scrollTop <= 0) shut.current(); };
   return html`<div class=${'modal-bg' + (closing ? ' closing' : '')} onClick=${e => e.target === e.currentTarget && shut.current()}>
-    <div class=${'modal' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label=${title} tabindex="-1" ref=${box} onTouchStart=${onStart} onTouchMove=${onMove} onTouchEnd=${onEnd}>
+    <div class=${'modal' + (wide ? ' wide' : '') + (cls ? ' ' + cls : '')} role="dialog" aria-modal="true" aria-label=${title} data-dialog tabindex="-1" ref=${box} onTouchStart=${onStart} onTouchMove=${onMove} onTouchEnd=${onEnd}>
       <div class="modal-h"><h2>${title}</h2><div class="spacer"></div>${fixed ? '' : html`<button class="btn ghost icon-btn" onClick=${() => shut.current()} aria-label="Пӯшидан"><${Icon} n="x" /></button>`}</div>
-      ${children}
+      ${typeof children === 'function' ? children(() => shut.current()) : children}
     </div></div>`;
 }
-/** Панели паҳлуӣ: Escape мепӯшад, фокус ба ҷои пештара бармегардад */
-export function Drawer({ label, kicker, title, onClose, children }) {
-  const box = useRef(null), cb = useRef(onClose); cb.current = onClose;
-  useEffect(() => {
-    const was = document.activeElement; box.current.focus({ preventScroll: true });
-    const key = e => { if (e.key === 'Escape' && !document.querySelector('.modal-bg')) cb.current(); };
-    addEventListener('keydown', key);
-    return () => { removeEventListener('keydown', key); was?.focus?.({ preventScroll: true }); };
-  }, []);
-  return html`<div class="drawer-bg" onClick=${() => cb.current()}></div><div class="drawer" role="dialog" aria-label=${label || title} tabindex="-1" ref=${box}>
-    <div class="dr-h"><div>${kicker ? html`<div class="kicker">${kicker}</div>` : ''}<h2>${title}</h2></div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Пӯшидан"><${Icon} n="x" /></button></div>
+/** Панели паҳлуӣ (дар телефон — тамоми экран) */
+export const Drawer = props => html`<${Portal}><${DrawerBox} ...${props} /><//>`;
+function DrawerBox({ label, kicker, title, onClose, children }) {
+  const box = useRef(null); const [closing, setClosing] = useState(false);
+  const shut = useRef(); shut.current = () => { if (closing) return; setClosing(true); setTimeout(onClose, 170); };
+  useDialog(box, shut);
+  return html`<div class=${'drawer-bg' + (closing ? ' closing' : '')} onClick=${() => shut.current()}></div><div class=${'drawer' + (closing ? ' closing' : '')} role="dialog" aria-modal="true" aria-label=${label || title} data-dialog tabindex="-1" ref=${box}>
+    <div class="dr-h"><div>${kicker ? html`<div class="kicker">${kicker}</div>` : ''}<h2>${title}</h2></div><button class="btn ghost icon-btn" onClick=${() => shut.current()} aria-label="Пӯшидан"><${Icon} n="x" /></button></div>
     ${children}</div>`;
+}
+/** Саволи тасдиқ ба ҷои confirm/prompt-и браузер. Бармегардонад: true/false ё матни навишташуда (null — бекор).
+    opts: { title, text, ok, danger, input: { label, value, must } } — must: бояд айнан ҳамин матн навишта шавад */
+export function ask({ title, text, ok = 'Ҳа', danger, input }) {
+  return new Promise(resolve => {
+    const host = document.createElement('div'); document.body.appendChild(host);
+    const done = v => { render(null, host); host.remove(); resolve(v); };
+    render(html`<${AskBox} ...${{ title, text, ok, danger, input }} done=${done} />`, host);
+  });
+}
+function AskBox({ title, text, ok, danger, input, done }) {
+  const [v, setV] = useState(input?.value || '');
+  const allow = !input || (input.must ? v.trim() === input.must : !!v.trim());
+  const yes = e => { e.preventDefault(); if (allow) done(input ? v.trim() : true); };
+  return html`<${ModalBox} title=${title} cls="ask" onClose=${() => done(input ? null : false)}>${close => html`<form class="form" onSubmit=${yes}>
+    ${text ? html`<p>${text}</p>` : ''}
+    ${input ? html`<label class="f">${input.label}<input class="i" data-focus value=${v} onInput=${e => setV(e.target.value)} autocomplete="off" spellcheck=${false} /></label>` : ''}
+    <div class="ask-b"><button type="button" class="btn" data-focus=${danger && !input ? '' : undefined} onClick=${close}>Бекор кун</button><button class=${'btn ' + (danger ? 'dang' : 'p')} data-focus=${danger || input ? undefined : ''} disabled=${!allow}>${ok}</button></div></form>`}<//>`;
 }
 // Боркунии маълумот бо ҳолатҳои боршавӣ/хато
 export function useLoad(fn, deps = []) {

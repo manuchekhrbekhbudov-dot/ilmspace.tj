@@ -13,6 +13,19 @@
 .um-inst:empty { display: none; }
 .um-inst .btn { width: calc(100% - 24px); margin: 6px 12px; }
 
+/* Амалҳои иловагӣ («⋯»): дар компютер назди тугма, дар телефон — варақа аз поён */
+.mn-bg { position: fixed; inset: 0; z-index: 89; }
+.umenu.mn { position: fixed; z-index: 90; top: auto; right: auto; width: 268px; }
+.umenu.mn.up { transform-origin: 100% 100%; }
+.mn-h { display: none; }
+.tool.mn-b[aria-expanded=true] { background: var(--panel2); color: var(--text); }
+@media (max-width: 640px) {
+  .mn-bg { background: var(--scrim); animation: fade var(--t-modal) both; }
+  .umenu.mn { inset: auto 0 0 !important; width: 100%; padding: 8px 8px calc(10px + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation: sheet .32s var(--e) both; }
+  .mn-h { display: block; margin: 0 0 6px; padding: 12px 12px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .mn .um-item { min-height: 54px; }
+}
+
 /* ───── Равзана; дар телефон — варақа аз поён ───── */
 .modal-bg { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: var(--scrim); overflow-y: auto; overscroll-behavior: contain; animation: fade var(--t-modal) both; }
 .modal { position: relative; width: min(560px, 100%); min-width: 0; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); animation: modal var(--t-modal) var(--e) both; outline: none; }

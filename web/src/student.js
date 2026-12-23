@@ -4,7 +4,8 @@ import { Icon, Stage, Sec, Meter, Num, Links, weekPhoto } from './ui.js';
 import { FeedbackCard, StudentGuide } from './extras.js';
 const S_LINKS = [['#/course', 'course', 'Нақшаи курс'], ['#/journal', 'journal', 'Холҳои ман'], ['#/problems', 'problems', 'Масъалаҳо'], ['#/profile', 'settings', 'Танзимот']];
 
-const STATE = {
+/** Ҳолати вазифа: матн, ранг, нишона */
+export const STATE = {
   submitted: ['Супорида шуд', 'v-ok', 'check'], late: ['Дер супорида шуд', 'v-warn', 'clock'],
   started: ['Оғоз шуд, ҳанӯз ҳал нашуд', 'v-info', 'mid'], not_started: ['Оғоз нашудааст', 'v-none', 'circle'],
 };
@@ -60,7 +61,7 @@ function StudentStage({ first, L, reload }) {
   const when = L ? `${fWeekday(L.scheduled_at)}, ${fDate(L.scheduled_at)}, ${fTime(L.scheduled_at)}` : '';
   const timed = L?.kind === 'exam' && L.exam_start && !L.exam?.finished && !L.exam?.blocked;
   const cur = L?.currentStep, go = cur > 1 ? 'Идома деҳ' : 'Оғоз кун';
-  return html`<${Stage} photo=${weekPhoto(Math.ceil((L?.number || 1) / 6))} kicker=${html`<span>${fWeekday(now)}, ${fDate(now)}</span><span>${`Салом, ${first}!`}</span>`} title=${L ? L.title : 'Имрӯз дарс нест'}>
+  return html`<${Stage} photo=${weekPhoto(Math.ceil((L?.number || 1) / 6))} kicker=${html`<span class="cap1">${fWeekday(now)}, ${fDate(now)}</span><span>${`Салом, ${first}!`}</span>`} title=${L ? L.title : 'Имрӯз дарс нест'}>
     <div class="st-when">${!L ? 'Аз ҷои охирин идома деҳ ё машқ кун.' : L.kind === 'exam' ? html`<${Icon} n="shield" /><span>Имтиҳон</span><span>${when}</span>`
       : !L.opened ? html`<${Icon} n="lock" /><span>${L.isToday ? 'Дарси имрӯз' : 'Дарси навбатӣ'}</span><span>${when}</span>`
       : L.status === 'live' ? html`<span class="live-dot"></span><span class="acc">Дарс ҳозир меравад</span><span>${fTime(L.scheduled_at)}</span>`

@@ -51,8 +51,9 @@ hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
 .err { display: flex; gap: 8px; align-items: baseline; color: var(--bad); font-weight: 500; font-size: var(--fs-sm); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Сатри хурд болои сарлавҳа */
-.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--muted); }
-.kicker > span + span::before { content: ''; display: inline-block; width: 1px; height: .9em; margin-right: 10px; background: var(--line2); vertical-align: -.1em; }
+.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 21px; margin-left: -6px; padding-left: 6px; overflow: hidden; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--muted); }
+/* Хати байни қисмҳо; агар қисм ба сатри нав гузарад, хаташ берун мемонад ва дида намешавад */
+.kicker > * + * { position: relative; } .kicker > * + *::before { content: ''; position: absolute; left: -11px; top: 50%; width: 1px; height: .9em; margin-top: -.45em; background: var(--line2); }
 .kicker.live > span:last-child { color: var(--acc); }
 /* Рақами калон */
 .fig { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }

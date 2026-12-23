@@ -16,6 +16,8 @@
 .btn.ghost:hover { background: var(--panel2); color: var(--text); }
 .btn.danger { color: var(--bad); }
 .btn.danger:hover { background: var(--bad-bg); border-color: var(--bad); }
+.btn.dang { background: #C92F37; border-color: #C92F37; color: #fff; }
+.btn.dang:hover { background: #AE242B; border-color: #AE242B; }
 .btn.sm { min-height: 44px; padding: 6px 14px; font-size: var(--fs-sm); }
 .btn.lg { min-height: 56px; padding: 10px 26px; font-size: 1.0625rem; }
 .btn.icon-btn { width: 44px; min-width: 44px; min-height: 44px; padding: 0; }

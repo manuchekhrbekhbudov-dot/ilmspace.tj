@@ -50,6 +50,8 @@
 /* ───── Панели рӯз ───── */
 .drawer-bg { position: fixed; inset: 0; z-index: 74; background: var(--scrim); animation: fade var(--t-modal) both; }
 .drawer { outline: none; }
+.drawer-bg.closing { animation: fade .18s ease-in reverse both; pointer-events: none; } .drawer.closing { animation: drawer-out .18s ease-in both; }
+@keyframes drawer-out { to { transform: translateX(32px); opacity: 0; } }
 .dr-h { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .dr-h h2 { margin-top: 8px; }
 .dr-h .icon-btn { margin: -8px -10px 0 0; }

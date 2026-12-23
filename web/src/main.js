@@ -1,5 +1,5 @@
 import { html, render, useState, useEffect, useRef, api, connectEvents, disconnectEvents, Loading, Modal, store, useEvents, toast } from './lib.js';
-import { Icon, Photo, Dock, Foot, Sec, ThemeButton, useTheme, NAV, sectionOf } from './ui.js';
+import { Icon, Photo, Dock, Foot, Sec, ThemeButton, LogoMark, useTheme, NAV, sectionOf } from './ui.js';
 import { switchTheme, startMotion, themeNow } from './motion.js';
 import { Workspace } from './workspace.js';
 import { StudentHome, ProblemsList, StudentLesson } from './student.js';
@@ -28,8 +28,9 @@ function BlockedBadge() {
   const load = () => api('/api/teacher/alerts').then(r => setN(r.blocked.length)).catch(() => {});
   useEffect(() => { load(); }, []);
   useEvents(ev => { if (ev.type === 'exam') load(); });
+  useEffect(() => { document.documentElement.classList.toggle('has-alert', n > 0); return () => document.documentElement.classList.remove('has-alert'); }, [n > 0]);
   if (!n) return null;
-  return html`<a class="alertpill" href="#/" title="Шогирдони блокшуда — пахш кунед" onClick=${() => setTimeout(() => document.querySelector('.blockpanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)}><${Icon} n="ban" s=${16} />${n} блок</a>`;
+  return html`<a class="alertpill" href="#/" title="Шогирдони блокшуда — пахш кунед" onClick=${() => setTimeout(() => document.querySelector('.blockpanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150)}><${Icon} n="ban" s=${16} />${n}<span class="ap-t">блок</span></a>`;
 }
 
 // «Насб кун»: сайтро мисли барнома дар телефон ё компютер насб кардан
@@ -50,11 +51,6 @@ function InstallButton() {
 }
 // Интихоби забон: ТҶ / RU / EN
 const LangSwitch = () => html`<div class="langsw" role="group" aria-label="Забон / Язык / Language" data-noi18n>${LANGS.map(([k, short, full]) => html`<button class=${'lang' + (getLang() === k ? ' on' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} title=${full} onClick=${() => getLang() !== k && setLang(k)}>${short}</button>`)}</div>`;
-// Нишони ILMSPACE: бом, чорчӯба ва «iLM» бо нуқтаи норинҷӣ
-const LogoMark = () => html`<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 20 L32 8 L50 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="13" y="25" width="38" height="30" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/>
-  <path d="M22.5 33 a3 3 0 0 1 0 6 z" fill="#ff7e2c"/><rect x="21" y="40" width="3.5" height="9" fill="#fff"/>
-  <path d="M27 33 h3.5 v12.5 h5.5 v3.5 h-9 z" fill="#fff"/><path d="M37.5 33 h3.5 l2.2 5 l2.2 -5 h3.5 v16 h-3.5 v-9 l-2.2 5 l-2.2 -5 v9 h-3.5 z" fill="#fff"/></svg>`;
 const Logo = ({ onClick }) => html`<a class="logo" href="#/" aria-label="ILMSPACE CodeLab" onClick=${onClick}><${LogoMark} /><span class="lw">ILMSPACE</span><span class="lsub">CodeLab</span></a>`;
 const ROLE = { teacher: 'устод', parent: 'волидон', student: 'шогирд' };
 
@@ -82,7 +78,8 @@ function Header({ user, hash, onLogout, judge, storage }) {
   // Хати зери бахши ҳозира ба ҷои нав мелағжад
   const navBox = useRef(null);
   useEffect(() => {
-    const put = () => { const ind = navBox.current?.querySelector('.nav-ind'), a = navBox.current?.querySelector('a.on'); if (!ind) return; ind.classList.toggle('on', !!a); if (a) { ind.style.setProperty('--x', a.offsetLeft + 'px'); ind.style.setProperty('--w', a.offsetWidth); } };
+    // Бори аввал бе ҳаракат меистад; баъд ба ҷои нав мелағжад
+    const put = () => { const ind = navBox.current?.querySelector('.nav-ind'), a = navBox.current?.querySelector('a.on'); if (!ind) return; if (a && !ind.classList.contains('on')) { ind.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; })); } ind.classList.toggle('on', !!a); if (a) { ind.style.setProperty('--x', a.offsetLeft + 'px'); ind.style.setProperty('--w', a.offsetWidth); } };
     put(); addEventListener('resize', put); document.fonts?.ready.then(put); const t = setTimeout(put, 120);
     return () => { removeEventListener('resize', put); clearTimeout(t); };
   }, [here]);
@@ -250,10 +247,11 @@ function App() {
     if (ev.type === 'help' && ev.action === 'done') toast('Устод дархости ёрии шуморо анҷомёфта қайд кард.', { tone: 'ok' });
     if (ev.type === 'assignment') toast('Вазифаи нави хонагӣ илова шуд.', { icon: 'pin' });
   }, [me?.role]);
-  // Навигатсияи поён (телефон): дар саҳифаи ҳалли масъала ҷояшро тугмаҳои «Санҷ / Фирист» мегиранд
+  // Навигатсияи поён (телефон): дар саҳифаи ҳалли масъала ҷояшро тугмаҳои «Санҷ / Фирист» мегиранд.
+  // Саҳифаҳои корӣ (дарси зинда, муҳаррир) дар экрани калон васеътаранд — сарлавҳа ҳам бо онҳо баробар мешавад
   const top = hash.slice(1).split('?')[0].split('/').filter(Boolean)[0];
   const dock = !!me && top !== 'projector' && !(me.role === 'student' && (top === 'set' || top === 'p'));
-  useEffect(() => { const c = document.documentElement.classList; c.toggle('has-dock', dock); c.toggle('no-dock', !dock); }, [dock]);
+  useEffect(() => { const c = document.documentElement.classList; c.toggle('has-dock', dock); c.toggle('no-dock', !dock); c.toggle('wide', ['live', 'set', 'p'].includes(top)); }, [dock, top]);
   if (me === undefined) return html`<${Loading} />`;
   if (!me) return html`<${Auth} onAuth=${u => { setMe(u); location.hash = '#/'; load(); }} />`;
   const logout = async () => { try { await api('/api/logout', { method: 'POST' }); } catch {} store.del('me'); setMe(null); };

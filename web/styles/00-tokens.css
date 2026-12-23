@@ -37,6 +37,8 @@
   --dock-h: 0px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
+/* Саҳифаҳои корӣ: дарси зинда ва муҳаррири код */
+.wide { --maxw: 1680px; }
 
 /* Равшан: сафеди тоза ва хокистарии бетараф */
 :root, html[data-theme=light] {

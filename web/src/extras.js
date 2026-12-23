@@ -1,5 +1,5 @@
 // Иловаҳо: паём ба волидон, шаҳодатнома, беҳтаринҳои ҳафта, фикри шогирд дар бораи дарс
-import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, fDate, fTime } from './lib.js';
+import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, copyText, fDate, fTime } from './lib.js';
 import { Icon, Sec } from './ui.js';
 import { getLang } from './i18n.js';
 // Матни шаҳодатнома бо забони интихобшуда
@@ -63,7 +63,7 @@ export function ParentNote({ gid, s, onClose }) {
   const to = who === 'father' ? info.father_name : who === 'mother' ? info.mother_name : '';
   const phone = who === 'father' ? info.father_phone : who === 'mother' ? info.mother_phone : '';
   useEffect(() => { if (data) setText(composeNote(data, lang, to)); }, [data, lang, who]);
-  const copy = async () => { try { await navigator.clipboard.writeText(text); toast('Матн нусха шуд — дар WhatsApp ё Telegram гузоред (paste).', { tone: 'ok' }); } catch { toast('Нусха нашуд — матнро интихоб карда, худатон нусха кунед.'); } };
+  const copy = () => copyText(text, 'Матн нусха шуд — дар WhatsApp ё Telegram гузоред (paste).');
   const wa = waPhone(phone);
   return html`<${Modal} title=${'Паём ба волидон — ' + s.name} onClose=${onClose} wide>
     ${loading && !data ? html`<${Loading} inline />` : error && !data ? html`<${ErrorBox} error=${error} retry=${reload} />` : html`<div class="pnote">
@@ -272,10 +272,10 @@ export function CopyPanel() {
   if (!data?.items?.length) return null;
   const exam = data.items.filter(x => x.exam).length;
   return html`<section class="att copypanel">
-    <div class="att-h"><h3>Коди якхела</h3><span class=${'v ' + (exam ? 'v-bad' : 'v-warn')}><${Icon} n=${exam ? 'siren' : 'alert'} s=${16} />${`${data.items.length} нав${exam ? ` · ${exam} дар имтиҳон` : ''}`}</span></div>
-    <p class="muted small">Программа масъаларо рад намекунад — шумо худатон як бор мебинед: мустақил ҳал карданд ё нусха бардоштанд.</p>
+    <div class="att-h"><h2><${Icon} n="inspect" />Коди якхела</h2><span class=${'v small ' + (exam ? 'v-bad' : 'v-warn')}>${`${data.items.length} нав${exam ? ` · ${exam} дар имтиҳон` : ''}`}</span>
+      <p>Программа масъаларо рад намекунад — шумо худатон як бор мебинед: мустақил ҳал карданд ё нусха бардоштанд.</p></div>
     <div class="rows">${data.items.slice(0, 3).map(x => html`<a class="rw" href=${'#/copies?id=' + x.id}><span class="grow"><span class="t1"><${Pair} a=${x.first} b=${x.second} /></span><span class="t2">${x.problem.title} · ${x.group?.name || ''}</span></span>${x.exam ? html`<${ExamTag} />` : ''}<${Icon} n="right" cls="go" /></a>`)}</div>
-    <a class="btn" href="#/copies">Бин ва қарор деҳ</a>
+    <a class="btn sm" href="#/copies">Бин ва қарор деҳ</a>
   </section>`;
 }
 export function CopiesPage({ openId }) {

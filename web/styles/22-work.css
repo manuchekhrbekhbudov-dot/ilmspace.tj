@@ -1,5 +1,5 @@
 /* ───── Масъала ва код: шарт дар чап, муҳаррир дар рост ───── */
-.wsx-wrap { width: 100%; max-width: 1760px; margin: 0 auto; padding: clamp(20px, 2vw, 32px) var(--gut) var(--sec); flex: 1 0 auto; }
+.wsx-wrap { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(20px, 2vw, 32px) var(--gut) var(--sec); flex: 1 0 auto; }
 .wsx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(28px, 3vw, 56px); align-items: start; }
 .wsx-l { position: sticky; top: calc(var(--top-h) + 20px); max-height: calc(100vh - var(--top-h) - 40px); overflow-y: auto; overscroll-behavior: auto; padding-right: 6px; margin-right: -6px; scrollbar-gutter: auto; }
 .wsx-title { display: flex; gap: .4em; font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.5rem); line-height: 1.08; letter-spacing: -.034em; }
