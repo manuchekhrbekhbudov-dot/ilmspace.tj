@@ -1,0 +1,105 @@
+/* ILMSPACE CodeLab — системаи дизайн
+   Самт: минимализми швейтсарӣ. Типографика, хатҳои борик, фосилаи дақиқ. Як ранги асосӣ — кабуди бренд; он танҳо
+   барои чизи муҳим аст (амали асосӣ, ҷои ҳозира, фокус). Норинҷӣ танҳо дар логотип мемонад.
+   Ҳамаи рангҳо, андозаҳо ва вақтҳои ҳаракат танҳо дар ҳамин файл муайян мешаванд. */
+
+@font-face { font-family: 'Inter Fallback'; src: local('Roboto'), local('Arial'); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
+
+:root {
+  --font: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono', monospace;
+
+  /* Андозаи матн: 320px → 2560px */
+  --fs-cap: .875rem;
+  --fs-sm: .9375rem;
+  --fs: clamp(1rem, .96rem + .16vw, 1.0625rem);
+  --fs-lg: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --fs-h3: clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem);
+  --fs-h2: clamp(1.5rem, 1.24rem + 1.05vw, 2.125rem);
+  --fs-h1: clamp(2rem, 1.42rem + 2.4vw, 3.5rem);
+  --fs-hero: clamp(2.25rem, 1.3rem + 4.4vw, 5.75rem);
+
+  /* Фосила */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --gut: clamp(16px, 3.4vw, 48px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  --sec: clamp(44px, 5.2vw, 88px);
+  --maxw: 1320px;
+
+  /* Кунҷ: ҳеҷ гоҳ аз 12px зиёд нест */
+  --r-xs: 4px; --r-sm: 6px; --r: 8px; --r-lg: 12px;
+
+  /* Ҳаракат */
+  --e: cubic-bezier(.22, 1, .36, 1);
+  --t-press: .12s; --t: .2s; --t-menu: .24s; --t-modal: .3s; --t-page: .42s; --t-reveal: .55s;
+
+  --top-h: 68px;
+  --dock-h: 0px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* Равшан: сафеди тоза ва хокистарии бетараф */
+:root, html[data-theme=light] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --panel: #FFFFFF;
+  --panel2: #F5F5F6;
+  --panel3: #EAEBED;
+  --line: #E3E4E7;
+  --line2: #C9CBD0;
+  --field: #888B93;
+  --text: #0B0B0C;
+  --text2: #3B3D42;
+  --muted: #5C5F66;
+
+  --btn: #0665FF;
+  --btn-h: #0554D9;
+  --btn-ink: #FFFFFF;
+  --acc: #0552D6;
+  --acc-soft: #EDF3FF;
+  --acc-line: #B5CEFF;
+
+  --ok: #0A7546; --ok-bg: #EBF7F1; --ok-fill: #0F9D5C;
+  --bad: #BE272D; --bad-bg: #FDEFEF; --bad-fill: #D9363D;
+  --warn: #864C00; --warn-bg: #FFF5E3; --warn-fill: #C47A0C;
+  --info: var(--acc); --info-bg: var(--acc-soft);
+
+  --ink: #0B0B0C; --ink-text: #FFFFFF; --ink-mute: #B4B7BE;
+  --shadow: 0 1px 2px rgba(11, 11, 12, .05), 0 20px 48px -16px rgba(11, 11, 12, .22);
+  --shadow-sm: 0 1px 2px rgba(11, 11, 12, .06), 0 6px 16px -8px rgba(11, 11, 12, .14);
+  --scrim: rgba(11, 11, 12, .44);
+  --bar: rgba(255, 255, 255, .88);
+  --logo: #FF7E2C;
+}
+
+/* Торик: графит ва сиёҳи мулоим */
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0B0B0C;
+  --panel: #131416;
+  --panel2: #1A1B1E;
+  --panel3: #25272B;
+  --line: #292B2F;
+  --line2: #42454B;
+  --field: #757982;
+  --text: #F5F5F6;
+  --text2: #CBCDD2;
+  --muted: #9DA0A8;
+
+  --btn: #1767FA;
+  --btn-h: #0F59DD;
+  --btn-ink: #FFFFFF;
+  --acc: #82B1FF;
+  --acc-soft: #111E37;
+  --acc-line: #2B4A85;
+
+  --ok: #53D69A; --ok-bg: #10231B; --ok-fill: #24B36F;
+  --bad: #FF938E; --bad-bg: #2C1517; --bad-fill: #E5484D;
+  --warn: #F3BE68; --warn-bg: #291E0D; --warn-fill: #E39E33;
+
+  --ink: #1F2124; --ink-text: #F5F5F6; --ink-mute: #A6A9B1;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 28px 64px -20px rgba(0, 0, 0, .9);
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05), 0 8px 20px -10px rgba(0, 0, 0, .8);
+  --scrim: rgba(0, 0, 0, .66);
+  --bar: rgba(11, 11, 12, .86);
+}

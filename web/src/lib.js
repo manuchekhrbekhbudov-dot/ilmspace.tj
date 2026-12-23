@@ -2,6 +2,8 @@ import { h, render } from 'preact';
 import { getLang } from './i18n.js';
 import { useState, useEffect, useRef, useCallback } from 'preact/hooks';
 import htm from 'htm';
+import { Icon } from './icons.js';
+export { Icon };
 export const html = htm.bind(h);
 export { h, render, useState, useEffect, useRef, useCallback };
 
@@ -99,21 +101,21 @@ export function since(iso) {
 
 // ───── Ҳолатҳои санҷиш ─────
 export const VERDICT = {
-  AC: ['Ҷавоби дуруст', 'v-ok', '✓'],
-  WA: ['Ҷавоби нодуруст', 'v-bad', '✗'],
-  CE: ['Хатои компилятсия', 'v-warn', '⚠'],
-  RE: ['Хатои вақти иҷро', 'v-bad', '✗'],
-  TLE: ['Аз маҳдудияти вақт гузашт', 'v-bad', '⏱'],
-  MLE: ['Аз маҳдудияти хотира гузашт', 'v-bad', '✗'],
-  OLE: ['Баромади аз ҳад зиёд', 'v-bad', '✗'],
-  SE: ['Хидмати санҷиш ҷавоб надод', 'v-se', '⚠'],
-  queued: ['Дар навбат', 'v-info', '◷'],
-  running: ['Санҷида мешавад', 'v-info', '◷'],
-  OK: ['Иҷро шуд', 'v-ok', '✓'],
+  AC: ['Ҷавоби дуруст', 'v-ok', 'check'],
+  WA: ['Ҷавоби нодуруст', 'v-bad', 'x'],
+  CE: ['Хатои компилятсия', 'v-warn', 'alert'],
+  RE: ['Хатои вақти иҷро', 'v-bad', 'x'],
+  TLE: ['Аз маҳдудияти вақт гузашт', 'v-bad', 'timer'],
+  MLE: ['Аз маҳдудияти хотира гузашт', 'v-bad', 'x'],
+  OLE: ['Баромади аз ҳад зиёд', 'v-bad', 'x'],
+  SE: ['Хидмати санҷиш ҷавоб надод', 'v-se', 'alert'],
+  queued: ['Дар навбат', 'v-info', 'clock'],
+  running: ['Санҷида мешавад', 'v-info', 'clock'],
+  OK: ['Иҷро шуд', 'v-ok', 'check'],
 };
 export function Verdict({ v, extra }) {
   const [t, c, i] = VERDICT[v] || [v, 'v-none', ''];
-  return html`<span class=${'v ' + c}>${i} ${t}${extra ? html` · ${extra}` : ''}</span>`;
+  return html`<span class=${'v ' + c}>${i ? html`<${Icon} n=${i} s=${16} />` : ''}<span>${t}${extra ? html` · ${extra}` : ''}</span></span>`;
 }
 
 // ───── Ёрирасонҳо ─────
@@ -130,12 +132,21 @@ export function deviceId() {
 }
 
 let toastTimer;
+const TOAST_ICON = { ok: 'check', warn: 'alert', bad: 'ban', info: 'bell' };
+/** Паёми кӯтоҳ. opts.tone: ok | warn | bad | info; opts.icon — нишонаи дигар; opts.big — паёми муҳим (дертар меистад) */
 export function toast(msg, opts = {}) {
   let el = document.getElementById('toast');
-  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); el.onclick = () => { el.style.display = 'none'; }; }
-  el.className = 'toast' + (opts.big ? ' big' : '');
-  el.textContent = msg; el.style.display = 'block';
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, opts.big ? 10000 : Math.max(3600, String(msg).length * 75)); // матни дароз дертар меистад
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); el.onclick = hideToast; }
+  const tone = opts.tone || 'info';
+  clearTimeout(toastTimer); el.style.display = 'none'; void el.offsetWidth;   // аниматсия аз нав сар мешавад
+  el.className = `toast t-${tone}${opts.big ? ' big' : ''}`;
+  render(html`<div class="ti-row" key=${Date.now()}><${Icon} n=${opts.icon || TOAST_ICON[tone]} s=${opts.big ? 24 : 20} /><span>${msg}</span></div>`, el);
+  el.style.display = 'block';
+  toastTimer = setTimeout(hideToast, opts.big ? 10000 : Math.max(3600, String(msg).length * 75)); // матни дароз дертар меистад
+}
+function hideToast() {
+  const el = document.getElementById('toast'); if (!el) return;
+  clearTimeout(toastTimer); el.classList.add('bye'); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 180);
 }
 
 // Фарқи сатрҳо (LCS) барои муқоисаи ду кӯшиш
@@ -157,41 +168,78 @@ export function lineDiff(a, b) {
 }
 
 // ───── Компонентҳои умумӣ ─────
-export function Loading({ text = 'Бор мешавад…' }) {
+const SKELETON = [['1 / 5', 20], ['1 / 9', 56], ['1 / 8', 56], ['1 / 6', 20], ['1 / -1', 1], ['1 / 8', 64], ['9 / -1', 64], ['1 / 8', 64], ['9 / -1', 64], ['1 / 8', 64], ['9 / -1', 64]];
+export function Loading({ text = 'Бор мешавад…', inline }) {
   // Агар дер шавад (сервер хоб буд ё нав мешавад), фаҳмонем ва тугмаи «аз нав бор кун» нишон диҳем
   const [slow, setSlow] = useState(false);
   useEffect(() => { const t = setTimeout(() => setSlow(true), 8000); return () => clearTimeout(t); }, []);
-  return html`<div class="loading"><span class="spin"></span> ${text}
+  return html`<div class=${'loading' + (inline ? ' inline' : '')} role="status"><div>${text}</div><div class="ld-line"></div>
     ${slow && html`<div class="slowload">Сервер дер ҷавоб медиҳад. Агар сайт муддате кушода набуд, сервер то 1 дақиқа «бедор» мешавад.
-      <div><button class="btn sm" onClick=${() => location.reload()}>Саҳифаро аз нав бор кун</button></div></div>`}</div>`;
+      <div><button class="btn sm" onClick=${() => location.reload()}>Саҳифаро аз нав бор кун</button></div></div>`}
+    ${!inline && !slow && html`<div class="sk" aria-hidden="true">${SKELETON.map(([c, hgt]) => html`<i style=${`grid-column:${c};height:${hgt}px`}></i>`)}</div>`}</div>`;
 }
-export function Empty({ title, children }) {
-  return html`<div class="empty"><h3>${title}</h3><div>${children}</div></div>`;
+export function Empty({ title, icon, children }) {
+  return html`<div class="empty">${icon ? html`<${Icon} n=${icon} s=${32} />` : ''}<h3>${title}</h3><div>${children}</div></div>`;
 }
 export function ErrorBox({ error, retry }) {
   const off = error?.data?.offline;
-  // Рӯз/масъалаи ҳанӯз пӯшида — ин хато нест: карти оддии «🔒» нишон медиҳем
+  // Рӯз/масъалаи ҳанӯз пӯшида — ин хато нест: саҳифаи ороми «пӯшида» нишон медиҳем
   if (error?.status === 403 && /пӯшида|кушода нашудааст/.test(error.message || '')) return html`<div class="lockcard" data-testid="locked-day">
-    <div class="lk-ico" aria-hidden="true">🔒</div><h1>Ҳанӯз пӯшида аст</h1>
-    <p class="muted">${error.message}</p>
-    <a class="btn p lg" href="#/course">← Ба нақшаи курс</a></div>`;
+    <${Icon} n="lock" s=${32} /><h1>Ҳанӯз пӯшида аст</h1>
+    <p>${error.message}</p>
+    <a class="btn p lg" href="#/course"><${Icon} n="left" />Ба нақшаи курс</a></div>`;
   // Шогирди нав, ки ҳанӯз дар гурӯҳ нест — ин ҳам хато нест, балки қадами навбатӣ
   if (error?.status === 404 && /ҳанӯз дар гурӯҳ нестед/.test(error.message || '')) return html`<div class="lockcard" data-testid="no-group">
-    <div class="lk-ico" aria-hidden="true">👥</div><h1>Аввал ба гурӯҳ ҳамроҳ шавед</h1>
-    <p class="muted">Рамзи даъватро аз устод гиред ва дар саҳифаи асосӣ нависед. Агар аллакай навишта бошед — тасдиқи устодро интизор шавед.</p>
-    <a class="btn p lg" href="#/">🏠 Ба саҳифаи асосӣ</a></div>`;
+    <${Icon} n="groups" s=${32} /><h1>Аввал ба гурӯҳ ҳамроҳ шавед</h1>
+    <p>Рамзи даъватро аз устод гиред ва дар саҳифаи асосӣ нависед. Агар аллакай навишта бошед — тасдиқи устодро интизор шавед.</p>
+    <a class="btn p lg" href="#/">Ба саҳифаи асосӣ</a></div>`;
   return html`<div class=${'notice ' + (off ? 'warn' : 'bad')} role="alert">
     <b>${off ? 'Интернет нест' : 'Хато'}</b>: ${error?.message || String(error)}
     ${retry && html` <button class="btn sm" onClick=${retry}>Дубора кӯшиш кун</button>`}
   </div>`;
 }
-export function Modal({ title, onClose, wide, children }) {
-  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
-  return html`<div class="modal-bg" onClick=${e => e.target === e.currentTarget && onClose()}>
-    <div class=${'modal' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label=${title}>
-      <div class="modal-h"><h2>${title}</h2><div class="spacer"></div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Пӯшидан">✕</button></div>
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
+/** Равзана: фокус дар дохил мемонад, Escape мепӯшад, баъд фокус ба ҷои пештара бармегардад. Дар телефон — варақа аз поён. */
+export function Modal({ title, onClose, wide, fixed, children }) {
+  const box = useRef(null); const [closing, setClosing] = useState(false);
+  const shut = useRef(); shut.current = () => { if (closing || fixed) return; setClosing(true); setTimeout(onClose, 170); };
+  useEffect(() => {
+    const was = document.activeElement, el = box.current;
+    (el.querySelector('[autofocus]') || el).focus({ preventScroll: true });
+    const key = e => {
+      if (e.key === 'Escape') { e.stopPropagation(); return shut.current(); }
+      if (e.key !== 'Tab') return;
+      const all = [...el.querySelectorAll(FOCUSABLE)].filter(x => x.offsetParent !== null); if (!all.length) return;
+      const first = all[0], last = all[all.length - 1], now = document.activeElement;
+      if (e.shiftKey && (now === first || now === el)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && now === last) { e.preventDefault(); first.focus(); }
+    };
+    addEventListener('keydown', key);
+    const o = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    return () => { removeEventListener('keydown', key); document.documentElement.style.overflow = o; was?.focus?.({ preventScroll: true }); };
+  }, []);
+  // Дар телефон варақаро ба поён кашида пӯшидан мумкин аст
+  const drag = useRef(null);
+  const onStart = e => { if (box.current.scrollTop <= 0 && innerWidth <= 640) drag.current = e.touches[0].clientY; };
+  const onMove = e => { if (drag.current === null) return; const d = Math.max(0, e.touches[0].clientY - drag.current); if (box.current.scrollTop <= 0) box.current.style.transform = d > 6 ? `translateY(${d}px)` : ''; };
+  const onEnd = e => { if (drag.current === null) return; const d = e.changedTouches[0].clientY - drag.current; drag.current = null; box.current.style.transform = ''; if (d > 110 && box.current.scrollTop <= 0) shut.current(); };
+  return html`<div class=${'modal-bg' + (closing ? ' closing' : '')} onClick=${e => e.target === e.currentTarget && shut.current()}>
+    <div class=${'modal' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label=${title} tabindex="-1" ref=${box} onTouchStart=${onStart} onTouchMove=${onMove} onTouchEnd=${onEnd}>
+      <div class="modal-h"><h2>${title}</h2><div class="spacer"></div>${fixed ? '' : html`<button class="btn ghost icon-btn" onClick=${() => shut.current()} aria-label="Пӯшидан"><${Icon} n="x" /></button>`}</div>
       ${children}
     </div></div>`;
+}
+/** Панели паҳлуӣ: Escape мепӯшад, фокус ба ҷои пештара бармегардад */
+export function Drawer({ label, kicker, title, onClose, children }) {
+  const box = useRef(null), cb = useRef(onClose); cb.current = onClose;
+  useEffect(() => {
+    const was = document.activeElement; box.current.focus({ preventScroll: true });
+    const key = e => { if (e.key === 'Escape' && !document.querySelector('.modal-bg')) cb.current(); };
+    addEventListener('keydown', key);
+    return () => { removeEventListener('keydown', key); was?.focus?.({ preventScroll: true }); };
+  }, []);
+  return html`<div class="drawer-bg" onClick=${() => cb.current()}></div><div class="drawer" role="dialog" aria-label=${label || title} tabindex="-1" ref=${box}>
+    <div class="dr-h"><div>${kicker ? html`<div class="kicker">${kicker}</div>` : ''}<h2>${title}</h2></div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Пӯшидан"><${Icon} n="x" /></button></div>
+    ${children}</div>`;
 }
 // Боркунии маълумот бо ҳолатҳои боршавӣ/хато
 export function useLoad(fn, deps = []) {
@@ -226,7 +274,7 @@ export function DiffView({ a, b }) {
   const d = lineDiff(a, b);
   const changed = d.filter(x => x.k !== 'same').length;
   return html`<div>
-    <div class="muted small" style="margin-bottom:6px">${changed ? `${changed} сатр тағйир ёфт (− хориҷ, + илова)` : 'Код якхела аст'}</div>
+    <div class="diff-h">${changed ? `${changed} сатр тағйир ёфт (− хориҷ, + илова)` : 'Код якхела аст'}</div>
     <div class="codeview">${d.map((x, i) => html`<div class=${'ln ' + x.k} key=${i}><span>${x.k === 'add' ? '+' : x.k === 'del' ? '−' : x.b}</span><span>${x.t || ' '}</span></div>`)}</div>
   </div>`;
 }

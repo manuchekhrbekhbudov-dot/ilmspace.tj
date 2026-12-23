@@ -1,0 +1,57 @@
+/* ───── Меню ───── */
+.umenu-bg { position: fixed; inset: 0; z-index: 61; }
+.umenu { position: absolute; z-index: 62; right: var(--gut); top: calc(100% + 6px); width: min(320px, calc(100vw - 2 * var(--gut))); padding: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); transform-origin: 100% 0; animation: menu var(--t-menu) var(--e); }
+@keyframes menu { from { opacity: 0; transform: translateY(-6px) scale(.985); } }
+.um-head { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.um-head b { display: block; line-height: 1.3; }
+.um-head small { color: var(--muted); font-size: var(--fs-cap); }
+.um-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 0 12px; border: 0; border-radius: var(--r); background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; transition: background var(--t); }
+.um-item .ic { color: var(--muted); transition: color var(--t); }
+.um-item:hover, .um-item:focus-visible { background: var(--panel2); outline: none; }
+.um-item:hover .ic { color: var(--text); }
+.um-out:hover, .um-out:hover .ic { color: var(--bad); }
+.um-inst:empty { display: none; }
+.um-inst .btn { width: calc(100% - 24px); margin: 6px 12px; }
+
+/* ───── Равзана; дар телефон — варақа аз поён ───── */
+.modal-bg { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: var(--scrim); overflow-y: auto; overscroll-behavior: contain; animation: fade var(--t-modal) both; }
+.modal { position: relative; width: min(560px, 100%); min-width: 0; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow); animation: modal var(--t-modal) var(--e) both; outline: none; }
+.modal.wide { width: min(1040px, 100%); }
+@keyframes modal { from { opacity: 0; transform: translateY(14px) scale(.99); } }
+.modal-h { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.modal-h h2 { min-width: 0; font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); }
+.modal-h .icon-btn { margin: -8px -10px -8px 0; }
+.closing.modal-bg { animation: fade .18s ease-in reverse both; pointer-events: none; }
+.closing > .modal { animation: modal-out .18s ease-in both; }
+@keyframes modal-out { to { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 640px) {
+  .modal-bg { padding: 0; place-items: end stretch; }
+  .modal, .modal.wide { width: 100%; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 28px var(--gut) calc(24px + var(--safe-b)); border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; animation-name: sheet; animation-duration: .35s; }
+  .modal::before { content: ''; position: absolute; top: 9px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line2); }
+  .closing > .modal { animation-name: sheet-out; }
+}
+@keyframes sheet { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+
+/* ───── Панели паҳлуӣ ───── */
+.drawer { position: fixed; z-index: 75; inset: 0 0 0 auto; width: min(720px, 100vw); padding: clamp(20px, 2.4vw, 32px); overflow-y: auto; overscroll-behavior: contain; background: var(--panel); border-left: 1px solid var(--line); box-shadow: var(--shadow); animation: drawer .35s var(--e) both; }
+@keyframes drawer { from { transform: translateX(40px); opacity: 0; } }
+@media (max-width: 760px) { .drawer { width: 100%; border: 0; padding: 16px var(--gut) calc(24px + var(--safe-b)); } }
+
+/* ───── Паём ───── */
+.toast { position: fixed; z-index: 99; right: 24px; bottom: 24px; display: none; max-width: min(460px, calc(100vw - 32px)); border-radius: var(--r); background: var(--ink); color: var(--ink-text); box-shadow: var(--shadow); cursor: pointer; animation: toast var(--t-modal) var(--e) both; }
+.toast .ti-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px 16px 18px; line-height: 1.45; }
+.toast .ic { margin-top: 1px; color: var(--ink-mute); }
+.toast.t-ok .ic { color: #53D69A; } .toast.t-warn .ic { color: #F3BE68; } .toast.t-bad .ic { color: #FF938E; }
+.toast.big { max-width: min(560px, calc(100vw - 32px)); }
+.toast.big .ti-row { font-size: var(--fs-lg); font-weight: 500; padding: 22px 26px 22px 22px; }
+.toast.bye { animation: toast-out .18s ease-in both; }
+@keyframes toast { from { opacity: 0; transform: translateY(12px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 860px) { .toast, .toast.big { left: 16px; right: 16px; bottom: calc(16px + var(--dock-h)); max-width: none; } }
+
+/* ───── Карти «пӯшида» / «ёфт нашуд» ───── */
+.lockcard { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(48px, 9vw, 128px) var(--gut); flex: 1 0 auto; }
+.lockcard > .ic { margin-bottom: 24px; }
+.lockcard h1 { max-width: 16ch; margin-bottom: 18px; }
+.lockcard p { max-width: 54ch; margin-bottom: 28px; color: var(--muted); font-size: var(--fs-lg); line-height: 1.5; }

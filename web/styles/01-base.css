@@ -1,0 +1,66 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + 24px); scrollbar-gutter: stable; background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text);
+  font: 400 var(--fs)/1.55 var(--font); letter-spacing: -.006em; font-optical-sizing: auto; font-synthesis: none;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent;
+}
+#app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; color: var(--text); text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.036em; }
+h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.028em; }
+h3, h4 { font-size: var(--fs-h3); line-height: 1.26; letter-spacing: -.018em; }
+p { margin: 0 0 .75em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+b, strong { font-weight: 600; }
+small { font-size: var(--fs-cap); }
+a { color: var(--acc); text-decoration: underline; text-decoration-color: var(--acc-line); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: text-decoration-color var(--t); }
+a:hover { text-decoration-color: currentColor; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+img, svg { display: block; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre, code, kbd { font-family: var(--mono); letter-spacing: 0; }
+code { background: var(--panel2); border-radius: var(--r-xs); padding: .1em .36em; font-size: .9em; }
+ol, ul { margin: 0; padding-left: 1.25em; }
+dl, dd { margin: 0; }
+summary { cursor: pointer; }
+hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
+::selection { background: rgba(6, 101, 255, .22); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--btn); outline-offset: 3px; border-radius: var(--r-xs); }
+[hidden] { display: none !important; }
+* { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+
+.ic { flex: none; display: inline-block; vertical-align: -.22em; }
+
+/* Ёрирасонҳо */
+.mono { font-family: var(--mono); letter-spacing: 0; font-size: .95em; }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-sm); }
+.lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--text2); max-width: 56ch; }
+.spacer { flex: 1 1 0; min-width: 0; }
+.row { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.sep { height: 1px; background: var(--line); margin: var(--s5) 0; }
+.i18n { font-style: normal; }
+.short { display: none; }
+.num, .tnum { font-variant-numeric: tabular-nums; }
+.err { display: flex; gap: 8px; align-items: baseline; color: var(--bad); font-weight: 500; font-size: var(--fs-sm); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Сатри хурд болои сарлавҳа */
+.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--muted); }
+.kicker > span + span::before { content: ''; display: inline-block; width: 1px; height: .9em; margin-right: 10px; background: var(--line2); vertical-align: -.1em; }
+.kicker.live > span:last-child { color: var(--acc); }
+/* Рақами калон */
+.fig { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.fig small { margin-left: .1em; font-size: .42em; font-weight: 500; letter-spacing: -.02em; color: var(--muted); }
+/* Пайванди матнӣ бо хати зерини ҳаракаткунанда */
+.lnk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-decoration: none; }
+.lnk > span { background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .4s var(--e); }
+.lnk:hover > span { animation: underline .55s var(--e); }
+.lnk .ic { transition: transform var(--t) var(--e); }
+.lnk:hover .ic { transform: translateX(3px); }
+@keyframes underline { 0% { background-position: 100% 100%; background-size: 100% 1px; } 45% { background-position: 100% 100%; background-size: 0 1px; } 46% { background-position: 0 100%; background-size: 0 1px; } 100% { background-position: 0 100%; background-size: 100% 1px; } }

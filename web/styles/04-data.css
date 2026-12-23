@@ -1,0 +1,122 @@
+/* ───── Сатрҳо: рӯйхати редаксионӣ бо хатҳои борик ───── */
+.rows { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
+.sec-h + .rows { border-top: 0; margin-top: calc(-1 * clamp(16px, 1.8vw, 24px)); border-top: 0; }
+.rw { position: relative; display: flex; align-items: center; gap: 12px 20px; min-height: 64px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.rw > .grow { flex: 1 1 0; min-width: 0; }
+.rw .t1, .rw .t2 { display: block; }
+.rw .t1 { font-weight: 500; line-height: 1.35; }
+.rw .t2 { margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+.rw .go { color: var(--muted); transition: transform var(--t) var(--e), color var(--t); }
+a.rw::before, button.rw::before { content: ''; position: absolute; inset: 0 -12px; border-radius: var(--r); background: var(--panel2); opacity: 0; transition: opacity var(--t); pointer-events: none; }
+a.rw > *, button.rw > * { position: relative; }
+@media (hover: hover) { a.rw:hover::before, button.rw:hover::before { opacity: 1; } a.rw:hover .go, button.rw:hover .go { transform: translateX(3px); color: var(--text); } }
+a.rw:active::before { opacity: 1; background: var(--panel3); }
+button.rw { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+
+/* ───── Рақамҳо дар як қатор ───── */
+.figs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--text); }
+.figs > * { padding: 18px var(--gap) 0 0; }
+.figs > * + * { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.figs .lab { margin-top: 10px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+
+/* ───── Ҷадвал ───── */
+table { border-collapse: collapse; }
+.t { width: 100%; }
+.t th { padding: 10px 16px 10px 0; text-align: left; vertical-align: bottom; font-size: var(--fs-cap); font-weight: 500; line-height: 1.3; color: var(--muted); border-bottom: 1px solid var(--text); }
+.t td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.t th:last-child, .t td:last-child { padding-right: 0; }
+.t td.r, .t th.r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.t tbody tr { transition: background var(--t); }
+@media (hover: hover) { .t tbody tr:hover { background: var(--panel2); } }
+.t td > a:not(.btn) { color: var(--text); font-weight: 500; text-decoration-color: transparent; }
+.t td > a:not(.btn):hover { text-decoration-color: currentColor; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* ───── Меъёр: як хат = як масъала (мисли ҷадвали андоза) ───── */
+.meter { display: flex; align-items: flex-end; gap: 4px; height: 18px; }
+.meter > i { flex: 1 1 0; max-width: 14px; height: 10px; border-radius: 1px; background: var(--line2); transition: background .4s, height .4s var(--e); }
+.meter > i.on { height: 18px; background: var(--text); }
+.meter > i.cur { height: 18px; background: var(--btn); }
+.meter.full > i.on { background: var(--ok-fill); }
+.bar { display: block; height: 3px; background: var(--line2); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: var(--v, 0%); background: var(--text); transform-origin: 0 50%; animation: grow .8s var(--e) both; }
+.bar.full > i { background: var(--ok-fill); }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* ───── Ҳолат: нишона ва матн, бе замина ───── */
+.v { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; line-height: 1.35; }
+.v .ic { align-self: flex-start; margin-top: .06em; }
+.v-ok { color: var(--ok); } .v-bad { color: var(--bad); } .v-warn, .v-se { color: var(--warn); } .v-info { color: var(--acc); } .v-none { color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line2); border-radius: var(--r-xs); color: var(--text2); font-size: var(--fs-cap); font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.chip.warn { color: var(--warn); border-color: currentColor; } .chip.bad { color: var(--bad); border-color: currentColor; } .chip.ok { color: var(--ok); border-color: currentColor; } .chip.acc { color: var(--acc); border-color: var(--acc-line); }
+
+/* ───── Корт — танҳо барои гурӯҳи амалҳо ───── */
+.card { position: relative; padding: clamp(20px, 2.2vw, 32px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); }
+.card > h2, .card > h3 { margin-bottom: 14px; }
+.card.hl { border-color: var(--btn); }
+.panel { padding: clamp(20px, 2.2vw, 32px); border-radius: var(--r-lg); background: var(--panel2); }
+
+/* ───── Огоҳӣ ───── */
+.notice { padding: 14px 18px; border-left: 3px solid var(--line2); background: var(--panel2); color: var(--text); line-height: 1.5; }
+.notice.info, .notice.acc { border-color: var(--btn); background: var(--acc-soft); }
+.notice.ok, .notice.ok-n { border-color: var(--ok-fill); background: var(--ok-bg); }
+.notice.warn { border-color: var(--warn-fill); background: var(--warn-bg); }
+.notice.bad { border-color: var(--bad-fill); background: var(--bad-bg); }
+.notice .btn { margin: 6px 8px 0 0; }
+
+/* ───── Холӣ ───── */
+.empty { padding: clamp(32px, 5vw, 72px) 0; max-width: 620px; color: var(--muted); }
+.empty > .ic { margin-bottom: 18px; color: var(--text); }
+.empty h3 { margin-bottom: 8px; font-size: var(--fs-h2); letter-spacing: -.028em; line-height: 1.12; color: var(--text); }
+.empty .btn { margin-top: 18px; }
+
+/* ───── Код бо рақами сатр ───── */
+.codeview { padding: 14px 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); font: 400 .9375rem/1.65 var(--mono); letter-spacing: 0; overflow-x: auto; }
+.codeview .ln { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding-right: 16px; }
+.codeview .ln > span:first-child { padding-right: 16px; text-align: right; color: var(--muted); user-select: none; }
+.codeview .ln > span:last-child { white-space: pre-wrap; overflow-wrap: anywhere; }
+.codeview .ln.click { cursor: pointer; transition: background var(--t-press); }
+.codeview .ln.click:hover, .codeview .ln.sel { background: var(--acc-soft); }
+.codeview .ln.sel, .codeview .ln.cm { box-shadow: inset 3px 0 0 var(--btn); }
+.codeview .ln.add { background: var(--ok-bg); } .codeview .ln.del { background: var(--bad-bg); }
+.codeview .ln.add > span:first-child { color: var(--ok); } .codeview .ln.del > span:first-child { color: var(--bad); }
+.cmt { margin: 8px 16px 12px 52px; padding: 12px 16px; border-left: 3px solid var(--btn); background: var(--panel); font: 400 var(--fs)/1.5 var(--font); }
+
+/* ───── Таймер ───── */
+.cdown { display: flex; flex-direction: column; gap: 10px; }
+.cd-l { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
+.cd-d { display: flex; align-items: flex-start; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; line-height: 1; font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem); }
+.cd-d > i { font-style: normal; font-weight: 400; color: var(--muted); padding: 0 .06em; }
+.cd-u { display: flex; flex-direction: column; gap: 8px; }
+.cd-u b { font-weight: inherit; }
+.cd-u small { font-size: var(--fs-cap); font-weight: 400; letter-spacing: 0; line-height: 1.2; color: var(--muted); }
+.cd-n { color: var(--muted); font-size: var(--fs-sm); }
+.cdown.mid .cd-d { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); }
+.cdown.side .cd-d { font-size: 2.125rem; justify-content: space-between; }
+.cdown.pill .cd-d { font-size: 1.125rem; letter-spacing: -.02em; align-items: baseline; }
+.cdown.pill .cd-u small { display: none; }
+.cdown.warn .cd-u b { color: var(--warn); } .cdown.danger .cd-u b { color: var(--bad); }
+
+/* ───── Боршавӣ ───── */
+.loading { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: clamp(24px, 3.2vw, 48px) var(--gut); color: var(--muted); animation: fade .3s .15s both; }
+.loading .ld-line { position: relative; width: 100%; height: 1px; background: var(--line); overflow: hidden; }
+.loading .ld-line::after { content: ''; position: absolute; inset: 0; width: 28%; background: var(--btn); animation: ld 1.2s var(--e) infinite; }
+@keyframes ld { from { transform: translateX(-100%); } to { transform: translateX(460%); } }
+.sk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px var(--gap); margin-top: 18px; }
+.sk > i { display: block; height: 18px; border-radius: var(--r-xs); background: var(--panel2); position: relative; overflow: hidden; }
+.sk > i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--panel3), transparent); transform: translateX(-100%); animation: sk 1.6s ease-in-out infinite; }
+@keyframes sk { to { transform: translateX(100%); } }
+.loading.boot { min-height: 100vh; min-height: 100dvh; justify-content: center; max-width: 340px; font-weight: 500; }
+.loading.inline { padding: 20px 0; }
+.slowload { max-width: 56ch; color: var(--text2); }
+.slowload .btn { margin-top: 12px; }
+.spin { display: inline-block; flex: none; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -.2em; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 860px) { .sk > i { grid-column: 1 / -1 !important; } }
+
+/* ───── Акс ───── */
+.photo { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.shot { position: relative; overflow: hidden; background: var(--panel2); }
+.shot .photo { transition: transform .9s var(--e); }
+@media (hover: hover) { a:hover > .shot .photo, .zoom:hover .photo { transform: scale(1.03); } }

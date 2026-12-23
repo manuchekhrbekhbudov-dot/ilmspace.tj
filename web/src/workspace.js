@@ -1,5 +1,5 @@
 // Муҳити коднависии шогирд
-import { html, useState, useEffect, useRef, useCallback, api, store, uuid, deviceId, toast, useEvents, Verdict, fTime, fDateTime, Loading, ErrorBox, Modal, CodeView, DiffView, TOPIC } from './lib.js';
+import { html, useState, useEffect, useRef, useCallback, api, store, uuid, deviceId, toast, useEvents, Verdict, Icon, fTime, fDateTime, Loading, ErrorBox, Modal, CodeView, DiffView, TOPIC } from './lib.js';
 import { CodeEditor, search, gotoLine } from './editor.js';
 import { RunResult, SubmissionResult } from './result.js';
 import { StepStrip, StudentGuide } from './extras.js';
@@ -101,11 +101,11 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
 
   async function resolve(choice) {
     const c = conflict; setConflict(null);
-    if (choice === 'local') { await doSave(true); toast('Нусхаи ин дастгоҳ нигоҳ дошта шуд. Нусхаи дигар ҳам захира аст.'); }
+    if (choice === 'local') { await doSave(true); toast('Нусхаи ин дастгоҳ нигоҳ дошта шуд. Нусхаи дигар ҳам захира аст.', { tone: 'ok' }); }
     else {
       try { await api(`/api/drafts/${pid}/keep`, { method: 'POST', body: { code: c.local.code, device: deviceId() } }); } catch {}
       adopt(c.server.code, c.server.stdin ?? st.current.stdin, c.server.rev, false);
-      toast('Нусхаи дигар гирифта шуд. Нусхаи ин дастгоҳ ҳам захира аст.');
+      toast('Нусхаи дигар гирифта шуд. Нусхаи ин дастгоҳ ҳам захира аст.', { tone: 'ok' });
     }
   }
 
@@ -139,7 +139,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
       st.current.token = null;
       setAttempts(a => [s, ...a.filter(x => x.id !== s.id)]); setSelId(s.id); setBottom('attempt');
     } catch (e) {
-      toast(e.data?.offline ? 'Фиристода нашуд: интернет нест. Код дар дастгоҳ нигоҳ дошта шуд — баъдтар «Фирист»-ро пахш кунед.' : e.message);
+      toast(e.data?.offline ? 'Фиристода нашуд: интернет нест. Код дар дастгоҳ нигоҳ дошта шуд — баъдтар «Фирист»-ро пахш кунед.' : e.message, { tone: e.data?.offline ? 'warn' : 'bad' });
     } finally { setSubmitting(false); }
   }
   const tryExample = ex => { onStdin(ex.input); doRun(ex.input, ex.output); setTimeout(() => outRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60); };
@@ -151,7 +151,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   if (!problem || code === null) return html`<${Loading} />`;
   const sel = attempts.find(a => a.id === selId) || attempts[0];
   const solved = attempts.some(a => a.grading?.verdict === 'AC');
-  const SAVE = { saved: ['ok', '✓ Захира шуд'], saving: ['saving', 'Захира мешавад…'], local: ['local', '● Дар ин дастгоҳ нигоҳ дошта шуд'], conflict: ['conflict', '⚠ Ҳамоҳангсозӣ лозим аст'] }[save];
+  const SAVE = { saved: ['ok', 'cloud', 'Захира шуд'], saving: ['saving', 'cloud', 'Захира мешавад…'], local: ['local', 'cloud-off', 'Дар ин дастгоҳ нигоҳ дошта шуд'], conflict: ['conflict', 'alert', 'Ҳамоҳангсозӣ лозим аст'] }[save];
 
   const exs = problem.examples || [];
   const ex0 = exs[0];
@@ -159,104 +159,95 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   const showOut = () => setTimeout(() => outRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
   const runNow = (input, exp) => { doRun(input, exp); showOut(); };
   const submitNow = () => { doSubmit(); showOut(); };
-  const runBtn = cls => html`<button class=${'btn ' + cls} onClick=${() => runNow()} disabled=${running} data-testid="run">${running ? html`<span class="spin"></span>` : html`<${Ico} n="term" />`} Иҷро кун</button>`;
-  const sendBtn = cls => html`<button class=${'btn p ' + cls} onClick=${submitNow} disabled=${submitting} data-testid="submit">${submitting ? html`<span class="spin"></span>` : html`<${Ico} n="send" />`} <span class="long">Барои санҷиш фирист</span><span class="short">Фирист</span></button>`;
+  const runBtn = cls => html`<button class=${'btn ' + cls} onClick=${() => runNow()} disabled=${running} data-testid="run">${running ? html`<span class="spin"></span>` : html`<${Icon} n="play" s=${16} />`}Иҷро кун</button>`;
+  const sendBtn = cls => html`<button class=${'btn p ' + cls} onClick=${submitNow} disabled=${submitting} data-testid="submit">${submitting ? html`<span class="spin"></span>` : html`<${Icon} n="send" s=${16} />`}<span class="long">Барои санҷиш фирист</span><span class="short">Фирист</span></button>`;
 
   return html`<div class="wsx-wrap">
   <article class="wsx" aria-label="Масъала">
-    <header class="wsx-head">
-      <h1 class="wsx-title">${num ? html`<span class="num">${num}.</span> ` : ''}<span class="ttl">${problem.title}</span></h1>
-      ${solved ? html`<span class="pill pill-ok">✓ Ҳал шуд</span>` : attempts.length ? html`<span class="pill pill-warn">Ҳал нашуд · ${attempts.length} кӯшиш</span>` : html`<span class="pill">Ҳанӯз кӯшиш нест</span>`}
-      ${exam && html`<span class="pill pill-exam">🛡️ Имтиҳон</span>`}
-      <span class=${'save ' + SAVE[0]} role="status" data-testid="save-state">${SAVE[1]}</span>
-      <div class="spacer"></div>
-      ${exitHref && html`<a class="wsx-exit" href=${exitHref}>Баромадан <span aria-hidden="true">✕</span></a>`}
-    </header>
-    <div class="wsx-meta">
-      <span class="chip">${TOPIC[problem.topic] || problem.topic}</span><span class="chip">${problem.level}</span>
-      <span class="chip">${(problem.timeMs || 2000) / 1000} с · ${problem.memoryMb || 256} МБ</span>
+    <div class="wsx-l">
+      ${exitHref && html`<a class="lnk back wsx-exit" href=${exitHref}><${Icon} n="left" /><span>Баромадан</span></a>`}
+      <header class="wsx-head">
+        <h1 class="wsx-title">${num ? html`<span class="wn">${num}</span>` : ''}<span class="ttl">${problem.title}</span></h1>
+        <div class="wsx-meta">
+          ${solved ? html`<span class="v v-ok"><${Icon} n="check" s=${16} />Ҳал шуд</span>` : attempts.length ? html`<span class="v v-warn"><${Icon} n="circle" s=${16} />${`Ҳал нашуд · ${attempts.length} кӯшиш`}</span>` : html`<span class="v v-none"><${Icon} n="circle" s=${16} />Ҳанӯз кӯшиш нест</span>`}
+          ${exam && html`<span class="v v-info"><${Icon} n="shield" s=${16} />Имтиҳон</span>`}
+          <span>${TOPIC[problem.topic] || problem.topic}</span><span>${problem.level}</span><span class="tnum">${`${(problem.timeMs || 2000) / 1000} с · ${problem.memoryMb || 256} МБ`}</span>
+        </div>
+      </header>
+      <div class="stmt">${problem.statement}</div>
+      ${(problem.input || problem.output || problem.constraints) && html`<dl class="io-desc">
+        ${problem.input && html`<div><dt class="lbl">Вуруд <span class="lbl-x">— барнома чӣ мехонад (cin)</span></dt><dd><p>${problem.input}</p></dd></div>`}
+        ${problem.output && html`<div><dt class="lbl">Баромад <span class="lbl-x">— барнома чӣ чоп мекунад (cout)</span></dt><dd><p>${problem.output}</p></dd></div>`}
+        ${problem.constraints && html`<div><dt class="lbl">Маҳдудиятҳо</dt><dd><p class="mono">${problem.constraints}</p></dd></div>`}
+      </dl>`}
+      ${ex0 && html`<section class="sample ex" aria-label="Мисол">
+        <div class="ios two">
+          <div class="io"><div class="io-t">Мисоли вуруд</div><pre class="sample-pre">${ex0.input.trim() ? ex0.input : html`<span class="muted i18n">(вуруд нест)</span>`}</pre></div>
+          <div class="io"><div class="io-t">Мисоли баромад</div><pre class="sample-pre">${ex0.output}</pre></div>
+        </div>
+        ${ex0.explain && html`<div class="sample-why">${ex0.explain}</div>`}
+        <div class="sample-a"><button class="btn sm" onClick=${() => tryExample(ex0)} disabled=${running}><${Icon} n="play" s=${16} />Бо ҳамин вуруд санҷ</button>${exs.length > 1 && html`<button class="linkbtn" onClick=${() => setAllEx(true)}>${`Ҳамаи мисолҳо (${exs.length})`}</button>`}</div>
+      </section>`}
+      ${!exam && hintList.length > 0 && html`<section class="hints">
+        ${hintList.slice(0, hints).map((t, i) => html`<div class="hintrow"><b>${i + 1}</b><span>${t}</span></div>`)}
+        ${hints < hintList.length ? html`<button class="linkbtn" onClick=${openHint}><${Icon} n="hint" />${hints ? `Ишораи ${hints + 1}-ро кушо` : 'Мондед? Ишораро кушоед'}</button>` : html`<div class="small muted">Ҳамаи ишораҳо кушода шуданд.</div>`}
+      </section>`}
+      ${!exam && html`<${StepStrip} onHelp=${() => setGuide(true)} />`}
     </div>
-    ${!exam && html`<${StepStrip} onHelp=${() => setGuide(true)} />`}
-    <div class="stmt">${problem.statement}</div>
-    ${(problem.input || problem.output) && html`<div class="io-desc">
-      ${problem.input && html`<div><div class="lbl">📥 Вуруд <span class="lbl-x">— барнома чӣ мехонад (cin)</span></div><p>${problem.input}</p></div>`}
-      ${problem.output && html`<div><div class="lbl">📤 Баромад <span class="lbl-x">— барнома чӣ чоп мекунад (cout)</span></div><p>${problem.output}</p></div>`}
-    </div>`}
-    ${problem.constraints && html`<div class="io-desc"><div><div class="lbl">Маҳдудиятҳо</div><p class="mono">${problem.constraints}</p></div></div>`}
-    ${ex0 && html`<section class="sample ex" aria-label="Мисол">
-      <div class="row sample-h"><b>Мисоли вуруд:</b><div class="spacer"></div>${exs.length > 1 && html`<button class="linkbtn" onClick=${() => setAllEx(true)}>Ҳамаи мисолҳо (${exs.length}) →</button>`}</div>
-      <pre class="sample-pre">${ex0.input.trim() ? ex0.input : html`<span class="muted i18n">(вуруд нест)</span>`}</pre>
-      <b>Мисоли баромад:</b>
-      <pre class="sample-pre">${ex0.output}</pre>
-      ${ex0.explain && html`<div class="sample-why">💡 ${ex0.explain}</div>`}
-      <button class="btn sm" onClick=${() => tryExample(ex0)} disabled=${running}>▶ Бо ҳамин вуруд санҷ</button>
-    </section>`}
-    ${!exam && hintList.length > 0 && html`<section class="hints"><div class="lbl">💡 Мондед? Ишораро кушоед</div>
-      ${hintList.slice(0, hints).map((t, i) => html`<div class="notice" style="margin-bottom:8px"><b>${i + 1}.</b> ${t}</div>`)}
-      ${hints < hintList.length ? html`<button class="btn sm" onClick=${openHint}>💡 Ишораи ${hints + 1}-ро кушо</button>` : html`<div class="small muted">Ҳамаи ишораҳо кушода шуданд.</div>`}
-    </section>`}
-
-    <h2 class="wsx-sec">⌨️ Барномаро ин ҷо нависед</h2>
-    <div class=${'edbox' + (full ? ' full' : '')} onKeyDown=${e => e.key === 'Escape' && full && setFull(false)}>
-      <div class="edbar">
-        <span class="chip mono">C++17</span>
-        ${full && html`<b class="edbar-t">${problem.title}</b>`}
-        <span class="spacer"></span>
-        <button class="btn icon-btn" title="Ҷустуҷӯ (Ctrl+F)" aria-label="Ҷустуҷӯ" onClick=${() => search(view.current)}>🔍</button>
-        <button class="btn icon-btn" title="Ҳарфи хурдтар" aria-label="Ҳарфи хурдтар" onClick=${() => setFont(-1)}>A−</button>
-        <button class="btn icon-btn" title="Ҳарфи калонтар" aria-label="Ҳарфи калонтар" onClick=${() => setFont(1)}>A+</button>
-        <button class="btn icon-btn" title=${full ? 'Хурд кун (Esc)' : 'Муҳаррири калон'} aria-label="Муҳаррири калон" onClick=${() => setFull(f => !f)}>⛶</button>
-        ${full && html`${runBtn('')}${sendBtn('')}`}
+    <div class="wsx-r">
+      <div class="edhead"><h2 class="wsx-sec">Барномаро ин ҷо нависед</h2><span class=${'save ' + SAVE[0]} role="status" data-testid="save-state"><${Icon} n=${SAVE[1]} s=${16} />${SAVE[2]}</span></div>
+      <div class=${'edbox' + (full ? ' full' : '')} onKeyDown=${e => e.key === 'Escape' && full && setFull(false)}>
+        <div class="edbar">
+          <span class="mono edlang">C++17</span>
+          ${full && html`<b class="edbar-t">${problem.title}</b>`}
+          <span class="spacer"></span>
+          <button class="tool" title="Ҷустуҷӯ (Ctrl+F)" aria-label="Ҷустуҷӯ" onClick=${() => search(view.current)}><${Icon} n="search" /></button>
+          <button class="tool" title="Ҳарфи хурдтар" aria-label="Ҳарфи хурдтар" onClick=${() => setFont(-1)}><${Icon} n="font-down" /></button>
+          <button class="tool" title="Ҳарфи калонтар" aria-label="Ҳарфи калонтар" onClick=${() => setFont(1)}><${Icon} n="font-up" /></button>
+          <button class="tool" title=${full ? 'Хурд кун (Esc)' : 'Муҳаррири калон'} aria-label="Муҳаррири калон" aria-pressed=${full ? 'true' : 'false'} onClick=${() => setFull(f => !f)}><${Icon} n=${full ? 'min' : 'max'} /></button>
+          ${full && html`<span class="edfull">${runBtn('sm')}${sendBtn('sm')}</span>`}
+        </div>
+        <div class="edwrap"><${CodeEditor} value=${code} version=${ver} onChange=${onCode} fontSize=${fs} onReady=${v => (view.current = v)} /></div>
       </div>
-      <div class="edwrap"><${CodeEditor} value=${code} version=${ver} onChange=${onCode} fontSize=${fs} onReady=${v => (view.current = v)} /></div>
-    </div>
-    <div class="wsx-actions">
-      ${sendBtn('big')}${runBtn('big ghostline')}
-      <div class="act-help small muted"><b>▶ Иҷро кун</b> — худат бо мисол санҷ (баҳо нест). <b>✓ Фирист</b> — система бо ҳамаи тестҳо месанҷад.</div>
-      <div class="spacer"></div>
-      ${nav && html`<a class=${'navbtn' + (nav.prev ? '' : ' off')} href=${nav.prev || undefined} aria-label="Масъалаи пешина" title="Масъалаи пешина">‹</a>
-        <a class=${'navbtn' + (nav.next ? '' : ' off')} href=${nav.next || undefined} aria-label="Масъалаи навбатӣ" title="Масъалаи навбатӣ">›</a>`}
-    </div>
-
-    <section class="out" aria-live="polite" ref=${outRef}>
-      <div class="tabs" role="tablist">
-        <button class=${bottom === 'run' ? 'on' : ''} onClick=${() => setBottom('run')}>Иҷро</button>
-        <button class=${bottom === 'attempt' ? 'on' : ''} onClick=${() => setBottom('attempt')}>Натиҷаи санҷиш${sel && !sel.grading ? ' ◷' : ''}</button>
-        <button class=${bottom === 'history' ? 'on' : ''} onClick=${() => setBottom('history')}>Кӯшишҳо (${attempts.length})</button>
+      <div class="wsx-actions">
+        ${sendBtn('lg')}${runBtn('lg')}
+        ${nav && html`<div class="wsx-nav"><a class=${'btn icon-btn navbtn' + (nav.prev ? '' : ' off')} href=${nav.prev || undefined} aria-label="Масъалаи пешина" title="Масъалаи пешина"><${Icon} n="prev" /></a>
+          <a class=${'btn icon-btn navbtn' + (nav.next ? '' : ' off')} href=${nav.next || undefined} aria-label="Масъалаи навбатӣ" title="Масъалаи навбатӣ"><${Icon} n="next" /></a></div>`}
+        <p class="act-help small muted"><b>Иҷро кун</b> — худат бо мисол санҷ (баҳо нест). <b>Фирист</b> — система бо ҳамаи тестҳо месанҷад.</p>
       </div>
-      ${bottom === 'run' && html`<div class="col" style="gap:10px">
-        <label class="f">Вуруд (stdin)<textarea class="i mono" rows="3" value=${stdin} onInput=${e => onStdin(e.target.value)} placeholder="Масалан: 5 5"></textarea></label>
-        ${running && html`<div class="muted"><span class="spin"></span> Иҷро мешавад…</div>`}
-        ${!running && !run && html`<div class="muted small">«Иҷро кун» кодро бо ҳамин вуруд иҷро мекунад. «Барои санҷиш фирист» кодро бо ҳамаи тестҳо месанҷад.</div>`}
-        <${RunResult} r=${run} expected=${expected} onLine=${jump} />
-      </div>`}
-      ${bottom === 'attempt' && (sel ? html`<div class="col">
-          <${SubmissionResult} s=${sel} onLine=${jump} currentCode=${st.current.code} />
-          ${sel.comments?.length > 0 && html`<div><h3>Шарҳи устод ба кӯшиши №${sel.number}</h3><${CodeView} code=${sel.code} comments=${sel.comments} /></div>`}
-          ${!sel.comments?.length && html`<details><summary class="small muted" style="cursor:pointer">Коди ҳамин кӯшиш</summary><${CodeView} code=${sel.code} /></details>`}
-        </div>` : html`<div class="muted">Ҳанӯз кӯшиш нест. Вақте омода шудед, «Барои санҷиш фирист»-ро пахш кунед.</div>`)}
-      ${bottom === 'history' && html`<${History} attempts=${attempts} cmp=${cmp} setCmp=${setCmp} open=${id => { setSelId(id); setBottom('attempt'); }} />`}
-    </section>
+
+      <section class="out" aria-live="polite" ref=${outRef}>
+        <div class="tabs seg" role="tablist">
+          <button class=${bottom === 'run' ? 'on' : ''} onClick=${() => setBottom('run')}>Иҷро</button>
+          <button class=${bottom === 'attempt' ? 'on' : ''} onClick=${() => setBottom('attempt')}>Натиҷаи санҷиш${sel && !sel.grading ? html`<span class="spin"></span>` : ''}</button>
+          <button class=${bottom === 'history' ? 'on' : ''} onClick=${() => setBottom('history')}>${`Кӯшишҳо (${attempts.length})`}</button>
+        </div>
+        ${bottom === 'run' && html`<div class="col">
+          <label class="f">Вуруд (stdin)<textarea class="i mono" rows="3" value=${stdin} onInput=${e => onStdin(e.target.value)} placeholder="Масалан: 5 5"></textarea></label>
+          ${running && html`<div class="muted"><span class="spin"></span> Иҷро мешавад…</div>`}
+          ${!running && !run && html`<p class="muted small">«Иҷро кун» кодро бо ҳамин вуруд иҷро мекунад. «Барои санҷиш фирист» кодро бо ҳамаи тестҳо месанҷад.</p>`}
+          <${RunResult} r=${run} expected=${expected} onLine=${jump} />
+        </div>`}
+        ${bottom === 'attempt' && (sel ? html`<div class="col" key=${sel.id + (sel.grading ? 'g' : '')}>
+            <${SubmissionResult} s=${sel} onLine=${jump} currentCode=${st.current.code} />
+            ${sel.comments?.length > 0 && html`<div><h3>Шарҳи устод ба кӯшиши №${sel.number}</h3><${CodeView} code=${sel.code} comments=${sel.comments} /></div>`}
+            ${!sel.comments?.length && html`<details><summary>Коди ҳамин кӯшиш</summary><${CodeView} code=${sel.code} /></details>`}
+          </div>` : html`<p class="muted">Ҳанӯз кӯшиш нест. Вақте омода шудед, «Барои санҷиш фирист»-ро пахш кунед.</p>`)}
+        ${bottom === 'history' && html`<${History} attempts=${attempts} cmp=${cmp} setCmp=${setCmp} open=${id => { setSelId(id); setBottom('attempt'); }} />`}
+      </section>
+    </div>
   </article>
   <div class="mbar">${runBtn('')}${sendBtn('')}</div>
   ${guide && html`<${StudentGuide} onClose=${() => setGuide(false)} />`}
   ${allEx && html`<${Modal} title=${`Ҳамаи мисолҳо (${exs.length})`} onClose=${() => setAllEx(false)} wide>
-    <div class="col">${exs.map((ex, i) => html`<div class="ex excard">
-      <div class="row" style="margin-bottom:8px"><b>Мисоли ${i + 1}</b><div class="spacer"></div><button class="btn sm" onClick=${() => { setAllEx(false); tryExample(ex); }} disabled=${running}>▶ Бо ҳамин вуруд санҷ</button></div>
-      <div class="io3" style="grid-template-columns:1fr 1fr"><div><div class="kicker">Вуруд</div><pre>${ex.input}</pre></div><div><div class="kicker">Баромади интизорӣ</div><pre>${ex.output}</pre></div></div>
-      ${ex.explain && html`<div class="small muted" style="margin-top:6px">💡 ${ex.explain}</div>`}
+    <div class="exlist">${exs.map((ex, i) => html`<div class="ex excard">
+      <div class="excard-h"><b>${`Мисоли ${i + 1}`}</b><button class="btn sm" onClick=${() => { setAllEx(false); tryExample(ex); }} disabled=${running}><${Icon} n="play" s=${16} />Бо ҳамин вуруд санҷ</button></div>
+      <div class="ios two"><div class="io"><div class="io-t">Вуруд</div><pre>${ex.input}</pre></div><div class="io"><div class="io-t">Баромади интизорӣ</div><pre>${ex.output}</pre></div></div>
+      ${ex.explain && html`<p class="small muted">${ex.explain}</p>`}
     </div>`)}</div>
   <//>`}
   ${conflict && html`<${ConflictModal} c=${conflict} onPick=${resolve} />`}
 </div>`;
-}
-
-const ICONS = {
-  send: html`<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>`,
-  term: html`<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15H17"/>`,
-};
-function Ico({ n }) {
-  return html`<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 }
 
 function History({ attempts, cmp, setCmp, open }) {
@@ -264,26 +255,26 @@ function History({ attempts, cmp, setCmp, open }) {
   const toggle = id => setCmp(c => c.includes(id) ? c.filter(x => x !== id) : [...c, id].slice(-2));
   const pair = cmp.length === 2 ? cmp.map(id => attempts.find(a => a.id === id)).sort((a, b) => a.number - b.number) : null;
   return html`<div class="col">
-    <div class="small muted">Ду кӯшишро қайд кунед, то сатрҳои тағйирёфтаро бинед.</div>
-    <table class="t"><thead><tr><th></th><th>№</th><th>Вақт</th><th>Натиҷа</th><th>Версия</th><th></th></tr></thead><tbody>
+    <p class="small muted">Ду кӯшишро қайд кунед, то сатрҳои тағйирёфтаро бинед.</p>
+    <table class="t hist"><thead><tr><th></th><th>№</th><th>Вақт</th><th>Натиҷа</th><th>Версия</th><th></th></tr></thead><tbody>
       ${attempts.map(a => html`<tr>
         <td><input type="checkbox" aria-label=${'Кӯшиши ' + a.number} checked=${cmp.includes(a.id)} onChange=${() => toggle(a.id)} /></td>
-        <td>${a.number}</td><td>${fDateTime(a.created_at)}</td>
-        <td>${a.grading ? html`<${Verdict} v=${a.grading.verdict} extra=${['CE', 'SE'].includes(a.grading.verdict) ? '' : `${a.grading.passed}/${a.grading.total}`} />` : html`<${Verdict} v=${a.status} />`}${a.comments?.length ? html` <span class="chip warn">💬 ${a.comments.length}</span>` : ''}</td>
-        <td>${a.problem_version}</td>
-        <td><button class="btn sm" onClick=${() => open(a.id)}>Бин</button></td>
+        <td class="tnum">${a.number}</td><td class="muted tnum">${fDateTime(a.created_at)}</td>
+        <td>${a.grading ? html`<${Verdict} v=${a.grading.verdict} extra=${['CE', 'SE'].includes(a.grading.verdict) ? '' : `${a.grading.passed}/${a.grading.total}`} />` : html`<${Verdict} v=${a.status} />`}${a.comments?.length ? html` <span class="v v-info small"><${Icon} n="comment" s=${16} label="Шарҳ" />${a.comments.length}</span>` : ''}</td>
+        <td class="muted">${a.problem_version}</td>
+        <td class="r"><button class="btn sm" onClick=${() => open(a.id)}>Бин</button></td>
       </tr>`)}
     </tbody></table>
-    ${pair && html`<div><h3>Кӯшиши №${pair[0].number} → №${pair[1].number}</h3><${DiffView} a=${pair[0].code} b=${pair[1].code} /></div>`}
+    ${pair && html`<div><h3 class="cmp-t">Кӯшиши №${pair[0].number} → №${pair[1].number}</h3><${DiffView} a=${pair[0].code} b=${pair[1].code} /></div>`}
   </div>`;
 }
 
 function ConflictModal({ c, onPick }) {
-  return html`<${Modal} title="Ҳамоҳангсозӣ лозим аст" onClose=${() => {}} wide>
+  return html`<${Modal} title="Ҳамоҳангсозӣ лозим аст" onClose=${() => {}} fixed wide>
     <p>Ин масъала дар дастгоҳи дигар ${c.server.device ? html`(<b>${c.server.device}</b>)` : ''} ${c.server.updated_at ? `соати ${fTime(c.server.updated_at)}` : ''} тағйир ёфтааст. Кадом нусхаро идома медиҳед? <b>Нусхаи дигар гум намешавад</b> — он дар «Нусхаҳои нигоҳдошта» мемонад.</p>
-    <div class="grid2" style="grid-template-columns:1fr 1fr">
-      <div><h3>Нусхаи ин дастгоҳ</h3><${CodeView} code=${c.local.code} /><button class="btn p" style="margin-top:8px" onClick=${() => onPick('local')}>Ин нусхаро идома деҳ</button></div>
-      <div><h3>Нусхаи дастгоҳи дигар</h3><${CodeView} code=${c.server.code} /><button class="btn" style="margin-top:8px" onClick=${() => onPick('server')}>Ин нусхаро идома деҳ</button></div>
+    <div class="cmp2">
+      <div><h3 class="cmp-t">Нусхаи ин дастгоҳ</h3><${CodeView} code=${c.local.code} /><button class="btn p" onClick=${() => onPick('local')}>Ин нусхаро идома деҳ</button></div>
+      <div><h3 class="cmp-t">Нусхаи дастгоҳи дигар</h3><${CodeView} code=${c.server.code} /><button class="btn" onClick=${() => onPick('server')}>Ин нусхаро идома деҳ</button></div>
     </div>
   <//>`;
 }

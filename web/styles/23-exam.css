@@ -1,0 +1,63 @@
+/* ───── Имтиҳон ───── */
+.examwait { display: grid; align-content: center; justify-items: start; gap: 22px; }
+.examwait .cdown { margin: clamp(12px, 3vw, 40px) 0; }
+.examwait .cd-d { font-size: clamp(3.25rem, 1rem + 12vw, 13rem); }
+.examgate { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 88px); align-items: start; }
+.eg-h { position: sticky; top: calc(var(--top-h) + 32px); }
+.eg-h .kicker { margin-bottom: 14px; }
+.eg-h .cdown { margin-top: 32px; }
+.eg-b > h2 { font-size: var(--fs-h3); letter-spacing: -.018em; line-height: 1.26; }
+.rules { list-style: none; counter-reset: r; margin: 16px 0 40px; padding: 0; border-top: 1px solid var(--text); }
+.rules li { counter-increment: r; display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: 13px 0; border-bottom: 1px solid var(--line); }
+.rules li::before { content: counter(r); color: var(--muted); font-variant-numeric: tabular-nums; }
+.eg-vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0 14px; }
+.eg-var { display: grid; gap: 2px; align-content: start; min-height: 136px; padding: 18px 20px; border: 1px solid var(--field); border-radius: var(--r-lg); background: var(--panel); text-align: left; transition: border-color var(--t), background var(--t), box-shadow var(--t); }
+.eg-var b { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.15; margin-bottom: auto; }
+.eg-var.v-extra b { font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); letter-spacing: -.03em; line-height: 1.6; }
+.eg-var span, .eg-var small { color: var(--muted); font-size: var(--fs-sm); }
+.eg-var:hover { border-color: var(--text); }
+.eg-var.on { border-color: var(--btn); background: var(--acc-soft); box-shadow: 0 0 0 1px var(--btn); }
+.eg-var.on b { color: var(--acc); }
+.eg-check { display: flex; gap: 14px; align-items: flex-start; margin: 26px 0 22px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; }
+.eg-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.eg-b .err { margin-bottom: 16px; }
+@media (max-width: 960px) { .examgate { grid-template-columns: minmax(0, 1fr); } .eg-h { position: static; } }
+@media (max-width: 480px) { .eg-vars { grid-template-columns: minmax(0, 1fr); } .eg-var { grid-template-columns: minmax(0, 1fr) auto; min-height: 64px; align-items: center; padding: 10px 18px; } .eg-var b { margin: 0; } .eg-var small { grid-column: 1; margin-top: -8px; } .eg-btns .btn { flex: 1 1 100%; } }
+
+/* Огоҳии вайронкунӣ */
+.examwarn-bg { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 20px; background: var(--scrim); animation: fade .2s both; }
+.examwarn { width: min(600px, 100%); padding: clamp(26px, 4vw, 48px); border-radius: var(--r-lg); background: var(--panel); border-top: 4px solid var(--bad-fill); box-shadow: var(--shadow); animation: modal var(--t-modal) var(--e) both; }
+.examwarn.calm { border-top-color: var(--btn); }
+.examwarn > .ic { margin-bottom: 18px; }
+.examwarn h2 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }
+.ew-dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 26px; }
+.ew-dots span { height: 6px; background: var(--panel3); } .ew-dots .on { background: var(--bad-fill); }
+.ew-why { margin: 14px 0 6px; font-size: var(--fs-lg); }
+.ew-left { color: var(--bad); font-weight: 500; }
+.examwarn .btn { margin-top: 24px; } .examwarn .cdown { margin: 20px 0 0; }
+.examvar { padding: 16px 0 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.setside > .cdown { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.examguard { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.examguard .eg-c b { font-weight: 600; } .examguard.warn .eg-c b { color: var(--bad); }
+.finishbtn { width: 100%; margin-top: 18px; }
+.examtimer-pill { display: none; }
+@media (max-width: 1120px) {
+  .setside > .cdown, .examguard p { display: none; }
+  .examvar, .examguard { display: inline-block; padding: 4px 22px 4px 0; border: 0; font-size: var(--fs-sm); }
+  .finishbtn { margin: 6px 0 0; min-height: 44px; }
+  .examtimer-pill { position: sticky; z-index: 55; top: var(--top-h); display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin-top: 10px; background: var(--ink); color: var(--ink-text); }
+  .examtimer-pill .cd-d > i { color: var(--ink-mute); } .examtimer-pill .warn .cd-u b { color: #F3BE68; } .examtimer-pill .danger .cd-u b { color: #FF938E; }
+}
+body.exam-on .top .nav, body.exam-on .top .logo, body.exam-on .top .userpill, body.exam-on .top .homebtn { pointer-events: none; opacity: .45; }
+body.exam-on .langsw, body.exam-on .langcard { display: none; }
+/* Натиҷаи имтиҳон */
+.examdone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 88px); align-items: start; }
+.ed-l { display: grid; gap: 24px; justify-items: start; position: sticky; top: calc(var(--top-h) + 32px); }
+.ed-l .score { width: 100%; margin-top: 12px; }
+.examdone-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+.resrow { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.resrow .n { width: 26px; color: var(--muted); } .resrow .t { flex: 1 1 0; min-width: 0; font-weight: 500; }
+.resrow .pts { width: 34px; text-align: right; color: var(--muted); font-weight: 500; }
+.resrow.ok .ic, .resrow.ok .pts { color: var(--ok); }
+.resrow:not(.ok) .t { color: var(--text2); font-weight: 400; }
+@media (max-width: 960px) { .examdone { grid-template-columns: minmax(0, 1fr); } .ed-l { position: static; } }
