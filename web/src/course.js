@@ -119,7 +119,7 @@ export function CourseMap({ gid, embedded, openDay }) {
           <span class="d-n">${ex ? html`<${Icon} n="shield" s=${24} />` : d.day}</span>
           <span class="d-t"><b>${d.title}</b><small>${fWeekday(d.scheduled_at)}, ${fDate(d.scheduled_at)}${ex && d.exam_start ? ` · ${examRange(d)}` : ''}</small>
             ${d.exam?.blocked > 0 || d.exam?.warned > 0 ? html`<span class="d-x">${d.exam.blocked > 0 ? html`<span class="v v-bad small"><${Icon} n="ban" s=${16} />${`${d.exam.blocked} блок`}</span>` : ''}${d.exam.warned > 0 ? html`<span class="v v-warn small"><${Icon} n="alert" s=${16} />${`${d.exam.warned} вайронкунӣ`}</span>` : ''}</span>` : ''}</span>
-          <span class="d-m">${role === 'student' && ex && d.my?.finished && tt ? html`<span class="d-r tnum" title=${`Натиҷаи имтиҳон: ${sv * 10} / ${tt * 10} хол`}>${`Натиҷа: ${pct(sv, tt)}%`}</span>` : !d.locked || role === 'teacher' ? ['class', 'home', 'extra'].map(k => html`<${SetMeter} k=${k} s=${d.sets[k]} role=${role} kind=${d.kind} />`) : ''}</span>
+          <span class=${ex ? 'd-m ex' : 'd-m'}>${role === 'student' && ex && d.my?.finished && tt ? html`<span class="d-r tnum" title=${`Натиҷаи имтиҳон: ${sv * 10} / ${tt * 10} хол`}>${`Натиҷа: ${pct(sv, tt)}%`}</span>` : !d.locked || role === 'teacher' ? ['class', 'home', 'extra'].map(k => html`<${SetMeter} k=${k} s=${d.sets[k]} role=${role} kind=${d.kind} />`) : ''}</span>
           <span class=${'d-s v small ' + S[1]}><${Icon} n=${S[2]} s=${16} /><span>${S[0]}</span></span>
           <${Icon} n="right" cls="go" />
         </button>`; })}</div></div>`}

@@ -44,8 +44,8 @@ export function ProblemEditor({ id }) {
     <div class="ebar"><button class="btn" onClick=${() => setPreview(true)}><${Icon} n="eye" /><span>Аз назари шогирд бин</span></button>
       <button class="btn" onClick=${doCheck} disabled=${!!busy}>${busy === 'check' ? html`<span class="spin"></span>` : html`<${Icon} n="inspect" />`}<span>Ҳалли намунавиро бисанҷ</span></button>
       <span class="spacer"></span>
-      <button class="btn e-main" onClick=${doSave} disabled=${!!busy}>${busy === 'save' ? html`<span class="spin"></span>` : ''}<span>Захира кун</span></button>
-      <button class="btn p e-main" onClick=${doPublish} disabled=${!!busy}>${busy === 'pub' ? html`<span class="spin"></span>` : ''}<span>Нашр кун</span></button></div>
+      <span class="e-acts"><button class="btn" onClick=${doSave} disabled=${!!busy}>${busy === 'save' ? html`<span class="spin"></span>` : ''}<span>Захира кун</span></button>
+      <button class="btn p" onClick=${doPublish} disabled=${!!busy}>${busy === 'pub' ? html`<span class="spin"></span>` : ''}<span>Нашр кун</span></button></span></div>
     ${check && html`<${CheckResult} c=${check} />`}
     <${Part} title="Шарт">
       <div class="form3 ef"><label class="f">Ном<input class="i" value=${d.title} onInput=${e => set('title', e.target.value)} /></label>
@@ -117,7 +117,7 @@ export function TemplateEditor({ id }) {
   return html`<div class="page peditor">
     <a href="#/" class="lnk back"><${Icon} n="left" /><span>Асосӣ</span></a>
     <header class="ph"><h1>Қолаби дарс</h1></header>
-    <div class="ebar"><button class="btn" onClick=${copy}><${Icon} n="copy" /><span>Нусха бардор (масалан, «Даврҳо»)</span></button><span class="spacer"></span><button class="btn p e-main" onClick=${save}><span>Захира кун</span></button></div>
+    <div class="ebar"><button class="btn" onClick=${copy}><${Icon} n="copy" /><span>Нусха бардор (масалан, «Даврҳо»)</span></button><span class="spacer"></span><span class="e-acts"><button class="btn p" onClick=${save}><span>Захира кун</span></button></span></div>
     ${err && html`<div class="notice bad" role="alert">${err}</div>`}
     <${Part} title="Дарс"><div class="form3 ef"><label class="f">Номи дарс<input class="i" value=${t.title} onInput=${e => setT({ ...t, title: e.target.value })} /></label>
       <label class="f">Мавзӯъ<select class="i" value=${t.topic} onChange=${e => setT({ ...t, topic: e.target.value })}>${TOPIC_KEYS.map(k => html`<option value=${k}>${TOPIC[k]}</option>`)}</select></label></div><//>

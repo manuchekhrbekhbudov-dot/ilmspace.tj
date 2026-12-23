@@ -231,7 +231,7 @@ function LessonsTab({ g, templates, reload }) {
   const apply = async (lid, tid) => { try { await api(`/api/templates/${tid}/assign`, { method: 'POST', body: { lesson_id: lid } }); toast('Дарси омода гузошта шуд.', OK); setPick(null); reload(true); } catch (e) { toast(e.message, BAD); } };
   return html`<div class="rows lsns">${g.lessons.map(l => { const now = dushanbeDateOf(l.scheduled_at) === today, S = LSTATE[l.status] || LSTATE.planned; return html`<div class=${'rw lsn' + (now ? ' now' : '')} key=${l.id}>
       <span class="ls-n tnum">${l.number}</span>
-      <a class="grow" href=${'#/live/' + l.id}><span class="t1">${l.title}</span><span class="t2">${now ? html`<span class="acc">Имрӯз</span> · ` : ''}${fWeekday(l.scheduled_at)}, ${fDate(l.scheduled_at)}, ${fTime(l.scheduled_at)} · ${`${l.steps} масъала`}</span></a>
+      <a class="grow" href=${'#/live/' + l.id}><span class="t1">${l.title}</span><span class="t2">${now ? html`<span class="acc">Имрӯз</span> · ` : ''}${fWeekday(l.scheduled_at)}, ${fDate(l.scheduled_at)}, ${fTime(l.scheduled_at)}<span class="nw"> · <span>${`${l.steps} масъала`}</span></span></span></a>
       <span class=${'v small ' + S[1]}><${Icon} n=${S[2]} s=${16} /><span>${S[0]}</span></span>
       <${Menu} label=${`Дарси ${l.number}`} items=${[['play', 'Кушо', '#/live/' + l.id], l.status !== 'planned' && ['chart', 'Ҳисобот', '#/report/' + l.id], templates.length > 0 && ['package', 'Дарси омода гузор', () => setPick(l)]]} />
     </div>`; })}
@@ -407,7 +407,7 @@ export function StudentProgress({ gid, uid }) {
             <button class="rw" aria-expanded=${on ? 'true' : 'false'} onClick=${() => setExp({ ...exp, [d.id]: !on })}>
               <span class="grow"><span class="t1">${d.title}</span><span class="t2">${ex ? 'Имтиҳон' : `Рӯзи ${d.day}`}${d.exam?.finished ? ` · ${sv * 10}/${ps.length * 10} хол` : ''}${d.exam && !d.exam.finished && d.exam.accepted && !d.exam.blocked ? ' · дар имтиҳон' : ''}</span></span>
               ${d.exam?.blocked ? html`<span class="v v-bad small"><${Icon} n="ban" s=${16} />Блок</span>` : ''}
-              ${!d.opened ? html`<span class="v v-none small"><${Icon} n="lock" s=${16} />Пӯшида</span>` : html`<span class="sp-m">${SP_SETS.map(([k, n]) => d.sets[k].length ? html`<span class="smt"><span class="smt-n">${ex ? SP_EXAM[k] : n}</span><${Meter} done=${nSolved(d.sets[k])} total=${d.sets[k].length} label=${n} /><span class="smt-c tnum">${`${nSolved(d.sets[k])}/${d.sets[k].length}`}</span></span>` : '')}</span>`}
+              ${!d.opened ? html`<span class="v v-none small"><${Icon} n="lock" s=${16} />Пӯшида</span>` : html`<span class=${ex ? 'sp-m ex' : 'sp-m'}>${SP_SETS.map(([k, n]) => d.sets[k].length ? html`<span class="smt"><span class="smt-n">${ex ? SP_EXAM[k] : n}</span><${Meter} done=${nSolved(d.sets[k])} total=${d.sets[k].length} label=${n} /><span class="smt-c tnum">${`${nSolved(d.sets[k])}/${d.sets[k].length}`}</span></span>` : '')}</span>`}
               <${Icon} n="open" cls="spc" /></button>
             ${on && html`<div class="spday-b">${SP_SETS.map(([k, n]) => d.sets[k].length ? html`<h3>${ex ? `Қисми ${SP_EXAM[k]}` : n} <small class="muted tnum">${`${nSolved(d.sets[k])}/${d.sets[k].length}`}</small></h3><${ProbRows} ps=${d.sets[k]} onOpen=${setOpen} />` : '')}</div>`}
           </div>`; })}</div>`;

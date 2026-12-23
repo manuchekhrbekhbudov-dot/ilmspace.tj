@@ -10,7 +10,9 @@
 .lv-f .hot dd { color: var(--warn); }
 .lv-n { margin-top: 24px; }
 @media (max-width: 1180px) { .lv-h { grid-template-columns: minmax(0, 1fr); } .lv-a { justify-content: flex-start; } }
-@media (max-width: 640px) { .lv-a { display: grid; grid-template-columns: 1fr 1fr; } .lv-a .btn { padding: 8px 10px; font-size: var(--fs-sm); white-space: nowrap; } .lv-a .lv-main { grid-column: 1 / -1; font-size: var(--fs); } .lv-a .btn:nth-child(2) { order: 1; grid-column: 1 / -1; } .lv-a .lv-main { order: 2; } .lv-f > div { flex: 1 1 auto; padding-right: 14px; } .lv-f > div + div { padding-left: 14px; } .lv-f dd small { display: block; margin: 0; } }
+@media (max-width: 640px) { .lv-a { display: grid; grid-template-columns: 1fr 1fr; } .lv-a .btn { padding: 8px 10px; font-size: var(--fs-sm); white-space: nowrap; } .lv-a .lv-main { grid-column: 1 / -1; font-size: var(--fs); } .lv-a .btn:nth-child(2) { order: 1; grid-column: 1 / -1; } .lv-a .lv-main { order: 2; }
+  .lv-f { display: block; } .lv-f > div, .lv-f > div + div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--line); } .lv-f > div:last-child { border: 0; } .lv-f dd { font-size: var(--fs-lg); } .lv-f dd small { margin-left: 6px; }
+}
 
 /* ───── Ҷадвал ва сутуни паҳлуӣ ───── */
 .lv { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 21vw, 340px); grid-template-rows: auto auto auto 1fr; gap: 0 clamp(28px, 3vw, 56px); align-items: start; margin-top: clamp(22px, 2.6vw, 36px); }

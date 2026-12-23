@@ -45,7 +45,7 @@
 }
 @media (max-width: 560px) {
   .jd-w { gap: 0; } .jd-w .tool:nth-child(3) { margin-right: -12px; }
-  .jd-h { grid-template-columns: minmax(0, 1fr); gap: 18px; } .jd-f { gap: 36px; } .jd-f > div { grid-template-columns: auto auto; align-items: baseline; gap: 8px; }
+  .jd-h { grid-template-columns: minmax(0, 1fr); gap: 18px; } .jd-f { flex-wrap: wrap; gap: 6px 36px; } .jd-f > div { grid-template-columns: auto auto; align-items: baseline; gap: 8px; }
   .jd-a { grid-column: 1 / -1; width: calc(25% - 1px); } .jd-a .jd-b { flex: 1; min-width: 0; padding: 0; } .jd-a .jd-b > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .jd-s { width: calc(75% - 5px); } .jd-s .jd-b { flex: 1; min-width: 0; } .jd-s.inp { width: auto; }
 }

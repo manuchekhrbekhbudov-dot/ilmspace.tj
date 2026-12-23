@@ -33,7 +33,7 @@
 .d-m { display: flex; gap: 22px; }
 .d-r { font-weight: 600; }
 .d-s { justify-self: start; }
-.smt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; width: 104px; font-size: var(--fs-cap); line-height: 1.2; }
+.smt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; width: 112px; font-size: var(--fs-cap); line-height: 1.2; }
 .smt-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .smt-c { font-weight: 500; }
 .smt .meter { grid-column: 1 / -1; grid-row: 2; height: 12px; gap: 3px; } .smt .meter > i { height: 7px; } .smt .meter > i.on { height: 12px; } .smt .bar { grid-column: 1 / -1; grid-row: 2; align-self: center; }
 @media (max-width: 1180px) { .wk-body { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } .wk-p { position: relative; top: 0; aspect-ratio: auto; height: clamp(150px, 24vw, 240px); } .wk-p .photo { object-position: 50% 52%; transform: none; } .weekhead { grid-template-columns: minmax(0, 1fr) auto; } .wk-d { grid-row: 2; margin-top: 4px; } .wcaret { grid-row: span 2; } }
@@ -41,11 +41,13 @@
   .wk-p { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); border-radius: 0; }
   .daycard { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px 12px; min-height: 0; padding: 18px 0; }
   .d-t { grid-column: 2; grid-row: 1; } .d-s { grid-column: 3; grid-row: 1; align-self: start; margin-top: 3px; } .d-s > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .daycard.hot .d-s > span { position: static; width: auto; height: auto; clip-path: none; }
-  .d-m { grid-column: 2 / -1; gap: 16px; } .d-m:empty { display: none; } .smt { flex: 1 1 0; width: auto; }
+  .daycard.hot .d-s > span { position: static; width: auto; height: auto; clip-path: none; } .daycard.hot .d-t small { white-space: nowrap; }
+  .d-m { grid-column: 2 / -1; } .d-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .d-m:empty { display: none; } .d-m.ex { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 6fr); }
+  .smt { width: auto; column-gap: 4px; letter-spacing: -.02em; } .d-m > .d-r { grid-column: 1 / -1; }
   .daycard > .go { display: none; }
   .c-time { text-align: left; justify-content: start; }
 }
+@media (max-width: 380px) { .d-m { grid-column: 1 / -1; gap: 8px; } }
 
 /* ───── Панели рӯз ───── */
 .drawer-bg { position: fixed; inset: 0; z-index: 74; background: var(--scrim); animation: fade var(--t-modal) both; }

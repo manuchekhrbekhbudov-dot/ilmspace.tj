@@ -1,7 +1,7 @@
 // Се забон: тоҷикӣ (асосӣ), русӣ, англисӣ.
 // Матнҳои тоҷикӣ дар саҳифа худкор тарҷума мешаванд (MutationObserver): калимаҳои интерфейс, тугмаҳо,
 // паёмҳои сервер. Код, шарти масъала ва номи шогирдон тарҷума намешаванд.
-import { DICT } from './i18n-dict.js';
+import { DICT, TAGS } from './i18n-dict.js';
 
 export const LANGS = [['tg', 'ТҶ', 'Тоҷикӣ'], ['ru', 'RU', 'Русский'], ['en', 'EN', 'English']];
 let lang = 'tg';
@@ -17,6 +17,7 @@ for (const [tg, ru, en, scope] of DICT) {
   if (scope) { scoped.ru.push([k, ru, scope]); scoped.en.push([k, en, scope]); continue; }
   if (!exact.ru.has(k)) { exact.ru.set(k, ru); exact.en.set(k, en); }
 }
+const tags = { ru: new Map(TAGS.map(([tg, ru]) => [tg, ru])), en: new Map(TAGS.map(([tg, , en]) => [tg, en])) };
 // Ибораҳои дароз дар дохили матни калонтар (масалан, паёме бо рақам дар мобайн)
 const parts = {};
 function partsFor(l) {
@@ -42,7 +43,7 @@ const num = (n, w) => { const [a, b, c, one, many] = WORDS[w]; return [`${n} ${f
 /** Давомнокӣ: «2 соат 5 дақ.», «3 рӯз» */
 const span = s => [s.replace(/дақ\.|дақиқа/g, 'мин').replace(/сония/g, 'с').replace(/соат/g, 'ч').replace(/рӯз/g, 'дн.'), s.replace(/дақ\.|дақиқа/g, 'min').replace(/сония/g, 's').replace(/соат/g, 'h').replace(/рӯз/g, 'd')];
 /** Калимаи ягона аз луғат: тамғаҳои тайёри тестҳо тарҷума мешаванд, тамғаи худи устод ҳамон тавр мемонад */
-const word = s => [exact.ru.get(s) || s, exact.en.get(s) || s];
+const word = s => [tags.ru.get(s) || s, tags.en.get(s) || s];
 const SPAN = '\\d+ рӯз|(?:\\d+ соат )?\\d+ дақ\\.';
 
 // ── Қолабҳо: матн бо рақам ё ном → [русӣ, англисӣ] ──
@@ -195,6 +196,7 @@ export function tr(text, el) {
   const k = norm(text);
   for (const [sk, v, scope] of scoped[lang]) if (sk === k && el?.closest?.(scope)) return keep(text, v);
   if (exact[lang].has(k)) return keep(text, exact[lang].get(k));
+  if (tags[lang].has(k)) return keep(text, tags[lang].get(k));
   for (const [rx, f] of PATTERNS) { const m = k.match(rx); if (m) return keep(text, f(m)[lang === 'ru' ? 0 : 1]); }
   // Ҷойгузинкунии қисмӣ: танҳо агар қисми зиёди матн шинохта шавад (номи масъала ва шогирд дахл намешаванд)
   const rx = partsFor(lang); if (!rx) return text;

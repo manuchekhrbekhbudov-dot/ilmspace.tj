@@ -60,7 +60,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
 .fig { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .fig small { margin-left: .1em; font-size: .42em; font-weight: 500; letter-spacing: -.02em; color: var(--muted); }
 /* Пайванди матнӣ бо хати зерини ҳаракаткунанда */
-.lnk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-decoration: none; }
+.lnk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-align: left; text-decoration: none; }
 .lnk > span { background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .4s var(--e); }
 .lnk:hover > span { animation: underline .55s var(--e); }
 .lnk .ic { transition: transform var(--t) var(--e); }
