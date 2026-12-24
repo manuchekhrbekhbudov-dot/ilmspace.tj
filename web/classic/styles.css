@@ -1877,3 +1877,36 @@ html[data-theme="light"][data-theme] body .auth-box, html[data-theme="dark"][dat
 @media (max-width: 760px) { html[data-theme="light"][data-theme] body .auth-box, html[data-theme="dark"][data-theme] body .auth-box { padding:22px 18px !important; } }
 html[data-theme="light"][data-theme] body .gcard, html[data-theme="dark"][data-theme] body .gcard, html[data-theme="light"][data-theme] body .gcard:hover, html[data-theme="dark"][data-theme] body .gcard:hover, html[data-theme="light"][data-theme] body .gcard *, html[data-theme="dark"][data-theme] body .gcard *, html[data-theme="light"][data-theme] body .tile, html[data-theme="dark"][data-theme] body .tile, html[data-theme="light"][data-theme] body .tile:hover, html[data-theme="dark"][data-theme] body .tile:hover { text-decoration:none !important; }
 
+/* ───── Телефон: сатри ҳафтаи журнал, «Кӣ қафо мондааст», сана ва соат — матн ба сутуни борик намешиканад ───── */
+@media (max-width: 480px) {
+  .jweek-h { flex-wrap: wrap; row-gap: 6px; } .jweek-h > span:first-child, .jweek-d { white-space: nowrap; }
+  .jweek-h .caret { margin-left: auto; } .jweek-avg { order: 3; flex: 0 0 100%; margin-left: 0; }
+  .riskrow { flex-wrap: wrap; row-gap: 8px; } .riskrow .rname { flex: 1; min-width: 0; } .riskrow .rchips { order: 3; flex: 0 0 100%; }
+  .pc-sec .row > h3 { flex: 1 0 auto !important; }
+  .row:has(> label.f > input[type=date]) > label.f { flex: 1 1 130px !important; }
+}
+@media (max-width: 440px) { html[lang=ru] .page > .seg { flex-wrap: wrap; max-width: 100%; } }
+/* ───── Телефонҳои хурд (аз 402px камтар): саҳифа аз экран намебарояд. Намуд ҳамон аст, танҳо фосилаҳо зичтаранд ───── */
+@media (max-width: 401px) {
+  .auth { grid-template-columns: minmax(0, 1fr); } .auth-r { padding-left: 16px; padding-right: 16px; }
+  .auth-top { gap: 8px; } .auth-brand.mob { gap: 7px; font-size: 15px; } .auth-brand.mob b { letter-spacing: .05em; }
+  .auth-top .langsw .lang { padding-left: 8px; padding-right: 8px; }
+  header.top .alertpill { padding-left: 8px; padding-right: 8px; font-size: 13px; } header.top .userpill { flex: none; }
+  .page > .seg { flex-wrap: wrap; max-width: 100%; } .tj-foot .btn { max-width: 100%; white-space: normal; }
+  .proj > .logo { max-width: 100%; white-space: normal; text-align: center; }
+}
+@media (max-width: 389px) {
+  header.top { gap: 6px !important; } .jweek-h { column-gap: 8px; padding-left: 14px; padding-right: 14px; } .jweek-d { font-size: 13px; }
+  html:not([lang=tg]) header.top .logo .lw { font-size: 15px; letter-spacing: .06em; }
+  html:not([lang=tg]) .ts-head .btn { max-width: 100%; padding-left: 12px; padding-right: 12px; font-size: 16px; }
+  html[lang=ru] .auth-seg3 button { font-size: 14px; padding-left: 3px; padding-right: 3px; }
+  .pc-sec .seg { width: 100%; } .pc-sec .seg button { flex: 1; padding-left: 4px; padding-right: 4px; }
+}
+@media (max-width: 374px) { .daytop { gap: 8px; } .daytop .state { padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 359px) {
+  .auth-brand.mob > span:last-child { display: none; }
+  header.top { gap: 4px !important; padding: 10px 8px !important; } header.top .logo { gap: 6px; } header.top .logo .lw { font-size: 15px; letter-spacing: .06em; }
+  header.top .alertpill { padding-left: 6px; padding-right: 6px; font-size: 12px; }
+  .daytop { flex-wrap: wrap; } .page .btn { white-space: normal; } .page table .btn { white-space: nowrap; } .jweek-d { order: 2; flex: 0 0 100%; }
+  .fb-moods { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .fb-m small { font-size: 12px; } .pc-sec .seg button { font-size: 14px; }
+}
