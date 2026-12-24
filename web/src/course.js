@@ -113,7 +113,7 @@ export function CourseMap({ gid, embedded, openDay }) {
     ${weeks.map(w => { const isCur = w.week === curWeek; const shown = wopen[w.week] ?? isCur; const opened = w.days.filter(d => d.opened).length; return html`<section class=${'wsec' + (shown ? ' open' : '')} key=${w.week}>
       <button type="button" class="weekhead" aria-expanded=${shown ? 'true' : 'false'} onClick=${() => setWopen({ ...wopen, [w.week]: !shown })}>
         <span class="wk-t">${`Ҳафтаи ${w.week}`}</span><span class="wk-d">${isCur ? html`<span class="acc">ҳафтаи ҳозира</span>` : ''}<span class="tnum">${fDate(w.days[0].scheduled_at)} – ${fDate(w.days.at(-1).scheduled_at)}</span><span>${`${opened} аз ${w.days.length} рӯз кушода`}</span></span><${Icon} n="open" s=${24} cls="wcaret" /></button>
-      ${shown && html`<div class="wk-body"><div class="shot wk-p" aria-hidden="true"><${Photo} name=${weekPhoto(w.week)} sizes="(max-width: 860px) 100vw, 33vw" /></div>
+      ${shown && html`<div class="wk-body"><div class="shot wk-p" aria-hidden="true"><${Photo} name=${weekPhoto(w.week) + 'P'} phone=${weekPhoto(w.week)} at=${1180} sizes="450px" /></div>
         <div class="days">${w.days.map(d => { const S = STATE[d.my?.finished ? 'done' : d.state], ex = d.kind === 'exam'; const sv = d.sets.class.solved + d.sets.home.solved + d.sets.extra.solved, tt = d.sets.class.total + d.sets.home.total + d.sets.extra.total;
           return html`<button type="button" class=${'daycard' + (d.state === 'live' || d.state === 'today' ? ' hot' : '') + (d.locked ? ' locked' : '')} onClick=${() => setOpen(d)} aria-label=${`Ҳафтаи ${w.week}, ${ex ? 'имтиҳон' : 'рӯзи ' + d.day}`}>
           <span class="d-n">${ex ? html`<${Icon} n="shield" s=${24} />` : d.day}</span>
@@ -205,6 +205,11 @@ function ExamMonitor({ lid, d }) {
   </section>`;
 }
 
+/** Рӯйхати дароз аз масъалаи аввали интихобшуда кушода мешавад */
+const toChosen = el => {
+  const on = el?.querySelector('input:checked');
+  if (on) el.scrollTop += on.getBoundingClientRect().top - el.getBoundingClientRect().top - 48;
+};
 function SetEditor({ d, sets, onClose, onSaved }) {
   const [{ data }] = useLoad(() => api('/api/problems'));
   const [sel, setSel] = useState({ class: sets.class.map(p => p.id), home: sets.home.map(p => p.id), extra: sets.extra.map(p => p.id) });
@@ -214,7 +219,7 @@ function SetEditor({ d, sets, onClose, onSaved }) {
   return html`<${Modal} title=${`Маҷмӯаҳо: ${d.title}`} onClose=${onClose} wide>
     ${!data ? html`<${Loading} inline />` : html`<div class="sededit">${['class', 'home', 'extra'].map(k => html`<div class="sed">
       <h3>${setName(d.kind, k, true)} <span class="cnt">${sel[k].length}</span></h3>
-      <div class="sed-l">${TOPIC_KEYS.map(t => { const ps = data.filter(p => p.topic === t && p.version > 0); return ps.length ? html`<div class="kicker">${TOPIC[t]}</div>${ps.map(p => html`<label class="ck"><input type="checkbox" checked=${sel[k].includes(p.id)} onChange=${() => toggle(k, p.id)} /><span>${p.title}</span></label>`)}` : null; })}</div>
+      <div class="sed-l" ref=${toChosen}>${TOPIC_KEYS.map(t => { const ps = data.filter(p => p.topic === t && p.version > 0); return ps.length ? html`<h4>${TOPIC[t]}</h4>${ps.map(p => html`<label class="ck"><input type="checkbox" checked=${sel[k].includes(p.id)} onChange=${() => toggle(k, p.id)} /><span>${p.title}</span></label>`)}` : null; })}</div>
     </div>`)}</div>
     <div class="row m-act"><button class="btn p" disabled=${busy} onClick=${save}>Захира кун</button><button class="btn ghost" onClick=${onClose}>Бекор кун</button></div>`}
   <//>`;

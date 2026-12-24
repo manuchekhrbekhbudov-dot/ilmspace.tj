@@ -33,14 +33,13 @@
 .helplist li { display: grid; grid-template-columns: 32px minmax(0, 1fr); padding: var(--s16) 0; border-top: 1px solid var(--line); }
 .helplist .ic { margin-top: 2px; color: var(--muted); }
 .helplist p { margin: 2px 0 0; color: var(--text2); line-height: var(--lh); }
-@media (max-width: 860px) { .tsteps.plain .tstep > a { grid-template-columns: minmax(0, 1fr) auto; } .tsteps.plain .ts-f .fig { grid-column: 2; } }
+@media (max-width: 640px) { .tsteps.plain .tstep > a { grid-template-columns: minmax(0, 1fr) auto; } .tsteps.plain .ts-f .fig { grid-column: 2; } }
 
 /* ───── Гурӯҳҳо: сатрҳои калон бо акси ҳафтаи ҳозира ───── */
 .glist { border-top: 1px solid var(--text); }
 .glist:empty { display: none; }
 .grow-c { display: grid; grid-template-columns: minmax(140px, 3fr) minmax(0, 6fr) auto auto 24px; gap: 0 clamp(var(--s16), 3.2vw, var(--s48)); align-items: center; padding: var(--s16) 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .gr-p { display: block; height: clamp(116px, 11vw, 156px); border-radius: var(--r-xs); }
-.gr-p .photo { object-position: 46% 42%; }
 .gr-t > b { display: block; font-size: var(--fs-h2); letter-spacing: var(--ls-h2); line-height: var(--lh-h); text-wrap: balance; }
 .gr-next, .gr-st { display: flex; flex-wrap: wrap; gap: 2px var(--s16); margin-top: var(--s8); color: var(--muted); }
 .gr-next .acc { font-weight: 500; }
@@ -52,7 +51,7 @@
 @media (hover: hover) { .grow-c:hover .go { transform: translateX(4px); color: var(--text); } }
 @media (max-width: 760px) {
   .grow-c { grid-template-columns: 88px auto minmax(0, 1fr) 20px; gap: var(--s8) var(--s16); align-items: start; padding: var(--s16) 0; }
-  .gr-p { grid-row: 1 / 3; height: 112px; } .gr-p .photo { object-position: 44% 40%; }
+  .gr-p { grid-row: 1 / 3; height: 112px; }
   .gr-t { grid-column: 2 / 4; } .gr-t > b { font-size: 1.375rem; } .gr-next { margin-top: var(--s8); font-size: var(--fs-sm); line-height: var(--lh-ui); }
   .gr-f { display: flex; align-items: baseline; gap: var(--s8); min-width: 0; } .gr-f .fig { font-size: 1.25rem; letter-spacing: var(--ls-h3); } .gr-f .fig small { font-size: .82em; } .gr-f > small { margin: 0; }
   .grow-c > .go { grid-column: 4; grid-row: 1; width: 20px; margin-top: var(--s4); }
@@ -80,7 +79,7 @@
 .gtabs small { color: var(--muted); font-size: var(--fs-cap); font-weight: 400; font-variant-numeric: tabular-nums; }
 .gbody { margin-top: clamp(var(--s24), 3vw, var(--s48)); animation: fade var(--t-page) both; }
 .gbody > .grid2 { margin-top: 0; }
-@media (max-width: 860px) { .gtabs { margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); } .group .ph .acts .btn { width: 100%; } .group .ph .acts { display: grid; } }
+@media (max-width: 640px) { .gtabs { margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); } .group .ph .acts .btn { width: 100%; } .group .ph .acts { display: grid; } }
 /* Сатре, ки ҳамааш пайванд аст, вале тугмаҳои худро ҳам дорад */
 .lsn > a.grow, .people a.grow { position: static; color: var(--text); text-decoration: none; } .lsn .t2 .nw { white-space: nowrap; }
 .lsn > a.grow::after, .people a.grow::after { content: ''; position: absolute; inset: 0; }

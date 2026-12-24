@@ -9,7 +9,6 @@
 .ch-d { flex: none; width: 48px; color: var(--muted); white-space: nowrap; }
 .ch-s { flex: none; min-width: 40px; text-align: right; } .ch-s small { color: var(--muted); }
 .ch-wk { color: var(--text); }
-.child .seg { margin-bottom: var(--s4); }
 .child .sec-h + .seg { margin-top: -8px; }
 /* Telegram: як амал, як сатр */
 .ptg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s12) var(--s16); margin-bottom: var(--sec); padding: clamp(var(--s16), 2vw, var(--s24)) clamp(var(--s16), 2.4vw, var(--s32)); border-radius: var(--r-lg); background: var(--panel2); }

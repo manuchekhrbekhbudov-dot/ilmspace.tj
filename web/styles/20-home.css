@@ -1,7 +1,7 @@
 /* ───── Саҳна: матн дар чап, акс то канори рости экран ───── */
 .stage { position: relative; display: grid; align-items: end; width: 100%; min-height: clamp(440px, 64vh, 700px); margin-top: calc(-1 * var(--top-h)); padding-top: calc(var(--top-h) + var(--s64)); overflow: hidden; isolation: isolate; }
 .st-p { position: absolute; z-index: -1; inset: 0 0 0 36%; -webkit-mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, .05) 8%, rgba(0, 0, 0, .2) 17%, rgba(0, 0, 0, .52) 28%, rgba(0, 0, 0, .86) 40%, #000 50%); mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, .05) 8%, rgba(0, 0, 0, .2) 17%, rgba(0, 0, 0, .52) 28%, rgba(0, 0, 0, .86) 40%, #000 50%); }
-.st-p .photo { object-position: 50% 56%; animation: settle var(--t-scene) var(--e) both; }
+.st-p .photo { animation: settle var(--t-scene) var(--e) both; }
 @keyframes settle { from { opacity: 0; transform: scale(1.04); } }
 .st-t { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut) clamp(var(--s32), 5vw, var(--s64)); }
 .st-t > * { max-width: min(580px, 47%); }
@@ -21,15 +21,17 @@
 .joinf .i { flex: 1 1 200px; max-width: 280px; text-transform: uppercase; letter-spacing: .06em; }
 .joinf .i::placeholder { text-transform: none; letter-spacing: 0; }
 @media (max-width: 860px) {
-  .stage { display: flex; flex-direction: column; min-height: 0; padding-top: 0; }
-  .st-p { position: relative; inset: auto; flex: none; height: clamp(236px, 40vh, 380px); -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+  .stage { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 0; }
+  .st-p { --fh: clamp(236px, 40vh, 380px); --ft: .44; position: relative; inset: auto; flex: none; height: var(--fh); -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
   .st-t { padding-top: 0; padding-bottom: var(--s32); margin-top: -8px; }
   .st-t > *, .st-t > h1, .st-t .lead { max-width: none; }
   .st-t > h1 { font-size: clamp(2.5rem, 11.6vw, 4.5rem); }
+  .joinf .i { max-width: none; }
+}
+@media (max-width: 560px) {
   .st-act .btn { flex: 1 1 100%; }
   .st-first { grid-template-columns: minmax(0, 1fr) auto; }
   .st-first > div { grid-column: 1; } .st-first > .btn { grid-row: 2; justify-self: start; } .st-first > .tool { grid-column: 2; grid-row: 1; margin: -8px -8px 0 0; align-self: start; }
-  .joinf .i { max-width: none; }
 }
 
 /* ───── Се қадами рӯз ───── */
@@ -47,7 +49,9 @@
 .ts-go { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: var(--s8); margin-top: var(--s12); font-weight: 500; color: var(--text2); }
 .tstep.now .ts-go { color: var(--acc); }
 .ts-go .ic { transition: transform var(--t) var(--e); }
-@media (max-width: 860px) {
+/* Рақамҳо ва гузаришҳои се сутун ҳамеша дар як хат, ҳарчанд матни боло дар яке ду сатр шавад */
+@supports (grid-template-rows: subgrid) { @media (min-width: 641px) { .tsteps { grid-template-rows: repeat(3, auto); } .tstep { display: grid; grid-row: span 3; grid-template-rows: subgrid; } .tstep > a, .tsteps.plain .tstep > a { grid-row: 1 / -1; grid-template-rows: subgrid; height: auto; } } }
+@media (max-width: 640px) {
   .tsteps { grid-template-columns: minmax(0, 1fr); }
   .tstep > a { grid-template-columns: 30px minmax(0, 1fr) auto; padding: var(--s24) 0; }
   .ts-f { display: contents; }

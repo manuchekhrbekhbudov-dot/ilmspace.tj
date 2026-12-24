@@ -26,6 +26,8 @@ button:disabled { cursor: not-allowed; }
 img, svg { display: block; }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre, code, kbd { font-family: var(--mono); letter-spacing: 0; }
+/* Бе лигатура: шогирд бояд «>=» ва «++»-ро ҳамон тавр бинад, ки менависад */
+pre, code, kbd, .mono, .cm-editor, .pj-code { font-variant-ligatures: none; }
 code { background: var(--panel2); border-radius: var(--r-xs); padding: .1em .36em; font-size: .9em; }
 ol, ul { margin: 0; padding-left: 1.25em; }
 dl, dd { margin: 0; }

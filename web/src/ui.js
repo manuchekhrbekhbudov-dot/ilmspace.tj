@@ -20,14 +20,19 @@ export const LogoMark = () => html`<svg class="mark" viewBox="0 0 64 64" aria-hi
   <path d="M22.5 33 a3 3 0 0 1 0 6 z" fill="#ff7e2c"/><rect x="21" y="40" width="3.5" height="9" fill="#fff"/>
   <path d="M27 33 h3.5 v12.5 h5.5 v3.5 h-9 z" fill="#fff"/><path d="M37.5 33 h3.5 l2.2 5 l2.2 -5 h3.5 v16 h-3.5 v-9 l-2.2 5 l-2.2 -5 v9 h-3.5 z" fill="#fff"/></svg>`;
 
-// ───── Аксҳо (web/public/img): ҳар акс барои мавзӯи равшан ва торик алоҳида. Паҳноиҳо: калон, миёна, хурд.
-const PHOTO = { hero: [2400, 1500, [2400, 1600, 1000]], heroP: [1200, 960, [1200, 800]], w1: [1600, 1100, [1600, 900]], w2: [1600, 1100, [1600, 900]], w3: [1600, 1100, [1600, 900]], w4: [1600, 1100, [1600, 900]], 404: [1600, 1100, [1600, 900]] };
+// ───── Аксҳо (web/public/img): ҳар акс барои мавзӯи равшан ва торик алоҳида. Андоза, паҳноиҳои файл, маркази тугмаи кабуд
+// (аз чап ва аз боло, 0–1): кадр ҳар қадар танг бошад ҳам, тугма бурида намешавад (04-data.css, .photo).
+const wide = (x, y) => [1600, 1100, [1600, 900], x, y], tall = (x, y) => [1000, 1250, [1000, 500], x, y];
+const PHOTO = {
+  hero: [2400, 1500, [2400, 1600, 1000], .55, .6], heroP: [1200, 960, [1200, 800], .64, .51], 404: wide(.53, .57),
+  w1: wide(.48, .55), w2: wide(.51, .43), w3: wide(.46, .43), w4: wide(.45, .45), w1P: tall(.46, .56), w2P: tall(.52, .41), w3P: tall(.42, .41), w4P: tall(.38, .44),
+};
 const set = (name, t) => PHOTO[name][2].map(w => `./img/${name}-${t}-${w}.webp?v=1 ${w}w`).join(', ');
-/** Акс. phone — кадри алоҳида барои телефон; eager — акси асосии саҳифа */
-export function Photo({ name, phone, sizes = '100vw', eager, cls = '' }) {
-  const t = useTheme(); const [w, h] = PHOTO[name];
-  const img = html`<img class=${'photo ' + cls} alt="" src=${`./img/${name}-${t}-${PHOTO[name][2].at(-1)}.webp?v=1`} srcset=${set(name, t)} sizes=${sizes} width=${w} height=${h} loading=${eager ? 'eager' : 'lazy'} fetchpriority=${eager ? 'high' : 'auto'} decoding="async" draggable="false" />`;
-  return phone ? html`<picture><source media="(max-width: 860px)" srcset=${set(phone, t)} sizes="100vw" />${img}</picture>` : img;
+/** Акс. phone — кадри алоҳида барои экрани танг (то `at` пиксел); eager — акси асосии саҳифа. sizes — паҳнои воқеии акс пас аз буриш */
+export function Photo({ name, phone, at = 860, sizes = '100vw', small = '100vw', eager, cls = '' }) {
+  const t = useTheme(); const [w, h] = PHOTO[name], [, , , x, y] = PHOTO[phone || name];
+  const img = html`<img class=${'photo ' + cls} style=${`--fx:${x};--fy:${y}`} alt="" src=${`./img/${name}-${t}-${PHOTO[name][2].at(-1)}.webp?v=1`} srcset=${set(name, t)} sizes=${sizes} width=${w} height=${h} loading=${eager ? 'eager' : 'lazy'} fetchpriority=${eager ? 'high' : 'auto'} decoding="async" draggable="false" />`;
+  return phone ? html`<picture><source media=${`(max-width: ${at}px)`} srcset=${set(phone, t)} sizes=${small} />${img}</picture>` : img;
 }
 /** Ҳафтаи курс → акси тугмаи он: 1 «<», 2 «&», 3 «%», 4 «{» */
 export const weekPhoto = w => 'w' + (((Math.max(1, Number(w) || 1) - 1) % 4) + 1);

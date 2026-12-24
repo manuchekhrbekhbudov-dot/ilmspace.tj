@@ -24,7 +24,8 @@
 .jd-f { display: flex; gap: clamp(var(--s24), 3vw, var(--s48)); } .jd-f > div { display: grid; gap: var(--s8); align-content: end; } .jd-f > div > span { color: var(--muted); font-size: var(--fs-sm); }
 .jd-f .fig { font-size: var(--fs-title); } .jd-f .fig small { font-size: .5em; }
 .jd-l { list-style: none; margin: 0; padding: 0; animation: fade var(--t-page) both; }
-.jd-r { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto auto; align-items: center; gap: 0 clamp(var(--s12), 2vw, var(--s32)); min-height: 64px; padding: var(--s8) 0; border-bottom: 1px solid var(--line); }
+.jd-r { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto auto; align-items: center; gap: 0 var(--s16); min-height: 64px; padding: var(--s8) 0; border-bottom: 1px solid var(--line); }
+.jd-r > :nth-child(n + 4) { margin-left: clamp(0px, 2vw - 16px, 16px); }
 .jd-n { font-weight: 500; line-height: var(--lh-tight); transition: color var(--t); } .jd-r.abs .jd-n { color: var(--muted); }
 /* Гурӯҳи тугмаҳо: як чорчӯба, байнашон хати борик */
 .jd-a, .jd-s { display: flex; border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; }
@@ -39,11 +40,12 @@
 .jd-foot { margin-top: var(--s16); }
 @media (max-width: 1080px) { .jd-w { flex-wrap: wrap; } .jd-days { flex: 1 1 0; } .jd-full { order: 9; width: 100%; margin: 0; border-top: 1px solid var(--line); min-height: 52px; } }
 @media (max-width: 860px) {
-  .jd-h { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .jd-ti { grid-column: 1; } .jd-f { gap: var(--s24); } .jd-h > .btn { grid-column: 1 / -1; }
+  .jd-h { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .jd-ti { grid-column: 1; } .jd-f { gap: var(--s24); } .jd-h > .btn { grid-column: 1 / -1; justify-self: start; }
   .jd-r { grid-template-columns: 26px minmax(0, 1fr) auto; gap: var(--s8); padding: var(--s8) 0 var(--s12); } .jd-t { grid-column: 3; grid-row: 1; } .jd-n { grid-column: 2; } .jd-r .ls-n { width: auto; }
   .jd-a { grid-row: 2; grid-column: 1 / 3; justify-self: start; } .jd-s { grid-row: 2; grid-column: 1 / -1; justify-self: end; }
 }
 @media (max-width: 560px) {
+  .jd-h > .btn { justify-self: stretch; }
   .jd-w { gap: 0; } .jd-w .tool:nth-child(3) { margin-right: -12px; }
   .jd-h { grid-template-columns: minmax(0, 1fr); gap: var(--s16); } .jd-f { flex-wrap: wrap; gap: var(--s8) var(--s32); } .jd-f > div { grid-template-columns: auto auto; align-items: baseline; gap: var(--s8); }
   .jd-a { grid-column: 1 / -1; width: calc(25% - 1px); } .jd-a .jd-b { flex: 1; min-width: 0; padding: 0; } .jd-a .jd-b > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -57,13 +59,13 @@
 .jwk-h > b { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); } .jwk-d, .jwk-a { color: var(--muted); font-size: var(--fs-sm); } .jwk-a { margin-left: auto; } .jwk-a .pct { margin-left: var(--s8); color: var(--text); font-size: var(--fs); }
 .jwk-c { align-self: center; color: var(--muted); transition: transform var(--t-modal) var(--e); } .jwk.on .jwk-c { transform: rotate(180deg); } .jwk-h > .jwk-d + .jwk-c { margin-left: auto; }
 @media (max-width: 560px) { .jwk-h { display: grid; grid-template-columns: auto minmax(0, 1fr) 20px; gap: 2px var(--s12); } .jwk-d { text-align: left; } .jwk-a { grid-column: 1 / 3; margin: 0; } .jwk-c { grid-column: 3; grid-row: 1; margin: 0 !important; } }
-.jt-w { animation: fade var(--t-modal) both; }
+.jt-w { margin-left: -12px; padding-left: 12px; animation: fade var(--t-modal) both; }
 .jt { width: 100%; min-width: 1020px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .jt th, .jt td { padding: 0 var(--s8); border-bottom: 1px solid var(--line); text-align: center; font-weight: 400; }
 .jt thead th { padding: var(--s8); color: var(--muted); font-size: var(--fs-cap); font-weight: 500; line-height: var(--lh-tight); vertical-align: bottom; } .jt thead tr:first-child th:not([rowspan]) { border-bottom: 0; padding-bottom: 2px; } .jt thead tr:last-child th, .jt thead th[rowspan] { border-bottom-color: var(--text); }
 .jt-d b { display: block; color: var(--text); font-size: var(--fs); font-weight: 500; } .jt-d small { display: block; } .jt-d.today b { color: var(--acc); }
 .jt tbody tr { height: 52px; }
-.jt .jt-n { position: sticky; left: 0; z-index: 2; min-width: 216px; padding: 0 var(--s16) 0 0; background: var(--bg); text-align: left; } .jt thead .jt-n { z-index: 3; padding-bottom: var(--s8); }
+.jt .jt-n { position: sticky; left: 0; z-index: 2; min-width: 216px; padding: 0 var(--s16) 0 0; background: var(--bg); box-shadow: -12px 0 0 var(--bg); text-align: left; } .jt thead .jt-n { z-index: 3; padding-bottom: var(--s8); }
 .jt-i { display: flex; align-items: center; gap: var(--s12); min-height: 44px; font-weight: 500; line-height: var(--lh-tight); } .jt-i > .tnum { flex: none; width: 24px; color: var(--muted); font-weight: 400; white-space: nowrap; } .jt-i .tool { margin-left: auto; color: var(--muted); }
 .jt-b { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 500; line-height: var(--lh-tight); text-align: left; } .jt-b:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .jt .jt-sa, .jt .jt-a { padding-left: var(--s16); border-left: 1px solid var(--line); } .jt-d { border-left: 1px solid var(--line); } .jt .jt-x { min-width: 64px; } .jt td.jt-x:nth-last-child(3), .jt th.jt-x:nth-last-child(3) { border-left: 1px solid var(--line); }
@@ -73,14 +75,14 @@
 .jt-a input.late:checked { border-color: var(--warn-fill); background-color: var(--warn-fill); }
 .jt-a input.absent { border-color: var(--bad-fill); background-color: var(--bad-bg); background-size: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9363D' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
 .jt-c { width: 30px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--muted); transition: opacity var(--t), color var(--t); } .jt-c:hover { color: var(--text); } .jt-c.has { color: var(--acc); }
-@media (hover: hover) and (pointer: fine) { .jt-c:not(.has) { opacity: 0; } .jt tr:hover .jt-c, .jt-c:focus-visible { opacity: 1; } .jt tbody tr:hover > * { background: var(--panel2); } }
+@media (hover: hover) and (pointer: fine) { .jt-c:not(.has) { opacity: 0; } .jt tr:hover .jt-c, .jt-c:focus-visible { opacity: 1; } .jt tbody tr:hover > * { background: var(--panel2); } .jt tbody tr:hover .jt-n { box-shadow: -12px 0 0 var(--panel2); } }
 .jt-sel, .jt-num { width: 46px; height: 40px; padding: 0; border: 1px solid var(--line2); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font-size: 16px; font-weight: 500; text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; -moz-appearance: textfield; transition: border-color var(--t); }
 .jt-sel { cursor: pointer; } .jt-sel:hover, .jt-num:hover { border-color: var(--text); } .jt-sel:focus, .jt-num:focus { border-color: var(--btn); box-shadow: 0 0 0 1px var(--btn); } .jt-num::placeholder { color: var(--muted); }
 .jt-num::-webkit-inner-spin-button, .jt-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .jt-sel.auto, .jt-num.auto { border-style: dashed; border-color: var(--field); }
 .jd-s .jt-num { width: 72px; height: 44px; }
 .jmax { display: inline-flex; align-items: center; gap: var(--s8); font-weight: 400; } .jt .jmax { justify-content: center; margin-top: var(--s4); } .jt .jmax .jt-num { height: 30px; font-size: 14px; } .jd-f .jmax .jt-num { width: 64px; font-size: 1.25rem; }
-.jt-s small { color: var(--muted); } .jt tr.me > * { background: var(--acc-soft); } .jt tr.me .jt-n { box-shadow: inset 3px 0 0 var(--btn); } .jt tr.me .jt-i { padding-left: var(--s12); font-weight: 600; }
+.jt-s small { color: var(--muted); } .jt tr.me > *, .jt tbody tr.me:hover > * { background: var(--acc-soft); } .jt tbody tr.me .jt-n { box-shadow: -12px 0 0 var(--acc-soft); } .jt tr.me .jt-i { font-weight: 600; }
 .jt:not(.edit) { min-width: 860px; } .jt:not(.edit) tbody tr { height: 48px; } .jt .v .ic { align-self: center; margin: 0; }
 @media (max-width: 760px) { .jt .jt-n { min-width: 158px; max-width: 158px; } .jt:not(.edit) .jt-n { min-width: 148px; } .jt-i { gap: var(--s8); font-size: var(--fs-sm); } .jt-i .tool { width: 36px; } }
 

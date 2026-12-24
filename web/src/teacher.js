@@ -122,7 +122,7 @@ export function GroupsPage() {
     <header class="ph"><div><h1>Гурӯҳҳо</h1></div><div class="acts"><button class="btn p" onClick=${() => setCreating(true)}><${Icon} n="plus" />Гурӯҳи нав</button></div></header>
     ${!groups.length && html`<${Empty} title="Ҳанӯз гурӯҳ нест" icon="groups">Гурӯҳи аввалро созед — 24 дарс (ҳафтае 6 бор) худкор ба нақша гирифта мешаванд.<div><button class="btn p" onClick=${() => setCreating(true)}>Гурӯҳ соз</button></div><//>`}
     <div class="glist">${groups.map(g => { const n = g.today_lesson || g.live || g.next; return html`<a class="grow-c" href=${'#/g/' + g.id} key=${g.id}>
-      <span class="shot gr-p" aria-hidden="true"><${Photo} name=${photoOf(n)} sizes="(max-width: 860px) 100vw, 30vw" /></span>
+      <span class="shot gr-p" aria-hidden="true"><${Photo} name=${photoOf(n)} phone=${photoOf(n) + 'P'} at=${760} sizes="340px" small="96px" /></span>
       <span class="gr-t"><b>${nb(g.name)}</b>
         <span class="gr-next">${g.today_lesson ? html`<span class="acc">${g.live ? 'Дарс меравад' : 'Имрӯз'}</span><span>${fTime(g.today_lesson.scheduled_at)}</span><span>${g.today_lesson.title}</span>` : n ? html`<span>${`Навбатӣ: ${fWeekday(n.scheduled_at)}, ${fDate(n.scheduled_at)}`}</span><span>${n.title}</span>` : 'Курс тамом шуд'}</span>
         ${(g.pendingCount > 0 || g.blocked > 0) && html`<span class="gr-st">${g.pendingCount > 0 && html`<span class="v v-info"><${Icon} n="userplus" s=${16} />${`${g.pendingCount} шогирди нав`}</span>`}${g.blocked > 0 && html`<span class="v v-bad"><${Icon} n="ban" s=${16} />${`${g.blocked} блок`}</span>`}</span>`}</span>
@@ -261,7 +261,7 @@ function StudentsTab({ g, reload }) {
         ${err && html`<div class="err" role="alert"><${Icon} n="alert" s=${16} />${err}</div>`}
         ${!active.length ? html`<p class="muted">Ҳанӯз шогирд нест.</p>` : html`<ol class="rows people">${active.map((m, i) => html`<li class="rw" key=${m.id}><span class="ls-n tnum">${i + 1}</span>
           <a class="grow" href=${`#/g/${gid}/s/${m.id}`}><span class="t1">${m.name}</span><span class="t2 mono">${m.login}</span></a>
-          ${(m.exams || []).map(e => html`<span class=${'v small ' + (e.blocked ? 'v-bad' : 'v-warn')} title=${e.title}><${Icon} n=${e.blocked ? 'ban' : 'alert'} s=${16} />${e.blocked ? 'Блок' : `${e.count}/3`}<span class="long"> · ${e.title}</span></span>`)}
+          ${(m.exams || []).map(e => html`<span class=${'v small ' + (e.blocked ? 'v-bad' : 'v-warn')} title=${e.title}><${Icon} n=${e.blocked ? 'ban' : 'alert'} s=${16} /><span>${e.blocked ? 'Блок' : `${e.count}/3`}<span class="long"> · ${e.title}</span></span></span>`)}
           <${Menu} label=${m.name} items=${[['chart', 'Пешрафт', `#/g/${gid}/s/${m.id}`], ['family', 'Волидон', () => setParent(m)], ['key', 'Пароли нав', () => resetPw(m)], ['userx', 'Хориҷ кун', () => remove(m), 'bad']]} /></li>`)}</ol>`}<//>
     </div>
     <div class="col">

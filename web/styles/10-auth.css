@@ -59,9 +59,11 @@
 .set-l p { margin-top: var(--s8); max-width: 34ch; color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh); }
 .set-r { grid-column: 6 / -1; min-width: 0; }
 .set-r .form { max-width: 560px; }
+.set-r h3 { font-size: var(--fs-lg); }
 .choice { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s12); max-width: 560px; }
 .choice .btn { justify-content: flex-start; padding: var(--s8) var(--s16); } .choice .now { margin-left: auto; }
-@media (max-width: 860px) { .setrow { display: block; } .set-r { margin-top: var(--s16); } .choice { grid-auto-flow: row; } .choice .btn { min-height: 52px; } }
+@media (max-width: 860px) { .setrow { display: block; } .set-r { margin-top: var(--s16); } }
+@media (max-width: 560px) { .choice { grid-auto-flow: row; } .choice .btn { min-height: 52px; } }
 
 /* ───── Пароли заиф ───── */
 .weakpw { background: var(--warn-bg); border-bottom: 1px solid var(--line); }

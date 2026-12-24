@@ -17,7 +17,7 @@
 .tsts li:not(:first-child) .f > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .e-foot { padding-top: var(--s16); border-top: 1px solid var(--line); } .e-note { margin-top: var(--s32); } .modal .wsx-title { display: block; }
 @media (max-width: 860px) {
-  .ebar { position: static; margin: 0 0 var(--s24); padding: 0; border: 0; background: none; backdrop-filter: none; } .ebar .btn { flex: 1 1 100%; } .ebar .spacer { display: none; }
+  .ebar { position: static; margin: 0 0 var(--s24); padding: 0; border: 0; background: none; backdrop-filter: none; } .ebar .btn { flex: 1 1 260px; } .ebar .spacer { display: none; }
   .e-acts { position: fixed; z-index: 57; inset: auto 0 var(--dock-h); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: var(--s8) var(--gut); background: var(--bar); border-top: 1px solid var(--line); backdrop-filter: blur(14px); } .peditor { padding-bottom: calc(var(--s64) + var(--s48)); }
   .epart { grid-template-columns: minmax(0, 1fr); } .ep-h { position: relative; top: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s12); } .ep-h h2 { flex: 0 1 auto; } .ep-h .hint { margin: 0; } .ep-h .btn, .ep-t { margin: -8px 0 0 auto; }
   .form3.ef { grid-template-columns: 1fr 1fr; } .form2.est { grid-template-columns: minmax(0, 1fr); }
