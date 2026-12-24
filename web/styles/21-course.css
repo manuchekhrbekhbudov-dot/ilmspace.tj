@@ -7,18 +7,19 @@
 .wsec { border-top: 1px solid var(--line2); }
 .wsec.open { border-top-color: var(--text); }
 .wsec:last-of-type { border-bottom: 1px solid var(--line2); }
-.weekhead { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; column-gap: var(--gap); width: 100%; min-height: 76px; padding: var(--s16) 0; border: 0; background: none; text-align: left; }
+.weekhead, .wk-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); }
+.weekhead { position: relative; align-items: center; width: 100%; min-height: 76px; padding: var(--s16) 0; border: 0; background: none; text-align: left; }
 .wk-t { font-size: var(--fs-h2); font-weight: 600; letter-spacing: var(--ls-h2); line-height: var(--lh-h); color: var(--muted); transition: color var(--t); }
 .wsec.open .wk-t, .weekhead:hover .wk-t { color: var(--text); }
 .wk-d { display: flex; flex-wrap: wrap; gap: 2px var(--s24); padding-right: 40px; color: var(--muted); font-size: var(--fs-sm); }
 .wk-d .acc { font-weight: 500; }
 .wcaret { position: absolute; top: calc(50% - 12px); right: 0; color: var(--muted); transition: transform var(--t-modal) var(--e); }
 .wsec.open .wcaret { transform: rotate(180deg); }
-.wk-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); padding: var(--s8) 0 clamp(var(--s32), 5vw, var(--s96)); animation: fade var(--t-page) both; }
+.wk-body { padding: var(--s8) 0 clamp(var(--s32), 5vw, var(--s96)); animation: fade var(--t-page) both; }
 .wk-p { border-radius: var(--r-xs); }
 .wk-p .photo { position: absolute; inset: 0; }
 .days { border-top: 1px solid var(--line); }
-.daycard { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 140px 20px; align-items: center; gap: 0 var(--s16); width: 100%; min-height: 92px; padding: var(--s16) 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.daycard { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 168px 20px; align-items: center; gap: 0 var(--s16); width: 100%; min-height: 92px; padding: var(--s16) 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
 .daycard::before { content: ''; position: absolute; inset: 0 -12px; border-radius: var(--r); background: var(--panel2); opacity: 0; transition: opacity var(--t); pointer-events: none; }
 .daycard > * { position: relative; }
 @media (hover: hover) { .daycard:hover::before { opacity: 1; } .daycard:hover .go { transform: translateX(3px); color: var(--text); } }
@@ -32,24 +33,28 @@
 .daycard.locked .d-n, .daycard.locked .d-t b { color: var(--muted); font-weight: 500; }
 .d-m { display: flex; gap: var(--s24); }
 .d-r { font-weight: 600; }
-.d-s { justify-self: start; }
-.smt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s8); width: 112px; font-size: var(--fs-cap); line-height: var(--lh-tight); }
+.d-m.ex > .smt { width: 97px; } .d-m.ex > .smt:last-child { width: 118px; }
+.d-s { justify-self: start; margin-left: var(--s16); white-space: nowrap; }
+.smt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s8); width: 104px; font-size: var(--fs-cap); line-height: var(--lh-tight); }
 .smt-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .smt-c { font-weight: 500; }
 .smt .meter { grid-column: 1 / -1; grid-row: 2; height: 12px; gap: var(--s4); } .smt .meter > i { height: 7px; } .smt .meter > i.on { height: 12px; } .smt .bar { grid-column: 1 / -1; grid-row: 2; align-self: center; }
-@media (max-width: 1180px) { .wk-body { grid-template-columns: minmax(0, 1fr); row-gap: var(--s16); } .wk-p { --fh: clamp(150px, 24vw, 240px); height: var(--fh); } .weekhead { grid-template-columns: minmax(0, 1fr); } .wk-d { margin-top: var(--s4); } }
+/* Экрани миёна: акс танг, рӯйхати рӯзҳо васеъ — номи дарс ҷой дорад */
+@media (max-width: 1400px) { .weekhead, .wk-body { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } .d-m { gap: var(--s16); } }
+@media (max-width: 1180px) { .weekhead, .wk-body { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .wk-p { --fh: clamp(150px, 24vw, 240px); height: var(--fh); margin-bottom: var(--s16); } .wk-d { margin-top: var(--s4); } }
 @media (max-width: 860px) {
-  .wk-p { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); border-radius: 0; }
+  .wk-p { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)) var(--s16); border-radius: 0; }
   .daycard { grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--s12) var(--s12); min-height: 0; padding: var(--s16) 0; }
-  .d-t { grid-column: 2; grid-row: 1; } .d-s { grid-column: 3; grid-row: 1; align-self: start; margin-top: var(--s4); }
+  .d-t { grid-column: 2; grid-row: 1; } .d-s { grid-column: 3; grid-row: 1; align-self: start; margin: var(--s4) 0 0; }
   .d-m { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s8) clamp(var(--s8), 4.6vw - 12px, var(--s32)); } .d-m .meter > i { max-width: none; } .d-m:empty { display: none; } .d-m.ex { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 6fr); }
-  .smt { width: auto; column-gap: var(--s4); letter-spacing: var(--ls-h3); } .d-m > .d-r { grid-column: 1 / -1; }
+  .d-m > .smt:nth-child(n) { width: auto; } .smt { column-gap: var(--s4); letter-spacing: var(--ls-h3); } .d-m > .d-r { grid-column: 1 / -1; }
   .daycard > .go { display: none; }
   .c-time { text-align: left; justify-content: start; }
 }
 @media (max-width: 560px) {
   .daycard:not(.hot) .d-s > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .daycard.hot .d-t small { white-space: nowrap; } .daycard.hot .d-s { max-width: 34vw; text-align: right; }
+  .daycard.hot .d-t small { white-space: nowrap; } .daycard.hot .d-s { max-width: 34vw; text-align: right; white-space: normal; }
 }
+@media (max-width: 374px) { .smt-n { letter-spacing: -.025em; } }
 @media (max-width: 380px) { .daycard.hot .d-t small { white-space: normal; } .d-m { grid-column: 1 / -1; gap: var(--s8); } }
 
 /* ───── Панели рӯз ───── */

@@ -10,6 +10,7 @@
 .sec:first-child { margin-top: 0; }
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--s4) var(--s24); padding-top: var(--s16); margin-bottom: clamp(var(--s16), 1.8vw, var(--s24)); border-top: 1px solid var(--text); }
 .sec-h h2 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: var(--lh-tight); }
+.sec h3, .set-r h3 { font-size: var(--fs-lg); }
 .sec-h .aside { color: var(--muted); font-size: var(--fs-sm); }
 .sec-h .aside > a:not(.lnk) { position: relative; } .sec-h .aside > a:not(.lnk)::after { content: ''; position: absolute; inset: -13px -8px; }
 

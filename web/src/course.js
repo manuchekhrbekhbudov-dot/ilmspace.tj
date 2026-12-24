@@ -1,7 +1,7 @@
 // «Нақшаи курс»: ҳафта → рӯз → маҷмӯаҳо, саҳифаи маҷмӯа ва ҳифзи имтиҳон
 import { html, useState, useEffect, useRef, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, Drawer, ask, fTime, fDate, fWeekday, TOPIC, TOPIC_KEYS, toast, Countdown, serverNow, useTick } from './lib.js';
 import { Workspace } from './workspace.js';
-import { Icon, Meter, Num, Photo, weekPhoto } from './ui.js';
+import { Icon, Meter, Num, Photo, weekPhoto, nb } from './ui.js';
 
 const SET = { class: 'Синфӣ', home: 'Хонагӣ', extra: 'Иловагӣ' };
 const SET_LONG = { class: 'Вазифаи синфӣ', home: 'Вазифаи хонагӣ', extra: 'Вазифаи иловагӣ' };
@@ -106,7 +106,7 @@ export function CourseMap({ gid, embedded, openDay }) {
   const curWeek = (all.find(d => d.state === 'live') || all.find(d => d.scheduled_at && new Date(Date.parse(d.scheduled_at) + 5 * 3600000).toISOString().slice(0, 10) >= todayD) || all.at(-1))?.week || 1;
   const openCount = all.filter(d => d.opened).length;
   return html`<div class=${embedded ? 'course' : 'page course'}>
-    ${embedded ? '' : html`<header class="ph"><div><div class=${'kicker' + (live ? ' live' : '')}><span>C++</span><span>${live ? 'Дарс меравад' : `${openCount} аз ${all.length} рӯз кушода`}</span></div><h1>${group.name}</h1></div>
+    ${embedded ? '' : html`<header class="ph"><div><div class=${'kicker' + (live ? ' live' : '')}><span>C++</span><span>${live ? 'Дарс меравад' : `${openCount} аз ${all.length} рӯз кушода`}</span></div><h1>${nb(group.name)}</h1></div>
       <div class="c-time"><span class="muted small">Вақти дарс</span><b class="tnum">${group.lesson_time}</b><span class="muted small">(Душанбе)</span></div></header>`}
     ${role === 'teacher' && html`<p class="muted c-note">Рӯзҳо барои шогирдон пӯшидаанд, то шумо онҳоро кушоед: рӯзро пахш кунед → «Рӯзро кушо». Оғози «Дарси зинда» ҳам рӯзро мекушояд.</p>`}
     ${role === 'student' && !openCount && html`<div class="notice info">Ҳанӯз ягон рӯз кушода нашудааст. Устод рӯзи дарсро мекушояд — он гоҳ масъалаҳо дар ин ҷо пайдо мешаванд.</div>`}

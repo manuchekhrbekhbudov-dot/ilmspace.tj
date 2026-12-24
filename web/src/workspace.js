@@ -13,6 +13,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
   const [save, setSave] = useState('saved');
   const [conflict, setConflict] = useState(null);
   const [attempts, setAttempts] = useState([]);
+  const [known, setKnown] = useState(false);   // рӯйхати кӯшишҳо аз сервер омад — то он вақт «Ҳанӯз кӯшиш нест» намегӯем
   const [selId, setSelId] = useState(null);
   const [bottom, setBottom] = useState('run');
   const [run, setRun] = useState(null);
@@ -111,7 +112,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
 
   // Кӯшишҳо
   async function loadAttempts() {
-    try { const a = await api(`/api/submissions?problem_id=${pid}`); setAttempts(a); return a; } catch { return null; }
+    try { const a = await api(`/api/submissions?problem_id=${pid}`); setAttempts(a); return a; } catch { return null; } finally { setKnown(true); }
   }
   useEvents(ev => { if ((ev.type === 'submission' || ev.type === 'comment') && Number(ev.problem_id) === Number(pid)) loadAttempts(); }, [pid]);
   useEffect(() => {
@@ -169,7 +170,7 @@ export function Workspace({ user, pid, lessonId, exam, num, nav, exitHref }) {
       <header class="wsx-head">
         <h1 class="wsx-title">${num ? html`<span class="wn">${num}</span>` : ''}<span class="ttl">${problem.title}</span></h1>
         <div class="wsx-meta">
-          ${solved ? html`<span class="v v-ok"><${Icon} n="check" s=${16} />Ҳал шуд</span>` : attempts.length ? html`<span class="v v-warn"><${Icon} n="circle" s=${16} />${`Ҳал нашуд · ${attempts.length} кӯшиш`}</span>` : html`<span class="v v-none"><${Icon} n="circle" s=${16} />Ҳанӯз кӯшиш нест</span>`}
+          ${!known ? html`<span class="v v-wait" aria-hidden="true"></span>` : solved ? html`<span class="v v-ok"><${Icon} n="check" s=${16} />Ҳал шуд</span>` : attempts.length ? html`<span class="v v-warn"><${Icon} n="circle" s=${16} />${`Ҳал нашуд · ${attempts.length} кӯшиш`}</span>` : html`<span class="v v-none"><${Icon} n="circle" s=${16} />Ҳанӯз кӯшиш нест</span>`}
           ${exam && html`<span class="v v-info"><${Icon} n="shield" s=${16} />Имтиҳон</span>`}
           <span>${TOPIC[problem.topic] || problem.topic}</span><span>${problem.level}</span><span class="tnum">${`${(problem.timeMs || 2000) / 1000} с · ${problem.memoryMb || 256} МБ`}</span>
         </div>
