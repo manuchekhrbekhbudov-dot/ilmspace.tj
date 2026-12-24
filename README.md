@@ -168,8 +168,9 @@ server/
   explain.js      — шарҳи тоҷикии хатоҳои шинохташудаи g++ (рақами сатр аз паёми аслӣ)
   seed.js         — дарси «Шартҳо», гурӯҳи омода, ҳисобҳои намоишӣ, нақшаи 24 дарс
   seed/problems.js— 24 масъала + «Хаторо ёб»: шарт, мисолҳо, ишораҳо, ҳал, тестҳо бо тамғаҳо
-web/src/          — интерфейс (Preact + htm, CodeMirror 6), бо esbuild ҷамъ мешавад
-web/public/       — index.html, услубҳо, service worker (кушодан бе интернет)
+web/src/          — интерфейси компютер (Preact + htm, CodeMirror 6), бо esbuild ҷамъ мешавад; услубҳо: web/styles/
+web/classic/      — намуди пештара: тамоми сайт дар телефон ва саҳифаи ҳалли масъала дар компютер
+web/public/       — index.html (намудро интихоб мекунад), аксҳо, service worker (кушодан бе интернет)
 scripts/          — build.js, verify-problems.js
 tests/            — acceptance.cjs
 ```

@@ -14,7 +14,9 @@ self.addEventListener('install', e => {
   })());
   self.skipWaiting();
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
+// Кэшҳои версияҳои пештара. Дар лаҳзаи ивазшавӣ service worker-и кӯҳна метавонад кэши худро аз нав созад — барои ҳамин ҳангоми ҳар кушодани саҳифа боз тоза мешавад
+const clean = () => caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))));
+self.addEventListener('activate', e => { e.waitUntil(clean()); self.clients.claim(); });
 async function remember(req, res) {
   const cc = await caches.open(CACHE);
   const u = new URL(req.url);
@@ -24,9 +26,8 @@ async function remember(req, res) {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
+  if (e.request.mode === 'navigate') e.waitUntil(clean());
   e.respondWith(fetch(e.request)
     .then(r => { if (r.ok) remember(e.request, r.clone()).catch(() => {}); return r; })
-    .catch(() => caches.match(e.request)
-      .then(r => r || caches.match(e.request, { ignoreSearch: true }))
-      .then(r => r || caches.match('./'))));
+    .catch(async () => { const c = await caches.open(CACHE); return await c.match(e.request) || await c.match(e.request, { ignoreSearch: true }) || c.match('./'); }));
 });
