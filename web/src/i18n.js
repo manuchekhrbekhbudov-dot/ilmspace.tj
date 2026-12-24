@@ -206,7 +206,11 @@ export function tr(text, el) {
   return hit && hit >= cyr * 0.5 ? keep(text, out) : text;
 }
 // Фосилаҳои канор мемонанд; агар дар матни аслӣ тире ба калимаи пеш часпида бошад (ui.js, nb), дар тарҷума ҳам мечаспад
-const keep = (orig, v) => (orig.match(/^\s*/)[0]) + (orig.includes('\u00A0—') ? v.replace(/ — /g, '\u00A0— ') : v) + (orig.match(/\s*$/)[0]);
+const keep = (orig, v) => {
+  if (orig.includes('\u00A0—')) v = v.replace(/ — /g, '\u00A0— ');
+  for (const [m] of orig.matchAll(/[^\s]+(?:\u00A0[^\s]+)+/g)) v = v.replace(m.replace(/\u00A0/g, ' '), () => m); // ном аз миёна намешиканад
+  return orig.match(/^\s*/)[0] + v + orig.match(/\s*$/)[0];
+};
 
 const SKIP = 'script, style, pre, code, textarea, .cm-editor, .codeview, [data-noi18n], .stmt, .io-desc p, .sample-pre, .sample-why, .ttl, .setitem .t';
 const orig = new WeakMap();          // гиреҳ → матни аслии тоҷикӣ

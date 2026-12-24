@@ -207,7 +207,7 @@ function Comments({ s, d, onClose }) {
   const [busy, setBusy] = useState(false);
   const add = async () => { setBusy(true); try { await api(`/api/lessons/${d.id}/jcomments`, { method: 'POST', body: { user_id: s.id, ...f } }); setF({ kind: 'auto', text: '', late_min: '' }); reload(true); } catch (e) { toast(e.message, BAD); } finally { setBusy(false); } };
   const del = async id => { try { await api(`/api/jcomments/${id}`, { method: 'DELETE' }); reload(true); } catch (e) { toast(e.message, BAD); } };
-  return html`<${Modal} title=${`Шарҳ: ${s.name} · ${ddmm(d.date)}`} onClose=${onClose}>
+  return html`<${Modal} title=${`Шарҳ: ${s.name.replace(/ /g, '\u00A0')}\u00A0· ${ddmm(d.date)}`} onClose=${onClose}>
     ${loading ? html`<${Loading} inline />` : !data?.length ? html`<p class="muted">Ҳанӯз шарҳ нест.</p>` : html`<ul class="rows jcm">${data.map(c => html`<li class="rw" key=${c.id}><div class="grow">
       <span class="kicker"><span>${KIND_SHORT[c.kind] || c.kind}</span><span>${c.author}</span><span>${fDateTime(c.created_at)}</span></span>
       ${c.text && html`<p>${c.text}</p>`}${c.late_min != null && html`<p class="small muted">${`Дермонӣ: ${c.late_min} дақиқа`}</p>`}</div>
