@@ -1885,7 +1885,7 @@ html[data-theme="light"][data-theme] body .gcard, html[data-theme="dark"][data-t
   .pc-sec .row > h3 { flex: 1 0 auto !important; }
   .row:has(> label.f > input[type=date]) > label.f { flex: 1 1 130px !important; }
 }
-@media (max-width: 440px) { html[lang=ru] .page > .seg { flex-wrap: wrap; max-width: 100%; } }
+@media (max-width: 480px) { html[lang=ru] .page > .seg { flex-wrap: wrap; max-width: 100%; } }
 /* ───── Телефонҳои хурд (аз 402px камтар): саҳифа аз экран намебарояд. Намуд ҳамон аст, танҳо фосилаҳо зичтаранд ───── */
 @media (max-width: 401px) {
   .auth { grid-template-columns: minmax(0, 1fr); } .auth-r { padding-left: 16px; padding-right: 16px; }
