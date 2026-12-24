@@ -39,7 +39,7 @@
 .i.mono { font-size: max(16px, 1rem); }
 .i.bad, .i[aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
 textarea.i { min-height: 120px; line-height: var(--lh); resize: vertical; }
-select.i { padding-right: 40px; cursor: pointer; background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; text-overflow: ellipsis; }
+select.i { padding-right: 40px; cursor: pointer; background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; text-overflow: ellipsis; contain: paint; }   /* Safari: матни дарози интихоб саҳифаро паҳн намекунад */
 input[type=date].i, input[type=time].i { -webkit-appearance: none; }
 option, optgroup { background: var(--panel); color: var(--text); }
 input[type=search]::-webkit-search-cancel-button { display: none; }

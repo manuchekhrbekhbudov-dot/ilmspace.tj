@@ -209,19 +209,23 @@ export function tr(text, el) {
 const keep = (orig, v) => {
   if (orig.includes('\u00A0—')) v = v.replace(/ — /g, '\u00A0— ');
   for (const [m] of orig.matchAll(/[^\s]+(?:\u00A0[^\s]+)+/g)) v = v.replace(m.replace(/\u00A0/g, ' '), () => m); // ном аз миёна намешиканад
-  return orig.match(/^\s*/)[0] + v + orig.match(/\s*$/)[0];
+  return (/^[.,;:!?…)»”]/.test(v) ? '' : orig.match(/^\s*/)[0]) + v + orig.match(/\s*$/)[0];   // пеш аз нуқта ва вергул фосила намешавад
 };
 
 const SKIP = 'script, style, pre, code, textarea, .cm-editor, .codeview, [data-noi18n], .stmt, .io-desc p, .sample-pre, .sample-why, .ttl, .setitem .t';
 const orig = new WeakMap();          // гиреҳ → матни аслии тоҷикӣ
 const mine = new WeakMap();          // гиреҳ → матне, ки мо гузоштем
 const ATTRS = ['placeholder', 'title', 'aria-label'];
+// «<b>17</b> шогирд»: рақам дар гиреҳи пеш аст — шакли калима (17 учеников, 17 students) аз рӯи он интихоб мешавад
+const COUNT = { шогирд: 'student' };
+const counted = (n, p, cur) => { const w = COUNT[norm(cur)], q = w && (n.previousSibling || p.previousElementSibling)?.textContent.trim();
+  return q && /^\d+$/.test(q) ? keep(cur, num(q, w)[lang === 'ru' ? 0 : 1].slice(q.length + 1)) : null; };
 function doText(n) {
   const p = n.parentElement; if (!p || (p.closest(SKIP) && !p.closest('.i18n'))) return;
   const cur = n.data;
   if (mine.get(n) === cur) return;               // худамон гузоштем
   orig.set(n, cur);
-  const v = tr(cur, p);
+  const v = counted(n, p, cur) ?? tr(cur, p);
   if (v !== cur) { mine.set(n, v); n.data = v; } else mine.delete(n);
 }
 function doAttrs(el) {
