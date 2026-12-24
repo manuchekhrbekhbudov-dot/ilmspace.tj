@@ -6,6 +6,7 @@
   body { font-size: 11pt; }
   #app, #main { display: block; min-height: 0; }
   .page { max-width: none; padding: 0; animation: none; }
+  .btn, .tool { display: none !important; }   /* тугмаҳо дар коғаз лозим нестанд */
   .stage { display: block; min-height: 0; margin: 0; padding: 0; } .st-t { max-width: none; margin: 0; padding: 0 0 18pt; } .st-t > * { animation: none; } .st-act { display: none; }
   .tscroll, .long { overflow: visible !important; }
   .meter, .bar, .stack, .cx, .t td, .t th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
