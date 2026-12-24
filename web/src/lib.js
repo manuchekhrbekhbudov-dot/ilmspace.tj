@@ -133,14 +133,16 @@ export function deviceId() {
 
 let toastTimer;
 const TOAST_ICON = { ok: 'check', warn: 'alert', bad: 'ban', info: 'bell' };
+const CLASSIC_ICON = { comment: '💬 ', hand: '✋ ', pin: '📌 ' };   // саҳифаи масъала дар намуди пештара (classic.js)
 /** Паёми кӯтоҳ. opts.tone: ok | warn | bad | info; opts.icon — нишонаи дигар; opts.big — паёми муҳим (дертар меистад) */
 export function toast(msg, opts = {}) {
   let el = document.getElementById('toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); el.onclick = hideToast; }
   const tone = opts.tone || 'info';
   clearTimeout(toastTimer); el.style.display = 'none'; void el.offsetWidth;   // аниматсия аз нав сар мешавад
+  const classic = document.documentElement.classList.contains('classic');
   el.className = `toast t-${tone}${opts.big ? ' big' : ''}`;
-  render(html`<div class="ti-row" key=${Date.now()}><${Icon} n=${opts.icon || TOAST_ICON[tone]} s=${opts.big ? 24 : 20} /><span>${msg}</span></div>`, el);
+  render(classic ? html`<span key="t">${(CLASSIC_ICON[opts.icon] || (tone === 'ok' ? '✓ ' : '')) + msg}</span>` : html`<div class="ti-row" key=${Date.now()}><${Icon} n=${opts.icon || TOAST_ICON[tone]} s=${opts.big ? 24 : 20} /><span>${msg}</span></div>`, el);
   el.style.display = 'block';
   toastTimer = setTimeout(hideToast, opts.big ? 10000 : Math.max(3600, String(msg).length * 75)); // матни дароз дертар меистад
 }

@@ -2,6 +2,7 @@
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 export const themeNow = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+const classic = () => root.classList.contains('classic');   // саҳифаи масъала: намуди пештара, бе ҳаракатҳои нав
 const paintBar = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', themeNow() === 'dark' ? '#0B0B0C' : '#FFFFFF');
 
 let busy = false;
@@ -14,7 +15,7 @@ export async function switchTheme() {
   await Promise.race([Promise.allSettled(shots.map(i => { const n = new Image(); n.src = i.currentSrc.replace(`-${from}-`, `-${to}-`); return n.decode(); })), new Promise(r => setTimeout(r, 600))]);
   const apply = () => { root.dataset.theme = to; paintBar(); dispatchEvent(new Event('themechange')); };
   const done = () => { busy = false; root.classList.remove('theming'); };
-  if (calm()) { apply(); return done(); }
+  if (calm() || classic()) { apply(); return done(); }
   root.classList.add('theming');
   if (document.startViewTransition) document.startViewTransition(() => { apply(); return new Promise(r => setTimeout(r, 40)); }).finished.then(done, done);
   else { apply(); setTimeout(done, 420); }
@@ -52,7 +53,7 @@ export function startMotion() {
       if (id) return;
       id = requestAnimationFrame(() => {
         id = 0; const b = e.target.closest?.('.btn.lg'); if (cur && cur !== b) cur.style.translate = ''; cur = b;
-        if (!b || calm()) return;
+        if (!b || calm() || classic()) return;
         const r = b.getBoundingClientRect(); b.style.translate = `${(((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(1)}px ${(((e.clientY - r.top) / r.height - 0.5) * 4).toFixed(1)}px`;
       });
     }, { passive: true });

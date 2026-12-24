@@ -9,3 +9,6 @@ __pycache__/
 web/public/*.br
 web/public/*.gz
 web/public/styles.css
+web/public/classic.js
+web/public/classic.js.map
+web/public/classic.css

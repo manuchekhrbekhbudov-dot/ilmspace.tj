@@ -1,13 +1,16 @@
 // Кэши оддии қолаби барнома: саҳифа бе интернет ҳам кушода мешавад (API кэш намешавад).
 // Аввал шабака, баъд кэш. Файлҳои версиядор (app.js?v=…) — нусхаи кӯҳна аз кэш тоза мешавад.
 const CACHE = 'codelab-v4';
+// Телефон худро бо './sw.js?classic' сабт мекунад ва танҳо файлҳои худро мегирад (web/classic). Компютер: дизайни нав ва CSS-и саҳифаи масъала
+const FILES = location.search === '?classic' ? ['classic.js', 'classic.css'] : ['app.js', 'styles.css', 'classic.css'];
 // Ҳангоми насб маҳз ҳамон файлҳои версиядор гирифта мешаванд, ки саҳифа аллакай бор кардааст (аз кэши браузер, бе боркунии дубора)
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(['./', './fonts.css']);
     const page = await (await c.match('./')).text();
-    await c.addAll([...page.matchAll(/\.\/(?:app\.js|styles\.css)(?:\?v=[\w-]+)?(?=")/g)].map(m => m[0]));
+    const v = page.match(/\.\/app\.js(\?v=[\w-]+)?"/)?.[1] || '';
+    await c.addAll(FILES.map(f => `./${f}${v}`));
   })());
   self.skipWaiting();
 });

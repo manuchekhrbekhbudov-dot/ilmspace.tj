@@ -2,6 +2,7 @@
 // Матнҳои тоҷикӣ дар саҳифа худкор тарҷума мешаванд (MutationObserver): калимаҳои интерфейс, тугмаҳо,
 // паёмҳои сервер. Код, шарти масъала ва номи шогирдон тарҷума намешаванд.
 import { DICT, TAGS } from './i18n-dict.js';
+import { tr as classicTr } from '../classic/src/i18n.js';
 
 export const LANGS = [['tg', 'ТҶ', 'Тоҷикӣ'], ['ru', 'RU', 'Русский'], ['en', 'EN', 'English']];
 let lang = 'tg';
@@ -191,8 +192,11 @@ const PATTERNS = [
   [/^Ҳалли намунавӣ аз (\d+) мисол\/тест нагузашт$/, m => [`Эталонное решение не прошло примеры/тесты: ${m[1]}`, `The reference solution failed ${m[1]} samples/tests`]],
   [/^\((\d+)\/(\d+) гузашт\)\. Тест ё ҳалро ислоҳ кунед:$/, m => [`(пройдено ${m[1]}/${m[2]}). Исправьте тест или решение:`, `(${m[1]}/${m[2]} passed). Fix the test or the solution:`]],
 ];
+/** Саҳифае, ки намуди пештара дорад (web/src/classic.js), луғати пештараро ҳам дорад */
+const isClassic = () => document.documentElement.classList.contains('classic');
 export function tr(text, el) {
   if (lang === 'tg' || !text || !CYR.test(text)) return text;
+  if (isClassic()) return classicTr(text, el);
   const k = norm(text);
   for (const [sk, v, scope] of scoped[lang]) if (sk === k && el?.closest?.(scope)) return keep(text, v);
   if (exact[lang].has(k)) return keep(text, exact[lang].get(k));
@@ -218,7 +222,7 @@ const mine = new WeakMap();          // гиреҳ → матне, ки мо г�
 const ATTRS = ['placeholder', 'title', 'aria-label'];
 // «<b>17</b> шогирд»: рақам дар гиреҳи пеш аст — шакли калима (17 учеников, 17 students) аз рӯи он интихоб мешавад
 const COUNT = { шогирд: 'student' };
-const counted = (n, p, cur) => { const w = COUNT[norm(cur)], q = w && (n.previousSibling || p.previousElementSibling)?.textContent.trim();
+const counted = (n, p, cur) => { const w = !isClassic() && COUNT[norm(cur)], q = w && (n.previousSibling || p.previousElementSibling)?.textContent.trim();
   return q && /^\d+$/.test(q) ? keep(cur, num(q, w)[lang === 'ru' ? 0 : 1].slice(q.length + 1)) : null; };
 function doText(n) {
   const p = n.parentElement; if (!p || (p.closest(SKIP) && !p.closest('.i18n'))) return;

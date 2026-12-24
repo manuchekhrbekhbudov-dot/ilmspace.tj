@@ -254,13 +254,6 @@ export function StudentGuide({ onClose }) {
     <button class="btn p lg" onClick=${onClose}>Фаҳмидам</button>
   <//>`;
 }
-// Сатри қадамҳо дар болои масъала
-export function StepStrip({ onHelp }) {
-  return html`<div class="stepstrip" aria-label="Қадамҳо">
-    ${['Шартро хон', 'Код навис', 'Иҷро кун', 'Фирист'].map((t, k) => html`<span class="ss"><b>${k + 1}</b>${t}</span>`)}
-    <button class="ss-help" onClick=${onHelp}><${Icon} n="help" s=${16} />Ёрӣ</button>
-  </div>`;
-}
 
 // ───── Коди якхела (нусхабардорӣ): устод як бор мебинад ва қарор медиҳад ─────
 const CSTAT = { new: ['Нав — бинед', 'v-warn', 'clock'], ok: ['Мустақил', 'v-ok', 'check'], copied: ['Нусхабардорӣ', 'v-bad', 'alert'] };

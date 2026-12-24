@@ -1,6 +1,6 @@
 // Ҳисоби волидон: саҳифаи волидон ва тугмаи устод барои сохтани ҳисоб
 import { html, useState, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, toast, copyText, fDate } from './lib.js';
-import { Icon, Stage, Sec, Num, Meter, PwCard, weekPhoto, intoView, nb } from './ui.js';
+import { Icon, Stage, Sec, Num, PwCard, weekPhoto, intoView, nb } from './ui.js';
 
 const ATT = { present: ['Ҳозир', 'v-ok', 'check'], late: ['Дер омад', 'v-warn', 'clock'], absent: ['Ғоиб', 'v-bad', 'x'] };
 const ddmm = d => d.split('-').reverse().slice(0, 2).join('.');

@@ -1,12 +1,17 @@
-import { html, render, useState, useEffect, useRef, api, connectEvents, disconnectEvents, Loading, Modal, store, useEvents, toast } from './lib.js';
-import { Icon, Photo, Dock, Foot, Sec, ThemeButton, LogoMark, useTheme, NAV, sectionOf } from './ui.js';
+import { html, render, useState, useEffect, useLayoutEffect, useRef, api, connectEvents, disconnectEvents, Loading, Modal, store, useEvents, toast } from './lib.js';
+import { Icon, Photo, Dock, Foot, ThemeButton, LogoMark, useTheme, NAV, sectionOf } from './ui.js';
 import { switchTheme, startMotion, themeNow } from './motion.js';
-import { Workspace } from './workspace.js';
+import { Classic, useLook, bootDone, warmClassic } from './classic.js';
+import { Header as OldHeader, WeakPassword as OldWeakPassword, useOnline } from '../classic/src/shell.js';
+import { Loading as OldLoading } from '../classic/src/parts.js';
+import { Workspace } from '../classic/src/workspace.js';
+import { useInstall } from '../classic/src/install.js';
+import { VIOL } from '../classic/src/setview.js';
 import { StudentHome, ProblemsList, StudentLesson } from './student.js';
 import { TeacherHome, GroupsPage, GroupPage, Report, StudentProgress } from './teacher.js';
 import { LiveLesson, ProjectorScreen } from './live.js';
 import { ProblemEditor, TemplateEditor } from './authoring.js';
-import { CourseMap, SetPage, VIOL } from './course.js';
+import { CourseMap, SetPage } from './course.js';
 import { Journal, TeacherJournals } from './journal.js';
 import { LANGS, getLang, setLang, startI18n, tr } from './i18n.js';
 import { CertificatePage, CopiesPage, TelegramCard } from './extras.js';
@@ -16,11 +21,6 @@ function useHash() {
   const [h, setH] = useState(location.hash || '#/');
   useEffect(() => { const f = e => { try { const old = new URL(e.oldURL).hash || '#/'; if (old.split('?')[0] !== (location.hash || '#/').split('?')[0]) window.__prevHash = old; } catch {} setH(location.hash || '#/'); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return h;
-}
-function useOnline() {
-  const [on, setOn] = useState(navigator.onLine);
-  useEffect(() => { const a = () => setOn(true), b = () => setOn(false); addEventListener('online', a); addEventListener('offline', b); return () => { removeEventListener('online', a); removeEventListener('offline', b); }; }, []);
-  return on;
 }
 // Устод: шумораи шогирдони блокшуда дар ҳама саҳифаҳо (ба саҳифаи асосӣ мебарад)
 function BlockedBadge() {
@@ -34,20 +34,13 @@ function BlockedBadge() {
 }
 
 // «Насб кун»: сайтро мисли барнома дар телефон ё компютер насб кардан
-let installEvt = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; dispatchEvent(new Event('codelab-installable')); });
-const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 function InstallButton({ row }) {
-  const [, force] = useState(0);
-  const [help, setHelp] = useState(false);
-  useEffect(() => { const f = () => force(x => x + 1); addEventListener('codelab-installable', f); addEventListener('appinstalled', f); return () => { removeEventListener('codelab-installable', f); removeEventListener('appinstalled', f); }; }, []);
-  if (standalone() || (!installEvt && !isIOS)) return null;
-  const go = async () => { if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; force(x => x + 1); } else setHelp(true); };
+  const { can, go, help, close } = useInstall();
+  if (!can) return null;
   return html`<button class=${row ? 'um-item' : 'btn installbtn'} role=${row ? 'menuitem' : undefined} onClick=${go} title="Сайтро мисли барнома насб кунед"><${Icon} n="mobile" />Насб кун</button>
-    ${help && html`<${Modal} title="Насб дар iPhone" onClose=${() => setHelp(false)}>
+    ${help && html`<${Modal} title="Насб дар iPhone" onClose=${close}>
       <ol class="installsteps"><li>Дар поён тугмаи <b>«Мубодила»</b>-ро пахш кунед.</li><li><b>«Ба экрани асосӣ илова кунед»</b>-ро интихоб кунед.</li><li><b>«Илова»</b>-ро пахш кунед — нишони ILMSPACE дар экран пайдо мешавад.</li></ol>
-      <button class="btn p" onClick=${() => setHelp(false)}>Фаҳмидам</button><//>`}`;
+      <button class="btn p" onClick=${close}>Фаҳмидам</button><//>`}`;
 }
 // Интихоби забон: ТҶ / RU / EN
 const LangSwitch = () => html`<div class="langsw" role="group" aria-label="Забон / Язык / Language" data-noi18n>${LANGS.map(([k, short, full]) => html`<button class=${'lang' + (getLang() === k ? ' on' : '')} aria-pressed=${getLang() === k ? 'true' : 'false'} title=${full} onClick=${() => getLang() !== k && setLang(k)}>${short}</button>`)}</div>`;
@@ -227,6 +220,7 @@ function App() {
   const [judge, setJudge] = useState(null);
   const [storage, setStorage] = useState(null);
   const hash = useHash();
+  const look = useLook(), classic = look !== 'new';   // саҳифаи ҳалли масъала: намуди пештара, бо сарлавҳаи худаш
   const load = () => api('/api/me').then(r => { setMe(r.user); setJudge(r.judge); setStorage(r.storage); }).catch(() => setMe(store.get('me') || null));
   useEffect(() => { load(); }, []);
   useEffect(() => { if (me) { store.set('me', me); connectEvents(); } else disconnectEvents(); }, [me?.id]);
@@ -247,12 +241,13 @@ function App() {
     if (ev.type === 'help' && ev.action === 'done') toast('Устод дархости ёрии шуморо анҷомёфта қайд кард.', { tone: 'ok' });
     if (ev.type === 'assignment') toast('Вазифаи нави хонагӣ илова шуд.', { icon: 'pin' });
   }, [me?.role]);
-  // Навигатсияи поён (телефон): дар саҳифаи ҳалли масъала ҷояшро тугмаҳои «Санҷ / Фирист» мегиранд.
-  // Саҳифаҳои корӣ (дарси зинда, муҳаррир) дар экрани калон васеътаранд — сарлавҳа ҳам бо онҳо баробар мешавад
+  // Навигатсияи поён (равзанаи танг) дар маҷмӯа ва имтиҳон нест. Дарси зинда дар экрани калон васеътар аст — сарлавҳа ҳам бо он баробар мешавад
   const top = hash.slice(1).split('?')[0].split('/').filter(Boolean)[0];
   const dock = !!me && top !== 'projector' && !(me.role === 'student' && (top === 'set' || top === 'p'));
-  useEffect(() => { const c = document.documentElement.classList; c.toggle('has-dock', dock); c.toggle('no-dock', !dock); c.toggle('wide', ['live', 'set', 'p'].includes(top)); }, [dock, top]);
-  if (me === undefined) return html`<${Loading} />`;
+  useEffect(() => { const c = document.documentElement.classList; c.toggle('has-dock', dock); c.toggle('no-dock', !dock); c.toggle('wide', top === 'live'); }, [dock, top]);
+  useLayoutEffect(() => { if (me !== undefined) bootDone(); }, [me === undefined]);
+  useEffect(() => { if (me?.role === 'student') return warmClassic(); }, [me?.role]);
+  if (me === undefined || look === 'wait') return classic ? html`<${OldLoading} />` : html`<${Loading} />`;
   if (!me) return html`<${Auth} onAuth=${u => { setMe(u); location.hash = '#/'; load(); }} />`;
   const logout = async () => { try { await api('/api/logout', { method: 'POST' }); } catch {} store.del('me'); setMe(null); };
 
@@ -272,7 +267,7 @@ function App() {
   else if (seg[0] === 'copies' && T) page = html`<${CopiesPage} openId=${q.id} />`;
   else if (seg[0] === 'profile') page = html`<${Profile} me=${me} onSaved=${u => setMe(u)} />`;
   else if (seg[0] === 'problems') page = html`<${ProblemsList} user=${me} />`;
-  else if (seg[0] === 'p' && !T) page = html`<${Workspace} key=${seg[1] + (q.lesson || '')} user=${me} pid=${Number(seg[1])} lessonId=${q.lesson ? Number(q.lesson) : null} />`;
+  else if (seg[0] === 'p' && !T) page = html`<${Classic}><${Workspace} key=${seg[1] + (q.lesson || '')} user=${me} pid=${Number(seg[1])} lessonId=${q.lesson ? Number(q.lesson) : null} /><//>`;
   else if (seg[0] === 'lesson' && !T) page = html`<${StudentLesson} id=${seg[1]} />`;
   else if (seg[0] === 'g' && T && seg[2] === 's') page = html`<${StudentProgress} key=${seg[3]} gid=${seg[1]} uid=${seg[3]} />`;
   else if (seg[0] === 'g' && T) page = html`<${GroupPage} key=${seg[1]} id=${seg[1]} tab=${q.tab} day=${q.day} />`;
@@ -281,7 +276,14 @@ function App() {
   else if (seg[0] === 'problem' && T) page = html`<${ProblemEditor} key=${seg[1]} id=${seg[1]} />`;
   else if (seg[0] === 'template' && T) page = html`<${TemplateEditor} key=${seg[1]} id=${seg[1]} />`;
   else page = html`<${NotFound} />`;
-  return html`<a class="skip" href="#main" onClick=${e => { e.preventDefault(); document.getElementById('main').focus(); }}>Ба мундариҷа гузар</a><${Header} user=${me} hash=${hash} onLogout=${logout} judge=${judge} storage=${storage} />${me.weak_pw ? html`<${WeakPassword} me=${me} onSaved=${u => setMe(u)} />` : ''}<div class="routebar go" key=${path} aria-hidden="true"></div><main id="main" tabindex="-1">${page}</main><${Foot} />${dock ? html`<${Dock} role=${me.role} hash=${hash} />` : ''}`;
+  const [Top, Weak] = classic ? [OldHeader, OldWeakPassword] : [Header, WeakPassword];
+  return html`${classic ? '' : html`<a class="skip" href="#main" onClick=${e => { e.preventDefault(); document.getElementById('main').focus(); }}>Ба мундариҷа гузар</a>`}
+    <${Top} user=${me} hash=${hash} onLogout=${logout} judge=${judge} storage=${storage} />
+    ${me.weak_pw ? html`<${Weak} me=${me} onSaved=${u => setMe(u)} />` : ''}
+    ${classic ? '' : html`<div class="routebar go" key=${path} aria-hidden="true"></div>`}
+    <main id="main" key="main" tabindex="-1">${page}</main>
+    ${classic ? '' : html`<${Foot} />`}
+    ${dock ? html`<${Dock} role=${me.role} hash=${hash} />` : ''}`;
 }
 // Дар клавиатура як тугма намерасад — саҳифа ёфт нашуд
 const NotFound = () => html`<div class="page nf"><div class="nf-t"><div class="fig">404</div><h1>Саҳифа ёфт нашуд</h1><a class="btn p lg" href="#/"><${Icon} n="left" />Ба саҳифаи асосӣ</a></div><div class="nf-p"><${Photo} name="404" eager sizes="(max-width: 860px) 100vw, 60vw" /></div></div>`;

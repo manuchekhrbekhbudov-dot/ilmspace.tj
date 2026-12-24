@@ -40,14 +40,6 @@ details[open] > summary::after { transform: rotate(180deg); }
 .sg-words dt { font-weight: 600; } .sg-words dd { color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-ui); }
 .sg-end { padding-top: var(--s16); border-top: 1px solid var(--line2); margin-bottom: var(--s16); }
 @media (max-width: 760px) { .sguide { grid-template-columns: minmax(0, 1fr); } }
-.stepstrip { display: flex; align-items: center; gap: var(--s4) clamp(var(--s12), 2vw, var(--s32)); min-height: 44px; font-size: var(--fs-sm); color: var(--muted); }
-.stepstrip .ss { display: inline-flex; gap: var(--s8); white-space: nowrap; }
-.stepstrip .ss b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
-.wsx-l .stepstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: var(--s4) var(--s16); margin-top: var(--s8); padding-top: var(--s16); border-top: 1px solid var(--line); }
-.wsx-l .stepstrip .ss { flex-direction: column; gap: 0; line-height: var(--lh-ui); white-space: normal; } .wsx-l .ss-help { grid-column: 1 / -1; justify-self: start; margin: 0; }
-@media (max-width: 560px) { .wsx-l .stepstrip { gap: var(--s4) var(--s8); font-size: var(--fs-cap); } }
-.ss-help { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 500; }
-.ss-help:hover { text-decoration: underline; text-underline-offset: .22em; }
 
 /* ───── Фикри шогирдон ───── */
 .fbs-bars { display: grid; gap: var(--s16); }

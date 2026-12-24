@@ -8,20 +8,32 @@
 <link rel="icon" type="image/png" href="./icons/icon-32.png">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ILMSPACE">
-<script>var t='light';try{t=localStorage.getItem('theme3')||'light'}catch(e){}document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0B0B0C'</script>
-<link rel="preload" href="./fonts/inter-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/inter-cyrillic-ext-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./fonts.css">
-<link rel="stylesheet" href="./styles.css">
+<script>
+/* Ду намуди сайт: телефон — пештара (classic.js, classic.css); компютер ва планшет — нав (app.js, styles.css).
+   Дар компютер саҳифаи ҳалли масъала (#/set, #/p) ҳам намуди пештара дорад: он ҳар ду CSS-ро мегирад, яке хомӯш меистад (web/src/classic.js).
+   document.write барои он аст, ки саҳифа пеш аз боршавии CSS кашида нашавад. Рақами версияро сервер ба ин ду сатр мегузорад. */
+(function(d,w,h){
+var js="./app.js", css="./styles.css", root=d.documentElement, theme='light',
+  phone=w<600||(/Mobi/.test(navigator.userAgent)&&Math.min(w,h)<600), old=phone||/^#\/(set|p)\//.test(location.hash);
+function sheet(id,href,on){d.write('<link rel="stylesheet" id="'+id+'" href="'+href+'" media="'+(on?'all':'not all')+'">')}
+try{theme=localStorage.getItem('theme3')||theme}catch(e){}
+root.dataset.theme=theme;
+if(old)root.classList.add('classic');
+if(!phone)d.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0B0B0C':'#FFFFFF';
+if(!old)['cyrillic','cyrillic-ext','latin'].forEach(function(s){d.write('<link rel="preload" href="./fonts/inter-'+s+'-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>')});
+sheet('fonts','./fonts.css',true);
+if(!phone)sheet('css',css,!old);
+sheet('css-classic',css.replace('styles','classic'),old);
+d.write('<script type="module" src="'+(phone?js.replace('app','classic'):js)+'"><\/script>');
+})(document,screen.width,screen.height)
+</script>
 </head>
 <body>
 <div id="app"><div class="loading boot"><div>Бор мешавад…</div><div class="ld-line"></div></div></div>
-<script>setTimeout(function(){var b=document.querySelector('#app .boot');if(b)b.innerHTML='<div>Сайт дер бор мешавад.</div><div><button class="btn sm" onclick="location.reload()">Аз нав бор кун</button></div>'},15000)</script>
+<script>setTimeout(function(){var b=document.querySelector('#app .boot'),t='Сайт дер бор мешавад.',r='<button class="btn sm" onclick="location.reload()">Аз нав бор кун</button>';if(b)b.innerHTML=document.documentElement.classList.contains('classic')?t+' '+r:'<div>'+t+'</div><div>'+r+'</div>'},15000)</script>
 <noscript>Барои кор бо ILMSPACE CodeLab JavaScript-ро фаъол кунед.</noscript>
-<script type="module" src="./app.js"></script>
 </body>
 </html>
