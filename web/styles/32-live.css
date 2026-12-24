@@ -73,7 +73,7 @@
 @media (max-width: 860px) { .pjc-g { grid-template-columns: minmax(0, 1fr); } .pjc-p { grid-column: 1; grid-row: auto; } }
 
 /* ───── Экрани проектор: ҳама андоза аз паҳнии экран (--u) — аз охири синф хонда мешавад ───── */
-.proj { --u: 1vw; position: relative; display: flex; flex-direction: column; width: 100%; min-height: 100vh; min-height: 100dvh; padding: calc(4.4 * var(--u)) calc(5 * var(--u)) calc(7.4 * var(--u)); background: var(--bg); font-size: max(17px, calc(1.95 * var(--u))); line-height: var(--lh-ui); animation: fade var(--t-page) both; }
+.proj { --u: 1vw; position: relative; display: flex; flex-direction: column; width: 100%; min-height: 100vh; min-height: 100dvh; padding: calc(4.4 * var(--u)) calc(5 * var(--u)) calc(7.4 * var(--u)); background: var(--bg); font-size: max(17px, calc(var(--f, 2.25) * var(--u))); line-height: var(--lh-ui); animation: fade var(--t-page) both; }
 .proj h1 { max-width: 22ch; font-size: max(2rem, calc(5 * var(--u))); line-height: var(--lh-fig); letter-spacing: var(--ls-hero); }
 .pj-s { max-width: 56ch; margin: 1em 0 0; color: var(--text2); white-space: pre-wrap; }
 .pj-io { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2.4 * var(--u)); margin-top: 1.5em; } .pj-io span { display: block; padding-top: .55em; border-top: 2px solid var(--text); color: var(--muted); font-size: .8em; font-weight: 500; } .pj-io pre { margin-top: .2em; font-size: 1.7em; font-weight: 500; line-height: var(--lh-ui); }

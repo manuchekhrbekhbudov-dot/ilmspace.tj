@@ -1,5 +1,5 @@
 // «Дарси зинда» — асбоби устод назди тахта, ва ҳолати проектор
-import { html, useState, useEffect, useRef, api, useLoad, useEvents, useTick, serverNow, Loading, ErrorBox, Empty, Modal, Drawer, ask, fTime, fDate, since, toast, CodeView, VERDICT } from './lib.js';
+import { html, useState, useEffect, useLayoutEffect, useRef, api, useLoad, useEvents, useTick, serverNow, Loading, ErrorBox, Empty, Modal, Drawer, ask, fTime, fDate, since, toast, CodeView, VERDICT } from './lib.js';
 import { Icon, LogoMark, Photo, shy } from './ui.js';
 import { AttemptsModal } from './teacher.js';
 import { SubmissionResult } from './result.js';
@@ -205,17 +205,30 @@ function Preview({ c }) {
 
 const Clock = () => { useTick(5000); return html`<time class="pj-clock tnum">${fTime(new Date(serverNow()).toISOString())}</time>`; };
 const Mark = () => html`<div class="pj-logo" data-noi18n><${LogoMark} /><span>ILMSPACE</span> CodeLab</div>`;
+/** Матни проектор: калонтарин андозае, ки пурра ба экран меғунҷад — аз охири синф хонда шавад. Сатри код намешиканад. */
+const FIT = [3, 2.75, 2.5, 2.25, 2, 1.8, 1.5, 1.3, 1.1];
+function useFit(c) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const long = c?.kind === 'code' ? Math.max(...c.code.split('\n').map(t => t.length)) + 4 : 0;
+    const put = () => { const h = el.closest('.proj-frame') ? 720 : innerHeight; for (const f of FIT) { el.style.setProperty('--f', f); if (el.offsetHeight <= h && f * long * .81 <= 90) break; } };
+    put(); document.fonts?.ready.then(put); addEventListener('resize', put); return () => removeEventListener('resize', put);
+  }, [JSON.stringify(c)]);
+  return ref;
+}
 /** Он чи дар проектор дида мешавад */
 export function ProjView({ c }) {
+  const fit = useFit(c);
   if (!c) return html`<div class="proj"><${Loading} inline /></div>`;
   if (c.kind === 'clear') return html`<div class="proj idle"><div class="pj-bg" aria-hidden="true"><${Photo} name="hero" eager /></div><${Mark} /><${Clock} /></div>`;
-  if (c.kind === 'example') return html`<div class="proj"><h1>${c.title}</h1><p class="pj-s">${c.statement}</p>
+  if (c.kind === 'example') return html`<div class="proj" ref=${fit}><h1>${c.title}</h1><p class="pj-s">${c.statement}</p>
     <div class="pj-io"><div><span>Вуруд</span><pre>${c.example.input}</pre></div><div><span>Баромад</span><pre>${c.example.output}</pre></div></div>
     ${c.example.explain && html`<p class="pj-e">${c.example.explain}</p>`}<${Mark} /></div>`;
-  if (c.kind === 'code') return html`<div class="proj"><h1>${c.title}</h1><ol class="pj-code" start=${c.from}>${c.code.split('\n').map((t, i) => html`<li><span class="tnum">${c.from + i}</span><code>${t || ' '}</code></li>`)}</ol><${Mark} /></div>`;
+  if (c.kind === 'code') return html`<div class="proj" ref=${fit}><h1>${c.title}</h1><ol class="pj-code" start=${c.from}>${c.code.split('\n').map((t, i) => html`<li><span class="tnum">${c.from + i}</span><code>${t || ' '}</code></li>`)}</ol><${Mark} /></div>`;
   if (c.kind === 'votes') {
     const max = Math.max(1, ...c.options.map(o => o.count));
-    return html`<div class="proj"><h1>${c.question}</h1><p class="pj-n tnum">${`${c.total} ҷавоб`}</p>
+    return html`<div class="proj" ref=${fit}><h1>${c.question}</h1><p class="pj-n tnum">${`${c.total} ҷавоб`}</p>
       <ul class="pj-v">${c.options.map(o => html`<li class=${o.correct ? 'ok' : ''}><span class="mono">${o.label}${o.correct ? html`<${Icon} n="check" s=${32} label="Дуруст" />` : ''}</span><b class="tnum">${`${c.total ? Math.round((100 * o.count) / c.total) : 0}%`}</b><i style=${`--v:${(100 * o.count) / max}%`}></i></li>`)}</ul><${Mark} /></div>`;
   }
   return null;

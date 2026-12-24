@@ -5,7 +5,7 @@ import htm from 'htm';
 import { Icon } from './icons.js';
 export { Icon };
 export const html = htm.bind(h);
-export { h, render, useState, useEffect, useRef, useCallback };
+export { h, render, useState, useEffect, useLayoutEffect, useRef, useCallback };
 
 // ───── API ─────
 export class ApiError extends Error {

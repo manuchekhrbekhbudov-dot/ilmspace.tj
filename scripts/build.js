@@ -20,6 +20,10 @@ for (const [pkg, files] of FONTS) {
     fonts += c.replace(/'Inter Variable'/g, "'Inter'").replace(/url\(\.\/files\/([^)]+)\)/g, (_, f) => { fs.copyFileSync(path.join(dir, 'files', f), path.join(pub, 'fonts', f)); return `url(./fonts/${f})`; });
   }
 }
+// JetBrains Mono ҳарфҳои тоҷикӣ надорад — онҳо дар файли алоҳидаи худамон (web/fonts/tajik-mono.py). Қоидаи охирин аввал санҷида мешавад.
+const TAJIK = 'jetbrains-mono-tajik-400-normal.woff2';
+fs.copyFileSync(path.join(root, 'web', 'fonts', TAJIK), path.join(pub, 'fonts', TAJIK));
+fonts += `@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url(./fonts/${TAJIK}) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04B2-04B3,U+04B6-04B7,U+04E2-04E3,U+04EE-04EF}\n`;
 fs.writeFileSync(path.join(pub, 'fonts.css'), fonts);
 
 // ── CSS: web/styles/*.css бо тартиби рақам → як файли фишурда. Префиксҳо барои браузерҳои кӯҳнатар худкор илова мешаванд.
