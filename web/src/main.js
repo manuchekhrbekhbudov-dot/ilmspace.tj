@@ -38,13 +38,13 @@ let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; dispatchEvent(new Event('codelab-installable')); });
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-function InstallButton() {
+function InstallButton({ row }) {
   const [, force] = useState(0);
   const [help, setHelp] = useState(false);
   useEffect(() => { const f = () => force(x => x + 1); addEventListener('codelab-installable', f); addEventListener('appinstalled', f); return () => { removeEventListener('codelab-installable', f); removeEventListener('appinstalled', f); }; }, []);
   if (standalone() || (!installEvt && !isIOS)) return null;
   const go = async () => { if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; force(x => x + 1); } else setHelp(true); };
-  return html`<button class="btn installbtn" onClick=${go} title="Сайтро мисли барнома насб кунед"><${Icon} n="mobile" />Насб кун</button>
+  return html`<button class=${row ? 'um-item' : 'btn installbtn'} role=${row ? 'menuitem' : undefined} onClick=${go} title="Сайтро мисли барнома насб кунед"><${Icon} n="mobile" />Насб кун</button>
     ${help && html`<${Modal} title="Насб дар iPhone" onClose=${() => setHelp(false)}>
       <ol class="installsteps"><li>Дар поён тугмаи <b>«Мубодила»</b>-ро пахш кунед.</li><li><b>«Ба экрани асосӣ илова кунед»</b>-ро интихоб кунед.</li><li><b>«Илова»</b>-ро пахш кунед — нишони ILMSPACE дар экран пайдо мешавад.</li></ol>
       <button class="btn p" onClick=${() => setHelp(false)}>Фаҳмидам</button><//>`}`;
@@ -103,7 +103,7 @@ function Header({ user, hash, onLogout, judge, storage }) {
       <div class="um-head"><span class="avatar big" aria-hidden="true">${initial}</span><div><b>${user.name}</b><small>${ROLE[user.role]} · ${user.login}</small></div></div>
       <a class="um-item" role="menuitem" href="#/profile"><${Icon} n="settings" />Танзимот, забон ва парол</a>
       <button class="um-item" role="menuitem" onClick=${switchTheme}><${Icon} n=${theme === 'dark' ? 'sun' : 'moon'} />Торик / равшан</button>
-      <div class="um-inst"><${InstallButton} /></div>
+      <div class="um-inst"><${InstallButton} row /></div>
       <button class="um-item um-out" role="menuitem" onClick=${onLogout}><${Icon} n="logout" />Баромад</button>
     </div>`}
   </div>${sys.length ? html`<div class="sysbar">${sys}</div>` : ''}</header>`;

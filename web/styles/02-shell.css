@@ -45,6 +45,7 @@ html.scrolled .top { border-color: var(--line); }
 .alertpill:hover { background: var(--bad-fill); color: var(--btn-ink); }
 .homebtn { display: none; }
 .installbtn { min-height: 40px; padding: 0 var(--s16); font-size: var(--fs-sm); }
+@media (min-width: 861px) { .um-inst { display: none; } }
 /* Огоҳии система */
 .sysbar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s4) var(--s24); padding: var(--s8) var(--gut); background: var(--warn-bg); color: var(--warn); font-size: var(--fs-sm); font-weight: 500; }
 .net { display: inline-flex; align-items: center; gap: var(--s8); }

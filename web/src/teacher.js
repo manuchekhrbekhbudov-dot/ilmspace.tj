@@ -1,6 +1,6 @@
 // Саҳифаҳои устод: асосӣ, гурӯҳҳо, шогирдон, вазифаҳо, ҳисобот
 import { html, useState, useEffect, api, useLoad, useEvents, Loading, ErrorBox, Empty, Modal, ask, fTime, fDate, fDateTime, fWeekday, dushanbeToday, dushanbeDateOf, TOPIC, TOPIC_KEYS, Verdict, toast, copyText, CodeView, since } from './lib.js';
-import { Icon, Stage, Sec, Meter, Num, Links, Menu, PwCard, Photo, weekPhoto, intoView, nb } from './ui.js';
+import { Icon, Stage, Sec, Meter, Num, Links, Menu, PwCard, Photo, weekPhoto, intoView, nb, shy } from './ui.js';
 import { STATE } from './student.js';
 import { CourseMap, ExamReasons } from './course.js';
 import { Journal } from './journal.js';
@@ -308,7 +308,7 @@ function HomeworkTab({ g, problems, reload }) {
     ${g.assignments.map(a => { const ps = a.students[0]?.problems || [], done = a.students.filter(s => s.problems.every(p => p.solved_at || p.state === 'submitted' || p.state === 'late')).length;
       return html`<${Sec} title=${a.title} aside=${html`<span class="v v-warn"><${Icon} n="clock" s=${16} />муҳлат: ${fWeekday(a.due_at)}, ${fDateTime(a.due_at)} (Душанбе)</span>`} key=${a.id}>
         <p class="hw-sum">${`${done} аз ${a.students.length} шогирд пурра супорид`}</p>
-        <div class="tscroll"><table class="t mx"><thead><tr><th>Шогирд</th>${ps.map(p => html`<th><span>${p.title}</span></th>`)}</tr></thead>
+        <div class="tscroll"><table class="t mx"><thead><tr><th>Шогирд</th>${ps.map(p => html`<th><span>${shy(p.title)}</span></th>`)}</tr></thead>
           <tbody>${a.students.map(s => html`<tr><th scope="row"><a href=${`#/g/${g.group.id}/s/${s.id}`}>${s.name}</a></th>${s.problems.map(p => html`<td><${AsgDot} s=${p.state} at=${p.solved_at} /></td>`)}</tr>`)}</tbody></table></div><//>`; })}
     ${g.assignments.length > 0 && html`<div class="legend">${Object.entries(STATE).map(([k, [t, c, ic]]) => html`<span class=${'v small ' + c}><${Icon} n=${k === 'not_started' ? 'minus' : ic} s=${16} />${t}</span>`)}</div>`}
     ${open && html`<${Modal} title="Вазифаи хонагӣ" onClose=${() => setOpen(false)} wide><${AssignmentForm} g=${g} problems=${problems} onDone=${() => { setOpen(false); reload(true); }} /><//>`}

@@ -118,12 +118,12 @@
 /* ───── Вазифаи хонагӣ: ҷадвали нишонаҳо ───── */
 .tab-act { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); margin-bottom: clamp(var(--s16), 2.4vw, var(--s32)); }
 .hw-sum { margin: -8px 0 var(--s12); color: var(--muted); }
-.mx { width: auto; min-width: min(100%, 560px); }
-.mx thead th { min-width: 108px; max-width: 168px; } .mx thead th:first-child { min-width: 190px; }
+.mx { width: 100%; }
+.mx thead th { min-width: 108px; } .mx thead span { display: block; max-width: 18ch; } .mx thead th:first-child { min-width: 190px; }
 .mx tbody th { position: sticky; left: 0; z-index: 1; padding: 0 var(--s16) 0 0; background: var(--bg); color: var(--text); font-size: var(--fs); font-weight: 500; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
 .mx tbody th a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; } .mx tbody th a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .mx td { padding: var(--s8) var(--s16) var(--s8) 0; } .mx .v { display: inline-flex; vertical-align: middle; } .mx .v .ic { align-self: center; margin: 0; }
-@media (max-width: 560px) { .mx thead th { min-width: 76px; max-width: 120px; } .mx thead th:first-child { min-width: 132px; } }
+@media (max-width: 560px) { .mx thead th { min-width: 76px; } .mx thead th:first-child { min-width: 132px; } }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s8) var(--s24); margin-top: var(--s16); color: var(--muted); font-size: var(--fs-cap); }
 .sec-h .legend { margin: 0; } .legend i { display: inline-block; width: 10px; height: 10px; margin-right: var(--s8); border-radius: 2px; background: var(--line2); }
 .legend .k-ok, .stack .k-ok { background: var(--ok-fill); } .legend .k-bad, .stack .k-bad { background: var(--bad-fill); }
