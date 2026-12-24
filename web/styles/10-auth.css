@@ -3,8 +3,10 @@
 .auth-top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s8); height: 84px; }
 .auth-bg { position: absolute; z-index: -1; left: 0; bottom: 0; width: 80vw; aspect-ratio: 16 / 10; transform: translate(-3%, 7%); animation: scene var(--t-scene) var(--e) both; -webkit-mask: linear-gradient(90deg, #000 68%, transparent 85%); mask: linear-gradient(90deg, #000 68%, transparent 85%); }
 @keyframes scene { from { opacity: 0; transform: translate(-3%, 7%) scale(1.035); } }
-.auth-l { padding-top: clamp(var(--s16), 6.5vh, var(--s96)); }
-.auth-l h1 { max-width: 11.5ch; font-size: var(--fs-hero); line-height: var(--lh-fig); letter-spacing: var(--ls-hero); text-wrap: balance; animation: rise var(--t-reveal) .06s var(--e) both; }
+.auth-l { container-type: inline-size; padding-top: clamp(var(--s16), 6.5vh, var(--s96)); }
+/* --w: паҳнии калима ё сатри дарозтарини сарлавҳа (em). Андозаи ҳарф ба сутун мувофиқ мешавад — калима ҳеҷ гоҳ аз миёна намешиканад. Рақамҳо бо захира: дар Safari ҳарфҳо то 6% васеътаранд. Браузери кӯҳна (бе cqi) паҳнии сутунро аз экран мегирад */
+.auth-l h1 { --w: 7.6; --fit: calc(42vw / var(--w)); max-width: 11.5ch; font-size: min(var(--fs-hero), var(--fit)); line-height: var(--lh-fig); letter-spacing: var(--ls-hero); text-wrap: balance; animation: rise var(--t-reveal) .06s var(--e) both; }
+@supports (width: 1cqi) { .auth-l h1 { --fit: calc(100cqi / var(--w)); } }
 .auth-l .lead { max-width: 40ch; margin-top: clamp(var(--s16), 2vw, var(--s32)); animation: rise var(--t-reveal) .12s var(--e) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 .auth-r { align-self: center; padding: var(--s24) 0; animation: rise var(--t-reveal) .18s var(--e) both; }
@@ -24,8 +26,9 @@
 .lang { min-width: 44px; height: 44px; padding: 0 var(--s8); border: 0; background: none; color: var(--muted); font-size: var(--fs-sm); font-weight: 500; transition: color var(--t); }
 .lang:hover { color: var(--text); }
 .lang.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--btn); text-decoration-thickness: 2px; text-underline-offset: .5em; }
-@media (min-width: 1000px) and (max-height: 820px) { .auth-top { height: 68px; } .auth-l h1 { font-size: min(var(--fs-hero), 11vh); } .auth-foot ul { display: grid; } .auth-foot li { padding: var(--s8) 0; } .auth-foot { padding-bottom: var(--s16); } .auth-box { padding-top: var(--s24); } .auth-box > p { margin-bottom: var(--s16); } .auth-r .form { gap: var(--s16); } .auth-r { padding: var(--s8) 0 var(--s16); } }
-@media (max-width: 999px) and (min-width: 861px) { .auth { grid-template-columns: minmax(0, 1fr) 360px; column-gap: var(--s32); } .auth-l h1 { font-size: 3.5rem; } }
+@media (min-width: 1000px) and (max-height: 820px) { .auth-top { height: 68px; } .auth-l h1 { font-size: min(var(--fs-hero), 11vh, var(--fit)); } .auth-foot ul { display: grid; } .auth-foot li { padding: var(--s8) 0; } .auth-foot { padding-bottom: var(--s16); } .auth-box { padding-top: var(--s24); } .auth-box > p { margin-bottom: var(--s16); } .auth-r .form { gap: var(--s16); } .auth-r { padding: var(--s8) 0 var(--s16); } }
+@media (max-width: 999px) and (min-width: 861px) { .auth { grid-template-columns: minmax(0, 1fr) 360px; column-gap: var(--s32); } .auth-l h1 { font-size: min(3.5rem, var(--fit)); } }
+@media (min-width: 861px) { html[lang=ru] .auth-l h1 { --w: 10.4; max-width: none; } }
 /* Телефон: композитсияи алоҳида — кадри наздик зери сарлавҳа, баъд форма: логин, парол ва тугма бе ҳаракат ба поён намоёнанд */
 @media (max-width: 860px) {
   .auth { --ph: clamp(168px, 32vh, 400px); --ph-top: 60px; display: flex; flex-direction: column; padding: 0 var(--gut); }

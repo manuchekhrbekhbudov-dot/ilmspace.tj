@@ -75,7 +75,7 @@ export const intoView = el => { const box = el?.parentElement; if (!box) return;
 /** «C++ асосӣ — гурӯҳи 1»: тире ҳамеша дар охири сатр мемонад, на дар аввали сатри нав */
 export const nb = s => String(s ?? '').replace(/ — /g, '\u00A0— ');
 /** Калимаи дароз дар сутуни танг аз рӯи ҳиҷо мешиканад: «про-межутке», «ис-ти-ро-ҳат». Дефис танҳо ҳангоми шикастан дида мешавад */
-export const shy = s => String(s ?? '').replace(/\p{L}{9,}/gu, w => {
+export const shy = s => String(s ?? '').replace(/\p{L}{8,}[\p{L}?!]/gu, w => {
   let out = '', run = 0;
   for (let i = 0; i < w.length; i++) {
     out += w[i]; run++;

@@ -1077,7 +1077,7 @@ export const DICT = [
 ["Агар волидон паролро гум карда бошанд — пароли нав диҳед.", "Если родители потеряли пароль — выдайте новый.", "If the parents lost the password, issue a new one."],
 ["Ин саҳифа барои волидон нест.", "Эта страница не для родителей.", "This page is not for parents."],
 ["Ин рӯзи имтиҳон аст — дарси тайёрро ба рӯзи дигар гузоред.", "Это день экзамена — поставьте готовый урок на другой день.", "This is an exam day — put the ready lesson on another day."],
-["Барномасозиро бо C++ дар як ҷо омӯзед", "Изучайте программирование на C++ в одном месте", "Learn C++ programming in one place"],
+["Барномасозиро бо C++ дар як ҷо омӯзед", "Изучайте программирование на\u00a0C++ в одном месте", "Learn C++ programming in one place"],
 ["Дарсҳо, масъалаҳо, имтиҳонҳо ва журнал — барои шогирд ва устоди маркази ilmspace.tj.", "Уроки, задачи, экзамены и журнал — для учеников и учителей центра ilmspace.tj.", "Lessons, problems, exams and a gradebook — for students and teachers of ilmspace.tj."],
 ['ILMSPACE CodeLab · Омӯзиши барномасозӣ бо забони тоҷикӣ', 'ILMSPACE CodeLab · Обучение программированию на таджикском языке', 'ILMSPACE CodeLab · Learning to code in Tajik'],
 ["Санҷиши худкор — натиҷа дар чанд сония", "Автопроверка — результат за несколько секунд", "Automatic checking — results in seconds"],

@@ -39,6 +39,8 @@
 .jd-t small { position: absolute; top: 5px; right: 4px; min-width: 16px; padding: 0 var(--s4); border-radius: var(--r); background: var(--btn); color: var(--btn-ink); font-size: .6875rem; font-weight: 600; line-height: 16px; text-align: center; }
 .jd-foot { margin-top: var(--s16); }
 @media (max-width: 1080px) { .jd-w { flex-wrap: wrap; } .jd-days { flex: 1 1 0; } .jd-full { order: 9; width: 100%; margin: 0; border-top: 1px solid var(--line); min-height: 52px; } }
+/* Планшет: тугмаҳо зичтаранд, то ном пурра ҷо шавад */
+@media (min-width: 861px) and (max-width: 1023px) { .jd-r { grid-template-columns: 26px minmax(0, 1fr) auto auto auto; } .jd-b { padding: 0 10px; } .jd-s .jd-b { min-width: 40px; } }
 @media (max-width: 860px) {
   .jd-h { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .jd-ti { grid-column: 1; } .jd-f { gap: var(--s24); } .jd-h > .btn { grid-column: 1 / -1; justify-self: start; }
   .jd-r { grid-template-columns: 26px minmax(0, 1fr) auto; gap: var(--s8); padding: var(--s8) 0 var(--s12); } .jd-t { grid-column: 3; grid-row: 1; } .jd-n { grid-column: 2; } .jd-r .ls-n { width: auto; }

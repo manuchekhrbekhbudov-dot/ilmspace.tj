@@ -74,7 +74,9 @@ function Header({ user, hash, onLogout, judge, storage }) {
     // Бори аввал бе ҳаракат меистад; баъд ба ҷои нав мелағжад
     const put = () => { const ind = navBox.current?.querySelector('.nav-ind'), a = navBox.current?.querySelector('a.on'); if (!ind) return; if (a && !ind.classList.contains('on')) { ind.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; })); } ind.classList.toggle('on', !!a); if (a) { ind.style.setProperty('--x', a.offsetLeft + 'px'); ind.style.setProperty('--w', a.offsetWidth); } };
     put(); addEventListener('resize', put); document.fonts?.ready.then(put); const t = setTimeout(put, 120);
-    return () => { removeEventListener('resize', put); clearTimeout(t); };
+    // Паҳнии калимаҳо баъди тағйири андозаи равзана ё забон дертар дигар мешавад — хат ҳамроҳаш
+    const ro = window.ResizeObserver && new ResizeObserver(put); if (ro) navBox.current?.querySelectorAll('a').forEach(a => ro.observe(a));
+    return () => { removeEventListener('resize', put); ro?.disconnect(); clearTimeout(t); };
   }, [here]);
   const initial = (user.name || '?').trim().charAt(0).toUpperCase();
   const sys = [

@@ -54,6 +54,8 @@
   .board:not(.dense) .bc-t { position: static; width: auto; height: auto; clip-path: none; } .board:not(.dense) .bc-s, .board:not(.dense) .bc-0 { display: none; }
 }
 @media (min-width: 1181px) { .lv-w:not(.long) { overflow: visible; } .lv-w:not(.long) thead th { position: sticky; top: var(--top-h); z-index: 2; } .lv-w:not(.long) thead .bn { left: 0; z-index: 3; } }
+/* Сутун ба калимаи дарозтарин ҷой медиҳад; агар экран танг бошад, ҷадвал ба паҳлу мелағжад, ном дар ҷояш мемонад */
+@media (min-width: 861px) and (max-width: 1180px) { .board { --bn: 164px; --bc: 78px; } .board thead th { padding-left: 6px; padding-right: 6px; } .bh-t { font-size: .8125rem; } }
 @media (max-width: 860px) { .lv-w { margin: 0 calc(-1 * var(--gut)); } .board { --bn: calc(132px + var(--gut)); --bc: 88px; } .board .bn { padding-left: var(--gut); } .bn > span { min-height: 46px; } .board thead .bn > span { min-height: 0; } }
 
 /* ───── Панели кӯшишҳо ───── */
